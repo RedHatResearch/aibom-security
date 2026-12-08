@@ -1,0 +1,76 @@
+{
+  "v": "1",
+  "kind": "finding",
+  "status": "recorded",
+  "subjects": [
+    {
+      "type": "urn:aibom:rep:catalogue-rows",
+      "digest": {
+        "sha256": "f7ac309c215af9c46a024ba83b7e88bb888884cf92911e59f061e95725edd4b1"
+      }
+    }
+  ],
+  "issuedAt": "2026-12-06T13:00:00Z",
+  "issuer": "urn:example:catalogue:main",
+  "evidence": [
+    "301466ab6fc0f42a67015d0e99eda5241343ffa6bd453e58edee2fcb5a15897c",
+    "6fef42b91b08c0097e88e557758097b37fc301a29fa592576c6a9e14c8cd9f54"
+  ],
+  "payload": {
+    "type": "urn:aibom:generation-manifest:1",
+    "value": {
+      "generation": "1",
+      "authority": {
+        "id": "urn:example:catalogue:main",
+        "name": "Example catalogue authority"
+      },
+      "rows": {
+        "count": "1",
+        "digest": {
+          "sha256": "f7ac309c215af9c46a024ba83b7e88bb888884cf92911e59f061e95725edd4b1"
+        }
+      },
+      "classes": [
+        {
+          "comparabilityClass": "c642097c99e0d4f180177252b9372dc3828453dd35b40efb6d0d06d19fdd5c71",
+          "rowCount": "1",
+          "rowDigest": {
+            "sha256": "f7ac309c215af9c46a024ba83b7e88bb888884cf92911e59f061e95725edd4b1"
+          },
+          "calibration": "6fef42b91b08c0097e88e557758097b37fc301a29fa592576c6a9e14c8cd9f54"
+        }
+      ],
+      "rights": {
+        "licence": {
+          "spdxExpression": "Apache-2.0"
+        },
+        "consent": "granted",
+        "redistribution": "permitted",
+        "evidenceRefs": [
+          {
+            "ref": {
+              "digest": {
+                "sha256": "d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6"
+              }
+            },
+            "locator": "https://example.org/rights/apache-2.0.txt",
+            "mediaType": "text/plain"
+          }
+        ]
+      },
+      "previousManifest": null,
+      "distribution": {
+        "source": {
+          "kind": "hf",
+          "locator": "https://huggingface.co/datasets/example/catalogue",
+          "revision": "v1"
+        },
+        "mirror": {
+          "kind": "oci",
+          "locator": "oci://registry.example.org/catalogue:1"
+        }
+      }
+    }
+  },
+  "id": "71b65fdac3d39c4c7890e5e3ea2f15695b640403b76f424e24f06ab709e651c4"
+}

@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aibom:schema:edge:1",
+  "title": "Immutable lineage edge",
+  "description": "Profile schema for payload.type urn:aibom:edge:1. A recorded edge is an immutable finding. base_model and fine_tuned_from are canonical directed derivations from the derived copy (source) to its ancestor (target); member_of points from a copy to a family node. The inverse direction is derived by the reader and is never stored. derivative is not a relation. Endpoints bind pk1, ws1, copy1 and the model-file manifest sha256, or the family digest. issuer and evidence carry the claim; a correction additionally carries supersedes.",
+  "allOf": [
+    {
+      "$ref": "urn:aibom:schema:core:1"
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "finding"
+          },
+          "status": {
+            "const": "recorded"
+          }
+        },
+        "required": [
+          "kind",
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "issuer",
+          "evidence"
+        ]
+      }
+    }
+  ],
+  "required": [
+    "kind",
+    "status"
+  ],
+  "properties": {
+    "kind": {
+      "const": "finding"
+    },
+    "status": {
+      "enum": [
+        "recorded",
+        "withdrawn"
+      ]
+    },
+    "payload": {
+      "properties": {
+        "type": {
+          "const": "urn:aibom:edge:1"
+        },
+        "value": {
+          "$ref": "#/$defs/edge"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "edge": {
+      "type": "object",
+      "required": [
+        "relation",
+        "basis",
+        "source",
+        "target"
+      ],
+      "properties": {
+        "relation": {
+          "enum": [
+            "base_model",
+            "fine_tuned_from",
+            "member_of"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "observed_transform",
+            "reported"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/copyNode"
+        },
+        "target": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/copyNode"
+            },
+            {
+              "$ref": "#/$defs/familyNode"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "relation": {
+                "const": "member_of"
+              }
+            },
+            "required": [
+              "relation"
+            ]
+          },
+          "then": {
+            "properties": {
+              "target": {
+                "$ref": "#/$defs/familyNode"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "relation": {
+                "enum": [
+                  "base_model",
+                  "fine_tuned_from"
+                ]
+              }
+            },
+            "required": [
+              "relation"
+            ]
+          },
+          "then": {
+            "properties": {
+              "target": {
+                "$ref": "#/$defs/copyNode"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "copyNode": {
+      "type": "object",
+      "required": [
+        "type",
+        "digest"
+      ],
+      "properties": {
+        "type": {
+          "const": "urn:aibom:rep:copy1"
+        },
+        "digest": {
+          "allOf": [
+            {
+              "$ref": "urn:aibom:schema:core:1#/$defs/digestSet"
+            },
+            {
+              "required": [
+                "pk1",
+                "ws1",
+                "copy1",
+                "sha256"
+              ]
+            }
+          ]
+        },
+        "locator": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "additionalProperties": false
+    },
+    "familyNode": {
+      "type": "object",
+      "required": [
+        "type",
+        "digest"
+      ],
+      "properties": {
+        "type": {
+          "const": "urn:aibom:rep:family"
+        },
+        "digest": {
+          "allOf": [
+            {
+              "$ref": "urn:aibom:schema:core:1#/$defs/digestSet"
+            },
+            {
+              "required": [
+                "family1"
+              ]
+            },
+            {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "pk1"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "ws1"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "copy1"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "locator": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

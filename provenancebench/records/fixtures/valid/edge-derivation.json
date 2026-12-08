@@ -1,0 +1,59 @@
+{
+  "v": "1",
+  "kind": "finding",
+  "status": "recorded",
+  "subjects": [
+    {
+      "type": "urn:aibom:rep:copy1",
+      "digest": {
+        "pk1": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "ws1": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "copy1": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+        "sha256": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4"
+      }
+    },
+    {
+      "type": "urn:aibom:rep:copy1",
+      "digest": {
+        "pk1": "a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9",
+        "ws1": "b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8",
+        "copy1": "c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7",
+        "sha256": "b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4"
+      }
+    }
+  ],
+  "issuedAt": "2026-12-06T10:30:00Z",
+  "issuer": "urn:example:catalogue:main",
+  "evidence": [
+    "3b42cdee18579c37d91ec4b1e769ff6d5072cf473c3227281870a9d9099ffb2d",
+    "301466ab6fc0f42a67015d0e99eda5241343ffa6bd453e58edee2fcb5a15897c"
+  ],
+  "payload": {
+    "type": "urn:aibom:edge:1",
+    "value": {
+      "relation": "fine_tuned_from",
+      "basis": "observed_transform",
+      "source": {
+        "type": "urn:aibom:rep:copy1",
+        "digest": {
+          "pk1": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "ws1": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+          "copy1": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+          "sha256": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4"
+        },
+        "locator": "https://example.org/x@r7"
+      },
+      "target": {
+        "type": "urn:aibom:rep:copy1",
+        "digest": {
+          "pk1": "a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9",
+          "ws1": "b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8",
+          "copy1": "c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7",
+          "sha256": "b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4"
+        },
+        "locator": "https://example.org/parent@r1"
+      }
+    }
+  },
+  "id": "3ecb153fa94579b33db15a871c3dabf26e90bd622bfa82a48994cd41a740a874"
+}

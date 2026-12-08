@@ -1,0 +1,35 @@
+{
+  "v": "1",
+  "kind": "decision",
+  "status": "recorded",
+  "subjects": [
+    {
+      "type": "urn:aibom:rep:file",
+      "digest": {
+        "sha256": "7c1e5a0f4b9d2e8a6f3c1b0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f"
+      }
+    }
+  ],
+  "issuedAt": "2026-12-05T09:05:00Z",
+  "expires": "2027-12-05T09:05:00Z",
+  "payload": {
+    "type": "urn:aibom:licence-scan:1",
+    "value": {
+      "licence": "Apache-2.0",
+      "files": "3",
+      "violations": "0"
+    }
+  },
+  "policy": {
+    "id": "urn:example:policy:licence",
+    "version": "1.0",
+    "digest": {
+      "sha256": "8888888888888888888888888888888888888888888888888888888888888888"
+    }
+  },
+  "outcome": "satisfied",
+  "evidence": [
+    "23da12c25c3669275265e5e3559b4ec58b55f67a3679fca71e8239e2d936cd5c"
+  ],
+  "id": "d2de53266a751aacc1496a9efca3b1b25d8fbf0d6b525d80728cf4a332a300c2"
+}

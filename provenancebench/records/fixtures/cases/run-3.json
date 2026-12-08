@@ -1,0 +1,80 @@
+{
+  "v": "1",
+  "kind": "run",
+  "status": "cannot_analyse",
+  "subjects": [
+    {
+      "type": "urn:aibom:rep:manifest",
+      "digest": {
+        "sha256": "7c1e5a0f4b9d2e8a6f3c1b0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f"
+      },
+      "role": "tested",
+      "locator": "https://example.org/x@r7"
+    }
+  ],
+  "inputs": [
+    {
+      "role": "candidate",
+      "ref": {
+        "digest": {
+          "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      },
+      "revision": "r3",
+      "locator": "https://example.org/a@r3"
+    },
+    {
+      "role": "candidate",
+      "ref": {
+        "digest": {
+          "ws1": "3333333333333333333333333333333333333333333333333333333333333333"
+        }
+      },
+      "revision": "r3"
+    },
+    {
+      "role": "reference_set",
+      "ref": {
+        "digest": {
+          "sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+        }
+      },
+      "revision": "r9"
+    }
+  ],
+  "issuedAt": "2026-12-05T09:30:00Z",
+  "issuer": "urn:example:verifier",
+  "payload": {
+    "type": "urn:aibom:lineage-run:1",
+    "value": {
+      "relation": "fine_tuned_from",
+      "statistic": {
+        "value": null,
+        "unit": "log10_lr"
+      }
+    }
+  },
+  "execution": {
+    "method": {
+      "id": "urn:aibom:method:compare",
+      "version": "2.0",
+      "codeDigest": {
+        "sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+      }
+    }
+  },
+  "coverage": {
+    "unit": "tensors",
+    "examined": "0",
+    "total": "224",
+    "scope": {
+      "digest": {
+        "sha256": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+      }
+    }
+  },
+  "reasons": [
+    "probe_unavailable"
+  ],
+  "id": "c4b283f95e09d6d5d4b494e0b81585fa43a9279e18ed6ccc678b56648a7bbec5"
+}

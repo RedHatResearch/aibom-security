@@ -1,0 +1,40 @@
+{
+  "v": "1",
+  "kind": "run",
+  "status": "unknown",
+  "subjects": [
+    {
+      "type": "urn:aibom:rep:file",
+      "digest": {
+        "sha256": "7c1e5a0f4b9d2e8a6f3c1b0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f"
+      }
+    }
+  ],
+  "issuedAt": "2026-12-05T09:00:00Z",
+  "payload": {
+    "type": "urn:aibom:licence-scan:1",
+    "value": {
+      "licence": "Apache-2.0",
+      "files": "3",
+      "violations": "0"
+    }
+  },
+  "execution": {
+    "method": {
+      "id": "urn:example:scancode",
+      "version": "1.0",
+      "codeDigest": {
+        "sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+      }
+    }
+  },
+  "coverage": {
+    "unit": "files",
+    "examined": "3",
+    "total": "3"
+  },
+  "id": "fb17a65a8ad60273f0f0ecb5e9f9313fd7ecd5368ffc110bdebeeb2aa9082889",
+  "reasons": [
+    "unknown_status"
+  ]
+}

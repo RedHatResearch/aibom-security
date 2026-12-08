@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aibom:schema:calibration:1",
+  "title": "Catalogue calibration finding",
+  "description": "Profile schema for payload.type urn:aibom:calibration:1. An immutable finding keyed by comparabilityClass and method. It carries the null and background distributions, nEff, the score-to-LR map, the abstention band and coverage. The open-set gallery population is a separate field; its digest is never the null or background digest.",
+  "allOf": [
+    {
+      "$ref": "urn:aibom:schema:core:1"
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "finding"
+          },
+          "status": {
+            "const": "recorded"
+          }
+        },
+        "required": [
+          "kind",
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "issuer",
+          "evidence"
+        ]
+      }
+    }
+  ],
+  "required": [
+    "kind",
+    "status"
+  ],
+  "properties": {
+    "kind": {
+      "const": "finding"
+    },
+    "status": {
+      "enum": [
+        "recorded",
+        "withdrawn"
+      ]
+    },
+    "payload": {
+      "properties": {
+        "type": {
+          "const": "urn:aibom:calibration:1"
+        },
+        "value": {
+          "$ref": "#/$defs/calibration"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "count": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "decimal": {
+      "type": "string",
+      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+    },
+    "abstention": {
+      "type": "object",
+      "required": [
+        "rejectAt",
+        "acceptAt",
+        "unit"
+      ],
+      "properties": {
+        "rejectAt": {
+          "$ref": "#/$defs/decimal"
+        },
+        "acceptAt": {
+          "$ref": "#/$defs/decimal"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "calibration": {
+      "type": "object",
+      "required": [
+        "comparabilityClass",
+        "method",
+        "nullDistribution",
+        "backgroundDistribution",
+        "galleryPopulation",
+        "nEff",
+        "lrMap",
+        "abstention",
+        "coverage"
+      ],
+      "properties": {
+        "comparabilityClass": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "method": {
+          "$ref": "urn:aibom:schema:core:1#/$defs/method"
+        },
+        "nullDistribution": {
+          "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+        },
+        "backgroundDistribution": {
+          "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+        },
+        "galleryPopulation": {
+          "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+        },
+        "nEff": {
+          "$ref": "#/$defs/count"
+        },
+        "lrMap": {
+          "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+        },
+        "abstention": {
+          "$ref": "#/$defs/abstention"
+        },
+        "coverage": {
+          "$ref": "urn:aibom:schema:core:1#/$defs/coverage"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

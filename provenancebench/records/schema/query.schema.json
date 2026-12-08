@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aibom:schema:catalogue-query:1",
+  "title": "Catalogue query run",
+  "description": "Profile schema for payload.type urn:aibom:catalogue-query:1. A query is a run, never a decision. Retrieval and traversal are separate outputs: nearest, parents, path, root and family. Each output carries its own status (ok, absent or insufficient) and its own coverage; there is no record-level UNKNOWN. The query names the comparability class, the calibration finding and the gallery generation manifest. A threshold belongs to a decision, not to retrieval, so no threshold field exists.",
+  "allOf": [
+    {
+      "$ref": "urn:aibom:schema:core:1"
+    }
+  ],
+  "required": [
+    "kind",
+    "status"
+  ],
+  "properties": {
+    "kind": {
+      "const": "run"
+    },
+    "status": {
+      "enum": [
+        "recorded",
+        "cannot_analyse",
+        "out_of_scope",
+        "withdrawn"
+      ]
+    },
+    "payload": {
+      "properties": {
+        "type": {
+          "const": "urn:aibom:catalogue-query:1"
+        },
+        "value": {
+          "$ref": "#/$defs/query"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "count": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "query": {
+      "type": "object",
+      "required": [
+        "comparabilityClass",
+        "calibration",
+        "gallery",
+        "outputs"
+      ],
+      "properties": {
+        "comparabilityClass": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "calibration": {
+          "$ref": "urn:aibom:schema:core:1#/$defs/id"
+        },
+        "gallery": {
+          "type": "object",
+          "required": [
+            "generation",
+            "manifest"
+          ],
+          "properties": {
+            "generation": {
+              "$ref": "#/$defs/count"
+            },
+            "manifest": {
+              "$ref": "urn:aibom:schema:core:1#/$defs/id"
+            }
+          },
+          "additionalProperties": false
+        },
+        "outputs": {
+          "type": "object",
+          "required": [
+            "nearest",
+            "parents",
+            "path",
+            "root",
+            "family"
+          ],
+          "properties": {
+            "nearest": {
+              "$ref": "#/$defs/output"
+            },
+            "parents": {
+              "$ref": "#/$defs/output"
+            },
+            "path": {
+              "$ref": "#/$defs/output"
+            },
+            "root": {
+              "$ref": "#/$defs/output"
+            },
+            "family": {
+              "$ref": "#/$defs/output"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "required": [
+        "status",
+        "coverage"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "absent",
+            "insufficient"
+          ]
+        },
+        "coverage": {
+          "$ref": "urn:aibom:schema:core:1#/$defs/coverage"
+        },
+        "results": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+          }
+        },
+        "reasons": {
+          "$ref": "urn:aibom:schema:core:1#/$defs/reasons"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ok"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "results"
+            ],
+            "properties": {
+              "results": {
+                "minItems": 1
+              }
+            },
+            "not": {
+              "required": [
+                "reasons"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "absent"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "results": {
+                "maxItems": 0
+              }
+            },
+            "not": {
+              "required": [
+                "reasons"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "insufficient"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "reasons"
+            ],
+            "properties": {
+              "results": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
