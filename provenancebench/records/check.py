@@ -1057,10 +1057,12 @@ def main() -> int:
     )
     print("measurement schemas: declared equals the schemas derived from the measurements")
     print(
-        "cyclonedx: 1.6 schema valid, attachments canonical, evidence resolves, component hash matches"
+        "cyclonedx: 1.6 schema valid, attachments canonical, evidence resolves, "
+        "component hash matches"
     )
     print(
-        "gate: case-1 pass, case-2 fail, case-3 hold; case-1 withdrawn holds with decision_withdrawn"
+        "gate: case-1 pass, case-2 fail, case-3 hold; "
+        "case-1 withdrawn holds with decision_withdrawn"
     )
 
     if failures:
