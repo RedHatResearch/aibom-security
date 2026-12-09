@@ -4,7 +4,8 @@ version = "0.1.0"
 description = "aibom-security's umbrella CLI (verify, and future subcommands)"
 readme = "README.md"
 authors = [
-    { name = "Ali Al-Sorehi", email = "aalsoreh@redhat.com" }
+    { name = "Ali Al-Sorehi", email = "aalsoreh@redhat.com" },
+    { name = "Marek Grác", email = "mgrac@redhat.com" },
 ]
 requires-python = ">=3.12"
 dependencies = [
