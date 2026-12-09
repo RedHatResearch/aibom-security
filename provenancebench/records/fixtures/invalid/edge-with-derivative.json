@@ -1,0 +1,52 @@
+{
+  "v": "1",
+  "kind": "finding",
+  "status": "recorded",
+  "subjects": [
+    {
+      "type": "urn:aibom:rep:copy1",
+      "digest": {
+        "pk1": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "ws1": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "copy1": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+        "sha256": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4"
+      }
+    },
+    {
+      "type": "urn:aibom:rep:family",
+      "digest": {
+        "family1": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0"
+      }
+    }
+  ],
+  "issuedAt": "2026-12-06T11:00:00Z",
+  "issuer": "urn:example:catalogue:main",
+  "evidence": [
+    "3b42cdee18579c37d91ec4b1e769ff6d5072cf473c3227281870a9d9099ffb2d"
+  ],
+  "payload": {
+    "type": "urn:aibom:edge:1",
+    "value": {
+      "relation": "derivative",
+      "basis": "reported",
+      "source": {
+        "type": "urn:aibom:rep:copy1",
+        "digest": {
+          "pk1": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "ws1": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+          "copy1": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+          "sha256": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4"
+        },
+        "locator": "https://example.org/x@r7"
+      },
+      "target": {
+        "type": "urn:aibom:rep:family",
+        "digest": {
+          "family1": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0"
+        },
+        "locator": "https://example.org/families/llama"
+      }
+    }
+  },
+  "id": "63376a5fab70b4b7c9ea5ff372c5de2ca55b440d7eccf485b27ca107408f8d8d"
+}

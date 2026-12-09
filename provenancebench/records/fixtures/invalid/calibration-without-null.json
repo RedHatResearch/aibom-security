@@ -1,0 +1,70 @@
+{
+  "v": "1",
+  "kind": "finding",
+  "status": "recorded",
+  "subjects": [
+    {
+      "type": "urn:aibom:rep:comparability-class",
+      "digest": {
+        "sha256": "c642097c99e0d4f180177252b9372dc3828453dd35b40efb6d0d06d19fdd5c71"
+      }
+    }
+  ],
+  "issuedAt": "2026-12-06T12:00:00Z",
+  "issuer": "urn:example:catalogue:main",
+  "evidence": [
+    "301466ab6fc0f42a67015d0e99eda5241343ffa6bd453e58edee2fcb5a15897c"
+  ],
+  "payload": {
+    "type": "urn:aibom:calibration:1",
+    "value": {
+      "comparabilityClass": "c642097c99e0d4f180177252b9372dc3828453dd35b40efb6d0d06d19fdd5c71",
+      "method": {
+        "id": "urn:example:method:fingerprint",
+        "version": "1.0",
+        "codeDigest": {
+          "sha256": "c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9"
+        }
+      },
+      "backgroundDistribution": {
+        "ref": {
+          "digest": {
+            "sha256": "9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a"
+          }
+        },
+        "locator": "https://example.org/fp/background.json",
+        "mediaType": "application/json"
+      },
+      "galleryPopulation": {
+        "ref": {
+          "digest": {
+            "sha256": "8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b"
+          }
+        },
+        "locator": "https://example.org/fp/gallery.json",
+        "mediaType": "application/json"
+      },
+      "nEff": "5000",
+      "lrMap": {
+        "ref": {
+          "digest": {
+            "sha256": "a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3"
+          }
+        },
+        "locator": "https://example.org/fp/lr-map.json",
+        "mediaType": "application/json"
+      },
+      "abstention": {
+        "rejectAt": "-2",
+        "acceptAt": "2",
+        "unit": "log10_lr"
+      },
+      "coverage": {
+        "unit": "scores",
+        "examined": "10000",
+        "total": "10000"
+      }
+    }
+  },
+  "id": "1db8a7d615ce456fdd886fe25a559119748444a4233fc9c061265f9a3b258aa5"
+}

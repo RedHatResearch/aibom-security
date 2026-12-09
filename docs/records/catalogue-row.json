@@ -1,0 +1,207 @@
+{
+  "v": "1",
+  "kind": "run",
+  "status": "recorded",
+  "subjects": [
+    {
+      "type": "urn:aibom:rep:pk1",
+      "digest": {
+        "pk1": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      }
+    },
+    {
+      "type": "urn:aibom:rep:ws1",
+      "digest": {
+        "ws1": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"
+      }
+    },
+    {
+      "type": "urn:aibom:rep:copy1",
+      "digest": {
+        "copy1": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3"
+      }
+    },
+    {
+      "type": "urn:aibom:rep:manifest",
+      "digest": {
+        "sha256": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4"
+      },
+      "role": "tested"
+    }
+  ],
+  "issuedAt": "2026-12-05T09:00:00Z",
+  "payload": {
+    "type": "urn:aibom:fingerprint-row:1",
+    "value": {
+      "fpKind": "urn:example:fp:weightstats:1",
+      "readPlan": {
+        "ref": {
+          "digest": {
+            "sha256": "e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+          }
+        }
+      },
+      "comparabilityClass": "c642097c99e0d4f180177252b9372dc3828453dd35b40efb6d0d06d19fdd5c71",
+      "generation": "1",
+      "measurements": [
+        {
+          "tier": "L0",
+          "artifact": {
+            "ref": {
+              "digest": {
+                "sha256": "d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0"
+              }
+            },
+            "locator": "https://example.org/fp/example-x-r7-l0.json",
+            "mediaType": "application/json"
+          },
+          "schema": "urn:example:schema:fp-l0:1",
+          "bytes": "4096",
+          "summary": [
+            {
+              "stat": "urn:example:stat:mean",
+              "value": "0.12",
+              "unit": "cosine"
+            },
+            {
+              "stat": "urn:example:stat:stddev",
+              "value": "0.03",
+              "unit": "cosine"
+            }
+          ]
+        },
+        {
+          "tier": "L1",
+          "artifact": {
+            "ref": {
+              "digest": {
+                "sha256": "e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1"
+              }
+            },
+            "locator": "https://example.org/fp/example-x-r7-l1.npz",
+            "mediaType": "application/octet-stream"
+          },
+          "schema": "urn:example:schema:fp-l1:1",
+          "bytes": "65536",
+          "summary": [
+            {
+              "stat": "urn:example:stat:mean",
+              "value": "-0.04",
+              "unit": "cosine"
+            }
+          ]
+        }
+      ],
+      "measurementSchemas": [
+        {
+          "tier": "L0",
+          "schema": "urn:example:schema:fp-l0:1"
+        },
+        {
+          "tier": "L1",
+          "schema": "urn:example:schema:fp-l1:1"
+        }
+      ],
+      "calibration": {
+        "status": "valid",
+        "domain": {
+          "digest": {
+            "sha256": "b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8"
+          }
+        },
+        "nullDistribution": {
+          "ref": {
+            "digest": {
+              "sha256": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2"
+            }
+          },
+          "locator": "https://example.org/fp/null.json",
+          "mediaType": "application/json"
+        },
+        "nEff": "5000",
+        "lrMap": {
+          "ref": {
+            "digest": {
+              "sha256": "a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3"
+            }
+          },
+          "locator": "https://example.org/fp/lr-map.json",
+          "mediaType": "application/json"
+        },
+        "abstention": {
+          "rejectAt": "-2",
+          "acceptAt": "2",
+          "unit": "log10_lr"
+        }
+      },
+      "lineageEvidence": [
+        {
+          "relation": "fine_tuned_from",
+          "basis": "reported",
+          "target": {
+            "ref": {
+              "digest": {
+                "sha256": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4"
+              }
+            },
+            "locator": "https://example.org/x@r7"
+          },
+          "source": {
+            "ref": {
+              "digest": {
+                "sha256": "b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4"
+              }
+            },
+            "locator": "https://example.org/parent@r1"
+          },
+          "facts": [
+            "c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5"
+          ]
+        }
+      ],
+      "rights": {
+        "licence": "Apache-2.0",
+        "consent": "redistribution permitted",
+        "evidenceRefs": [
+          {
+            "ref": {
+              "digest": {
+                "sha256": "d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6"
+              }
+            },
+            "locator": "https://example.org/rights/apache-2.0.txt",
+            "mediaType": "text/plain"
+          }
+        ]
+      }
+    }
+  },
+  "execution": {
+    "method": {
+      "id": "urn:example:method:fingerprint",
+      "version": "1.0",
+      "codeDigest": {
+        "sha256": "c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9"
+      }
+    },
+    "config": {
+      "digest": {
+        "sha256": "a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7"
+      }
+    },
+    "environment": {
+      "numericStackId": "f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6"
+    }
+  },
+  "coverage": {
+    "unit": "tensors",
+    "examined": "224",
+    "total": "224",
+    "scope": {
+      "digest": {
+        "sha256": "e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+      }
+    }
+  },
+  "id": "6d3e234a7c235ca60ac8f87eef98215ef21aa23a51149bf64a20bb1a4adf8648"
+}

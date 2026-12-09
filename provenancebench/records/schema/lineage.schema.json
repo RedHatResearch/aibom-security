@@ -1,0 +1,878 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aibom:schema:lineage:1",
+  "title": "Lineage decision and run record",
+  "description": "Profile schema for payload.type urn:aibom:lineage:1 and urn:aibom:lineage-run:1. compatible and incompatible are display labels for satisfied and contradicted; the gate reads outcome. A decisive outcome requires both candidate representations, the reference set, a valid calibration and the null and fit inputs.",
+  "allOf": [
+    {
+      "$ref": "urn:aibom:schema:core:1"
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "decision"
+          },
+          "status": {
+            "not": {
+              "const": "withdrawn"
+            }
+          }
+        },
+        "required": [
+          "kind",
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "properties": {
+              "value": {
+                "required": [
+                  "relation",
+                  "method",
+                  "score",
+                  "calibration",
+                  "abstention"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "decision"
+          },
+          "status": {
+            "not": {
+              "const": "withdrawn"
+            }
+          }
+        },
+        "required": [
+          "kind",
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "inputs"
+        ],
+        "properties": {
+          "subjects": {
+            "contains": {
+              "$ref": "#/$defs/testedSha256"
+            }
+          },
+          "inputs": {
+            "allOf": [
+              {
+                "contains": {
+                  "$ref": "#/$defs/candidateSha256"
+                }
+              },
+              {
+                "contains": {
+                  "$ref": "#/$defs/referenceSet"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "decision"
+          },
+          "status": {
+            "not": {
+              "const": "withdrawn"
+            }
+          }
+        },
+        "required": [
+          "kind",
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subjects": {
+            "contains": {
+              "$ref": "#/$defs/tested"
+            },
+            "maxContains": 2
+          },
+          "inputs": {
+            "allOf": [
+              {
+                "contains": {
+                  "$ref": "#/$defs/candidate"
+                },
+                "maxContains": 2
+              },
+              {
+                "contains": {
+                  "$ref": "#/$defs/referenceSet"
+                },
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "$ref": "#/$defs/nullInput"
+                },
+                "minContains": 0,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "$ref": "#/$defs/fitInput"
+                },
+                "minContains": 0,
+                "maxContains": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "decision"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subjects": {
+            "items": {
+              "required": [
+                "role"
+              ],
+              "properties": {
+                "role": {
+                  "const": "tested"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "decision"
+          },
+          "status": {
+            "not": {
+              "const": "withdrawn"
+            }
+          },
+          "payload": {
+            "properties": {
+              "value": {
+                "properties": {
+                  "calibration": {
+                    "properties": {
+                      "status": {
+                        "const": "valid"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ]
+                  }
+                },
+                "required": [
+                  "calibration"
+                ]
+              }
+            },
+            "required": [
+              "value"
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "status",
+          "payload"
+        ]
+      },
+      "then": {
+        "properties": {
+          "inputs": {
+            "allOf": [
+              {
+                "contains": {
+                  "$ref": "#/$defs/nullInput"
+                }
+              },
+              {
+                "contains": {
+                  "$ref": "#/$defs/fitInput"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "decision"
+          },
+          "status": {
+            "const": "recorded"
+          },
+          "outcome": {
+            "enum": [
+              "satisfied",
+              "contradicted"
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "status",
+          "outcome"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subjects": {
+            "contains": {
+              "$ref": "#/$defs/testedWs1"
+            }
+          },
+          "inputs": {
+            "allOf": [
+              {
+                "contains": {
+                  "$ref": "#/$defs/candidate"
+                },
+                "minContains": 2
+              },
+              {
+                "contains": {
+                  "$ref": "#/$defs/candidateSha256"
+                }
+              },
+              {
+                "contains": {
+                  "$ref": "#/$defs/candidateWs1"
+                }
+              },
+              {
+                "contains": {
+                  "$ref": "#/$defs/referenceSet"
+                }
+              },
+              {
+                "contains": {
+                  "$ref": "#/$defs/nullInput"
+                }
+              },
+              {
+                "contains": {
+                  "$ref": "#/$defs/fitInput"
+                }
+              }
+            ]
+          },
+          "payload": {
+            "properties": {
+              "value": {
+                "properties": {
+                  "score": {
+                    "properties": {
+                      "value": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "calibration": {
+                    "properties": {
+                      "status": {
+                        "const": "valid"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "decision"
+          },
+          "status": {
+            "const": "recorded"
+          },
+          "payload": {
+            "properties": {
+              "value": {
+                "properties": {
+                  "score": {
+                    "properties": {
+                      "value": {
+                        "type": "null"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ]
+                  }
+                },
+                "required": [
+                  "score"
+                ]
+              }
+            },
+            "required": [
+              "value"
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "status",
+          "payload"
+        ]
+      },
+      "then": {
+        "properties": {
+          "outcome": {
+            "const": "inconclusive"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "decision"
+          },
+          "status": {
+            "const": "recorded"
+          },
+          "payload": {
+            "properties": {
+              "value": {
+                "properties": {
+                  "calibration": {
+                    "properties": {
+                      "status": {
+                        "enum": [
+                          "missing",
+                          "out_of_domain"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ]
+                  }
+                },
+                "required": [
+                  "calibration"
+                ]
+              }
+            },
+            "required": [
+              "value"
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "status",
+          "payload"
+        ]
+      },
+      "then": {
+        "properties": {
+          "outcome": {
+            "const": "inconclusive"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "decision"
+          },
+          "status": {
+            "const": "recorded"
+          },
+          "outcome": {
+            "const": "inconclusive"
+          },
+          "subjects": {
+            "not": {
+              "contains": {
+                "$ref": "#/$defs/testedWs1"
+              }
+            }
+          }
+        },
+        "required": [
+          "kind",
+          "status",
+          "outcome",
+          "subjects"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reasons": {
+            "contains": {
+              "const": "ws1_unavailable"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "decision"
+          },
+          "status": {
+            "const": "recorded"
+          },
+          "outcome": {
+            "const": "inconclusive"
+          },
+          "inputs": {
+            "not": {
+              "contains": {
+                "$ref": "#/$defs/candidateWs1"
+              }
+            }
+          }
+        },
+        "required": [
+          "kind",
+          "status",
+          "outcome",
+          "inputs"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reasons": {
+            "contains": {
+              "const": "candidate_unavailable"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "required": [
+    "kind"
+  ],
+  "properties": {
+    "kind": {
+      "enum": [
+        "run",
+        "decision"
+      ]
+    }
+  },
+  "if": {
+    "properties": {
+      "kind": {
+        "const": "run"
+      }
+    },
+    "required": [
+      "kind"
+    ]
+  },
+  "then": {
+    "properties": {
+      "payload": {
+        "properties": {
+          "type": {
+            "const": "urn:aibom:lineage-run:1"
+          },
+          "value": {
+            "type": "object",
+            "required": [
+              "relation",
+              "statistic"
+            ],
+            "properties": {
+              "relation": {
+                "$ref": "#/$defs/relation"
+              },
+              "statistic": {
+                "$ref": "#/$defs/statistic"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "payload": {
+        "properties": {
+          "type": {
+            "const": "urn:aibom:lineage:1"
+          },
+          "value": {
+            "type": "object",
+            "required": [
+              "relation"
+            ],
+            "properties": {
+              "relation": {
+                "$ref": "#/$defs/relation"
+              },
+              "method": {
+                "$ref": "urn:aibom:schema:core:1#/$defs/method"
+              },
+              "score": {
+                "$ref": "#/$defs/score"
+              },
+              "calibration": {
+                "$ref": "#/$defs/calibration"
+              },
+              "abstention": {
+                "$ref": "#/$defs/abstention"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "relation": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "decimal": {
+      "type": "string",
+      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+    },
+    "statistic": {
+      "type": "object",
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/decimal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "score": {
+      "type": "object",
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/decimal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "calibration": {
+      "type": "object",
+      "required": [
+        "status",
+        "nullDistribution",
+        "fit"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "valid",
+            "missing",
+            "out_of_domain"
+          ]
+        },
+        "nullDistribution": {
+          "oneOf": [
+            {
+              "$ref": "urn:aibom:schema:core:1#/$defs/ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fit": {
+          "oneOf": [
+            {
+              "$ref": "urn:aibom:schema:core:1#/$defs/ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "status": {
+            "const": "valid"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "nullDistribution": {
+            "$ref": "urn:aibom:schema:core:1#/$defs/ref"
+          },
+          "fit": {
+            "$ref": "urn:aibom:schema:core:1#/$defs/ref"
+          }
+        }
+      }
+    },
+    "abstention": {
+      "type": "object",
+      "required": [
+        "rejectAt",
+        "acceptAt",
+        "unit"
+      ],
+      "properties": {
+        "rejectAt": {
+          "$ref": "#/$defs/decimal"
+        },
+        "acceptAt": {
+          "$ref": "#/$defs/decimal"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "candidate": {
+      "type": "object",
+      "required": [
+        "role",
+        "ref"
+      ],
+      "properties": {
+        "role": {
+          "const": "candidate"
+        }
+      }
+    },
+    "tested": {
+      "type": "object",
+      "required": [
+        "role"
+      ],
+      "properties": {
+        "role": {
+          "const": "tested"
+        }
+      }
+    },
+    "candidateSha256": {
+      "type": "object",
+      "required": [
+        "role",
+        "ref"
+      ],
+      "properties": {
+        "role": {
+          "const": "candidate"
+        },
+        "ref": {
+          "type": "object",
+          "required": [
+            "digest"
+          ],
+          "properties": {
+            "digest": {
+              "type": "object",
+              "required": [
+                "sha256"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "candidateWs1": {
+      "type": "object",
+      "required": [
+        "role",
+        "ref"
+      ],
+      "properties": {
+        "role": {
+          "const": "candidate"
+        },
+        "ref": {
+          "type": "object",
+          "required": [
+            "digest"
+          ],
+          "properties": {
+            "digest": {
+              "type": "object",
+              "required": [
+                "ws1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "referenceSet": {
+      "type": "object",
+      "required": [
+        "role",
+        "ref"
+      ],
+      "properties": {
+        "role": {
+          "const": "reference_set"
+        },
+        "ref": {
+          "type": "object",
+          "required": [
+            "digest"
+          ],
+          "properties": {
+            "digest": {
+              "type": "object",
+              "required": [
+                "sha256"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "nullInput": {
+      "type": "object",
+      "required": [
+        "role"
+      ],
+      "properties": {
+        "role": {
+          "const": "null"
+        }
+      }
+    },
+    "fitInput": {
+      "type": "object",
+      "required": [
+        "role"
+      ],
+      "properties": {
+        "role": {
+          "const": "fit"
+        }
+      }
+    },
+    "testedSha256": {
+      "type": "object",
+      "required": [
+        "role",
+        "digest"
+      ],
+      "properties": {
+        "role": {
+          "const": "tested"
+        },
+        "digest": {
+          "type": "object",
+          "required": [
+            "sha256"
+          ]
+        }
+      }
+    },
+    "testedWs1": {
+      "type": "object",
+      "required": [
+        "role",
+        "digest"
+      ],
+      "properties": {
+        "role": {
+          "const": "tested"
+        },
+        "digest": {
+          "type": "object",
+          "required": [
+            "ws1"
+          ]
+        }
+      }
+    }
+  }
+}

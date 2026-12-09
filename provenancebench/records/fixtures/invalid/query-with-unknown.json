@@ -1,0 +1,94 @@
+{
+  "v": "1",
+  "kind": "run",
+  "status": "recorded",
+  "subjects": [
+    {
+      "type": "urn:aibom:rep:copy1",
+      "digest": {
+        "pk1": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "ws1": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "copy1": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+        "sha256": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4"
+      }
+    }
+  ],
+  "issuedAt": "2026-12-06T14:00:00Z",
+  "issuer": "urn:example:catalogue:main",
+  "execution": {
+    "method": {
+      "id": "urn:example:method:retrieve",
+      "version": "1.0",
+      "codeDigest": {
+        "sha256": "b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7"
+      }
+    },
+    "config": {
+      "digest": {
+        "sha256": "c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6"
+      }
+    }
+  },
+  "coverage": {
+    "unit": "rows",
+    "examined": "1",
+    "total": "1"
+  },
+  "payload": {
+    "type": "urn:aibom:catalogue-query:1",
+    "value": {
+      "comparabilityClass": "c642097c99e0d4f180177252b9372dc3828453dd35b40efb6d0d06d19fdd5c71",
+      "calibration": "6fef42b91b08c0097e88e557758097b37fc301a29fa592576c6a9e14c8cd9f54",
+      "gallery": {
+        "generation": "1",
+        "manifest": "71b65fdac3d39c4c7890e5e3ea2f15695b640403b76f424e24f06ab709e651c4"
+      },
+      "outputs": {
+        "nearest": {
+          "status": "UNKNOWN",
+          "coverage": {
+            "unit": "rows",
+            "examined": "1",
+            "total": "1"
+          }
+        },
+        "parents": {
+          "status": "absent",
+          "coverage": {
+            "unit": "rows",
+            "examined": "1",
+            "total": "1"
+          }
+        },
+        "path": {
+          "status": "insufficient",
+          "coverage": {
+            "unit": "rows",
+            "examined": "0",
+            "total": "1"
+          },
+          "reasons": [
+            "coverage_below_floor"
+          ]
+        },
+        "root": {
+          "status": "absent",
+          "coverage": {
+            "unit": "rows",
+            "examined": "1",
+            "total": "1"
+          }
+        },
+        "family": {
+          "status": "absent",
+          "coverage": {
+            "unit": "rows",
+            "examined": "1",
+            "total": "1"
+          }
+        }
+      }
+    }
+  },
+  "id": "2a1faae2e89140e4a499561693ad6d8bd35c8282185fd10eefa187aa9a572ed9"
+}

@@ -1,0 +1,602 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aibom:schema:catalogue-row:1",
+  "title": "Fingerprint catalogue row",
+  "description": "Profile schema for payload.type urn:aibom:fingerprint-row:1. A recorded row is a run, never a decision. The class preimage is method, read plan, numeric stack, config, fingerprint kind, measurement schemas and calibration domain; comparabilityClass is its RFC 8785 sha256.",
+  "allOf": [
+    {
+      "$ref": "urn:aibom:schema:core:1"
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "not": {
+              "const": "withdrawn"
+            }
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "execution",
+          "coverage"
+        ],
+        "properties": {
+          "subjects": {
+            "minItems": 3,
+            "maxItems": 4,
+            "allOf": [
+              {
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "digest"
+                  ],
+                  "properties": {
+                    "digest": {
+                      "type": "object",
+                      "required": [
+                        "pk1"
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "digest"
+                  ],
+                  "properties": {
+                    "digest": {
+                      "type": "object",
+                      "required": [
+                        "copy1"
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "digest"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "urn:aibom:rep:manifest"
+                    },
+                    "digest": {
+                      "type": "object",
+                      "required": [
+                        "sha256"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "execution": {
+            "required": [
+              "config",
+              "environment"
+            ]
+          },
+          "payload": {
+            "properties": {
+              "value": {
+                "required": [
+                  "readPlan",
+                  "comparabilityClass",
+                  "fpKind",
+                  "generation",
+                  "measurements",
+                  "measurementSchemas",
+                  "calibration",
+                  "rights"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "recorded",
+              "out_of_scope"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "subjects": {
+            "contains": {
+              "type": "object",
+              "required": [
+                "digest"
+              ],
+              "properties": {
+                "digest": {
+                  "type": "object",
+                  "required": [
+                    "ws1"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "cannot_analyse"
+          },
+          "subjects": {
+            "not": {
+              "contains": {
+                "type": "object",
+                "required": [
+                  "digest"
+                ],
+                "properties": {
+                  "digest": {
+                    "type": "object",
+                    "required": [
+                      "ws1"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "status",
+          "subjects"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reasons": {
+            "contains": {
+              "const": "ws1_unavailable"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "required": [
+    "kind",
+    "status"
+  ],
+  "properties": {
+    "kind": {
+      "const": "run"
+    },
+    "status": {
+      "enum": [
+        "recorded",
+        "cannot_analyse",
+        "out_of_scope",
+        "withdrawn"
+      ]
+    },
+    "subjects": {
+      "items": {
+        "properties": {
+          "digest": {
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 1
+          }
+        }
+      }
+    },
+    "execution": {
+      "properties": {
+        "config": {
+          "$ref": "urn:aibom:schema:core:1#/$defs/ref"
+        },
+        "environment": {
+          "type": "object",
+          "required": [
+            "numericStackId"
+          ],
+          "properties": {
+            "numericStackId": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      }
+    },
+    "payload": {
+      "properties": {
+        "type": {
+          "const": "urn:aibom:fingerprint-row:1"
+        },
+        "value": {
+          "type": "object",
+          "properties": {
+            "fpKind": {
+              "type": "string",
+              "format": "uri"
+            },
+            "readPlan": {
+              "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+            },
+            "comparabilityClass": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "generation": {
+              "$ref": "#/$defs/count"
+            },
+            "measurements": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/measurement"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "type": "object",
+                    "required": [
+                      "tier"
+                    ],
+                    "properties": {
+                      "tier": {
+                        "const": "L0"
+                      }
+                    }
+                  },
+                  "minContains": 1,
+                  "maxContains": 1
+                }
+              ]
+            },
+            "measurementSchemas": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/measurementSchema"
+              }
+            },
+            "calibration": {
+              "$ref": "#/$defs/calibration"
+            },
+            "lineageEvidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/lineageEvidence"
+              }
+            },
+            "rights": {
+              "$ref": "#/$defs/rights"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "$defs": {
+    "count": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "decimal": {
+      "type": "string",
+      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "stat",
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "stat": {
+          "type": "string",
+          "format": "uri"
+        },
+        "value": {
+          "$ref": "#/$defs/decimal"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "measurement": {
+      "type": "object",
+      "required": [
+        "tier",
+        "artifact",
+        "schema",
+        "bytes",
+        "summary"
+      ],
+      "properties": {
+        "tier": {
+          "enum": [
+            "L0",
+            "L1",
+            "L2"
+          ]
+        },
+        "artifact": {
+          "allOf": [
+            {
+              "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+            },
+            {
+              "required": [
+                "locator"
+              ]
+            }
+          ]
+        },
+        "schema": {
+          "type": "string",
+          "format": "uri"
+        },
+        "bytes": {
+          "$ref": "#/$defs/count"
+        },
+        "summary": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/summary"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "measurementSchema": {
+      "type": "object",
+      "required": [
+        "tier",
+        "schema"
+      ],
+      "properties": {
+        "tier": {
+          "enum": [
+            "L0",
+            "L1",
+            "L2"
+          ]
+        },
+        "schema": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "additionalProperties": false
+    },
+    "abstention": {
+      "type": "object",
+      "required": [
+        "rejectAt",
+        "acceptAt",
+        "unit"
+      ],
+      "properties": {
+        "rejectAt": {
+          "$ref": "#/$defs/decimal"
+        },
+        "acceptAt": {
+          "$ref": "#/$defs/decimal"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "calibration": {
+      "type": "object",
+      "required": [
+        "status",
+        "domain"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "valid",
+            "missing",
+            "out_of_domain"
+          ]
+        },
+        "domain": {
+          "$ref": "urn:aibom:schema:core:1#/$defs/ref"
+        },
+        "nullDistribution": {
+          "oneOf": [
+            {
+              "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "nEff": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/count"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lrMap": {
+          "oneOf": [
+            {
+              "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "abstention": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/abstention"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "status": {
+            "const": "valid"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "nullDistribution",
+          "nEff",
+          "lrMap",
+          "abstention"
+        ],
+        "properties": {
+          "nullDistribution": {
+            "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+          },
+          "nEff": {
+            "$ref": "#/$defs/count"
+          },
+          "lrMap": {
+            "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+          },
+          "abstention": {
+            "$ref": "#/$defs/abstention"
+          }
+        }
+      }
+    },
+    "lineageEvidence": {
+      "type": "object",
+      "required": [
+        "relation",
+        "basis",
+        "target",
+        "source",
+        "facts"
+      ],
+      "properties": {
+        "relation": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "basis": {
+          "enum": [
+            "observed_transform",
+            "reported"
+          ]
+        },
+        "target": {
+          "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+        },
+        "source": {
+          "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+        },
+        "facts": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "urn:aibom:schema:core:1#/$defs/id"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "rights": {
+      "type": "object",
+      "required": [
+        "licence",
+        "consent",
+        "redistribution",
+        "evidenceRefs"
+      ],
+      "properties": {
+        "licence": {
+          "type": "object",
+          "required": [
+            "spdxExpression"
+          ],
+          "properties": {
+            "spdxExpression": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9.+-]+(?: (?:AND|OR|WITH) [A-Za-z0-9.+-]+)*$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "consent": {
+          "enum": [
+            "granted",
+            "not_granted",
+            "unknown"
+          ]
+        },
+        "redistribution": {
+          "enum": [
+            "permitted",
+            "prohibited",
+            "unknown"
+          ]
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

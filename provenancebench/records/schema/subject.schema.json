@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aibom:schema:subject:1",
+  "title": "Model copy subject",
+  "description": "Profile schema for payload.type urn:aibom:model-copy:1. An immutable finding for one copy: pk1, ws1 and copy1 digests, the model-file manifest sha256 and the repo/revision locator. Family membership is a member_of edge, never a family field on this record.",
+  "allOf": [
+    {
+      "$ref": "urn:aibom:schema:core:1"
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "finding"
+          },
+          "status": {
+            "const": "recorded"
+          }
+        },
+        "required": [
+          "kind",
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "issuer",
+          "evidence"
+        ],
+        "properties": {
+          "subjects": {
+            "contains": {
+              "type": "object",
+              "required": [
+                "type",
+                "digest"
+              ],
+              "properties": {
+                "type": {
+                  "const": "urn:aibom:rep:copy1"
+                },
+                "digest": {
+                  "allOf": [
+                    {
+                      "$ref": "urn:aibom:schema:core:1#/$defs/digestSet"
+                    },
+                    {
+                      "required": [
+                        "pk1",
+                        "ws1",
+                        "copy1",
+                        "sha256"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "required": [
+    "kind",
+    "status"
+  ],
+  "properties": {
+    "kind": {
+      "const": "finding"
+    },
+    "status": {
+      "enum": [
+        "recorded",
+        "withdrawn"
+      ]
+    },
+    "payload": {
+      "properties": {
+        "type": {
+          "const": "urn:aibom:model-copy:1"
+        },
+        "value": {
+          "$ref": "#/$defs/subject"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "subject": {
+      "type": "object",
+      "required": [
+        "digest",
+        "modelManifestSha256",
+        "locator"
+      ],
+      "properties": {
+        "digest": {
+          "type": "object",
+          "required": [
+            "pk1",
+            "ws1",
+            "copy1"
+          ],
+          "properties": {
+            "pk1": {
+              "$ref": "urn:aibom:schema:core:1#/$defs/digest64"
+            },
+            "ws1": {
+              "$ref": "urn:aibom:schema:core:1#/$defs/digest64"
+            },
+            "copy1": {
+              "$ref": "urn:aibom:schema:core:1#/$defs/digest64"
+            }
+          },
+          "additionalProperties": false
+        },
+        "modelManifestSha256": {
+          "$ref": "urn:aibom:schema:core:1#/$defs/digest64"
+        },
+        "locator": {
+          "type": "object",
+          "required": [
+            "repo",
+            "revision"
+          ],
+          "properties": {
+            "repo": {
+              "type": "string",
+              "format": "uri"
+            },
+            "revision": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

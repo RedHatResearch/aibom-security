@@ -1,0 +1,37 @@
+{
+  "v": "1",
+  "kind": "run",
+  "status": "recorded",
+  "subjects": [
+    {
+      "type": "urn:aibom:rep:file",
+      "digest": {
+        "sha256": "7c1e5a0f4b9d2e8a6f3c1b0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0"
+      }
+    }
+  ],
+  "issuedAt": "2026-12-05T09:00:00Z",
+  "payload": {
+    "type": "urn:aibom:licence-scan:1",
+    "value": {
+      "licence": "Apache-2.0",
+      "files": "3",
+      "violations": "0"
+    }
+  },
+  "execution": {
+    "method": {
+      "id": "urn:example:scancode",
+      "version": "1.0",
+      "codeDigest": {
+        "sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+      }
+    }
+  },
+  "coverage": {
+    "unit": "files",
+    "examined": "3",
+    "total": "3"
+  },
+  "id": "c7c74ef56b0fbe4f3da46a0ba8e623b179b7b34b2376354e35db5236c886f013"
+}

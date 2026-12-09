@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aibom:schema:generation-manifest:1",
+  "title": "Catalogue generation manifest",
+  "description": "Profile schema for payload.type urn:aibom:generation-manifest:1. An immutable finding and the single authority for a catalogue generation: generation, authority, row count and digest, comparability classes, rights and the previous manifest. HF and OCI are distribution entries, one source and one mirror; they are not authorities. The model-file manifest in subjects is not this authority.",
+  "allOf": [
+    {
+      "$ref": "urn:aibom:schema:core:1"
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "finding"
+          },
+          "status": {
+            "const": "recorded"
+          }
+        },
+        "required": [
+          "kind",
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "issuer",
+          "evidence"
+        ]
+      }
+    }
+  ],
+  "required": [
+    "kind",
+    "status"
+  ],
+  "properties": {
+    "kind": {
+      "const": "finding"
+    },
+    "status": {
+      "enum": [
+        "recorded",
+        "withdrawn"
+      ]
+    },
+    "payload": {
+      "properties": {
+        "type": {
+          "const": "urn:aibom:generation-manifest:1"
+        },
+        "value": {
+          "$ref": "#/$defs/manifest"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "count": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "rights": {
+      "type": "object",
+      "required": [
+        "licence",
+        "consent",
+        "redistribution",
+        "evidenceRefs"
+      ],
+      "properties": {
+        "licence": {
+          "type": "object",
+          "required": [
+            "spdxExpression"
+          ],
+          "properties": {
+            "spdxExpression": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9.+-]+(?: (?:AND|OR|WITH) [A-Za-z0-9.+-]+)*$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "consent": {
+          "enum": [
+            "granted",
+            "not_granted",
+            "unknown"
+          ]
+        },
+        "redistribution": {
+          "enum": [
+            "permitted",
+            "prohibited",
+            "unknown"
+          ]
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "distribution": {
+      "type": "object",
+      "description": "One source and one mirror. HF and OCI are distribution, not authorities.",
+      "required": [
+        "source",
+        "mirror"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/distributionLocation"
+        },
+        "mirror": {
+          "$ref": "#/$defs/distributionLocation"
+        }
+      },
+      "additionalProperties": false
+    },
+    "distributionLocation": {
+      "type": "object",
+      "required": [
+        "kind",
+        "locator"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "hf",
+            "oci"
+          ]
+        },
+        "locator": {
+          "type": "string",
+          "format": "uri"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "manifestClass": {
+      "type": "object",
+      "required": [
+        "comparabilityClass",
+        "rowCount",
+        "rowDigest",
+        "calibration"
+      ],
+      "properties": {
+        "comparabilityClass": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "rowCount": {
+          "$ref": "#/$defs/count"
+        },
+        "rowDigest": {
+          "$ref": "urn:aibom:schema:core:1#/$defs/digestSet",
+          "description": "RFC 8785 sha256 over the sorted measurement record ids in this class."
+        },
+        "calibration": {
+          "$ref": "urn:aibom:schema:core:1#/$defs/id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "manifest": {
+      "type": "object",
+      "required": [
+        "generation",
+        "authority",
+        "rows",
+        "classes",
+        "rights",
+        "previousManifest",
+        "distribution"
+      ],
+      "properties": {
+        "generation": {
+          "$ref": "#/$defs/count"
+        },
+        "authority": {
+          "type": "object",
+          "description": "The catalogue authority. This finding is the generation authority; a model-file manifest in subjects is not.",
+          "required": [
+            "id"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uri"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "rows": {
+          "type": "object",
+          "description": "The row projection: count and the RFC 8785 sha256 over the sorted measurement record ids.",
+          "required": [
+            "count",
+            "digest"
+          ],
+          "properties": {
+            "count": {
+              "$ref": "#/$defs/count"
+            },
+            "digest": {
+              "$ref": "urn:aibom:schema:core:1#/$defs/digestSet"
+            }
+          },
+          "additionalProperties": false
+        },
+        "classes": {
+          "type": "array",
+          "description": "Classes in this generation; each names its calibration finding.",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/manifestClass"
+          }
+        },
+        "rights": {
+          "$ref": "#/$defs/rights"
+        },
+        "previousManifest": {
+          "description": "Null for generation 1; otherwise the previous generation manifest id.",
+          "oneOf": [
+            {
+              "$ref": "urn:aibom:schema:core:1#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "distribution": {
+          "$ref": "#/$defs/distribution"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "generation": {
+                "const": "1"
+              }
+            },
+            "required": [
+              "generation"
+            ]
+          },
+          "then": {
+            "properties": {
+              "previousManifest": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "generation": {
+                "not": {
+                  "const": "1"
+                }
+              }
+            },
+            "required": [
+              "generation"
+            ]
+          },
+          "then": {
+            "properties": {
+              "previousManifest": {
+                "$ref": "urn:aibom:schema:core:1#/$defs/id"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "v": "1",
+  "kind": "finding",
+  "status": "recorded",
+  "subjects": [
+    {
+      "type": "urn:aibom:rep:copy1",
+      "digest": {
+        "pk1": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "ws1": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "copy1": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+        "sha256": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4"
+      }
+    }
+  ],
+  "issuedAt": "2026-12-06T09:00:00Z",
+  "issuer": "urn:example:catalogue:main",
+  "evidence": [
+    "301466ab6fc0f42a67015d0e99eda5241343ffa6bd453e58edee2fcb5a15897c"
+  ],
+  "payload": {
+    "type": "urn:aibom:model-copy:1",
+    "value": {
+      "digest": {
+        "pk1": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "ws1": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"
+      },
+      "modelManifestSha256": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4",
+      "locator": {
+        "repo": "https://example.org/x",
+        "revision": "r7"
+      }
+    }
+  },
+  "id": "3bc4b06cc5b8b2d36ea11faaac7e8db159a258f314de50ce74acdf7a63c24e26"
+}

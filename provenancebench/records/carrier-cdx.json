@@ -1,0 +1,82 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:4241b168-66ef-5050-bbad-25f0e77a33db",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-05T10:05:00Z"
+  },
+  "components": [
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "aibom-model-example-x-r7",
+      "name": "example/x",
+      "version": "r7",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7c1e5a0f4b9d2e8a6f3c1b0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f"
+        }
+      ]
+    }
+  ],
+  "declarations": {
+    "claims": [
+      {
+        "bom-ref": "aibom-claim-f61d8aa8b472219526c6124a60b785e56e0d87d86c0378e8558b265c3c33c015",
+        "target": "aibom-model-example-x-r7",
+        "predicate": "example/x@r7 is fine_tuned_from candidate manifest sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa under urn:aibom:policy:lineage 1.0; the attached decision record f61d8aa8b472219526c6124a60b785e56e0d87d86c0378e8558b265c3c33c015 records this claim.",
+        "evidence": [
+          "aibom-evidence-f61d8aa8b472219526c6124a60b785e56e0d87d86c0378e8558b265c3c33c015"
+        ],
+        "externalReferences": [
+          {
+            "type": "attestation",
+            "url": "urn:cdx:4241b168-66ef-5050-bbad-25f0e77a33db/1#aibom-evidence-f61d8aa8b472219526c6124a60b785e56e0d87d86c0378e8558b265c3c33c015"
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "bom-ref": "aibom-evidence-f61d8aa8b472219526c6124a60b785e56e0d87d86c0378e8558b265c3c33c015",
+        "propertyName": "aibom:record",
+        "description": "aibom:record is a proposed, unregistered property name. Case 1 lineage decision f61d8aa8b472219526c6124a60b785e56e0d87d86c0378e8558b265c3c33c015 carried byte for byte as RFC 8785 canonical JSON.",
+        "data": [
+          {
+            "name": "lineage-decision-f61d8aa8.json",
+            "contents": {
+              "attachment": {
+                "contentType": "application/json",
+                "encoding": "base64",
+                "content": "eyJldmlkZW5jZSI6WyI3ZDdlOWU2YjEzNTY2YjZjMmY4YTA5Yzg5N2VjYWQ1MzcwODkwNzAxNDY4ZmY1ZTlmYWU3OTBlOGU2YjE1ZTJjIl0sImV4cGlyZXMiOiIyMDI3LTEyLTA1VDEwOjAwOjAwWiIsImlkIjoiZjYxZDhhYThiNDcyMjE5NTI2YzYxMjRhNjBiNzg1ZTU2ZTBkODdkODZjMDM3OGU4NTU4YjI2NWMzYzMzYzAxNSIsImlucHV0cyI6W3sibG9jYXRvciI6Imh0dHBzOi8vZXhhbXBsZS5vcmcvYUByMyIsInJlZiI6eyJkaWdlc3QiOnsic2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9fSwicmV2aXNpb24iOiJyMyIsInJvbGUiOiJjYW5kaWRhdGUifSx7InJlZiI6eyJkaWdlc3QiOnsid3MxIjoiMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSJ9fSwicmV2aXNpb24iOiJyMyIsInJvbGUiOiJjYW5kaWRhdGUifSx7InJlZiI6eyJkaWdlc3QiOnsic2hhMjU2IjoiNDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NCJ9fSwicmV2aXNpb24iOiJyOSIsInJvbGUiOiJyZWZlcmVuY2Vfc2V0In0seyJyZWYiOnsiZGlnZXN0Ijp7InNoYTI1NiI6IjU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTUifX0sInJvbGUiOiJudWxsIn0seyJyZWYiOnsiZGlnZXN0Ijp7InNoYTI1NiI6IjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjYifX0sInJvbGUiOiJmaXQifV0sImlzc3VlZEF0IjoiMjAyNi0xMi0wNVQxMDowMDowMFoiLCJpc3N1ZXIiOiJ1cm46ZXhhbXBsZTp2ZXJpZmllciIsImtpbmQiOiJkZWNpc2lvbiIsIm91dGNvbWUiOiJzYXRpc2ZpZWQiLCJwYXlsb2FkIjp7InR5cGUiOiJ1cm46YWlib206bGluZWFnZToxIiwidmFsdWUiOnsiYWJzdGVudGlvbiI6eyJhY2NlcHRBdCI6IjIiLCJyZWplY3RBdCI6Ii0yIiwidW5pdCI6ImxvZzEwX2xyIn0sImNhbGlicmF0aW9uIjp7ImZpdCI6eyJkaWdlc3QiOnsic2hhMjU2IjoiNjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NiJ9fSwibnVsbERpc3RyaWJ1dGlvbiI6eyJkaWdlc3QiOnsic2hhMjU2IjoiNTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NSJ9fSwic3RhdHVzIjoidmFsaWQifSwibWV0aG9kIjp7ImNvZGVEaWdlc3QiOnsic2hhMjU2IjoiNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3NyJ9LCJpZCI6InVybjphaWJvbTptZXRob2Q6Y29tcGFyZSIsInZlcnNpb24iOiIyLjAifSwicmVsYXRpb24iOiJmaW5lX3R1bmVkX2Zyb20iLCJzY29yZSI6eyJ1bml0IjoibG9nMTBfbHIiLCJ2YWx1ZSI6IjMuMSJ9fX0sInBvbGljeSI6eyJkaWdlc3QiOnsic2hhMjU2IjoiODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4OCJ9LCJpZCI6InVybjphaWJvbTpwb2xpY3k6bGluZWFnZSIsInZlcnNpb24iOiIxLjAifSwic3RhdHVzIjoicmVjb3JkZWQiLCJzdWJqZWN0cyI6W3siZGlnZXN0Ijp7InNoYTI1NiI6IjdjMWU1YTBmNGI5ZDJlOGE2ZjNjMWIwZDllOGY3YTZiNWM0ZDNlMmYxYTBiOWM4ZDdlNmY1YTRiM2MyZDFlMGYifSwibG9jYXRvciI6Imh0dHBzOi8vZXhhbXBsZS5vcmcveEByNyIsInJvbGUiOiJ0ZXN0ZWQiLCJ0eXBlIjoidXJuOmFpYm9tOnJlcDptYW5pZmVzdCJ9LHsiZGlnZXN0Ijp7IndzMSI6ImEzZjFjOWU3YjVkM2ExZjBlOGM2YjRkMmEwZjllN2M1YjNkMWE5ZjhlNmM0YjJkMGE4ZjdlNWMzYjFkOWE3ZjYifSwicm9sZSI6InRlc3RlZCIsInR5cGUiOiJ1cm46YWlib206cmVwOndzMSJ9XSwidiI6IjEifQ=="
+              }
+            },
+            "classification": "public"
+          }
+        ],
+        "created": "2026-12-05T10:00:00Z"
+      },
+      {
+        "bom-ref": "aibom-evidence-7d7e9e6b13566b6c2f8a09c897ecad5370890701468ff5e9fae790e8e6b15e2c",
+        "propertyName": "aibom:record",
+        "description": "aibom:record is a proposed, unregistered property name. The lineage run 7d7e9e6b13566b6c2f8a09c897ecad5370890701468ff5e9fae790e8e6b15e2c that the decision cites, carried byte for byte as RFC 8785 canonical JSON.",
+        "data": [
+          {
+            "name": "lineage-run-7d7e9e6b.json",
+            "contents": {
+              "attachment": {
+                "contentType": "application/json",
+                "encoding": "base64",
+                "content": "eyJjb3ZlcmFnZSI6eyJleGFtaW5lZCI6IjIyNCIsInNjb3BlIjp7ImRpZ2VzdCI6eyJzaGEyNTYiOiIwYjBiMGIwYjBiMGIwYjBiMGIwYjBiMGIwYjBiMGIwYjBiMGIwYjBiMGIwYjBiMGIwYjBiMGIwYjBiMGIwYjBiIn19LCJ0b3RhbCI6IjIyNCIsInVuaXQiOiJ0ZW5zb3JzIn0sImV4ZWN1dGlvbiI6eyJtZXRob2QiOnsiY29kZURpZ2VzdCI6eyJzaGEyNTYiOiI3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3In0sImlkIjoidXJuOmFpYm9tOm1ldGhvZDpjb21wYXJlIiwidmVyc2lvbiI6IjIuMCJ9fSwiaWQiOiI3ZDdlOWU2YjEzNTY2YjZjMmY4YTA5Yzg5N2VjYWQ1MzcwODkwNzAxNDY4ZmY1ZTlmYWU3OTBlOGU2YjE1ZTJjIiwiaW5wdXRzIjpbeyJsb2NhdG9yIjoiaHR0cHM6Ly9leGFtcGxlLm9yZy9hQHIzIiwicmVmIjp7ImRpZ2VzdCI6eyJzaGEyNTYiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19LCJyZXZpc2lvbiI6InIzIiwicm9sZSI6ImNhbmRpZGF0ZSJ9LHsicmVmIjp7ImRpZ2VzdCI6eyJ3czEiOiIxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIn19LCJyZXZpc2lvbiI6InIzIiwicm9sZSI6ImNhbmRpZGF0ZSJ9LHsicmVmIjp7ImRpZ2VzdCI6eyJzaGEyNTYiOiI0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0In19LCJyZXZpc2lvbiI6InI5Iiwicm9sZSI6InJlZmVyZW5jZV9zZXQifSx7InJlZiI6eyJkaWdlc3QiOnsic2hhMjU2IjoiNTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NSJ9fSwicm9sZSI6Im51bGwifSx7InJlZiI6eyJkaWdlc3QiOnsic2hhMjU2IjoiNjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NiJ9fSwicm9sZSI6ImZpdCJ9XSwiaXNzdWVkQXQiOiIyMDI2LTEyLTA1VDA5OjMwOjAwWiIsImlzc3VlciI6InVybjpleGFtcGxlOnZlcmlmaWVyIiwia2luZCI6InJ1biIsInBheWxvYWQiOnsidHlwZSI6InVybjphaWJvbTpsaW5lYWdlLXJ1bjoxIiwidmFsdWUiOnsicmVsYXRpb24iOiJmaW5lX3R1bmVkX2Zyb20iLCJzdGF0aXN0aWMiOnsidW5pdCI6ImxvZzEwX2xyIiwidmFsdWUiOiIzLjEifX19LCJzdGF0dXMiOiJyZWNvcmRlZCIsInN1YmplY3RzIjpbeyJkaWdlc3QiOnsic2hhMjU2IjoiN2MxZTVhMGY0YjlkMmU4YTZmM2MxYjBkOWU4ZjdhNmI1YzRkM2UyZjFhMGI5YzhkN2U2ZjVhNGIzYzJkMWUwZiJ9LCJsb2NhdG9yIjoiaHR0cHM6Ly9leGFtcGxlLm9yZy94QHI3Iiwicm9sZSI6InRlc3RlZCIsInR5cGUiOiJ1cm46YWlib206cmVwOm1hbmlmZXN0In0seyJkaWdlc3QiOnsid3MxIjoiYTNmMWM5ZTdiNWQzYTFmMGU4YzZiNGQyYTBmOWU3YzViM2QxYTlmOGU2YzRiMmQwYThmN2U1YzNiMWQ5YTdmNiJ9LCJyb2xlIjoidGVzdGVkIiwidHlwZSI6InVybjphaWJvbTpyZXA6d3MxIn1dLCJ2IjoiMSJ9"
+              }
+            },
+            "classification": "public"
+          }
+        ],
+        "created": "2026-12-05T09:30:00Z"
+      }
+    ]
+  }
+}
