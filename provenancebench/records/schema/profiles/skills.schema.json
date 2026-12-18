@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aibom:profile:skills:1",
+  "title": "Skill package profile",
+  "description": "Payload profile for urn:aibom:skills:1. payload.value carries the permissions a skill declares, the flags a reader raised and a bundle reference. The profile states no outcome of its own: the core outcome is the judgment a decision applies to the observation. Subjects are skills.",
+  "allOf": [
+    {
+      "$ref": "urn:aibom:record:2"
+    },
+    {
+      "required": [
+        "subjects",
+        "payload"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "run",
+            "finding",
+            "decision"
+          ]
+        },
+        "subjects": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "urn:aibom:record:2#/$defs/subject",
+            "properties": {
+              "kind": {
+                "const": "skill"
+              }
+            }
+          }
+        },
+        "payload": {
+          "type": "object",
+          "required": [
+            "type",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "urn:aibom:skills:1"
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "value": {
+      "type": "object",
+      "required": [
+        "permissions",
+        "flags",
+        "bundle"
+      ],
+      "properties": {
+        "permissions": {
+          "description": "The permissions the skill declares, carried verbatim.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "flags": {
+          "description": "Flags raised against the skill, carried verbatim.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "bundle": {
+          "description": "The skill bundle the permissions were read from.",
+          "$ref": "urn:aibom:record:2#/$defs/ref",
+          "required": [
+            "type"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

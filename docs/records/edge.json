@@ -1,64 +1,73 @@
 {
-  "v": "1",
+  "v": "urn:aibom:record:2",
   "kind": "finding",
   "status": "recorded",
   "subjects": [
     {
-      "type": "urn:aibom:rep:copy1",
+      "kind": "model",
+      "type": "rep:packaging",
       "digest": {
-        "pk1": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
-        "ws1": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
-        "copy1": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
-        "sha256": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4"
-      },
-      "locator": "https://example.org/x@r7"
+        "sha256": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      }
     },
     {
-      "type": "urn:aibom:rep:copy1",
+      "kind": "model",
+      "type": "rep:tensor-subset",
       "digest": {
-        "pk1": "a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9",
-        "ws1": "b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8",
-        "copy1": "c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7",
-        "sha256": "b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4"
-      },
-      "locator": "https://example.org/parent@r1"
+        "sha256": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"
+      }
+    },
+    {
+      "kind": "model",
+      "type": "rep:copy",
+      "digest": {
+        "sha256": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3"
+      }
+    },
+    {
+      "kind": "model",
+      "type": "rep:manifest",
+      "digest": {
+        "sha256": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4"
+      }
+    },
+    {
+      "kind": "model",
+      "type": "rep:family",
+      "digest": {
+        "sha256": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0"
+      }
     }
   ],
-  "issuedAt": "2026-12-07T09:00:00Z",
+  "issuedAt": "2026-12-06T11:00:00Z",
   "issuer": "urn:example:catalogue:main",
   "evidence": [
-    "3b42cdee18579c37d91ec4b1e769ff6d5072cf473c3227281870a9d9099ffb2d",
-    "301466ab6fc0f42a67015d0e99eda5241343ffa6bd453e58edee2fcb5a15897c"
-  ],
-  "supersedes": [
-    "1a2cff2ba52e15178b3fc6d31217afaf55ee1eb8e0d963c411affa1b992eb3c4"
+    "3d92328006b64efa7f6f7ec8cb7a1b60184d3638b67d85af2b8ab691d829e902",
+    "f8f283b83c7d5f0bfa7f37973867b482c58bb232e80760946de84d96ff20e7d8"
   ],
   "payload": {
     "type": "urn:aibom:edge:1",
     "value": {
-      "relation": "base_model",
-      "basis": "observed_transform",
+      "relation": "member_of",
+      "basis": "reported",
       "source": {
-        "type": "urn:aibom:rep:copy1",
+        "type": "rep:copy",
         "digest": {
-          "pk1": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
-          "ws1": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
-          "copy1": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
-          "sha256": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4"
+          "sha256": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3"
         },
         "locator": "https://example.org/x@r7"
       },
       "target": {
-        "type": "urn:aibom:rep:copy1",
+        "type": "rep:family",
         "digest": {
-          "pk1": "a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9",
-          "ws1": "b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8",
-          "copy1": "c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7",
-          "sha256": "b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4b4"
+          "sha256": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0"
         },
-        "locator": "https://example.org/parent@r1"
+        "locator": "https://example.org/families/llama"
       }
     }
   },
-  "id": "240a14b828df80c1546f1fb2eb5961f4165c7e0c1c44cb064e7bd136f190882b"
+  "supersedes": [
+    "6157e8a707c4e719bb0886ec6cb6a8867ed7db6dccfd50c6fe96d03fa6360d26"
+  ],
+  "id": "03ecd1eaa3824bbe81195b258dcb02349af2819abe378046a4f43cf9b6ac810f"
 }

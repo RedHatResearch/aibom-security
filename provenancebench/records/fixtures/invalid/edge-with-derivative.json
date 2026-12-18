@@ -1,28 +1,49 @@
 {
-  "v": "1",
+  "v": "urn:aibom:record:2",
   "kind": "finding",
   "status": "recorded",
   "subjects": [
     {
-      "type": "urn:aibom:rep:copy1",
+      "kind": "model",
+      "type": "rep:packaging",
       "digest": {
-        "pk1": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
-        "ws1": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
-        "copy1": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+        "sha256": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      }
+    },
+    {
+      "kind": "model",
+      "type": "rep:tensor-subset",
+      "digest": {
+        "sha256": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"
+      }
+    },
+    {
+      "kind": "model",
+      "type": "rep:copy",
+      "digest": {
+        "sha256": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3"
+      }
+    },
+    {
+      "kind": "model",
+      "type": "rep:manifest",
+      "digest": {
         "sha256": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4"
       }
     },
     {
-      "type": "urn:aibom:rep:family",
+      "kind": "model",
+      "type": "rep:family",
       "digest": {
-        "family1": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0"
+        "sha256": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0"
       }
     }
   ],
   "issuedAt": "2026-12-06T11:00:00Z",
   "issuer": "urn:example:catalogue:main",
   "evidence": [
-    "3b42cdee18579c37d91ec4b1e769ff6d5072cf473c3227281870a9d9099ffb2d"
+    "ffd603f7cc45130c70064bc25562c6abd8cfe1e50b60908342a87632a3b8dfc8",
+    "9754730479932a18e041785417582774c7ed5eab1a0e235a657509da27ff4eb3"
   ],
   "payload": {
     "type": "urn:aibom:edge:1",
@@ -30,23 +51,23 @@
       "relation": "derivative",
       "basis": "reported",
       "source": {
-        "type": "urn:aibom:rep:copy1",
+        "type": "rep:copy",
         "digest": {
-          "pk1": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
-          "ws1": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
-          "copy1": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
-          "sha256": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4"
+          "sha256": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3"
         },
         "locator": "https://example.org/x@r7"
       },
       "target": {
-        "type": "urn:aibom:rep:family",
+        "type": "rep:family",
         "digest": {
-          "family1": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0"
+          "sha256": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0"
         },
         "locator": "https://example.org/families/llama"
       }
     }
   },
-  "id": "63376a5fab70b4b7c9ea5ff372c5de2ca55b440d7eccf485b27ca107408f8d8d"
+  "supersedes": [
+    "7c2ef2d975ef6dfea0919cb4278a3daf929ae97599cdfa42e079a2c3051dc2c9"
+  ],
+  "id": "624aee2a3da3406ab04ab23af110acc70c26d8a78f327c1f41faef73d8c20fc2"
 }

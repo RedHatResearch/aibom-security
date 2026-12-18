@@ -5,7 +5,7 @@
   "description": "Profile schema for payload.type urn:aibom:generation-manifest:1. An immutable finding and the single authority for a catalogue generation: generation, authority, row count and digest, comparability classes, rights and the previous manifest. HF and OCI are distribution entries, one source and one mirror; they are not authorities. The model-file manifest in subjects is not this authority.",
   "allOf": [
     {
-      "$ref": "urn:aibom:schema:core:1"
+      "$ref": "urn:aibom:record:2"
     },
     {
       "if": {
@@ -60,6 +60,31 @@
       "type": "string",
       "pattern": "^(0|[1-9][0-9]*)$"
     },
+    "artifact": {
+      "description": "A reference to one artifact with the optional revision, locator and mediaType the generic core ref does not carry; inlined in this profile.",
+      "type": "object",
+      "required": [
+        "ref"
+      ],
+      "properties": {
+        "ref": {
+          "$ref": "urn:aibom:record:2#/$defs/ref"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": "string",
+          "format": "uri"
+        },
+        "mediaType": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
     "rights": {
       "type": "object",
       "required": [
@@ -100,7 +125,7 @@
           "type": "array",
           "minItems": 1,
           "items": {
-            "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+            "$ref": "#/$defs/artifact"
           }
         }
       },
@@ -164,11 +189,11 @@
           "$ref": "#/$defs/count"
         },
         "rowDigest": {
-          "$ref": "urn:aibom:schema:core:1#/$defs/digestSet",
+          "$ref": "urn:aibom:record:2#/$defs/digestSet",
           "description": "RFC 8785 sha256 over the sorted measurement record ids in this class."
         },
         "calibration": {
-          "$ref": "urn:aibom:schema:core:1#/$defs/id"
+          "$ref": "urn:aibom:record:2#/$defs/id"
         }
       },
       "additionalProperties": false
@@ -218,7 +243,7 @@
               "$ref": "#/$defs/count"
             },
             "digest": {
-              "$ref": "urn:aibom:schema:core:1#/$defs/digestSet"
+              "$ref": "urn:aibom:record:2#/$defs/digestSet"
             }
           },
           "additionalProperties": false
@@ -239,7 +264,7 @@
           "description": "Null for generation 1; otherwise the previous generation manifest id.",
           "oneOf": [
             {
-              "$ref": "urn:aibom:schema:core:1#/$defs/id"
+              "$ref": "urn:aibom:record:2#/$defs/id"
             },
             {
               "type": "null"
@@ -287,7 +312,7 @@
           "then": {
             "properties": {
               "previousManifest": {
-                "$ref": "urn:aibom:schema:core:1#/$defs/id"
+                "$ref": "urn:aibom:record:2#/$defs/id"
               }
             }
           }

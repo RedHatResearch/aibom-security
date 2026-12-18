@@ -2,10 +2,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:aibom:schema:subject:1",
   "title": "Model copy subject",
-  "description": "Profile schema for payload.type urn:aibom:model-copy:1. An immutable finding for one copy: pk1, ws1 and copy1 digests, the model-file manifest sha256 and the repo/revision locator. Family membership is a member_of edge, never a family field on this record.",
+  "description": "Profile schema for payload.type urn:aibom:model-copy:1. An immutable finding for one copy: typed packaging, tensor-subset, copy and manifest representations, the model-file manifest sha256 and the repo/revision locator. Each digest set carries one algorithm key; the type carries the role. Family membership is a member_of edge, never a family field on this record.",
   "allOf": [
     {
-      "$ref": "urn:aibom:schema:core:1"
+      "$ref": "urn:aibom:record:2"
     },
     {
       "if": {
@@ -29,33 +29,76 @@
         ],
         "properties": {
           "subjects": {
-            "contains": {
-              "type": "object",
-              "required": [
-                "type",
-                "digest"
-              ],
-              "properties": {
-                "type": {
-                  "const": "urn:aibom:rep:copy1"
-                },
-                "digest": {
-                  "allOf": [
-                    {
-                      "$ref": "urn:aibom:schema:core:1#/$defs/digestSet"
+            "allOf": [
+              {
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "digest"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "rep:copy"
                     },
-                    {
-                      "required": [
-                        "pk1",
-                        "ws1",
-                        "copy1",
-                        "sha256"
-                      ]
+                    "digest": {
+                      "$ref": "urn:aibom:record:2#/$defs/digestSet"
                     }
-                  ]
+                  }
+                }
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "digest"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "rep:packaging"
+                    },
+                    "digest": {
+                      "$ref": "urn:aibom:record:2#/$defs/digestSet"
+                    }
+                  }
+                }
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "digest"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "rep:tensor-subset"
+                    },
+                    "digest": {
+                      "$ref": "urn:aibom:record:2#/$defs/digestSet"
+                    }
+                  }
+                }
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "digest"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "rep:manifest"
+                    },
+                    "digest": {
+                      "$ref": "urn:aibom:record:2#/$defs/digestSet"
+                    }
+                  }
                 }
               }
-            }
+            ]
           }
         }
       }
@@ -90,33 +133,22 @@
     "subject": {
       "type": "object",
       "required": [
+        "type",
         "digest",
         "modelManifestSha256",
         "locator"
       ],
       "properties": {
+        "type": {
+          "const": "rep:copy"
+        },
         "digest": {
-          "type": "object",
-          "required": [
-            "pk1",
-            "ws1",
-            "copy1"
-          ],
-          "properties": {
-            "pk1": {
-              "$ref": "urn:aibom:schema:core:1#/$defs/digest64"
-            },
-            "ws1": {
-              "$ref": "urn:aibom:schema:core:1#/$defs/digest64"
-            },
-            "copy1": {
-              "$ref": "urn:aibom:schema:core:1#/$defs/digest64"
-            }
-          },
-          "additionalProperties": false
+          "$ref": "urn:aibom:record:2#/$defs/digestSet"
         },
         "modelManifestSha256": {
-          "$ref": "urn:aibom:schema:core:1#/$defs/digest64"
+          "description": "The model-file manifest sha256, inlined because the generic core carries digests only as a digestSet.",
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
         },
         "locator": {
           "type": "object",

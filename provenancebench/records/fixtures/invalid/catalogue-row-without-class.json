@@ -1,35 +1,56 @@
 {
-  "v": "1",
+  "v": "urn:aibom:record:2",
   "kind": "run",
   "status": "recorded",
+  "issuer": "urn:example:catalogue:main",
+  "issuedAt": "2026-12-05T09:00:00Z",
   "subjects": [
     {
-      "type": "urn:aibom:rep:pk1",
+      "kind": "model",
+      "type": "rep:packaging",
       "digest": {
-        "pk1": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+        "sha256": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
       }
     },
     {
-      "type": "urn:aibom:rep:ws1",
+      "kind": "model",
+      "type": "rep:tensor-subset",
       "digest": {
-        "ws1": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"
+        "sha256": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"
       }
     },
     {
-      "type": "urn:aibom:rep:copy1",
+      "kind": "model",
+      "type": "rep:copy",
       "digest": {
-        "copy1": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3"
+        "sha256": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3"
       }
     },
     {
-      "type": "urn:aibom:rep:manifest",
+      "kind": "model",
+      "type": "rep:manifest",
+      "role": "tested",
       "digest": {
         "sha256": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4"
-      },
-      "role": "tested"
+      }
     }
   ],
-  "issuedAt": "2026-12-05T09:00:00Z",
+  "inputs": [
+    {
+      "role": "read_plan",
+      "type": "urn:aibom:rep:read-plan",
+      "digest": {
+        "sha256": "e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+      }
+    },
+    {
+      "role": "config",
+      "type": "urn:aibom:rep:config",
+      "digest": {
+        "sha256": "a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7"
+      }
+    }
+  ],
   "payload": {
     "type": "urn:aibom:fingerprint-row:1",
     "value": {
@@ -40,6 +61,21 @@
             "sha256": "e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
           }
         }
+      },
+      "tool": {
+        "id": "urn:example:method:fingerprint",
+        "version": "1.0",
+        "codeDigest": {
+          "sha256": "c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9"
+        }
+      },
+      "config": {
+        "digest": {
+          "sha256": "a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7"
+        }
+      },
+      "environment": {
+        "numericStackId": "f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6"
       },
       "generation": "1",
       "measurements": [
@@ -159,8 +195,11 @@
         }
       ],
       "rights": {
-        "licence": "Apache-2.0",
-        "consent": "redistribution permitted",
+        "licence": {
+          "spdxExpression": "Apache-2.0"
+        },
+        "consent": "granted",
+        "redistribution": "permitted",
         "evidenceRefs": [
           {
             "ref": {
@@ -175,32 +214,10 @@
       }
     }
   },
-  "execution": {
-    "method": {
-      "id": "urn:example:method:fingerprint",
-      "version": "1.0",
-      "codeDigest": {
-        "sha256": "c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9"
-      }
-    },
-    "config": {
-      "digest": {
-        "sha256": "a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7"
-      }
-    },
-    "environment": {
-      "numericStackId": "f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6"
-    }
-  },
   "coverage": {
     "unit": "tensors",
     "examined": "224",
-    "total": "224",
-    "scope": {
-      "digest": {
-        "sha256": "e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
-      }
-    }
+    "total": "224"
   },
-  "id": "7a3db8965d69e47a8d09691fa361a09ccd1e3b189ac81807bb9cab8314d49381"
+  "id": "bcc9c6eb4e0c3b243fc09f17b88f645c34bea3587aac108220d138e3cb21ea9d"
 }

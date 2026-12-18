@@ -1,9 +1,10 @@
 {
-  "v": "1",
+  "v": "urn:aibom:record:2",
   "kind": "finding",
   "status": "recorded",
   "subjects": [
     {
+      "kind": "dataset",
       "type": "urn:aibom:rep:comparability-class",
       "digest": {
         "sha256": "c642097c99e0d4f180177252b9372dc3828453dd35b40efb6d0d06d19fdd5c71"
@@ -13,13 +14,13 @@
   "issuedAt": "2026-12-06T12:00:00Z",
   "issuer": "urn:example:catalogue:main",
   "evidence": [
-    "301466ab6fc0f42a67015d0e99eda5241343ffa6bd453e58edee2fcb5a15897c"
+    "f8f283b83c7d5f0bfa7f37973867b482c58bb232e80760946de84d96ff20e7d8"
   ],
   "payload": {
     "type": "urn:aibom:calibration:1",
     "value": {
       "comparabilityClass": "c642097c99e0d4f180177252b9372dc3828453dd35b40efb6d0d06d19fdd5c71",
-      "method": {
+      "tool": {
         "id": "urn:example:method:fingerprint",
         "version": "1.0",
         "codeDigest": {
@@ -66,5 +67,5 @@
       }
     }
   },
-  "id": "1db8a7d615ce456fdd886fe25a559119748444a4233fc9c061265f9a3b258aa5"
+  "id": "0f7ce92d60789b0f1d57159ba2a40323c24e1983f8eca31899daf46719f4528b"
 }

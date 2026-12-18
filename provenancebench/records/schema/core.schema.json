@@ -1,21 +1,22 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:aibom:schema:core:1",
+  "$id": "urn:aibom:record:2",
   "title": "AI BOM evidence record",
-  "description": "Core envelope for run, finding and decision records. Domain meaning lives only in payload.type and payload.value. Conditionals cover issuer, evidence, policy, outcome, expires and supersedes.",
+  "description": "Check-agnostic envelope for run, finding, decision, edge, query, calibration and manifest records. Domain meaning lives only in payload.type and payload.value: a profile schema selected by payload.type validates payload.value, and the core never assumes a model, a representation or a check. A decision states its claim, outcome and pinned policy; a run states its inputs and a tool in payload.value. Lifecycle is optional: expires, supersedes and status withdrawn mark records that are no longer current.",
   "type": "object",
   "required": [
     "v",
     "id",
     "kind",
     "status",
-    "subjects",
+    "issuer",
     "issuedAt",
+    "subjects",
     "payload"
   ],
   "properties": {
     "v": {
-      "const": "1"
+      "const": "urn:aibom:record:2"
     },
     "id": {
       "$ref": "#/$defs/id"
@@ -24,7 +25,11 @@
       "enum": [
         "run",
         "finding",
-        "decision"
+        "decision",
+        "edge",
+        "query",
+        "calibration",
+        "manifest"
       ]
     },
     "status": {
@@ -35,650 +40,42 @@
         "withdrawn"
       ]
     },
-    "subjects": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "$ref": "#/$defs/subject"
-      },
-      "contains": {
-        "type": "object",
-        "required": [
-          "digest"
-        ],
-        "properties": {
-          "digest": {
-            "type": "object",
-            "required": [
-              "sha256"
-            ]
-          }
-        }
-      }
+    "issuer": {
+      "description": "The party that asserts the record, as a URI.",
+      "type": "string",
+      "format": "uri"
     },
     "issuedAt": {
       "type": "string",
       "format": "date-time"
     },
-    "payload": {
-      "$ref": "#/$defs/payload"
-    },
-    "issuer": {
-      "type": "string",
-      "format": "uri"
-    },
-    "inputs": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/roleInput"
-      }
-    },
-    "execution": {
-      "$ref": "#/$defs/execution"
-    },
-    "coverage": {
-      "$ref": "#/$defs/coverage"
-    },
-    "evidence": {
-      "$ref": "#/$defs/idList"
-    },
-    "counterEvidence": {
-      "$ref": "#/$defs/idList"
-    },
-    "policy": {
-      "$ref": "#/$defs/policy"
-    },
-    "outcome": {
-      "enum": [
-        "satisfied",
-        "contradicted",
-        "inconclusive"
-      ]
-    },
-    "reasons": {
-      "$ref": "#/$defs/reasons"
-    },
     "expires": {
+      "description": "End of the record's currency. Optional; an expired record is not current.",
       "type": "string",
       "format": "date-time"
     },
     "supersedes": {
-      "$ref": "#/$defs/idList"
+      "description": "Record ids this record replaces. Optional; the superseded record is no longer current.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
     },
-    "withdrawers": {
+    "subjects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/subject"
+      }
+    },
+    "inputs": {
+      "description": "Artifacts the check read or compared, as references. A run requires at least a tool-bearing payload and this list; it is never a claim.",
       "type": "array",
       "items": {
-        "type": "string",
-        "format": "uri"
+        "$ref": "#/$defs/ref"
       }
-    }
-  },
-  "additionalProperties": false,
-  "allOf": [
-    {
-      "if": {
-        "properties": {
-          "kind": {
-            "const": "decision"
-          }
-        }
-      },
-      "then": {
-        "required": [
-          "issuer"
-        ]
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "status": {
-            "const": "withdrawn"
-          }
-        }
-      },
-      "then": {
-        "required": [
-          "issuer"
-        ]
-      }
-    },
-    {
-      "if": {
-        "required": [
-          "outcome"
-        ]
-      },
-      "then": {
-        "properties": {
-          "kind": {
-            "const": "decision"
-          },
-          "status": {
-            "const": "recorded"
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "kind": {
-            "const": "decision"
-          },
-          "status": {
-            "const": "recorded"
-          }
-        },
-        "required": [
-          "kind",
-          "status"
-        ]
-      },
-      "then": {
-        "required": [
-          "outcome"
-        ]
-      }
-    },
-    {
-      "if": {
-        "required": [
-          "policy"
-        ]
-      },
-      "then": {
-        "properties": {
-          "kind": {
-            "const": "decision"
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "kind": {
-            "const": "decision"
-          },
-          "status": {
-            "not": {
-              "const": "withdrawn"
-            }
-          }
-        },
-        "required": [
-          "kind",
-          "status"
-        ]
-      },
-      "then": {
-        "required": [
-          "policy"
-        ]
-      }
-    },
-    {
-      "if": {
-        "required": [
-          "counterEvidence"
-        ]
-      },
-      "then": {
-        "properties": {
-          "kind": {
-            "const": "decision"
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "required": [
-          "expires"
-        ]
-      },
-      "then": {
-        "properties": {
-          "kind": {
-            "const": "decision"
-          },
-          "status": {
-            "not": {
-              "const": "withdrawn"
-            }
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "kind": {
-            "const": "decision"
-          },
-          "status": {
-            "not": {
-              "const": "withdrawn"
-            }
-          }
-        },
-        "required": [
-          "kind",
-          "status"
-        ]
-      },
-      "then": {
-        "required": [
-          "expires"
-        ]
-      }
-    },
-    {
-      "if": {
-        "anyOf": [
-          {
-            "properties": {
-              "status": {
-                "not": {
-                  "const": "recorded"
-                }
-              }
-            },
-            "required": [
-              "status"
-            ]
-          },
-          {
-            "properties": {
-              "outcome": {
-                "const": "inconclusive"
-              }
-            },
-            "required": [
-              "outcome"
-            ]
-          }
-        ]
-      },
-      "then": {
-        "required": [
-          "reasons"
-        ]
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "status": {
-            "const": "withdrawn"
-          }
-        }
-      },
-      "then": {
-        "required": [
-          "issuer",
-          "supersedes",
-          "reasons"
-        ],
-        "not": {
-          "anyOf": [
-            {
-              "required": [
-                "outcome"
-              ]
-            },
-            {
-              "required": [
-                "expires"
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "kind": {
-            "const": "run"
-          },
-          "status": {
-            "not": {
-              "const": "withdrawn"
-            }
-          }
-        },
-        "required": [
-          "kind",
-          "status"
-        ]
-      },
-      "then": {
-        "required": [
-          "execution",
-          "coverage"
-        ]
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "kind": {
-            "const": "run"
-          }
-        }
-      },
-      "then": {
-        "not": {
-          "required": [
-            "evidence"
-          ]
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "kind": {
-            "const": "finding"
-          }
-        }
-      },
-      "then": {
-        "not": {
-          "anyOf": [
-            {
-              "required": [
-                "execution"
-              ]
-            },
-            {
-              "required": [
-                "coverage"
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "kind": {
-            "const": "decision"
-          }
-        }
-      },
-      "then": {
-        "not": {
-          "anyOf": [
-            {
-              "required": [
-                "execution"
-              ]
-            },
-            {
-              "required": [
-                "coverage"
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "kind": {
-            "const": "finding"
-          },
-          "status": {
-            "const": "recorded"
-          }
-        },
-        "required": [
-          "kind",
-          "status"
-        ]
-      },
-      "then": {
-        "required": [
-          "evidence"
-        ]
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "kind": {
-            "const": "decision"
-          },
-          "status": {
-            "const": "recorded"
-          }
-        },
-        "required": [
-          "kind",
-          "status"
-        ]
-      },
-      "then": {
-        "required": [
-          "policy",
-          "outcome",
-          "evidence",
-          "expires"
-        ]
-      }
-    }
-  ],
-  "$defs": {
-    "id": {
-      "type": "string",
-      "pattern": "^[0-9a-f]{64}$"
-    },
-    "digest64": {
-      "type": "string",
-      "pattern": "^[0-9a-f]{64}$"
-    },
-    "digestSet": {
-      "type": "object",
-      "minProperties": 1,
-      "propertyNames": {
-        "pattern": "^[a-z][a-z0-9_]*$"
-      },
-      "properties": {
-        "sha256": {
-          "$ref": "#/$defs/digest64"
-        },
-        "ws1": {
-          "$ref": "#/$defs/digest64"
-        },
-        "pk1": {
-          "$ref": "#/$defs/digest64"
-        },
-        "copy1": {
-          "$ref": "#/$defs/digest64"
-        }
-      },
-      "additionalProperties": {
-        "type": "string",
-        "pattern": "^[0-9a-f]+$"
-      }
-    },
-    "subject": {
-      "type": "object",
-      "required": [
-        "type",
-        "digest"
-      ],
-      "properties": {
-        "type": {
-          "type": "string",
-          "format": "uri"
-        },
-        "digest": {
-          "$ref": "#/$defs/digestSet"
-        },
-        "role": {
-          "type": "string",
-          "minLength": 1
-        },
-        "locator": {
-          "type": "string",
-          "format": "uri"
-        }
-      },
-      "additionalProperties": false
-    },
-    "ref": {
-      "type": "object",
-      "required": [
-        "digest"
-      ],
-      "properties": {
-        "digest": {
-          "$ref": "#/$defs/digestSet"
-        }
-      },
-      "additionalProperties": false
-    },
-    "artifactRef": {
-      "type": "object",
-      "required": [
-        "ref"
-      ],
-      "properties": {
-        "ref": {
-          "$ref": "#/$defs/ref"
-        },
-        "revision": {
-          "type": "string",
-          "minLength": 1
-        },
-        "locator": {
-          "type": "string",
-          "format": "uri"
-        },
-        "mediaType": {
-          "type": "string",
-          "minLength": 1
-        }
-      },
-      "additionalProperties": false
-    },
-    "roleInput": {
-      "type": "object",
-      "required": [
-        "role",
-        "ref"
-      ],
-      "properties": {
-        "role": {
-          "type": "string",
-          "minLength": 1
-        },
-        "ref": {
-          "$ref": "#/$defs/ref"
-        },
-        "revision": {
-          "type": "string",
-          "minLength": 1
-        },
-        "locator": {
-          "type": "string",
-          "format": "uri"
-        },
-        "mediaType": {
-          "type": "string",
-          "minLength": 1
-        }
-      },
-      "additionalProperties": false
-    },
-    "method": {
-      "type": "object",
-      "required": [
-        "id",
-        "version",
-        "codeDigest"
-      ],
-      "properties": {
-        "id": {
-          "type": "string",
-          "format": "uri"
-        },
-        "version": {
-          "type": "string",
-          "minLength": 1
-        },
-        "codeDigest": {
-          "$ref": "#/$defs/digestSet"
-        }
-      },
-      "additionalProperties": false
-    },
-    "execution": {
-      "type": "object",
-      "required": [
-        "method"
-      ],
-      "properties": {
-        "method": {
-          "$ref": "#/$defs/method"
-        },
-        "config": {
-          "type": "object"
-        },
-        "environment": {
-          "type": "object"
-        },
-        "startedAt": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "endedAt": {
-          "type": "string",
-          "format": "date-time"
-        }
-      },
-      "additionalProperties": false
-    },
-    "count": {
-      "oneOf": [
-        {
-          "type": "string",
-          "pattern": "^(0|[1-9][0-9]*)$"
-        },
-        {
-          "type": "null"
-        }
-      ]
-    },
-    "coverage": {
-      "type": "object",
-      "required": [
-        "unit",
-        "examined",
-        "total"
-      ],
-      "properties": {
-        "unit": {
-          "type": "string",
-          "minLength": 1
-        },
-        "examined": {
-          "$ref": "#/$defs/count"
-        },
-        "total": {
-          "$ref": "#/$defs/count"
-        },
-        "scope": {
-          "$ref": "#/$defs/ref"
-        }
-      },
-      "additionalProperties": false
     },
     "payload": {
       "type": "object",
@@ -688,6 +85,7 @@
       ],
       "properties": {
         "type": {
+          "description": "Profile URI, e.g. urn:aibom:lineage:1. Selects the schema that validates value.",
           "type": "string",
           "format": "uri"
         },
@@ -698,28 +96,10 @@
       "additionalProperties": false
     },
     "policy": {
-      "type": "object",
-      "required": [
-        "id",
-        "version",
-        "digest"
-      ],
-      "properties": {
-        "id": {
-          "type": "string",
-          "format": "uri"
-        },
-        "version": {
-          "type": "string",
-          "minLength": 1
-        },
-        "digest": {
-          "$ref": "#/$defs/digestSet"
-        }
-      },
-      "additionalProperties": false
+      "$ref": "#/$defs/policy"
     },
-    "idList": {
+    "evidence": {
+      "description": "Record ids cited as evidence.",
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
@@ -727,14 +107,338 @@
         "$ref": "#/$defs/id"
       }
     },
+    "claim": {
+      "$ref": "#/$defs/claim"
+    },
+    "observation": {
+      "$ref": "#/$defs/observation"
+    },
+    "outcome": {
+      "enum": [
+        "satisfied",
+        "contradicted",
+        "inconclusive"
+      ]
+    },
     "reasons": {
+      "description": "Open reason codes. A reason explains a status or an inconclusive outcome; it never changes the outcome.",
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
       "items": {
-        "type": "string",
-        "pattern": "^[a-z][a-z0-9_]*$"
+        "$ref": "#/$defs/reason"
       }
+    },
+    "coverage": {
+      "$ref": "#/$defs/coverage"
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "decision"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "claim",
+          "outcome",
+          "policy",
+          "observation"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "run"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "inputs"
+        ],
+        "properties": {
+          "payload": {
+            "properties": {
+              "value": {
+                "required": [
+                  "tool"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "id": {
+      "description": "Record id: the RFC 8785 canonical sha256 over the record body without id, as 64 lowercase hex characters.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "digestSet": {
+      "description": "Exactly one sha256 digest, the only supported algorithm today. The representation is the sibling type, never a key.",
+      "type": "object",
+      "required": [
+        "sha256"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "subject": {
+      "description": "One artifact the record is about, bound by at least one of digest or locator. kind and role are open tokens; type is a free string pinned by the profile selected for payload.type.",
+      "type": "object",
+      "required": [
+        "kind",
+        "type"
+      ],
+      "properties": {
+        "kind": {
+          "description": "Subject kind, an open token. Documented values: model, dataset, prompt, tool, mcp-server, harness, package, infrastructure, access-policy, skill.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]*$"
+        },
+        "type": {
+          "description": "Representation or identification type, profile-defined, e.g. rep:manifest, rep:tensor-subset, purl, uri.",
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "description": "Open role token; profiles pin the values they use.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]*$"
+        },
+        "digest": {
+          "$ref": "#/$defs/digestSet"
+        },
+        "locator": {
+          "description": "Where the artifact lives, as an open object or a string. A locator alone does not bind bytes; a digest does.",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "digest"
+          ]
+        },
+        {
+          "required": [
+            "locator"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    },
+    "ref": {
+      "description": "A reference to one artifact: an optional open role, a profile-defined representation type, one digest set, an optional open locator and a media type. Roles such as candidate, reference, null or fit are examples, never a core enum.",
+      "type": "object",
+      "required": [
+        "digest"
+      ],
+      "properties": {
+        "role": {
+          "description": "Open role token; profile-pinned values such as candidate, reference, null or fit. The core names none of them as required.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]*$"
+        },
+        "type": {
+          "description": "Representation type of the referenced artifact, e.g. rep:manifest or rep:tensor-subset.",
+          "type": "string",
+          "minLength": 1
+        },
+        "digest": {
+          "$ref": "#/$defs/digestSet"
+        },
+        "locator": {
+          "description": "Where the referenced artifact lives, as an open object or a string. Example fields: repo, revision, uri, path, versionId. The profile decides which keys it needs.",
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "mediaType": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "policy": {
+      "description": "The criterion the decision was judged against, pinned by id, uri, version and digest. parameters carries the values that determined the outcome.",
+      "type": "object",
+      "required": [
+        "id",
+        "uri",
+        "version",
+        "digest"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uri": {
+          "description": "Locator for the policy text. Relative references are resolved against the pack.",
+          "type": "string",
+          "format": "uri-reference"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "digest": {
+          "$ref": "#/$defs/digestSet"
+        },
+        "parameters": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "claim": {
+      "description": "The assertion under test: what was claimed, optionally with an id and the parameters that scope it.",
+      "type": "object",
+      "required": [
+        "predicate"
+      ],
+      "properties": {
+        "predicate": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parameters": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "observation": {
+      "description": "What the check saw: the run that produced it, a score in its unit, the coverage behind it, and a profile-defined result.",
+      "type": "object",
+      "properties": {
+        "run": {
+          "description": "Id of the run record that produced this observation.",
+          "$ref": "#/$defs/id"
+        },
+        "score": {
+          "type": "object",
+          "required": [
+            "value",
+            "unit"
+          ],
+          "properties": {
+            "value": {
+              "description": "A number, a decimal string, or null when no usable score exists.",
+              "oneOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "result": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "coverage": {
+      "description": "Optional summary of how much of the population was examined. The run stays authoritative.",
+      "type": "object",
+      "required": [
+        "examined",
+        "total",
+        "unit"
+      ],
+      "properties": {
+        "examined": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)$"
+            }
+          ]
+        },
+        "total": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)$"
+            }
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "reason": {
+      "description": "Open reason code. A reason never changes the outcome.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
     }
   }
 }

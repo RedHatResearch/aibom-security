@@ -2,10 +2,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:aibom:schema:calibration:1",
   "title": "Catalogue calibration finding",
-  "description": "Profile schema for payload.type urn:aibom:calibration:1. An immutable finding keyed by comparabilityClass and method. It carries the null and background distributions, nEff, the score-to-LR map, the abstention band and coverage. The open-set gallery population is a separate field; its digest is never the null or background digest.",
+  "description": "Profile schema for payload.type urn:aibom:calibration:1. An immutable finding keyed by comparabilityClass and tool. It carries the null and background distributions, nEff, the score-to-LR map, the abstention band and coverage. The open-set gallery population is a separate field; its digest is never the null or background digest.",
   "allOf": [
     {
-      "$ref": "urn:aibom:schema:core:1"
+      "$ref": "urn:aibom:record:2"
     },
     {
       "if": {
@@ -64,6 +64,54 @@
       "type": "string",
       "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
     },
+    "artifact": {
+      "description": "A reference to one artifact with the optional revision, locator and mediaType the generic core ref does not carry; inlined in this profile.",
+      "type": "object",
+      "required": [
+        "ref"
+      ],
+      "properties": {
+        "ref": {
+          "$ref": "urn:aibom:record:2#/$defs/ref"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": "string",
+          "format": "uri"
+        },
+        "mediaType": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "tool": {
+      "description": "The scoring tool the calibration was fitted for, pinned by id, version and code digest. Inlined from the former core definition.",
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "codeDigest"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "codeDigest": {
+          "$ref": "urn:aibom:record:2#/$defs/digestSet"
+        }
+      },
+      "additionalProperties": false
+    },
     "abstention": {
       "type": "object",
       "required": [
@@ -89,7 +137,7 @@
       "type": "object",
       "required": [
         "comparabilityClass",
-        "method",
+        "tool",
         "nullDistribution",
         "backgroundDistribution",
         "galleryPopulation",
@@ -103,29 +151,29 @@
           "type": "string",
           "pattern": "^[0-9a-f]{64}$"
         },
-        "method": {
-          "$ref": "urn:aibom:schema:core:1#/$defs/method"
+        "tool": {
+          "$ref": "#/$defs/tool"
         },
         "nullDistribution": {
-          "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+          "$ref": "#/$defs/artifact"
         },
         "backgroundDistribution": {
-          "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+          "$ref": "#/$defs/artifact"
         },
         "galleryPopulation": {
-          "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+          "$ref": "#/$defs/artifact"
         },
         "nEff": {
           "$ref": "#/$defs/count"
         },
         "lrMap": {
-          "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+          "$ref": "#/$defs/artifact"
         },
         "abstention": {
           "$ref": "#/$defs/abstention"
         },
         "coverage": {
-          "$ref": "urn:aibom:schema:core:1#/$defs/coverage"
+          "$ref": "urn:aibom:record:2#/$defs/coverage"
         }
       },
       "additionalProperties": false

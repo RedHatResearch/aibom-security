@@ -1,0 +1,375 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aibom:licence:1",
+  "title": "Licence compatibility profile",
+  "description": "Whole-record profile for urn:aibom:licence:1 decisions and runs. A decision compares two model subjects, one role base and one role candidate, under a claim predicate of licence_permits_derivative or licence_consistent. payload.value.licences carries each side's licence expression and where it was read; the core observation.score carries the violation count, and policy.parameters carries the rule that decided the outcome. A run states the tool and the same licence facts before any judgment. Licence law is not encoded here: the profile is structural, and the judgment is declared in the claim and its policy parameters.",
+  "allOf": [
+    {
+      "$ref": "urn:aibom:record:2"
+    },
+    {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/decisionRecord"
+        },
+        {
+          "$ref": "#/$defs/runRecord"
+        }
+      ]
+    }
+  ],
+  "$defs": {
+    "expression": {
+      "description": "An SPDX licence expression or LicenseRef-*, carried as the source states it.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9 .+():/-]*$"
+    },
+    "source": {
+      "description": "Where the expression was read: the Hub metadata, a licence file, a scancode run, or a BOM.",
+      "enum": [
+        "hub-metadata",
+        "licence-file",
+        "scancode",
+        "bom"
+      ]
+    },
+    "licenceFact": {
+      "type": "object",
+      "required": [
+        "expression",
+        "source"
+      ],
+      "properties": {
+        "expression": {
+          "$ref": "#/$defs/expression"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      },
+      "additionalProperties": false
+    },
+    "licences": {
+      "description": "One licence fact per side of the comparison.",
+      "type": "object",
+      "required": [
+        "base",
+        "candidate"
+      ],
+      "properties": {
+        "base": {
+          "$ref": "#/$defs/licenceFact"
+        },
+        "candidate": {
+          "$ref": "#/$defs/licenceFact"
+        }
+      },
+      "additionalProperties": false
+    },
+    "licenceSubject": {
+      "description": "One side of the comparison: a model bound by a digest or a locator, with role base or candidate.",
+      "allOf": [
+        {
+          "$ref": "urn:aibom:record:2#/$defs/subject"
+        }
+      ],
+      "required": [
+        "role"
+      ],
+      "properties": {
+        "kind": {
+          "const": "model"
+        },
+        "role": {
+          "enum": [
+            "base",
+            "candidate"
+          ]
+        }
+      }
+    },
+    "licenceRef": {
+      "description": "One artifact the run read, with role base or candidate.",
+      "allOf": [
+        {
+          "$ref": "urn:aibom:record:2#/$defs/ref"
+        }
+      ],
+      "required": [
+        "role"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "base",
+            "candidate"
+          ]
+        }
+      }
+    },
+    "claim": {
+      "description": "The core claim, with the two predicates this profile reads.",
+      "allOf": [
+        {
+          "$ref": "urn:aibom:record:2#/$defs/claim"
+        }
+      ],
+      "properties": {
+        "predicate": {
+          "enum": [
+            "licence_permits_derivative",
+            "licence_consistent"
+          ]
+        }
+      }
+    },
+    "policy": {
+      "description": "The core policy. parameters is open; rule, allowed, permissive and restrictive are the keys this profile documents. permissive and restrictive carry the declared licence sets the gate's fact check reads.",
+      "allOf": [
+        {
+          "$ref": "urn:aibom:record:2#/$defs/policy"
+        }
+      ],
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "rule": {
+              "type": "string",
+              "minLength": 1
+            },
+            "allowed": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "permissive": {
+              "description": "Licence ids the policy treats as permissive.",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "restrictive": {
+              "description": "Licence ids the policy treats as restrictive.",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "decisionValue": {
+      "type": "object",
+      "required": [
+        "licences"
+      ],
+      "properties": {
+        "licences": {
+          "$ref": "#/$defs/licences"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "decisionRecord": {
+      "type": "object",
+      "required": [
+        "kind",
+        "payload",
+        "claim",
+        "subjects",
+        "policy",
+        "observation"
+      ],
+      "properties": {
+        "kind": {
+          "const": "decision"
+        },
+        "payload": {
+          "type": "object",
+          "required": [
+            "type",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "urn:aibom:licence:1"
+            },
+            "value": {
+              "$ref": "#/$defs/decisionValue"
+            }
+          }
+        },
+        "claim": {
+          "$ref": "#/$defs/claim"
+        },
+        "subjects": {
+          "description": "Exactly the two sides compared: one base model and one candidate model.",
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/licenceSubject"
+          },
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "role": {
+                    "const": "base"
+                  }
+                },
+                "required": [
+                  "role"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "role": {
+                    "const": "candidate"
+                  }
+                },
+                "required": [
+                  "role"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          ]
+        },
+        "policy": {
+          "$ref": "#/$defs/policy"
+        },
+        "observation": {
+          "description": "The violation count the decision judged: score.unit is violations.",
+          "required": [
+            "score"
+          ],
+          "properties": {
+            "score": {
+              "properties": {
+                "unit": {
+                  "const": "violations"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tool": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "runValue": {
+      "description": "The tool and the raw licence facts. A run may record facts before any judgment.",
+      "type": "object",
+      "required": [
+        "tool"
+      ],
+      "properties": {
+        "tool": {
+          "$ref": "#/$defs/tool"
+        },
+        "licences": {
+          "$ref": "#/$defs/licences"
+        }
+      },
+      "additionalProperties": false
+    },
+    "runRecord": {
+      "type": "object",
+      "required": [
+        "kind",
+        "payload",
+        "inputs"
+      ],
+      "properties": {
+        "kind": {
+          "const": "run"
+        },
+        "payload": {
+          "type": "object",
+          "required": [
+            "type",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "urn:aibom:licence:1"
+            },
+            "value": {
+              "$ref": "#/$defs/runValue"
+            }
+          }
+        },
+        "inputs": {
+          "description": "The two artifacts the run read: one base and one candidate.",
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/licenceRef"
+          },
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "role": {
+                    "const": "base"
+                  }
+                },
+                "required": [
+                  "role"
+                ]
+              },
+              "minContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "role": {
+                    "const": "candidate"
+                  }
+                },
+                "required": [
+                  "role"
+                ]
+              },
+              "minContains": 1
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "v": "urn:aibom:record:2",
+  "kind": "finding",
+  "status": "recorded",
+  "subjects": [
+    {
+      "kind": "model",
+      "type": "rep:packaging",
+      "digest": {
+        "sha256": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      }
+    },
+    {
+      "kind": "model",
+      "type": "rep:tensor-subset",
+      "digest": {
+        "sha256": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"
+      }
+    },
+    {
+      "kind": "model",
+      "type": "rep:copy",
+      "digest": {
+        "sha256": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3"
+      }
+    },
+    {
+      "kind": "model",
+      "type": "rep:manifest",
+      "digest": {
+        "sha256": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4"
+      }
+    }
+  ],
+  "issuedAt": "2026-12-06T09:00:00Z",
+  "issuer": "urn:example:catalogue:main",
+  "evidence": [
+    "9754730479932a18e041785417582774c7ed5eab1a0e235a657509da27ff4eb3"
+  ],
+  "payload": {
+    "type": "urn:aibom:model-copy:1",
+    "value": {
+      "digest": {
+        "sha256": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "modelManifestSha256": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4",
+      "locator": {
+        "repo": "https://example.org/x",
+        "revision": "r7"
+      },
+      "type": "rep:packaging"
+    }
+  },
+  "id": "d56c3be7ddc89a31ff73a6e0397690b5befb860559c7f29ceafb6e2efa2f9502"
+}

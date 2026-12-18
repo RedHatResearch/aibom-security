@@ -2,10 +2,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:aibom:schema:edge:1",
   "title": "Immutable lineage edge",
-  "description": "Profile schema for payload.type urn:aibom:edge:1. A recorded edge is an immutable finding. base_model and fine_tuned_from are canonical directed derivations from the derived copy (source) to its ancestor (target); member_of points from a copy to a family node. The inverse direction is derived by the reader and is never stored. derivative is not a relation. Endpoints bind pk1, ws1, copy1 and the model-file manifest sha256, or the family digest. issuer and evidence carry the claim; a correction additionally carries supersedes.",
+  "description": "Profile schema for payload.type urn:aibom:edge:1. A recorded edge is an immutable finding. base_model and fine_tuned_from are canonical directed derivations from the derived copy (source) to its ancestor (target); member_of points from a copy to a family node. The inverse direction is derived by the reader and is never stored. derivative is not a relation. Endpoints bind one representation: the copy digest (rep:copy) or the family digest (rep:family); the record's subjects carry the packaging, tensor-subset and manifest representations. issuer and evidence carry the claim; a correction additionally carries supersedes.",
   "allOf": [
     {
-      "$ref": "urn:aibom:schema:core:1"
+      "$ref": "urn:aibom:record:2"
     },
     {
       "if": {
@@ -78,6 +78,14 @@
             "reported"
           ]
         },
+        "completeness": {
+          "description": "Whether the edge asserts every hop or input it knows about. Optional on the immutable hop finding.",
+          "enum": [
+            "complete",
+            "incomplete",
+            "unknown"
+          ]
+        },
         "source": {
           "$ref": "#/$defs/copyNode"
         },
@@ -145,22 +153,10 @@
       ],
       "properties": {
         "type": {
-          "const": "urn:aibom:rep:copy1"
+          "const": "rep:copy"
         },
         "digest": {
-          "allOf": [
-            {
-              "$ref": "urn:aibom:schema:core:1#/$defs/digestSet"
-            },
-            {
-              "required": [
-                "pk1",
-                "ws1",
-                "copy1",
-                "sha256"
-              ]
-            }
-          ]
+          "$ref": "urn:aibom:record:2#/$defs/digestSet"
         },
         "locator": {
           "type": "string",
@@ -177,40 +173,18 @@
       ],
       "properties": {
         "type": {
-          "const": "urn:aibom:rep:family"
+          "description": "A family node is not a copy, packaging or tensor representation.",
+          "not": {
+            "enum": [
+              "rep:copy",
+              "rep:packaging",
+              "rep:tensor-subset"
+            ]
+          },
+          "const": "rep:family"
         },
         "digest": {
-          "allOf": [
-            {
-              "$ref": "urn:aibom:schema:core:1#/$defs/digestSet"
-            },
-            {
-              "required": [
-                "family1"
-              ]
-            },
-            {
-              "not": {
-                "anyOf": [
-                  {
-                    "required": [
-                      "pk1"
-                    ]
-                  },
-                  {
-                    "required": [
-                      "ws1"
-                    ]
-                  },
-                  {
-                    "required": [
-                      "copy1"
-                    ]
-                  }
-                ]
-              }
-            }
-          ]
+          "$ref": "urn:aibom:record:2#/$defs/digestSet"
         },
         "locator": {
           "type": "string",

@@ -1,0 +1,76 @@
+{
+  "v": "urn:aibom:record:2",
+  "kind": "decision",
+  "status": "recorded",
+  "issuer": "urn:example:scanner",
+  "issuedAt": "2026-12-07T09:00:00Z",
+  "subjects": [
+    {
+      "kind": "mcp-server",
+      "type": "uri",
+      "digest": {
+        "sha256": "b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0"
+      },
+      "locator": "https://example.org/mcp/files"
+    }
+  ],
+  "payload": {
+    "type": "urn:aibom:mcp:1",
+    "value": {
+      "server": {
+        "uri": "https://example.org/mcp/files",
+        "protocolVersion": "2025-06-18"
+      },
+      "tools": [
+        {
+          "name": "fs_read",
+          "rule": "mcp-tool-001",
+          "severity": "medium"
+        }
+      ],
+      "ruleset": {
+        "type": "urn:aibom:rep:ruleset",
+        "digest": {
+          "sha256": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1"
+        }
+      }
+    }
+  },
+  "claim": {
+    "predicate": "no_unrestricted_tool",
+    "id": "mcp-tool-001",
+    "parameters": {
+      "rule": "mcp-tool-001"
+    }
+  },
+  "policy": {
+    "id": "urn:example:policy:mcp",
+    "uri": "https://example.org/policies/mcp",
+    "version": "1.0",
+    "digest": {
+      "sha256": "8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b"
+    },
+    "parameters": {
+      "failOn": [
+        "high"
+      ],
+      "ruleset": "mcp-tool-001"
+    }
+  },
+  "observation": {
+    "score": {
+      "value": 0,
+      "unit": "high_severity_tools"
+    },
+    "result": {
+      "toolsChecked": 1
+    }
+  },
+  "outcome": "satisfied",
+  "coverage": {
+    "examined": "1",
+    "total": "1",
+    "unit": "tools"
+  },
+  "id": "ce41307964ad4c3bad137431d296547c4e3c8ae3053eaf9e5cb53f02776fa5a5"
+}

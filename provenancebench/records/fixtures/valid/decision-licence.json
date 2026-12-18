@@ -1,36 +1,94 @@
 {
-  "v": "1",
+  "v": "urn:aibom:record:2",
   "kind": "decision",
   "status": "recorded",
+  "issuer": "urn:example:evaluator",
+  "issuedAt": "2026-12-05T09:05:00Z",
+  "expires": "2027-12-05T09:05:00Z",
   "subjects": [
     {
-      "type": "urn:aibom:rep:file",
+      "kind": "model",
+      "type": "urn:aibom:rep:model",
+      "role": "base",
       "digest": {
-        "sha256": "7c1e5a0f4b9d2e8a6f3c1b0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f"
+        "sha256": "3f6b9c2d8e1a4f7b0c5d9e2f6a8b1c4d7e0f3a6b9c2d5e8f1a4b7c0d3e6f9a2b"
+      },
+      "locator": {
+        "repo": "example/base-model",
+        "revision": "6f1c2a9d"
+      }
+    },
+    {
+      "kind": "model",
+      "type": "urn:aibom:rep:model",
+      "role": "candidate",
+      "digest": {
+        "sha256": "8d2e5f8a1b4c7d0e3f6a9b2c5d8e1f4a7b0c3d6e9f2a5b8c1d4e7f0a3b6c9d2e"
+      },
+      "locator": {
+        "repo": "example/candidate-model",
+        "revision": "b47e0c31"
       }
     }
   ],
-  "issuedAt": "2026-12-05T09:05:00Z",
-  "expires": "2027-12-05T09:05:00Z",
-  "issuer": "urn:example:evaluator",
   "payload": {
-    "type": "urn:aibom:licence-scan:1",
+    "type": "urn:aibom:licence:1",
     "value": {
-      "licence": "Apache-2.0",
-      "files": "3",
-      "violations": "0"
+      "licences": {
+        "base": {
+          "expression": "CC-BY-NC-4.0",
+          "source": "hub-metadata"
+        },
+        "candidate": {
+          "expression": "Apache-2.0",
+          "source": "hub-metadata"
+        }
+      }
     }
+  },
+  "claim": {
+    "predicate": "licence_permits_derivative"
   },
   "policy": {
     "id": "urn:example:policy:licence",
+    "uri": "https://example.org/policies/licence",
     "version": "1.0",
     "digest": {
       "sha256": "8888888888888888888888888888888888888888888888888888888888888888"
+    },
+    "parameters": {
+      "rule": "derivative may not be more permissive than base",
+      "allowed": [
+        "Apache-2.0"
+      ],
+      "permissive": [
+        "MIT",
+        "Apache-2.0",
+        "BSD-2-Clause",
+        "BSD-3-Clause"
+      ],
+      "restrictive": [
+        "CC-BY-NC-4.0",
+        "CC-BY-NC-SA-4.0",
+        "CC-BY-SA-4.0",
+        "GPL-3.0-only",
+        "AGPL-3.0-only"
+      ]
     }
   },
-  "outcome": "satisfied",
-  "evidence": [
-    "23da12c25c3669275265e5e3559b4ec58b55f67a3679fca71e8239e2d936cd5c"
+  "observation": {
+    "run": "5992d148c3ecfbab026e47ae4ce4b8c36f68275343880821b1fe5769395900a1",
+    "score": {
+      "value": 1,
+      "unit": "violations"
+    }
+  },
+  "outcome": "contradicted",
+  "reasons": [
+    "licence_more_permissive_than_base"
   ],
-  "id": "300fe529e68eb1a91715020c7e73acec97efd4ce1d859092b2c5290f7a3109d4"
+  "evidence": [
+    "5992d148c3ecfbab026e47ae4ce4b8c36f68275343880821b1fe5769395900a1"
+  ],
+  "id": "bc04a1823fa8c6318ecbbd00ac8c441920e16c1ba09c7902977cedccf4839f40"
 }

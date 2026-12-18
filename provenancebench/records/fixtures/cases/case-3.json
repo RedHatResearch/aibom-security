@@ -1,5 +1,5 @@
 {
-  "v": "1",
+  "v": "urn:aibom:record:2",
   "kind": "decision",
   "status": "recorded",
   "issuer": "urn:example:verifier",
@@ -7,86 +7,112 @@
   "expires": "2027-12-05T10:00:00Z",
   "subjects": [
     {
-      "type": "urn:aibom:rep:manifest",
+      "kind": "model",
+      "type": "rep:manifest",
+      "role": "tested",
       "digest": {
         "sha256": "7c1e5a0f4b9d2e8a6f3c1b0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f"
       },
-      "role": "tested",
       "locator": "https://example.org/x@r7"
     }
   ],
   "inputs": [
     {
       "role": "candidate",
-      "ref": {
-        "digest": {
-          "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
-        }
+      "type": "rep:manifest",
+      "digest": {
+        "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
       },
-      "revision": "r3",
-      "locator": "https://example.org/a@r3"
+      "locator": {
+        "repo": "https://example.org/a",
+        "revision": "r3"
+      }
     },
     {
       "role": "candidate",
-      "ref": {
-        "digest": {
-          "ws1": "3333333333333333333333333333333333333333333333333333333333333333"
-        }
+      "type": "rep:tensor-subset",
+      "digest": {
+        "sha256": "3333333333333333333333333333333333333333333333333333333333333333"
       },
-      "revision": "r3"
+      "locator": {
+        "revision": "r3"
+      }
     },
     {
       "role": "reference_set",
-      "ref": {
-        "digest": {
-          "sha256": "4444444444444444444444444444444444444444444444444444444444444444"
-        }
+      "type": "urn:aibom:rep:catalogue-rows",
+      "digest": {
+        "sha256": "4444444444444444444444444444444444444444444444444444444444444444"
       },
-      "revision": "r9"
+      "locator": {
+        "revision": "r9"
+      }
     }
   ],
   "payload": {
     "type": "urn:aibom:lineage:1",
     "value": {
       "relation": "fine_tuned_from",
-      "method": {
+      "tool": {
         "id": "urn:aibom:method:compare",
         "version": "2.0",
         "codeDigest": {
           "sha256": "7777777777777777777777777777777777777777777777777777777777777777"
         }
       },
-      "score": {
-        "value": null,
-        "unit": "log10_lr"
-      },
       "calibration": {
         "status": "missing",
         "nullDistribution": null,
         "fit": null
-      },
-      "abstention": {
-        "rejectAt": "-2",
-        "acceptAt": "2",
-        "unit": "log10_lr"
       }
     }
   },
-  "policy": {
-    "id": "urn:aibom:policy:lineage",
-    "version": "1.0",
-    "digest": {
-      "sha256": "8888888888888888888888888888888888888888888888888888888888888888"
+  "claim": {
+    "predicate": "descendantOf",
+    "id": "A3b",
+    "parameters": {
+      "declared_relation": {
+        "scheme": "spdx@3.0.1",
+        "term": "descendantOf"
+      },
+      "declared_depth": "any",
+      "declared_origin": "explicit",
+      "declared_completeness": "complete"
     }
+  },
+  "policy": {
+    "id": "urn:aibom:policy:crosswalk",
+    "uri": "provenancebench/records/check.py#CROSSWALK_ROWS",
+    "version": "2026-12-15.1",
+    "digest": {
+      "sha256": "1b6bb4af5edb064b3dfef82ada64145c7c218ab154517df9d4cd18cccd9d0d60"
+    },
+    "parameters": {
+      "acceptAt": "2",
+      "rejectAt": "-2",
+      "unit": "log10_lr"
+    }
+  },
+  "observation": {
+    "run": "24ecfdea673984415454fddc45a2dcab1efe17a7127b86cbfec44f1113874b36",
+    "score": {
+      "value": null,
+      "unit": "log10_lr"
+    }
+  },
+  "coverage": {
+    "examined": "0",
+    "total": "224",
+    "unit": "tensors"
   },
   "outcome": "inconclusive",
   "evidence": [
-    "c4b283f95e09d6d5d4b494e0b81585fa43a9279e18ed6ccc678b56648a7bbec5"
+    "24ecfdea673984415454fddc45a2dcab1efe17a7127b86cbfec44f1113874b36"
   ],
   "reasons": [
     "probe_unavailable",
     "calibration_missing",
-    "ws1_unavailable"
+    "tensor_unavailable"
   ],
-  "id": "433296a8ec5b7bf7d907de2a20dc034d2bf3de11b869f9854de52119e2514b41"
+  "id": "1aced38ed3bf21daa659372a08694dd6d6dad261836df5b1a184450d7ac392f9"
 }

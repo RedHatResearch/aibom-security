@@ -1,9 +1,10 @@
 {
-  "v": "1",
+  "v": "urn:aibom:record:2",
   "kind": "finding",
   "status": "recorded",
   "subjects": [
     {
+      "kind": "dataset",
       "type": "urn:aibom:rep:comparability-class",
       "digest": {
         "sha256": "c642097c99e0d4f180177252b9372dc3828453dd35b40efb6d0d06d19fdd5c71"
@@ -13,13 +14,13 @@
   "issuedAt": "2026-12-06T12:00:00Z",
   "issuer": "urn:example:catalogue:main",
   "evidence": [
-    "301466ab6fc0f42a67015d0e99eda5241343ffa6bd453e58edee2fcb5a15897c"
+    "f8f283b83c7d5f0bfa7f37973867b482c58bb232e80760946de84d96ff20e7d8"
   ],
   "payload": {
     "type": "urn:aibom:calibration:1",
     "value": {
       "comparabilityClass": "c642097c99e0d4f180177252b9372dc3828453dd35b40efb6d0d06d19fdd5c71",
-      "method": {
+      "tool": {
         "id": "urn:example:method:fingerprint",
         "version": "1.0",
         "codeDigest": {
@@ -47,7 +48,7 @@
       "galleryPopulation": {
         "ref": {
           "digest": {
-            "sha256": "8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b"
+            "sha256": "7517fb36b58c5bffc53a355a56862d6fa0c9a869ec2378fe1344b79800d40448"
           }
         },
         "locator": "https://example.org/fp/gallery.json",
@@ -75,5 +76,5 @@
       }
     }
   },
-  "id": "6fef42b91b08c0097e88e557758097b37fc301a29fa592576c6a9e14c8cd9f54"
+  "id": "8c1c32903e18e2aa52c39f72a1dc2ec9d0407c8f9635570c531dada425c53ec2"
 }

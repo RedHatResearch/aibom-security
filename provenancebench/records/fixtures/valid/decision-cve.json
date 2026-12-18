@@ -1,0 +1,72 @@
+{
+  "v": "urn:aibom:record:2",
+  "kind": "decision",
+  "status": "recorded",
+  "issuer": "urn:example:scanner",
+  "issuedAt": "2026-12-07T09:00:00Z",
+  "subjects": [
+    {
+      "kind": "package",
+      "type": "purl",
+      "digest": {
+        "sha256": "a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0"
+      },
+      "locator": "pkg:pypi/example@1.0.0"
+    }
+  ],
+  "payload": {
+    "type": "urn:aibom:cve:1",
+    "value": {
+      "scanner": {
+        "name": "grype",
+        "version": "0.80.0",
+        "dbVersion": "2025-12-01"
+      },
+      "findings": [
+        {
+          "id": "CVE-2024-1234",
+          "severity": "high",
+          "cvss": "7.5",
+          "fixed": "1.0.1",
+          "source": "NVD",
+          "reachable": false
+        }
+      ]
+    }
+  },
+  "claim": {
+    "predicate": "no_reachable_high_severity_cve",
+    "id": "CVE-2024-1234",
+    "parameters": {
+      "maxSeverity": "high"
+    }
+  },
+  "policy": {
+    "id": "urn:example:policy:cve",
+    "uri": "https://example.org/policies/cve",
+    "version": "1.0",
+    "digest": {
+      "sha256": "8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a"
+    },
+    "parameters": {
+      "maxSeverity": "high",
+      "reachableOnly": true
+    }
+  },
+  "observation": {
+    "score": {
+      "value": 0,
+      "unit": "reachable_high_severity_findings"
+    },
+    "result": {
+      "reachable": false
+    }
+  },
+  "outcome": "satisfied",
+  "coverage": {
+    "examined": "1",
+    "total": "1",
+    "unit": "findings"
+  },
+  "id": "2704c6a33239c35b4c223f2bacd75b38818df283f06bbec49d01998f360e36d3"
+}

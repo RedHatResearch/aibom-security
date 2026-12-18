@@ -1,0 +1,77 @@
+{
+  "v": "urn:aibom:record:2",
+  "kind": "decision",
+  "status": "recorded",
+  "issuer": "urn:example:scanner",
+  "issuedAt": "2026-12-07T09:00:00Z",
+  "subjects": [
+    {
+      "kind": "skill",
+      "type": "urn:aibom:rep:skill-bundle",
+      "digest": {
+        "sha256": "c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0"
+      },
+      "locator": "https://example.org/skills/release-notes"
+    }
+  ],
+  "payload": {
+    "type": "urn:aibom:skills:1",
+    "value": {
+      "permissions": [
+        "filesystem.read"
+      ],
+      "flags": [],
+      "bundle": {
+        "type": "urn:aibom:rep:skill-bundle",
+        "digest": {
+          "sha256": "c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0"
+        }
+      }
+    }
+  },
+  "claim": {
+    "predicate": "no_denied_permission",
+    "id": "skill-permissions",
+    "parameters": {
+      "denied": [
+        "network.egress",
+        "shell.exec"
+      ]
+    }
+  },
+  "policy": {
+    "id": "urn:example:policy:skills",
+    "uri": "https://example.org/policies/skills",
+    "version": "1.0",
+    "digest": {
+      "sha256": "8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c8c"
+    },
+    "parameters": {
+      "allowed": [
+        "filesystem.read"
+      ],
+      "denied": [
+        "network.egress",
+        "shell.exec"
+      ]
+    }
+  },
+  "observation": {
+    "score": {
+      "value": 0,
+      "unit": "denied_permissions"
+    },
+    "result": {
+      "permissions": [
+        "filesystem.read"
+      ]
+    }
+  },
+  "outcome": "satisfied",
+  "coverage": {
+    "examined": "1",
+    "total": "1",
+    "unit": "skills"
+  },
+  "id": "9e447367039a78cc0d21234fd385e10cee077ca5c28030423abd139acd57a917"
+}

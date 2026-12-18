@@ -2,10 +2,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:aibom:schema:catalogue-query:1",
   "title": "Catalogue query run",
-  "description": "Profile schema for payload.type urn:aibom:catalogue-query:1. A query is a run, never a decision. Retrieval and traversal are separate outputs: nearest, parents, path, root and family. Each output carries its own status (ok, absent or insufficient) and its own coverage; there is no record-level UNKNOWN. The query names the comparability class, the calibration finding and the gallery generation manifest. A threshold belongs to a decision, not to retrieval, so no threshold field exists.",
+  "description": "Profile schema for payload.type urn:aibom:catalogue-query:1. A query is a run, never a decision. Retrieval and traversal are separate outputs: nearest, parents, path, root and family. Each output carries its own status (ok, absent or insufficient) and its own coverage; there is no record-level UNKNOWN. The query names the comparability class, the tool, the calibration finding and the gallery generation manifest. A threshold belongs to a decision, not to retrieval, so no threshold field exists.",
   "allOf": [
     {
-      "$ref": "urn:aibom:schema:core:1"
+      "$ref": "urn:aibom:record:2"
     }
   ],
   "required": [
@@ -40,10 +40,59 @@
       "type": "string",
       "pattern": "^(0|[1-9][0-9]*)$"
     },
+    "artifact": {
+      "description": "A reference to one artifact with the optional revision, locator and mediaType the generic core ref does not carry; inlined in this profile.",
+      "type": "object",
+      "required": [
+        "ref"
+      ],
+      "properties": {
+        "ref": {
+          "$ref": "urn:aibom:record:2#/$defs/ref"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": "string",
+          "format": "uri"
+        },
+        "mediaType": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "tool": {
+      "description": "The retrieval or traversal tool, pinned by id, version and code digest. Inlined from the former core definition; the generic core requires a run to state it in payload.value.",
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "codeDigest"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "codeDigest": {
+          "$ref": "urn:aibom:record:2#/$defs/digestSet"
+        }
+      },
+      "additionalProperties": false
+    },
     "query": {
       "type": "object",
       "required": [
         "comparabilityClass",
+        "tool",
         "calibration",
         "gallery",
         "outputs"
@@ -53,8 +102,11 @@
           "type": "string",
           "pattern": "^[0-9a-f]{64}$"
         },
+        "tool": {
+          "$ref": "#/$defs/tool"
+        },
         "calibration": {
-          "$ref": "urn:aibom:schema:core:1#/$defs/id"
+          "$ref": "urn:aibom:record:2#/$defs/id"
         },
         "gallery": {
           "type": "object",
@@ -67,7 +119,7 @@
               "$ref": "#/$defs/count"
             },
             "manifest": {
-              "$ref": "urn:aibom:schema:core:1#/$defs/id"
+              "$ref": "urn:aibom:record:2#/$defs/id"
             }
           },
           "additionalProperties": false
@@ -118,17 +170,22 @@
           ]
         },
         "coverage": {
-          "$ref": "urn:aibom:schema:core:1#/$defs/coverage"
+          "$ref": "urn:aibom:record:2#/$defs/coverage"
         },
         "results": {
           "type": "array",
           "uniqueItems": true,
           "items": {
-            "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+            "$ref": "#/$defs/artifact"
           }
         },
         "reasons": {
-          "$ref": "urn:aibom:schema:core:1#/$defs/reasons"
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "urn:aibom:record:2#/$defs/reason"
+          }
         }
       },
       "additionalProperties": false,

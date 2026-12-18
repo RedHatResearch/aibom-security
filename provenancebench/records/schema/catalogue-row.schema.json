@@ -5,7 +5,7 @@
   "description": "Profile schema for payload.type urn:aibom:fingerprint-row:1. A recorded row is a run, never a decision. The class preimage is method, read plan, numeric stack, config, fingerprint kind, measurement schemas and calibration domain; comparabilityClass is its RFC 8785 sha256.",
   "allOf": [
     {
-      "$ref": "urn:aibom:schema:core:1"
+      "$ref": "urn:aibom:record:2"
     },
     {
       "if": {
@@ -22,7 +22,6 @@
       },
       "then": {
         "required": [
-          "execution",
           "coverage"
         ],
         "properties": {
@@ -34,30 +33,15 @@
                 "contains": {
                   "type": "object",
                   "required": [
+                    "type",
                     "digest"
                   ],
                   "properties": {
+                    "type": {
+                      "const": "rep:packaging"
+                    },
                     "digest": {
-                      "type": "object",
-                      "required": [
-                        "pk1"
-                      ]
-                    }
-                  }
-                }
-              },
-              {
-                "contains": {
-                  "type": "object",
-                  "required": [
-                    "digest"
-                  ],
-                  "properties": {
-                    "digest": {
-                      "type": "object",
-                      "required": [
-                        "copy1"
-                      ]
+                      "$ref": "urn:aibom:record:2#/$defs/digestSet"
                     }
                   }
                 }
@@ -71,23 +55,31 @@
                   ],
                   "properties": {
                     "type": {
-                      "const": "urn:aibom:rep:manifest"
+                      "const": "rep:copy"
                     },
                     "digest": {
-                      "type": "object",
-                      "required": [
-                        "sha256"
-                      ]
+                      "$ref": "urn:aibom:record:2#/$defs/digestSet"
+                    }
+                  }
+                }
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "digest"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "rep:manifest"
+                    },
+                    "digest": {
+                      "$ref": "urn:aibom:record:2#/$defs/digestSet"
                     }
                   }
                 }
               }
-            ]
-          },
-          "execution": {
-            "required": [
-              "config",
-              "environment"
             ]
           },
           "payload": {
@@ -95,6 +87,9 @@
               "value": {
                 "required": [
                   "readPlan",
+                  "tool",
+                  "config",
+                  "environment",
                   "comparabilityClass",
                   "fpKind",
                   "generation",
@@ -129,14 +124,15 @@
             "contains": {
               "type": "object",
               "required": [
+                "type",
                 "digest"
               ],
               "properties": {
+                "type": {
+                  "const": "rep:tensor-subset"
+                },
                 "digest": {
-                  "type": "object",
-                  "required": [
-                    "ws1"
-                  ]
+                  "$ref": "urn:aibom:record:2#/$defs/digestSet"
                 }
               }
             }
@@ -155,14 +151,15 @@
               "contains": {
                 "type": "object",
                 "required": [
+                  "type",
                   "digest"
                 ],
                 "properties": {
+                  "type": {
+                    "const": "rep:tensor-subset"
+                  },
                   "digest": {
-                    "type": "object",
-                    "required": [
-                      "ws1"
-                    ]
+                    "$ref": "urn:aibom:record:2#/$defs/digestSet"
                   }
                 }
               }
@@ -178,7 +175,7 @@
         "properties": {
           "reasons": {
             "contains": {
-              "const": "ws1_unavailable"
+              "const": "tensor_unavailable"
             }
           }
         }
@@ -203,30 +200,15 @@
     },
     "subjects": {
       "items": {
+        "required": [
+          "type",
+          "digest"
+        ],
         "properties": {
           "digest": {
             "type": "object",
             "minProperties": 1,
             "maxProperties": 1
-          }
-        }
-      }
-    },
-    "execution": {
-      "properties": {
-        "config": {
-          "$ref": "urn:aibom:schema:core:1#/$defs/ref"
-        },
-        "environment": {
-          "type": "object",
-          "required": [
-            "numericStackId"
-          ],
-          "properties": {
-            "numericStackId": {
-              "type": "string",
-              "pattern": "^[0-9a-f]{64}$"
-            }
           }
         }
       }
@@ -244,7 +226,25 @@
               "format": "uri"
             },
             "readPlan": {
-              "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+              "$ref": "#/$defs/artifact"
+            },
+            "tool": {
+              "$ref": "#/$defs/tool"
+            },
+            "config": {
+              "$ref": "urn:aibom:record:2#/$defs/ref"
+            },
+            "environment": {
+              "type": "object",
+              "required": [
+                "numericStackId"
+              ],
+              "properties": {
+                "numericStackId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
             },
             "comparabilityClass": {
               "type": "string",
@@ -315,6 +315,54 @@
       "type": "string",
       "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
     },
+    "artifact": {
+      "description": "A reference to one artifact with the optional revision, locator and mediaType the generic core ref does not carry; inlined in this profile.",
+      "type": "object",
+      "required": [
+        "ref"
+      ],
+      "properties": {
+        "ref": {
+          "$ref": "urn:aibom:record:2#/$defs/ref"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": "string",
+          "format": "uri"
+        },
+        "mediaType": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "tool": {
+      "description": "The measurement tool, pinned by id, version and code digest. Inlined from the former core definition; the generic core requires a run to state it in payload.value.",
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "codeDigest"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "codeDigest": {
+          "$ref": "urn:aibom:record:2#/$defs/digestSet"
+        }
+      },
+      "additionalProperties": false
+    },
     "summary": {
       "type": "object",
       "required": [
@@ -357,7 +405,7 @@
         "artifact": {
           "allOf": [
             {
-              "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+              "$ref": "#/$defs/artifact"
             },
             {
               "required": [
@@ -439,12 +487,12 @@
           ]
         },
         "domain": {
-          "$ref": "urn:aibom:schema:core:1#/$defs/ref"
+          "$ref": "urn:aibom:record:2#/$defs/ref"
         },
         "nullDistribution": {
           "oneOf": [
             {
-              "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+              "$ref": "#/$defs/artifact"
             },
             {
               "type": "null"
@@ -464,7 +512,7 @@
         "lrMap": {
           "oneOf": [
             {
-              "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+              "$ref": "#/$defs/artifact"
             },
             {
               "type": "null"
@@ -502,13 +550,13 @@
         ],
         "properties": {
           "nullDistribution": {
-            "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+            "$ref": "#/$defs/artifact"
           },
           "nEff": {
             "$ref": "#/$defs/count"
           },
           "lrMap": {
-            "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+            "$ref": "#/$defs/artifact"
           },
           "abstention": {
             "$ref": "#/$defs/abstention"
@@ -537,16 +585,16 @@
           ]
         },
         "target": {
-          "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+          "$ref": "#/$defs/artifact"
         },
         "source": {
-          "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+          "$ref": "#/$defs/artifact"
         },
         "facts": {
           "type": "array",
           "uniqueItems": true,
           "items": {
-            "$ref": "urn:aibom:schema:core:1#/$defs/id"
+            "$ref": "urn:aibom:record:2#/$defs/id"
           }
         }
       },
@@ -592,7 +640,7 @@
           "type": "array",
           "minItems": 1,
           "items": {
-            "$ref": "urn:aibom:schema:core:1#/$defs/artifactRef"
+            "$ref": "#/$defs/artifact"
           }
         }
       },
