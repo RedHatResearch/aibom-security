@@ -3,6 +3,10 @@ name = "provenancebench"
 version = "0.1.0"
 description = "Fixed labeled model pairs for weight-level lineage verification"
 readme = "README.md"
+authors = [
+    { name = "Ali Al-Sorehi", email = "aalsoreh@redhat.com" },
+    { name = "Marek Grác", email = "mgrac@redhat.com" },
+]
 requires-python = ">=3.12"
 dependencies = [
     "pyyaml>=6.0",
