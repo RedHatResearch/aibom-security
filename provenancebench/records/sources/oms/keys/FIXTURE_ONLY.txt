@@ -1,0 +1,5 @@
+TEST FIXTURE ONLY — NOT A SECRET.
+
+fixture_private_key.pem and fixture_public_key.pem were generated solely for
+the OpenSSF Model Signing authenticity fixture in this directory. They are a
+public test key pair with no security value. Do not use them for anything else.

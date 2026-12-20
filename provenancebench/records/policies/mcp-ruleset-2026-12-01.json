@@ -1,0 +1,1 @@
+{"id":"urn:example:ruleset:mcp-baseline","rules":[{"effect":"restrict","id":"mcp-tool-001","severity":"low"},{"effect":"restrict","id":"mcp-tool-002","severity":"high"}],"version":"2026-12-01"}

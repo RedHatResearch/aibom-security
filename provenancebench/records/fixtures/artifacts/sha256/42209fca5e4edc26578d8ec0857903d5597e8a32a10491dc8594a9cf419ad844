@@ -1,0 +1,1 @@
+{"id":"urn:example:policy:cve-gate:1","parameters":{"allowedIds":[],"coverageUnit":"components","ignoredIds":[],"maxDatabaseAgeSeconds":604800,"reachableOnly":true,"severityThreshold":"high","supplierVex":{"mode":"ignore"}},"uri":"https://example.org/aibom/policies/cve-policy-1.0.json","version":"1.0"}

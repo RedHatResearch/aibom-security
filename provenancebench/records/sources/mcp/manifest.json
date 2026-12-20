@@ -1,0 +1,646 @@
+{
+  "schema_version": "1.0",
+  "record": "mcp-source-evidence",
+  "created_utc": "2026-12-20T19:42:00Z",
+  "collection": {
+    "workspace": "disposable directory <WORK> under the record directory; removed after collection",
+    "home": "<WORK>/home (no user home directory exposed)",
+    "network": "npm registry, PyPI, GitHub npm provenance attestation endpoint reachable; no Cisco AI Defense API credential, no Snyk token",
+    "sanitization": "All vendored paths under the disposable workspace were rewritten to <WORK>; <HOME> replaces the user home. No API keys, tokens, or personal files are present. Scanned content is the published package's tool metadata only.",
+    "redactions": [
+      "snyk-scan-attempt-2-auth-required.err.excerpt.txt is a level-filtered excerpt (ERROR/WARNING/CRITICAL) of the verbose stderr; the full stream contained repeated copies of the server's tool schemas and no additional diagnostic content."
+    ]
+  },
+  "package": {
+    "name": "@modelcontextprotocol/server-filesystem",
+    "version": "2.5.0",
+    "mcp_registry_name": "io.github.modelcontextprotocol/server-filesystem",
+    "license": "SEE LICENSE IN LICENSE",
+    "repository": {
+      "url": "git+https://github.com/modelcontextprotocol/servers.git",
+      "type": "git"
+    },
+    "source_repository_reference": {
+      "repository": "https://github.com/modelcontextprotocol/servers",
+      "path": "src/filesystem",
+      "tag": "v2.9.0",
+      "commit": "27190e142ff46b7795382ebdb54bff916d751726",
+      "evidence": "npm SLSA provenance attestation (npm/attestations.json): workflow .github/workflows/release.yml@refs/tags/v2.9.0"
+    },
+    "npm_tarball": "https://registry.npmjs.org/@modelcontextprotocol/server-filesystem/-/server-filesystem-2.5.0.tgz",
+    "npm_shasum_sha1": "964e2d6e7e27f55c25c341e5cf9ce7d868a7f4bb",
+    "npm_integrity_sha512": "sha512-9G1lYOkaOFKsEOy5Uqewkk/343GcPCcRJdJ+dzGq7jqmre3U0zLdvgyXoe9MNIZb9cAOGFaMPin5vQBD0r+2AQ==",
+    "vendored_tarball": {
+      "path": "npm/modelcontextprotocol-server-filesystem-2.5.0.tgz",
+      "bytes": 94031,
+      "sha256": "09d892ffaffba5e8ad1508b9294802e2a48471fbb2a2249bd139f1cd98e48366"
+    },
+    "tarball_digest_verification": {
+      "computed_sha1_matches_npm_shasum": true,
+      "computed_sha512_matches_npm_integrity": true
+    },
+    "package_metadata_file": {
+      "path": "npm/package-metadata.json",
+      "bytes": 2419,
+      "sha256": "9b308f230891f870991dcafcda948e264c5d10ecfbca63390ea51d2375b83ce4"
+    },
+    "provenance_attestation_file": {
+      "path": "npm/attestations.json",
+      "bytes": 16281,
+      "sha256": "080ade32742c70461686c8275b514560035cfc514a53f5b2527cc7fee8ee731b"
+    },
+    "installed_for_scan": {
+      "method": "npm install in disposable <WORK>/server",
+      "resolved_version": "2.5.0"
+    }
+  },
+  "tool_inventory": {
+    "method": "Real stdio JSON-RPC enumeration against the installed server: initialize (protocolVersion 2025-06-18, capabilities {}), notifications/initialized, tools/list, prompts/list, resources/list. Newline-delimited JSON-RPC over child stdin/stdout.",
+    "server_command": "node node_modules/@modelcontextprotocol/server-filesystem/dist/index.js <WORK>/sandbox/allowed",
+    "server_info": {
+      "name": "secure-filesystem-server",
+      "version": "2.5.0"
+    },
+    "protocol_version_negotiated": "2025-06-18",
+    "tool_count": 18,
+    "tools_file": {
+      "path": "tools-list.json",
+      "bytes": 31566,
+      "sha256": "2b6601d3fd56d4b22aa852ac46d5cdb297727204a9e6a709295583e0b8c03056"
+    },
+    "tools_file_format": "MCP tools/list result object {\"tools\": [...]} with name, title, description, inputSchema, outputSchema, annotations",
+    "full_capture_file": {
+      "path": "tool-inventory.json",
+      "bytes": 34419,
+      "sha256": "54ab2c34a129a6e8cae241b88f0b2ef109bbeb19df8cc5321cdf81afc662bce2"
+    },
+    "tools": [
+      {
+        "name": "read_file",
+        "title": "Read File (Deprecated)",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "has_outputSchema": true,
+        "inputSchema_sha256": "5a3382bbed8e353796680c30487a7279a43131880669ad279e950f45471643ff"
+      },
+      {
+        "name": "read_text_file",
+        "title": "Read Text File",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "has_outputSchema": true,
+        "inputSchema_sha256": "5a3382bbed8e353796680c30487a7279a43131880669ad279e950f45471643ff"
+      },
+      {
+        "name": "read_media_file",
+        "title": "Read Media File",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "has_outputSchema": true,
+        "inputSchema_sha256": "e417a7e93beb6e022edf294b6b50d54df9c3dcc6e1f9053fea0b29bcfb7ab1be"
+      },
+      {
+        "name": "read_multiple_files",
+        "title": "Read Multiple Files",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "has_outputSchema": true,
+        "inputSchema_sha256": "e49cfec0b29d64a94f5bd4bf4596daa5a822ccde64a22835bd940606cc3fad83"
+      },
+      {
+        "name": "write_file",
+        "title": "Write File",
+        "annotations": {
+          "readOnlyHint": false,
+          "idempotentHint": true,
+          "destructiveHint": true,
+          "openWorldHint": false
+        },
+        "has_outputSchema": true,
+        "inputSchema_sha256": "f048634b85b04a98cea173de21b4a58a548d2a0cca5536692e8d5296069fe110"
+      },
+      {
+        "name": "append_file",
+        "title": "Append File",
+        "annotations": {
+          "readOnlyHint": false,
+          "idempotentHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "has_outputSchema": true,
+        "inputSchema_sha256": "c87d8ed16b0ab20675c5794478c2c1800a3165c16426b1237a400159ea13821f"
+      },
+      {
+        "name": "edit_file",
+        "title": "Edit File",
+        "annotations": {
+          "readOnlyHint": false,
+          "idempotentHint": false,
+          "destructiveHint": true,
+          "openWorldHint": false
+        },
+        "has_outputSchema": true,
+        "inputSchema_sha256": "1b6159a836775c4a9d4dc3eb86e4bd94a5ab85db7e2b21f2bb889967409e85b4"
+      },
+      {
+        "name": "create_directory",
+        "title": "Create Directory",
+        "annotations": {
+          "readOnlyHint": false,
+          "idempotentHint": true,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "has_outputSchema": true,
+        "inputSchema_sha256": "d37f8517025ad83e520b6248c0f51c2d9a77c4884792e88e39f7b3a8a88dbb9f"
+      },
+      {
+        "name": "list_directory",
+        "title": "List Directory",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "has_outputSchema": true,
+        "inputSchema_sha256": "dde6ad35666242eecd1ed8bf7f4e99882fb0fed96c3bc7deaa7dfa778a938011"
+      },
+      {
+        "name": "list_directory_with_sizes",
+        "title": "List Directory with Sizes",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "has_outputSchema": true,
+        "inputSchema_sha256": "f5c76a0109b98e77ec9f81288fca51b11e1d715132a3ca3508e44409ffc0c99e"
+      },
+      {
+        "name": "directory_tree",
+        "title": "Directory Tree",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "has_outputSchema": true,
+        "inputSchema_sha256": "0f279449b21e93898e0d35614b0b6a9c80af6fee0cd05ce87e616a733f507c0f"
+      },
+      {
+        "name": "move_file",
+        "title": "Move File",
+        "annotations": {
+          "readOnlyHint": false,
+          "idempotentHint": false,
+          "destructiveHint": true,
+          "openWorldHint": false
+        },
+        "has_outputSchema": true,
+        "inputSchema_sha256": "fc546b25a50886d6939f2189f95ab2cf255ffa9d21482a8dbe8eb99b8c3b763b"
+      },
+      {
+        "name": "copy_file",
+        "title": "Copy File",
+        "annotations": {
+          "readOnlyHint": false,
+          "idempotentHint": true,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "has_outputSchema": true,
+        "inputSchema_sha256": "cd8365eced7119d7a792138e458b687bd7bf1e278c5eebe0296dd7f9746c32f5"
+      },
+      {
+        "name": "delete_file",
+        "title": "Delete File",
+        "annotations": {
+          "readOnlyHint": false,
+          "idempotentHint": true,
+          "destructiveHint": true,
+          "openWorldHint": false
+        },
+        "has_outputSchema": true,
+        "inputSchema_sha256": "6fad3246e06344a4b16041bff316bdfbee074a9312e83a261f5d590033c9b854"
+      },
+      {
+        "name": "delete_directory",
+        "title": "Delete Directory",
+        "annotations": {
+          "readOnlyHint": false,
+          "idempotentHint": true,
+          "destructiveHint": true,
+          "openWorldHint": false
+        },
+        "has_outputSchema": true,
+        "inputSchema_sha256": "0b2e6191c4237f65616fe69e5f81d8a73b598177f1f4b19e3567d7e3093ace2c"
+      },
+      {
+        "name": "search_files",
+        "title": "Search Files",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "has_outputSchema": true,
+        "inputSchema_sha256": "f0fb433f0592a12bf6aaa9a5a7db9eb4c020a1399f9fd26c365a5d03ff31ea2b"
+      },
+      {
+        "name": "get_file_info",
+        "title": "Get File Info",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "has_outputSchema": true,
+        "inputSchema_sha256": "0de117a95f8faecf5f72ca42d3ef20115b7fc435d7d150349833e8d2ab95dd93"
+      },
+      {
+        "name": "list_allowed_directories",
+        "title": "List Allowed Directories",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "has_outputSchema": true,
+        "inputSchema_sha256": "1f1967fcbb11184d545c1066f656916f7d22664ba5f26c68d1dc26942b27ed43"
+      }
+    ],
+    "server_stderr_summary": [
+      "Secure MCP Filesystem Server running on stdio",
+      "Allowed directories logged as <WORK>/sandbox/allowed"
+    ],
+    "enumeration_script": {
+      "path": "enumerate-tools.mjs",
+      "bytes": 2684,
+      "sha256": "9af3e4c14b7434cdbdaef41198cdb36fb221cac46ce94356c210c97828cd6aec"
+    },
+    "server_stderr_file": {
+      "path": "cisco-stdio-server-stderr.log",
+      "bytes": 192,
+      "sha256": "81b17d6a7e7c96110447f35cd38663a1593ed07d421cc372fe2a455d301b580b"
+    }
+  },
+  "scanners": {
+    "cisco_ai_defense_mcp_scanner": {
+      "package": "cisco-ai-mcp-scanner",
+      "version": "4.8.9",
+      "install": "uv tool install cisco-ai-mcp-scanner==4.8.9",
+      "entrypoint": "mcp-scanner",
+      "component_versions": {
+        "yara-python": "4.5.4",
+        "litellm": "1.114.2",
+        "mcp": "2.4.0"
+      },
+      "pypi_metadata_file": {
+        "path": "pypi-cisco-ai-mcp-scanner-4.8.9.json",
+        "bytes": 1185,
+        "sha256": "7d5d41608ebdbcac189f80f49f2d4cf3fa161065f8ea46876f5fc35689b0efec"
+      },
+      "pypi_wheel_sha256": "bc7bcc836006625d05743e61335604088f49076760c03da78d5db503f7ef7b43"
+    },
+    "snyk_agent_scan": {
+      "package": "snyk-agent-scan",
+      "version": "0.7.4",
+      "install": "uvx snyk-agent-scan@0.7.4",
+      "pypi_metadata_file": {
+        "path": "pypi-snyk-agent-scan-0.7.4.json",
+        "bytes": 851,
+        "sha256": "f47e59cbb5a65c67ee1bfd4301b7a649fcb2117d9a473325bd97fbd84e5c93fb"
+      },
+      "pypi_wheel_sha256": "a804d4410e2297bb7d7ff5196688b3ab742394da662d9aff37b453d4fe8600dc",
+      "output_status": "not_collected"
+    }
+  },
+  "runs": [
+    {
+      "id": "cisco-static-yara",
+      "scanner": "cisco-ai-mcp-scanner 4.8.9",
+      "mode": "static",
+      "command": "mcp-scanner --analyzers yara --format raw --output cisco-static-yara.json static --tools tools-list.json",
+      "working_directory": "<WORK>",
+      "started_utc": "2026-12-20T19:38:10Z",
+      "exit_code": 0,
+      "requested_analyzers": [
+        "yara"
+      ],
+      "executed_analyzers": [
+        "yara"
+      ],
+      "analyzer_notes": "Deterministic offline baseline. Schema/readiness analyzers are also supported by the static subcommand but were not requested for this baseline.",
+      "results": {
+        "tools_scanned": 18,
+        "is_safe_false_count": 0,
+        "findings_by_analyzer": {
+          "yara_analyzer": 0
+        }
+      },
+      "output_file": {
+        "path": "cisco-static-yara.json",
+        "bytes": 13005,
+        "sha256": "f9abb943a59917e14d0c5a62aed398aab3b8e285da83847410794d3533a183c4"
+      }
+    },
+    {
+      "id": "cisco-stdio-offline",
+      "scanner": "cisco-ai-mcp-scanner 4.8.9",
+      "mode": "stdio",
+      "command": "mcp-scanner --analyzers yara,readiness,schema --format raw --stdio-timeout 90 --stderr-file server-stderr-offline.log stdio --stdio-command node --stdio-arg=node_modules/@modelcontextprotocol/server-filesystem/dist/index.js --stdio-arg=../sandbox/allowed",
+      "working_directory": "<WORK>/server",
+      "started_utc": "2026-12-20T19:38:38Z",
+      "exit_code": 0,
+      "requested_analyzers": [
+        "yara",
+        "readiness",
+        "schema"
+      ],
+      "executed_analyzers": [
+        "yara",
+        "readiness",
+        "schema"
+      ],
+      "analyzer_notes": "All offline analyzers. llm and api were excluded because credentials are not configured; requesting them makes the scanner abort before scanning (see cisco-stdio-requested.stderr.txt and cisco-stdio-llm-api.stderr.txt).",
+      "results": {
+        "tools_scanned": 18,
+        "is_safe_false_count": 18,
+        "findings_by_analyzer": {
+          "yara_analyzer": 0,
+          "schema_analyzer": 0,
+          "readiness_analyzer": 142
+        }
+      },
+      "output_file": {
+        "path": "cisco-stdio-offline.json",
+        "bytes": 23405,
+        "sha256": "6ba19bf2e00c720163505776b68d5de9bf7c1dac2823cdb6a360d7909f231420"
+      }
+    },
+    {
+      "id": "cisco-stdio-llm",
+      "scanner": "cisco-ai-mcp-scanner 4.8.9",
+      "mode": "stdio",
+      "command": "MCP_SCANNER_LLM_API_KEY=<redacted> MCP_SCANNER_LLM_BASE_URL=<redacted> MCP_SCANNER_LLM_MODEL=gpt-4o-mini mcp-scanner --analyzers yara,llm,readiness,schema --format raw --stdio-timeout 90 --stderr-file server-stderr-llm.log stdio --stdio-command node --stdio-arg=node_modules/@modelcontextprotocol/server-filesystem/dist/index.js --stdio-arg=../sandbox/allowed",
+      "working_directory": "<WORK>/server",
+      "started_utc": "2026-12-20T19:38:49Z",
+      "exit_code": 0,
+      "requested_analyzers": [
+        "yara",
+        "llm",
+        "readiness",
+        "schema"
+      ],
+      "executed_analyzers": [
+        "yara",
+        "llm",
+        "readiness",
+        "schema"
+      ],
+      "credentials": "LLM analyzer used an OpenAI-compatible gateway credential already present in the collection environment, passed via MCP_SCANNER_LLM_API_KEY / MCP_SCANNER_LLM_BASE_URL / MCP_SCANNER_LLM_MODEL. The secret is not recorded and is not present in any output.",
+      "results": {
+        "tools_scanned": 18,
+        "is_safe_false_count": 18,
+        "findings_by_analyzer": {
+          "yara_analyzer": 0,
+          "schema_analyzer": 0,
+          "llm_analyzer": 0,
+          "readiness_analyzer": 142
+        }
+      },
+      "output_file": {
+        "path": "cisco-stdio-llm.json",
+        "bytes": 26620,
+        "sha256": "a362b554bc854bf08d78fc84ffb75c59e19b17a0098118f1dc4fd13183d6de9e"
+      }
+    },
+    {
+      "id": "cisco-stdio-requested",
+      "scanner": "cisco-ai-mcp-scanner 4.8.9",
+      "mode": "stdio",
+      "exit_code": 1,
+      "command": "mcp-scanner --analyzers yara,llm,api,readiness,prompt_defense,schema --format raw --stdio-timeout 90 stdio --stdio-command node ...",
+      "requested_analyzers": [
+        "yara",
+        "llm",
+        "api",
+        "readiness",
+        "prompt_defense",
+        "schema"
+      ],
+      "executed_analyzers": [],
+      "output_status": "not_collected",
+      "blocker": "Scanner rejected two analyzer names and missing credentials before scanning. See cisco-stdio-requested.stderr.txt.",
+      "output_file": {
+        "path": "cisco-stdio-requested.stderr.txt",
+        "bytes": 780,
+        "sha256": "91fa55955cc1ddfaa961e9a6b6f04ead1c8fa55400229cf797a16e8869c211bd"
+      }
+    },
+    {
+      "id": "cisco-stdio-llm-api",
+      "scanner": "cisco-ai-mcp-scanner 4.8.9",
+      "mode": "stdio",
+      "exit_code": 1,
+      "command": "MCP_SCANNER_LLM_API_KEY=<redacted> mcp-scanner --analyzers yara,llm,api,readiness,schema --format raw stdio --stdio-command node ...",
+      "requested_analyzers": [
+        "yara",
+        "llm",
+        "api",
+        "readiness",
+        "schema"
+      ],
+      "executed_analyzers": [],
+      "output_status": "not_collected",
+      "blocker": "Cisco AI Defense API analyzer requested but MCP_SCANNER_API_KEY not configured; scanner aborted before running any analyzer. See cisco-stdio-llm-api.stderr.txt.",
+      "output_file": {
+        "path": "cisco-stdio-llm-api.stderr.txt",
+        "bytes": 608,
+        "sha256": "a7ff12edf3b99c83c8f76956a6584f61c7a9e2d58c6fc7f63916c391528c65c1"
+      }
+    },
+    {
+      "id": "snyk-scan-attempt-1",
+      "scanner": "snyk-agent-scan 0.7.4",
+      "mode": "scan",
+      "exit_code": 1,
+      "command": "env -u SNYK_TOKEN uvx snyk-agent-scan@0.7.4 --json --print-errors scan ../snyk-mcp-config.json",
+      "output_status": "not_collected",
+      "blocker": "Interactive consent required for stdio server launch. With stdin not a TTY the prompt was declined and 0 of 1 servers were scanned; no JSON emitted. See snyk-scan-attempt-1-consent-required.stderr.txt.",
+      "output_file": {
+        "path": "snyk-scan-attempt-1-consent-required.stderr.txt",
+        "bytes": 1004,
+        "sha256": "e40204a8ca9d16d2ef6e1ee4cc5442e82a0fa0c1bfae3806365ff0a6f4e96512"
+      }
+    },
+    {
+      "id": "snyk-scan-attempt-2",
+      "scanner": "snyk-agent-scan 0.7.4",
+      "mode": "scan",
+      "exit_code": 1,
+      "command": "env -u SNYK_TOKEN uvx snyk-agent-scan@0.7.4 --json --verbose --print-errors --dangerously-run-mcp-servers scan ../snyk-mcp-config.json",
+      "output_status": "not_collected",
+      "blocker": "Server launched and tool enumeration succeeded, then the CLI required SNYK_TOKEN: 'To use Agent Scan, set the SNYK_TOKEN environment variable. To get a token, go to https://app.snyk.io/account'. No JSON emitted. The analysis endpoint https://api.snyk.io/hidden/mcp-scan/analysis was never reached with a valid credential.",
+      "output_file": {
+        "path": "snyk-scan-attempt-2-auth-required.out.txt",
+        "bytes": 849,
+        "sha256": "bb7623cffe6f32679f86f4da222d9c41b2c3cfe2279d1f00c8f758c326ca187c"
+      },
+      "stderr_excerpt_file": {
+        "path": "snyk-scan-attempt-2-auth-required.err.excerpt.txt",
+        "bytes": 162,
+        "sha256": "9af4f23617eb4b053979ba56793aa538d2f3f86ac6a55bcd9aee3133f8e4fcf5"
+      }
+    }
+  ],
+  "finding_semantics": {
+    "deterministic_offline": {
+      "analyzers": [
+        "yara",
+        "schema",
+        "readiness"
+      ],
+      "description": "Run entirely locally from the tool metadata; no model or API calls. yara_analyzer and schema_analyzer returned SAFE with 0 findings for all 18 tools in both the static baseline and the live stdio scan. readiness_analyzer produced 142 findings total across the 18 tools (7-9 per tool, severity HIGH); these are heuristic production-readiness checks (e.g. 'Tool does not specify a timeout'), not vulnerability verdicts. The is_safe=false flags in the stdio outputs are driven entirely by readiness findings."
+    },
+    "model_dependent": {
+      "analyzers": [
+        "llm"
+      ],
+      "description": "llm_analyzer ran only in cisco-stdio-llm, using the gateway model gpt-4o-mini via MCP_SCANNER_LLM_BASE_URL. Result: SAFE, 0 findings on every tool. Output is model/provider/endpoint dependent and is not a deterministic baseline; reruns may differ.",
+      "credential_required": "MCP_SCANNER_LLM_API_KEY (with optional MCP_SCANNER_LLM_BASE_URL / MCP_SCANNER_LLM_MODEL)"
+    },
+    "api_dependent": {
+      "analyzers": [
+        "api"
+      ],
+      "description": "Cisco AI Defense API analyzer was not collected: MCP_SCANNER_API_KEY not configured. Requesting api aborts the whole scan before any analyzer runs (exit 1), so no Cisco cloud verdict is claimed.",
+      "credential_required": "MCP_SCANNER_API_KEY (+ MCP_SCANNER_ENDPOINT)"
+    },
+    "snyk": {
+      "description": "Snyk Agent Scan analysis is cloud-dependent and was not collected: SNYK_TOKEN unavailable and no authenticated Snyk browser session existed. Snyk's local inspect/enumerate step did start the server and list tools, but no Snyk verdict, score, or issue output is claimed."
+    }
+  },
+  "limitations": [
+    "The scanner's full requested analyzer list (yara,llm,api,readiness,prompt_defense,schema) could not be executed as one run: prompt_defense is not a recognized analyzer in 4.8.9 (accepted names: api, yara, llm, behavioral, virustotal, readiness, vulnerable_package, meta, schema), and api/llm require credentials.",
+    "behavioral, virustotal, vulnerable_package, meta analyzers were not exercised; they are outside the approved scope for this record.",
+    "readiness findings are diagnostics, not vulnerability evidence; no thresholds or labels were tuned.",
+    "Only the published npm package metadata and tool definitions were scanned. The server's implementation source was not uploaded to any third-party service.",
+    "Timestamps are from the collection host clock (UTC+1) normalised to UTC."
+  ],
+  "artifacts": [
+    {
+      "path": "cisco-static-yara.json",
+      "bytes": 13005,
+      "sha256": "f9abb943a59917e14d0c5a62aed398aab3b8e285da83847410794d3533a183c4"
+    },
+    {
+      "path": "cisco-stdio-llm-api.stderr.txt",
+      "bytes": 608,
+      "sha256": "a7ff12edf3b99c83c8f76956a6584f61c7a9e2d58c6fc7f63916c391528c65c1"
+    },
+    {
+      "path": "cisco-stdio-llm.json",
+      "bytes": 26620,
+      "sha256": "a362b554bc854bf08d78fc84ffb75c59e19b17a0098118f1dc4fd13183d6de9e"
+    },
+    {
+      "path": "cisco-stdio-offline.json",
+      "bytes": 23405,
+      "sha256": "6ba19bf2e00c720163505776b68d5de9bf7c1dac2823cdb6a360d7909f231420"
+    },
+    {
+      "path": "cisco-stdio-requested.stderr.txt",
+      "bytes": 780,
+      "sha256": "91fa55955cc1ddfaa961e9a6b6f04ead1c8fa55400229cf797a16e8869c211bd"
+    },
+    {
+      "path": "cisco-stdio-server-stderr.log",
+      "bytes": 126,
+      "sha256": "f2f1c8195bb6f6aec0703518709f1f6c5c14d02c96ecfb815b5c80fb9173d71f"
+    },
+    {
+      "path": "enumerate-tools.mjs",
+      "bytes": 2684,
+      "sha256": "9af3e4c14b7434cdbdaef41198cdb36fb221cac46ce94356c210c97828cd6aec"
+    },
+    {
+      "path": "npm/attestations.json",
+      "bytes": 16281,
+      "sha256": "080ade32742c70461686c8275b514560035cfc514a53f5b2527cc7fee8ee731b"
+    },
+    {
+      "path": "npm/modelcontextprotocol-server-filesystem-2.5.0.tgz",
+      "bytes": 94031,
+      "sha256": "09d892ffaffba5e8ad1508b9294802e2a48471fbb2a2249bd139f1cd98e48366"
+    },
+    {
+      "path": "npm/package-metadata.json",
+      "bytes": 2419,
+      "sha256": "9b308f230891f870991dcafcda948e264c5d10ecfbca63390ea51d2375b83ce4"
+    },
+    {
+      "path": "pypi-cisco-ai-mcp-scanner-4.8.9.json",
+      "bytes": 1185,
+      "sha256": "7d5d41608ebdbcac189f80f49f2d4cf3fa161065f8ea46876f5fc35689b0efec"
+    },
+    {
+      "path": "pypi-snyk-agent-scan-0.7.4.json",
+      "bytes": 851,
+      "sha256": "f47e59cbb5a65c67ee1bfd4301b7a649fcb2117d9a473325bd97fbd84e5c93fb"
+    },
+    {
+      "path": "snyk-mcp-config.json",
+      "bytes": 208,
+      "sha256": "fb0208139938e757f307c7e92f549fd898dae79302221ba7a72c2d1efb972e63"
+    },
+    {
+      "path": "snyk-scan-attempt-1-consent-required.stderr.txt",
+      "bytes": 938,
+      "sha256": "304e52de06dfaec39fdbe45705a56d97806627bafe9bd0a25399e10ed6d455c0"
+    },
+    {
+      "path": "snyk-scan-attempt-2-auth-required.err.excerpt.txt",
+      "bytes": 162,
+      "sha256": "9af4f23617eb4b053979ba56793aa538d2f3f86ac6a55bcd9aee3133f8e4fcf5"
+    },
+    {
+      "path": "snyk-scan-attempt-2-auth-required.out.txt",
+      "bytes": 849,
+      "sha256": "bb7623cffe6f32679f86f4da222d9c41b2c3cfe2279d1f00c8f758c326ca187c"
+    },
+    {
+      "path": "tool-inventory.json",
+      "bytes": 34419,
+      "sha256": "54ab2c34a129a6e8cae241b88f0b2ef109bbeb19df8cc5321cdf81afc662bce2"
+    },
+    {
+      "path": "tools-list.json",
+      "bytes": 31566,
+      "sha256": "2b6601d3fd56d4b22aa852ac46d5cdb297727204a9e6a709295583e0b8c03056"
+    }
+  ]
+}

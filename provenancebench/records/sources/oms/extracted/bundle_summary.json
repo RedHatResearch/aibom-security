@@ -1,0 +1,17 @@
+{
+  "mediaType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+  "predicateType": "https://model_signing/signature/v1.0",
+  "subject": {
+    "name": "model",
+    "digest": {
+      "sha256": "513905cddc46c2016ecc863250c5d5d21c6eef46970649f4681e2d63b0b36511"
+    }
+  },
+  "verificationMaterial": {
+    "publicKeyHint": "d5e0828ce468647c846cb0b8a99219aebad2bc9c4679645a4163c36e17261550",
+    "tlogEntryCount": 0
+  },
+  "payloadSha256": "48f335236aef199bd97ddbe4b39bbed0aa7eb29c0b4240211d9e495f4f2bf492",
+  "signatureB64Sha256": "f8b486467038a4b959cd37a067b05528fda68488be46998fc2eafa1407133ce8",
+  "bundleSha256": "35b6a6abd284a156f6392a2e755ebb58677817c556d61a1557ce74e1c1312d3c"
+}

@@ -1,0 +1,211 @@
+{
+  "claim": {
+    "asserter": "https://example.org/publisher",
+    "id": "claim-2026-12-20-a3b",
+    "parameters": {
+      "candidate": {
+        "digest": {
+          "alg": "sha256",
+          "value": "2105d31aba562d92a6a3185878c5a73994651ba1a04733f29eeccfb4974b9dcd"
+        },
+        "type": "rep:manifest"
+      },
+      "candidateTensor": {
+        "digest": {
+          "alg": "sha256",
+          "value": "d6ddf8f5f27e34ae46b662370fc30490312d00237c093b77a379af0c89156f29"
+        },
+        "type": "urn:aibom:rep:tensor-subset"
+      },
+      "claimClass": "A3b",
+      "declared_completeness": "complete",
+      "declared_depth": "any",
+      "declared_origin": "explicit",
+      "declared_relation": {
+        "scheme": "spdx@3.0.1",
+        "term": "descendantOf"
+      },
+      "evaluationContexts": [],
+      "predicateLabel": "descendantOf",
+      "referenceSet": {
+        "digest": {
+          "alg": "sha256",
+          "value": "9594dd1911360741a8285355631e52d1e47ca20121fda4da69de2140996713c9"
+        },
+        "type": "urn:aibom:rep:catalogue-rows"
+      }
+    },
+    "predicate": "urn:aibom:lineage:predicate:descends-from:1",
+    "source": {
+      "digest": {
+        "alg": "sha256",
+        "value": "686cd230b69b40cefa5f465f0dc704f8f78850ca56ad070ee9b9199892bfe6f0"
+      },
+      "mediaType": "text/markdown",
+      "role": "claim-source",
+      "uri": "https://example.org/models/candidate/README.md"
+    }
+  },
+  "contract": {
+    "digest": {
+      "alg": "sha256",
+      "value": "1ed4adf937c3f61fa958769f422e22f168cad40bc0e009592a26f13f0ad35c79"
+    },
+    "id": "urn:aibom:contract:lineage:1",
+    "mediaType": "application/json",
+    "version": "1.0"
+  },
+  "decision": {
+    "coverage": {
+      "examined": 224,
+      "total": 224,
+      "unit": "tensors"
+    },
+    "outcome": "satisfied"
+  },
+  "envelope": "urn:aibom:assessment-record:1",
+  "envelopeVersion": "1.0",
+  "evidence": [
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "4d802e8ddadf0ed22e5f5d50891ba8c9928ceace8080ed8a0840271033e8ca52"
+      },
+      "mediaType": "application/json",
+      "role": "null",
+      "uri": "https://example.org/evidence/null-case-1.json"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "de5c3db1422c614ba55e27309dfbc7201274dd4032dd085e74b8256b365e53dc"
+      },
+      "mediaType": "application/json",
+      "role": "fit",
+      "uri": "https://example.org/evidence/fit-case-1.json"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "2a8c33188722fff12ad68257754f228bf30c748823dce42fc17127138510cf56"
+      },
+      "mediaType": "application/vnd.aibom.calibration-domain+json",
+      "role": "calibration_domain",
+      "uri": "https://example.org/evidence/domain-case-1.json"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "15810610576996580858a30153f8264f4110806e87255d4ec7f84fe5a3b0dffc"
+      },
+      "mediaType": "application/vnd.aibom.transformation-witness+json",
+      "role": "transformation_witness",
+      "uri": "https://example.org/evidence/witness.json"
+    }
+  ],
+  "id": "sha256:40d7452e17542a1549f998fcc1a13847fd23294e94ce96e1a878b2e2cb3aa0a6",
+  "issuedAt": "2026-12-20T10:00:00Z",
+  "issuer": "https://example.org/verifier",
+  "kind": "decision",
+  "lifecycle": {
+    "expiresAt": "2027-12-20T10:00:00Z",
+    "state": "active"
+  },
+  "observations": [
+    {
+      "id": "sha256:1bc1c02680d8814da51bf12901c19a74313a71e15432bd9ceeed409b566577ec",
+      "mediaType": "application/vnd.aibom.assessment-record+json",
+      "uri": "urn:aibom:record:sha256:1bc1c02680d8814da51bf12901c19a74313a71e15432bd9ceeed409b566577ec"
+    }
+  ],
+  "policy": {
+    "digest": {
+      "alg": "sha256",
+      "value": "46d6d02929e58b5c31b95e1b47c620384afd6178c2564888b818f28a6244d2c6"
+    },
+    "id": "urn:aibom:policy:crosswalk",
+    "mediaType": "application/json",
+    "parameters": {
+      "acceptAt": "2",
+      "procedure": "urn:aibom:procedure:calibrated-threshold:1",
+      "rejectAt": "-2",
+      "unit": "log10_lr"
+    },
+    "uri": "https://example.org/aibom/policies/crosswalk-2026-12-15.1.json",
+    "version": "2026-12-15.1"
+  },
+  "result": {
+    "schema": {
+      "digest": {
+        "alg": "sha256",
+        "value": "7e8c11ac92eb443220aff4ae693619368589fbfc2a3940b81758628789cd54f0"
+      },
+      "uri": "urn:aibom:schema:lineage-decision:1",
+      "version": "1.0"
+    },
+    "type": "urn:aibom:result:lineage-decision:1",
+    "typeVersion": "1.0",
+    "value": {
+      "calibration": {
+        "digest": {
+          "alg": "sha256",
+          "value": "207e340a8ba54802c9614b3a51bca5254272eb5b08d3105a7e5991f296e8cb52"
+        },
+        "domain": {
+          "digest": {
+            "alg": "sha256",
+            "value": "2a8c33188722fff12ad68257754f228bf30c748823dce42fc17127138510cf56"
+          },
+          "mediaType": "application/vnd.aibom.calibration-domain+json",
+          "role": "calibration_domain",
+          "uri": "https://example.org/evidence/domain-case-1.json"
+        },
+        "fit": {
+          "digest": {
+            "alg": "sha256",
+            "value": "de5c3db1422c614ba55e27309dfbc7201274dd4032dd085e74b8256b365e53dc"
+          },
+          "mediaType": "application/json",
+          "role": "fit",
+          "uri": "https://example.org/evidence/fit-case-1.json"
+        },
+        "nullDistribution": {
+          "digest": {
+            "alg": "sha256",
+            "value": "4d802e8ddadf0ed22e5f5d50891ba8c9928ceace8080ed8a0840271033e8ca52"
+          },
+          "mediaType": "application/json",
+          "role": "null",
+          "uri": "https://example.org/evidence/null-case-1.json"
+        },
+        "status": "valid"
+      },
+      "relation": "fine_tuned_from",
+      "score": {
+        "unit": "log10_lr",
+        "value": "3.1"
+      },
+      "transformationClass": "training_descent"
+    }
+  },
+  "subjects": [
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "81687bf81661ebddbff6d70fbd59a35677190218706a19b80f4061af5893bb0f"
+      },
+      "kind": "model",
+      "role": "tested",
+      "type": "rep:manifest"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "dda5c277759d7dfe8ed3786552e2ce1171e60a343f576d04985078d590c508c6"
+      },
+      "kind": "model",
+      "role": "tested",
+      "type": "urn:aibom:rep:tensor-subset"
+    }
+  ]
+}

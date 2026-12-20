@@ -1,0 +1,181 @@
+{
+  "contract": {
+    "digest": {
+      "alg": "sha256",
+      "value": "52aea94e5705b86166a11feae5d4398a157d3add0b167fc2ce5d36c8f18537a4"
+    },
+    "id": "urn:aibom:contract:mcp:1",
+    "mediaType": "application/json",
+    "version": "1.0"
+  },
+  "envelope": "urn:aibom:assessment-record:1",
+  "envelopeVersion": "1.0",
+  "evidence": [
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "56073daf6b337d1e882383c5acfc45ce7609f273eb5a48aedfc4b34779b1bbf6"
+      },
+      "mediaType": "application/json",
+      "role": "inventory",
+      "uri": "urn:aibom:blob:sha256:56073daf6b337d1e882383c5acfc45ce7609f273eb5a48aedfc4b34779b1bbf6"
+    }
+  ],
+  "id": "sha256:fb2fb35212d5dfc54229db35aca3bf55c4ae86532579a31d84db6a2c69283f43",
+  "issuedAt": "2026-12-20T09:00:00Z",
+  "issuer": "https://example.org/verifier",
+  "kind": "run",
+  "lifecycle": {
+    "state": "active"
+  },
+  "result": {
+    "schema": {
+      "digest": {
+        "alg": "sha256",
+        "value": "71b773fb23933f27d469fd26ae75ab84e3e681f08b75e6aa299109c4b717dc42"
+      },
+      "uri": "urn:aibom:schema:mcp-server-observation:1",
+      "version": "1.0"
+    },
+    "type": "urn:aibom:result:mcp-run:1",
+    "typeVersion": "1.0",
+    "value": {
+      "enumeration": {
+        "complete": true
+      },
+      "findings": [
+        {
+          "effect": "restrict",
+          "message": "Filesystem read is scoped to a configured root.",
+          "rule": "mcp-tool-001",
+          "severity": "low",
+          "tool": "fs_read"
+        },
+        {
+          "effect": "restrict",
+          "message": "Filesystem write accepts caller-selected paths.",
+          "rule": "mcp-tool-002",
+          "severity": "high",
+          "tool": "fs_write"
+        }
+      ],
+      "inventoryDigest": {
+        "alg": "sha256",
+        "value": "56073daf6b337d1e882383c5acfc45ce7609f273eb5a48aedfc4b34779b1bbf6"
+      },
+      "observationMode": "static_package",
+      "ruleset": {
+        "digest": {
+          "alg": "sha256",
+          "value": "b77aff5fbc79d0276b0343a452b4d53d08c3a12bc74279e52b3cf22f40df8cd4"
+        },
+        "id": "urn:example:ruleset:mcp-baseline",
+        "mediaType": "application/json",
+        "uri": "https://example.org/rulesets/mcp-baseline-2026-12-01.json",
+        "version": "2026-12-01"
+      },
+      "score": {
+        "unit": "findings",
+        "value": "2"
+      },
+      "server": {
+        "capabilities": {
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "implementation": {
+          "name": "example-files",
+          "version": "1.4.0"
+        },
+        "protocolVersion": "2025-06-18",
+        "transport": "package",
+        "uri": "pkg:npm/@example/files@1.4.0"
+      },
+      "summary": {
+        "findingsBySeverity": {
+          "critical": 0,
+          "high": 1,
+          "info": 0,
+          "low": 1,
+          "medium": 0
+        },
+        "findingsTotal": 2,
+        "toolsAssessed": 2,
+        "toolsEnumerated": 2,
+        "unrestrictedTools": 0
+      },
+      "tools": [
+        {
+          "assessment": "assessed",
+          "descriptorDigest": {
+            "alg": "sha256",
+            "value": "dd49322379d211a5a5ed2f4960813a9bb2db37741de9c360a4331123023b0d1d"
+          },
+          "name": "fs_read"
+        },
+        {
+          "assessment": "assessed",
+          "descriptorDigest": {
+            "alg": "sha256",
+            "value": "de25d9828f3a2c8dfa0f1b5ef459f7897cea31bb36230be852f7c9c6fcb47995"
+          },
+          "name": "fs_write"
+        }
+      ]
+    }
+  },
+  "run": {
+    "coverage": {
+      "examined": 2,
+      "total": 2,
+      "unit": "tools"
+    },
+    "endedAt": "2026-12-20T08:59:30Z",
+    "inputs": [
+      {
+        "digest": {
+          "alg": "sha256",
+          "value": "6cbdc8bedb34e1e5c19a7be59f0255c56dd33deb93495825706b864a205de4c6"
+        },
+        "mediaType": "application/gzip",
+        "role": "package",
+        "type": "rep:mcp-package",
+        "uri": "https://registry.example.org/@example/files/-/files-1.4.0.tgz"
+      },
+      {
+        "digest": {
+          "alg": "sha256",
+          "value": "b77aff5fbc79d0276b0343a452b4d53d08c3a12bc74279e52b3cf22f40df8cd4"
+        },
+        "mediaType": "application/json",
+        "role": "ruleset",
+        "type": "rep:mcp-ruleset",
+        "uri": "https://example.org/rulesets/mcp-baseline-2026-12-01.json"
+      }
+    ],
+    "method": {
+      "digest": {
+        "alg": "sha256",
+        "value": "e1238541aed02b340f4e865048b876b8fe2b369a882678716189348fdf587208"
+      },
+      "id": "urn:aibom:method:mcp-audit",
+      "version": "1.2.0"
+    },
+    "startedAt": "2026-12-20T08:59:00Z",
+    "status": "completed"
+  },
+  "subjects": [
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "6cbdc8bedb34e1e5c19a7be59f0255c56dd33deb93495825706b864a205de4c6"
+      },
+      "kind": "mcp-server",
+      "locator": "pkg:npm/@example/files@1.4.0",
+      "mediaType": "application/gzip",
+      "role": "tested",
+      "type": "rep:mcp-package"
+    }
+  ]
+}

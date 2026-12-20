@@ -1,0 +1,93 @@
+{
+  "contract": {
+    "digest": {
+      "alg": "sha256",
+      "value": "1ed4adf937c3f61fa958769f422e22f168cad40bc0e009592a26f13f0ad35c79"
+    },
+    "id": "urn:aibom:contract:lineage:1",
+    "mediaType": "application/json",
+    "version": "1.0"
+  },
+  "envelope": "urn:aibom:assessment-record:1",
+  "envelopeVersion": "1.0",
+  "evidence": [
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "35b6a6abd284a156f6392a2e755ebb58677817c556d61a1557ce74e1c1312d3c"
+      },
+      "mediaType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+      "role": "oms_bundle",
+      "uri": "urn:aibom:blob:sha256:35b6a6abd284a156f6392a2e755ebb58677817c556d61a1557ce74e1c1312d3c"
+    }
+  ],
+  "id": "sha256:177ab0e0e276f9f9122327a62e81046554dc5e5035607042864b2076b20a79ea",
+  "issuedAt": "2026-12-20T09:00:00Z",
+  "issuer": "https://example.org/verifier",
+  "kind": "run",
+  "lifecycle": {
+    "state": "active"
+  },
+  "result": {
+    "schema": {
+      "digest": {
+        "alg": "sha256",
+        "value": "90e319087f9c8809b1bc1551936bcd412c598e7290097ba4380806532424ab4d"
+      },
+      "uri": "urn:aibom:schema:lineage-run:1",
+      "version": "1.0"
+    },
+    "type": "urn:aibom:result:lineage-run:1",
+    "typeVersion": "1.0",
+    "value": {
+      "failure": {
+        "attemptedRole": "candidate",
+        "attemptedType": "rep:manifest",
+        "reason": "candidate_unavailable",
+        "status": "cannot_analyse"
+      },
+      "relation": "fine_tuned_from",
+      "statistic": {
+        "unit": "log10_lr",
+        "value": null
+      },
+      "transformationClass": "training_descent"
+    }
+  },
+  "run": {
+    "endedAt": "2026-12-20T08:59:30Z",
+    "method": {
+      "digest": {
+        "alg": "sha256",
+        "value": "eb7367719faff133bf97d6fc2ab4a44ee346ee933c901589ed4db172443f99dd"
+      },
+      "id": "urn:aibom:method:compare",
+      "version": "2.0"
+    },
+    "reasons": [
+      "candidate_unavailable"
+    ],
+    "startedAt": "2026-12-20T08:59:00Z",
+    "status": "cannot_analyse"
+  },
+  "subjects": [
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "4037707702e80002e9000adc2fc1c0754fd99a445fd8eb6de71794575de42174"
+      },
+      "kind": "model",
+      "role": "tested",
+      "type": "rep:manifest"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "513905cddc46c2016ecc863250c5d5d21c6eef46970649f4681e2d63b0b36511"
+      },
+      "kind": "model",
+      "role": "tested",
+      "type": "rep:oms-root"
+    }
+  ]
+}

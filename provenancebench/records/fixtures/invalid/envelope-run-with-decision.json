@@ -1,0 +1,202 @@
+{
+  "contract": {
+    "digest": {
+      "alg": "sha256",
+      "value": "b9a1fa3d1f0c805390326f856973a85606cc19c775da09d7c95f89fdf410c334"
+    },
+    "id": "urn:aibom:contract:licence:1",
+    "mediaType": "application/json",
+    "version": "1.0"
+  },
+  "decision": {
+    "outcome": "satisfied"
+  },
+  "envelope": "urn:aibom:assessment-record:1",
+  "envelopeVersion": "1.0",
+  "evidence": [
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "10f66798b47054f98f8d2eea7dd5fe5bec853c87b19f7e62989beb6a30ebed4b"
+      },
+      "mediaType": "application/json",
+      "role": "base-licence-source",
+      "uri": "https://example.org/api/models/base"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "1aeba6fd9c830eb2cc49f62e6f4b6ebb59f7c80cd47584d832985deafc3958b6"
+      },
+      "mediaType": "application/json",
+      "role": "candidate-licence-source",
+      "uri": "https://example.org/api/models/candidate"
+    }
+  ],
+  "id": "sha256:0f38d8bac5915aada530e8b9087a083f64f9e457d81c21234ab9bdaa43d226e3",
+  "issuedAt": "2026-12-20T09:00:00Z",
+  "issuer": "https://example.org/verifier",
+  "kind": "run",
+  "lifecycle": {
+    "state": "active"
+  },
+  "result": {
+    "schema": {
+      "digest": {
+        "alg": "sha256",
+        "value": "5612f8990cf2bd8e666d98520a3ff95bd20fc6fab1246bdec1df9fb3e5a52138"
+      },
+      "uri": "https://example.org/schemas/aibom/licence-evidence/v1",
+      "version": "1.0"
+    },
+    "type": "urn:aibom:result:licence-run:1",
+    "typeVersion": "1.0",
+    "value": {
+      "coverage": {
+        "examined": 2,
+        "total": 2,
+        "unit": "sources"
+      },
+      "inputs": [
+        {
+          "digest": {
+            "alg": "sha256",
+            "value": "f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244"
+          },
+          "role": "base",
+          "type": "rep:manifest"
+        },
+        {
+          "digest": {
+            "alg": "sha256",
+            "value": "2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264"
+          },
+          "role": "candidate",
+          "type": "rep:manifest"
+        }
+      ],
+      "observations": [
+        {
+          "basis": "declared",
+          "expression": "CC-BY-NC-4.0",
+          "rawExpression": "CC-BY-NC-4.0",
+          "source": {
+            "digest": {
+              "alg": "sha256",
+              "value": "10f66798b47054f98f8d2eea7dd5fe5bec853c87b19f7e62989beb6a30ebed4b"
+            },
+            "evidenceRole": "base-licence-source",
+            "kind": "hub-metadata",
+            "location": "JSON Pointer /cardData/license",
+            "mediaType": "application/json",
+            "uri": "https://example.org/api/models/base"
+          },
+          "status": "observed",
+          "subjectRole": "base"
+        },
+        {
+          "basis": "declared",
+          "expression": "Apache-2.0",
+          "rawExpression": "Apache-2.0",
+          "source": {
+            "digest": {
+              "alg": "sha256",
+              "value": "1aeba6fd9c830eb2cc49f62e6f4b6ebb59f7c80cd47584d832985deafc3958b6"
+            },
+            "evidenceRole": "candidate-licence-source",
+            "kind": "hub-metadata",
+            "location": "JSON Pointer /cardData/license",
+            "mediaType": "application/json",
+            "uri": "https://example.org/api/models/candidate"
+          },
+          "status": "observed",
+          "subjectRole": "candidate"
+        }
+      ],
+      "subjects": [
+        {
+          "digest": {
+            "alg": "sha256",
+            "value": "f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244"
+          },
+          "kind": "model",
+          "role": "base",
+          "type": "rep:manifest"
+        },
+        {
+          "digest": {
+            "alg": "sha256",
+            "value": "2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264"
+          },
+          "kind": "model",
+          "role": "candidate",
+          "type": "rep:manifest"
+        }
+      ],
+      "tool": {
+        "digest": {
+          "alg": "sha256",
+          "value": "c67f24643c5894e375d4c123847042cba1b83b03a11ccf1ab26471aaf2fb5961"
+        },
+        "id": "urn:example:tool:hub-licence-reader",
+        "version": "1.0"
+      }
+    }
+  },
+  "run": {
+    "coverage": {
+      "examined": 2,
+      "total": 2,
+      "unit": "sources"
+    },
+    "endedAt": "2026-12-20T08:59:10Z",
+    "inputs": [
+      {
+        "digest": {
+          "alg": "sha256",
+          "value": "f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244"
+        },
+        "role": "base",
+        "type": "rep:manifest"
+      },
+      {
+        "digest": {
+          "alg": "sha256",
+          "value": "2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264"
+        },
+        "role": "candidate",
+        "type": "rep:manifest"
+      }
+    ],
+    "method": {
+      "digest": {
+        "alg": "sha256",
+        "value": "c67f24643c5894e375d4c123847042cba1b83b03a11ccf1ab26471aaf2fb5961"
+      },
+      "id": "urn:example:tool:hub-licence-reader",
+      "version": "1.0"
+    },
+    "startedAt": "2026-12-20T08:59:00Z",
+    "status": "completed"
+  },
+  "subjects": [
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244"
+      },
+      "kind": "model",
+      "role": "base",
+      "type": "rep:manifest"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264"
+      },
+      "kind": "model",
+      "role": "candidate",
+      "type": "rep:manifest"
+    }
+  ]
+}

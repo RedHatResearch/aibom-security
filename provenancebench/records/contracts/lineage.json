@@ -1,0 +1,997 @@
+{
+  "contractRequiredOnRun": false,
+  "decisionTable": [
+    {
+      "outcome": "satisfied when the identity statistic is \"1\"; contradicted when it is \"0\"",
+      "reasons": [],
+      "when": "claimClass is A1 (identity path; crosswalk, calibration-domain, and band rules are not consulted)"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "probe_unavailable",
+        "run_unresolved"
+      ],
+      "when": "run status cannot_analyse"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "not_assessable"
+      ],
+      "when": "run status out_of_scope"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "relation_unmapped",
+        "relation_ambiguous",
+        "entailment_block"
+      ],
+      "when": "relation/crosswalk row missing or blocked"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "calibration_unresolvable",
+        "evidence_unresolved"
+      ],
+      "when": "required evidence or calibration unresolved"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "no_usable_score"
+      ],
+      "when": "statistic.value is null"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "calibration_missing",
+        "calibration_out_of_domain"
+      ],
+      "when": "calibration.status != valid (except A1)"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "coverage_insufficient"
+      ],
+      "when": "coverage examined < total"
+    },
+    {
+      "outcome": "satisfied",
+      "reasons": [],
+      "when": "score >= acceptAt"
+    },
+    {
+      "outcome": "contradicted",
+      "reasons": [],
+      "when": "score <= rejectAt and negative entailment is exhaustive"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "score_in_abstention_band"
+      ],
+      "when": "rejectAt < score < acceptAt"
+    },
+    {
+      "notes": "consumer treats record invalid; not a new verdict",
+      "outcome": "inconclusive",
+      "reasons": [
+        "score_outcome_inconsistent"
+      ],
+      "when": "stored outcome differs from procedure"
+    }
+  ],
+  "deterministic": true,
+  "domain": "lineage",
+  "extensions": {
+    "envelope": "core critical/value rules",
+    "payload": "no payload extensions; unknown members invalid"
+  },
+  "id": "urn:aibom:contract:lineage:1",
+  "mediaType": "application/json",
+  "payloads": {
+    "decision": {
+      "closed": true,
+      "description": "relation, transformationClass, score readback, calibration readback; a decision citing a failure run carries score {value: null, unit: run statistic unit} and the fixed missing calibration readback",
+      "schema": "urn:aibom:schema:lineage-decision:1"
+    },
+    "run": {
+      "closed": true,
+      "description": "relation, transformationClass, statistic {value,unit}, calibration; failure runs carry failure {status, attemptedRole, attemptedType, optional locator, reason} with statistic null and no calibration",
+      "schema": "urn:aibom:schema:lineage-run:1"
+    }
+  },
+  "reasonCodes": {
+    "decision": [
+      "aggregation_unregistered",
+      "calibration_missing",
+      "calibration_out_of_domain",
+      "calibration_population_overlap",
+      "calibration_unresolvable",
+      "candidate_unavailable",
+      "claim_parameter_mismatch",
+      "composite_unassessable",
+      "coverage_insufficient",
+      "directness_unverifiable",
+      "direction_unverifiable",
+      "entailment_block",
+      "evidence_unresolved",
+      "no_usable_score",
+      "not_assessable",
+      "omitted_hop",
+      "out_of_scope",
+      "policy_digest_mismatch",
+      "policy_version_mismatch",
+      "probe_unavailable",
+      "relation_ambiguous",
+      "relation_inconsistent",
+      "relation_unmapped",
+      "run_binding_mismatch",
+      "run_unresolved",
+      "score_in_abstention_band",
+      "score_outcome_inconsistent",
+      "tensor_unavailable",
+      "unbound",
+      "unsupported"
+    ],
+    "run": [
+      "probe_unavailable",
+      "tensor_unavailable",
+      "candidate_unavailable",
+      "not_assessable",
+      "coverage_insufficient"
+    ]
+  },
+  "reasonVocabulary": "open",
+  "requirements": {
+    "calibration": "valid requires nullDistribution, fit, domain, digest and matching inputs; A1 may be missing; evidence roles are null/fit/calibration_domain; legacy calibration_null/calibration_fit are superseded and MUST NOT be used",
+    "claims": {
+      "A1": {
+        "declared_completeness": "complete",
+        "declared_depth": "any",
+        "declared_origin": "explicit",
+        "qualifier": "absent",
+        "scheme": "urn:aibom:identity:1",
+        "term": "canonical_tensor_equality"
+      },
+      "claimClass": {
+        "enum": [
+          "A1",
+          "A2",
+          "A3a",
+          "A3b",
+          "A4"
+        ],
+        "location": "claim.parameters.claimClass",
+        "note": "claim.id is an optional local identifier that MUST NOT carry the class",
+        "required": true
+      },
+      "parameters": {
+        "candidate": {
+          "digest": "required",
+          "required": true,
+          "type": "rep:manifest"
+        },
+        "candidateTensor": {
+          "digest": "required",
+          "required": "decisive",
+          "type": "urn:aibom:rep:tensor-subset"
+        },
+        "claimClass": "REQUIRED; one of A1/A2/A3a/A3b/A4; MUST be compatible with claim.predicate",
+        "declared_completeness": [
+          "complete",
+          "incomplete",
+          "unknown"
+        ],
+        "declared_depth": [
+          "direct",
+          "any",
+          "unknown"
+        ],
+        "declared_origin": [
+          "explicit",
+          "inferred"
+        ],
+        "declared_relation": {
+          "qualifier": "optional string",
+          "scheme": [
+            "spdx@3.0.1",
+            "spdx@3.1-dev",
+            "c2pa@2.5",
+            "hf-card@1",
+            "urn:aibom:transform:1",
+            "urn:aibom:identity:1"
+          ],
+          "term": "verbatim string"
+        },
+        "evaluationContexts": "optional sorted array of input-matched references",
+        "predicateLabel": "optional verbatim source label; display only; no decision semantics",
+        "quantizationRecipe": "REQUIRED for A2; must equal the cited run input",
+        "referenceSet": {
+          "digest": "required",
+          "required": "A2/A3b",
+          "type": "urn:aibom:rep:catalogue-rows"
+        },
+        "transformGroup": "REQUIRED for A3a; must equal the cited run input"
+      },
+      "predicates": [
+        {
+          "requires": [
+            "A1"
+          ],
+          "uri": "urn:aibom:lineage:predicate:identical-content:1"
+        },
+        {
+          "requires": [
+            "A2"
+          ],
+          "uri": "urn:aibom:lineage:predicate:quantized-from:1"
+        },
+        {
+          "permits": [
+            "A2",
+            "A3a",
+            "A3b",
+            "A4"
+          ],
+          "uri": "urn:aibom:lineage:predicate:descends-from:1"
+        }
+      ]
+    },
+    "coverage": "decisive requires examined == total",
+    "evidence": [
+      {
+        "required": "valid calibration",
+        "role": "null"
+      },
+      {
+        "required": "valid calibration",
+        "role": "fit"
+      },
+      {
+        "required": "valid calibration",
+        "role": "calibration_domain"
+      },
+      {
+        "required": "A3b satisfied",
+        "role": "transformation_witness"
+      }
+    ],
+    "failureRuns": "cannot_analyse/out_of_scope runs carry result.value.failure {status equal to run.status, attemptedRole, attemptedType, optional locator, reason} and statistic {value: null, unit}; they MUST NOT carry calibration; completed runs MUST NOT carry failure; a decision citing a failure run carries score {value: null, unit: run statistic unit} and the fixed calibration readback {status: missing, nullDistribution: null, fit: null, domain: null, digest: null}",
+    "inputs": [
+      {
+        "required": true,
+        "role": "candidate",
+        "types": [
+          "rep:manifest",
+          "urn:aibom:rep:tensor-subset"
+        ]
+      },
+      {
+        "required": "A2/A3b",
+        "role": "reference_set",
+        "types": [
+          "urn:aibom:rep:catalogue-rows"
+        ]
+      },
+      {
+        "note": "role, uri, digest, and mediaType equal the decision's calibration CalibrationRef; type equals the role-mapped URN urn:aibom:rep:null-distribution",
+        "required": "valid calibration",
+        "role": "null",
+        "types": [
+          "urn:aibom:rep:null-distribution"
+        ]
+      },
+      {
+        "note": "role, uri, digest, and mediaType equal the decision's calibration CalibrationRef; type equals the role-mapped URN urn:aibom:rep:calibration-fit",
+        "required": "valid calibration",
+        "role": "fit",
+        "types": [
+          "urn:aibom:rep:calibration-fit"
+        ]
+      },
+      {
+        "note": "role, uri, digest, and mediaType equal the decision's calibration CalibrationRef; type equals the role-mapped URN urn:aibom:rep:calibration-domain",
+        "required": "valid calibration",
+        "role": "calibration_domain",
+        "types": [
+          "urn:aibom:rep:calibration-domain"
+        ]
+      }
+    ],
+    "method": {
+      "authorization": "trust policy authorizes method id, publisher-defined version, digest",
+      "run": "run.method required; decision readback must equal it"
+    },
+    "offline": true,
+    "policy": {
+      "id": "urn:aibom:policy:crosswalk",
+      "mediaType": "application/json for the crosswalk-pinned policy",
+      "parameters": {
+        "acceptAt": "Decimal",
+        "constraint": "rejectAt < acceptAt; required for non-null score or decisive outcome",
+        "procedure": "urn:aibom:procedure:calibrated-threshold:1 for A2/A3a/A3b; urn:aibom:procedure:exact-identity:1 for A1, for which acceptAt/rejectAt/unit MUST be absent",
+        "rejectAt": "Decimal",
+        "unit": "optional Token equal to score unit"
+      },
+      "uri": "required policy artifact URI",
+      "version": "2026-12-15.1"
+    },
+    "runDecisionEquality": [
+      "decision.result.value.score == run.result.value.statistic",
+      "decision.result.value.calibration.digest == run.result.value.calibration.digest",
+      "relation and transformationClass equal when both carry them"
+    ],
+    "subjects": {
+      "decision": [
+        "tested rep:manifest"
+      ],
+      "decisive": [
+        "tested urn:aibom:rep:tensor-subset",
+        "candidate urn:aibom:rep:tensor-subset input"
+      ],
+      "maxTestedManifests": 1,
+      "maxTestedTensorSubjects": 1,
+      "run": [
+        "tested rep:manifest"
+      ]
+    }
+  },
+  "resultTypes": {
+    "decision": {
+      "type": "urn:aibom:result:lineage-decision:1",
+      "typeVersion": "1.0"
+    },
+    "run": {
+      "type": "urn:aibom:result:lineage-run:1",
+      "typeVersion": "1.0"
+    }
+  },
+  "schemaLess": false,
+  "schemas": {
+    "decision": {
+      "digest": {
+        "alg": "sha256",
+        "value": "7e8c11ac92eb443220aff4ae693619368589fbfc2a3940b81758628789cd54f0"
+      },
+      "file": "schemas/lineage-decision.schema.json",
+      "uri": "urn:aibom:schema:lineage-decision:1",
+      "version": "1.0"
+    },
+    "run": {
+      "digest": {
+        "alg": "sha256",
+        "value": "90e319087f9c8809b1bc1551936bcd412c598e7290097ba4380806532424ab4d"
+      },
+      "file": "schemas/lineage-run.schema.json",
+      "uri": "urn:aibom:schema:lineage-run:1",
+      "version": "1.0"
+    }
+  },
+  "scope": {
+    "decisionConflict": "same as decision supersession plus issuer; same issuer only",
+    "decisionSupersession": [
+      "issuer",
+      "contract id/version/digest",
+      "claim predicate and complete canonical claim.parameters (claimClass included)",
+      "policy id/version/digest",
+      "subjects",
+      "relation",
+      "transformationClass",
+      "method",
+      "calibration digest",
+      "sorted candidate/reference_set digests"
+    ],
+    "excluded": [
+      "record id",
+      "issuedAt",
+      "result.value",
+      "decision.outcome",
+      "lifecycle",
+      "tensor-subset digest"
+    ],
+    "runSupersession": [
+      "issuer",
+      "result type/version",
+      "contract",
+      "subject roles/types/digests",
+      "method id/version/digest",
+      "input roles/types/digests"
+    ]
+  },
+  "semantics": {
+    "claims": [
+      {
+        "claimClass": {
+          "enum": [
+            "A1"
+          ],
+          "required": true
+        },
+        "constraints": [
+          "A1 requires scheme urn:aibom:identity:1 and term canonical_tensor_equality",
+          "A2 relation must be quantized_from with a declared recipe",
+          "A3a relation must be homologous_to",
+          "A3b relation in fine_tuned_from, base_model, continued_pretraining, adapter",
+          "A4 never yields satisfied from weights"
+        ],
+        "parameters": {
+          "candidate": {
+            "digest": {
+              "required": true
+            },
+            "required": true,
+            "type": {
+              "const": "rep:manifest"
+            }
+          },
+          "candidateTensor": {
+            "digest": {
+              "required": true
+            },
+            "requiredWhen": "decisive",
+            "type": {
+              "const": "urn:aibom:rep:tensor-subset"
+            }
+          },
+          "claimClass": {
+            "enum": [
+              "A1",
+              "A2",
+              "A3a",
+              "A3b",
+              "A4"
+            ],
+            "required": true,
+            "type": "string"
+          },
+          "declared_completeness": {
+            "enum": [
+              "complete",
+              "incomplete",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "declared_depth": {
+            "enum": [
+              "direct",
+              "any",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "declared_origin": {
+            "enum": [
+              "explicit",
+              "inferred"
+            ],
+            "type": "string"
+          },
+          "declared_relation": {
+            "qualifier": {
+              "required": false,
+              "type": "string"
+            },
+            "scheme": {
+              "enum": [
+                "spdx@3.0.1",
+                "spdx@3.1-dev",
+                "c2pa@2.5",
+                "hf-card@1",
+                "urn:aibom:transform:1",
+                "urn:aibom:identity:1"
+              ],
+              "type": "string"
+            },
+            "term": {
+              "preserveVerbatim": true,
+              "type": "string"
+            }
+          },
+          "evaluationContexts": {
+            "required": false,
+            "sorted": "(type, digest.alg, digest.value, uri)",
+            "type": "array"
+          },
+          "predicateLabel": {
+            "displayOnly": true,
+            "required": false,
+            "type": "string"
+          },
+          "referenceSet": {
+            "digest": {
+              "required": true
+            },
+            "requiredWhen": "A2/A3b",
+            "type": {
+              "const": "urn:aibom:rep:catalogue-rows"
+            }
+          }
+        },
+        "predicate": "urn:aibom:lineage:predicate:identical-content:1"
+      },
+      {
+        "claimClass": {
+          "enum": [
+            "A2"
+          ],
+          "required": true
+        },
+        "constraints": [
+          "A1 requires scheme urn:aibom:identity:1 and term canonical_tensor_equality",
+          "A2 relation must be quantized_from with a declared recipe",
+          "A3a relation must be homologous_to",
+          "A3b relation in fine_tuned_from, base_model, continued_pretraining, adapter",
+          "A4 never yields satisfied from weights"
+        ],
+        "parameters": {
+          "candidate": {
+            "digest": {
+              "required": true
+            },
+            "required": true,
+            "type": {
+              "const": "rep:manifest"
+            }
+          },
+          "candidateTensor": {
+            "digest": {
+              "required": true
+            },
+            "requiredWhen": "decisive",
+            "type": {
+              "const": "urn:aibom:rep:tensor-subset"
+            }
+          },
+          "claimClass": {
+            "enum": [
+              "A1",
+              "A2",
+              "A3a",
+              "A3b",
+              "A4"
+            ],
+            "required": true,
+            "type": "string"
+          },
+          "declared_completeness": {
+            "enum": [
+              "complete",
+              "incomplete",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "declared_depth": {
+            "enum": [
+              "direct",
+              "any",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "declared_origin": {
+            "enum": [
+              "explicit",
+              "inferred"
+            ],
+            "type": "string"
+          },
+          "declared_relation": {
+            "qualifier": {
+              "required": false,
+              "type": "string"
+            },
+            "scheme": {
+              "enum": [
+                "spdx@3.0.1",
+                "spdx@3.1-dev",
+                "c2pa@2.5",
+                "hf-card@1",
+                "urn:aibom:transform:1",
+                "urn:aibom:identity:1"
+              ],
+              "type": "string"
+            },
+            "term": {
+              "preserveVerbatim": true,
+              "type": "string"
+            }
+          },
+          "evaluationContexts": {
+            "required": false,
+            "sorted": "(type, digest.alg, digest.value, uri)",
+            "type": "array"
+          },
+          "predicateLabel": {
+            "displayOnly": true,
+            "required": false,
+            "type": "string"
+          },
+          "referenceSet": {
+            "digest": {
+              "required": true
+            },
+            "requiredWhen": "A2/A3b",
+            "type": {
+              "const": "urn:aibom:rep:catalogue-rows"
+            }
+          }
+        },
+        "predicate": "urn:aibom:lineage:predicate:quantized-from:1"
+      },
+      {
+        "claimClass": {
+          "enum": [
+            "A2",
+            "A3a",
+            "A3b",
+            "A4"
+          ],
+          "required": true
+        },
+        "constraints": [
+          "A1 requires scheme urn:aibom:identity:1 and term canonical_tensor_equality",
+          "A2 relation must be quantized_from with a declared recipe",
+          "A3a relation must be homologous_to",
+          "A3b relation in fine_tuned_from, base_model, continued_pretraining, adapter",
+          "A4 never yields satisfied from weights"
+        ],
+        "parameters": {
+          "candidate": {
+            "digest": {
+              "required": true
+            },
+            "required": true,
+            "type": {
+              "const": "rep:manifest"
+            }
+          },
+          "candidateTensor": {
+            "digest": {
+              "required": true
+            },
+            "requiredWhen": "decisive",
+            "type": {
+              "const": "urn:aibom:rep:tensor-subset"
+            }
+          },
+          "claimClass": {
+            "enum": [
+              "A1",
+              "A2",
+              "A3a",
+              "A3b",
+              "A4"
+            ],
+            "required": true,
+            "type": "string"
+          },
+          "declared_completeness": {
+            "enum": [
+              "complete",
+              "incomplete",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "declared_depth": {
+            "enum": [
+              "direct",
+              "any",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "declared_origin": {
+            "enum": [
+              "explicit",
+              "inferred"
+            ],
+            "type": "string"
+          },
+          "declared_relation": {
+            "qualifier": {
+              "required": false,
+              "type": "string"
+            },
+            "scheme": {
+              "enum": [
+                "spdx@3.0.1",
+                "spdx@3.1-dev",
+                "c2pa@2.5",
+                "hf-card@1",
+                "urn:aibom:transform:1",
+                "urn:aibom:identity:1"
+              ],
+              "type": "string"
+            },
+            "term": {
+              "preserveVerbatim": true,
+              "type": "string"
+            }
+          },
+          "evaluationContexts": {
+            "required": false,
+            "sorted": "(type, digest.alg, digest.value, uri)",
+            "type": "array"
+          },
+          "predicateLabel": {
+            "displayOnly": true,
+            "required": false,
+            "type": "string"
+          },
+          "referenceSet": {
+            "digest": {
+              "required": true
+            },
+            "requiredWhen": "A2/A3b",
+            "type": {
+              "const": "urn:aibom:rep:catalogue-rows"
+            }
+          }
+        },
+        "predicate": "urn:aibom:lineage:predicate:descends-from:1"
+      }
+    ],
+    "consistencyRules": [
+      "decision.result.value.score equals run.result.value.statistic including null",
+      "decision.result.value.calibration.digest equals run.result.value.calibration.digest",
+      "a decision citing a failure run carries score {value: null, unit: run statistic unit} and the fixed calibration readback {status: missing, all refs null, digest: null}",
+      "failure runs MUST NOT carry calibration and completed runs MUST NOT carry failure",
+      "the three calibration references must be pairwise distinct (calibration_population_overlap)",
+      "decision relation and transformationClass equal run values",
+      "decision coverage equals cited run coverage",
+      "decision and every cited run have the same issuer for decisive outcomes",
+      "A3b satisfied requires transformation_witness evidence"
+    ],
+    "policyParameters": {
+      "acceptAt": {
+        "required": "non-null score or decisive outcome",
+        "type": "Decimal"
+      },
+      "constraints": [
+        "rejectAt < acceptAt",
+        "endpoints inclusive",
+        "band is open interval"
+      ],
+      "crosswalk": {
+        "a1": "no A1 rows; identity path is separate",
+        "digest": "JCS over complete policy artifact including id, uri, version, entries, relationClaims",
+        "id": "urn:aibom:policy:crosswalk",
+        "rows": "exact (scheme, term, qualifier) lookup; no wildcard; blocked before equivalence",
+        "version": "2026-12-15.1"
+      },
+      "procedure": {
+        "enum": [
+          "urn:aibom:procedure:calibrated-threshold:1",
+          "urn:aibom:procedure:exact-identity:1"
+        ],
+        "note": "calibrated-threshold for A2/A3a/A3b; exact-identity for A1, for which acceptAt/rejectAt/unit MUST be absent",
+        "required": true
+      },
+      "rejectAt": {
+        "required": "non-null score or decisive outcome",
+        "type": "Decimal"
+      },
+      "unit": {
+        "mustEqual": "score.unit",
+        "required": false,
+        "type": "Token"
+      }
+    },
+    "procedure": [
+      {
+        "rules": [
+          {
+            "id": "a1-identity-branch",
+            "notes": "A1 applies the identity path: predicate urn:aibom:lineage:predicate:identical-content:1, declared scheme urn:aibom:identity:1 / term canonical_tensor_equality, relation identical_copy, transformationClass identity, statistic unit canonical_tensor_match with value 1/0/null, procedure urn:aibom:procedure:exact-identity:1 with no band parameters (acceptAt/rejectAt/unit absent). statistic 1 -> satisfied, 0 -> contradicted, null -> inconclusive. Crosswalk, calibration-domain, and threshold-band rules are not consulted; stop after this branch",
+            "reasons": [],
+            "when": {
+              "claim.parameters.claimClass": {
+                "const": "A1"
+              }
+            }
+          }
+        ],
+        "step": "a1-identity-branch"
+      },
+      {
+        "rules": [
+          {
+            "id": "run-status",
+            "notes": "failure-run shape: result.value carries failure {status equal to run.status, attemptedRole, attemptedType, optional locator, reason} and statistic {value: null, unit}; no calibration member",
+            "outcome": "inconclusive",
+            "reasons": [
+              "probe_unavailable",
+              "not_assessable"
+            ],
+            "when": {
+              "run.status": {
+                "in": [
+                  "cannot_analyse",
+                  "out_of_scope"
+                ]
+              }
+            }
+          },
+          {
+            "id": "claim-routing",
+            "outcome": "inconclusive",
+            "reasons": [
+              "relation_unmapped",
+              "relation_ambiguous",
+              "entailment_block"
+            ],
+            "when": {
+              "crosswalk": "no row, ambiguous, or blocked"
+            }
+          },
+          {
+            "id": "evidence",
+            "outcome": "inconclusive",
+            "reasons": [
+              "evidence_unresolved",
+              "calibration_unresolvable"
+            ],
+            "when": {
+              "requiredArtifact": "unresolved or digest mismatch"
+            }
+          }
+        ],
+        "step": "resolve"
+      },
+      {
+        "rules": [
+          {
+            "id": "null-score",
+            "outcome": "inconclusive",
+            "reasons": [
+              "no_usable_score"
+            ],
+            "when": {
+              "statistic.value": null
+            }
+          },
+          {
+            "id": "calibration",
+            "notes": "a null calibration digest is not recomputed; a decision citing a failure run carries the fixed missing calibration object {status: missing, nullDistribution: null, fit: null, domain: null, digest: null}",
+            "outcome": "inconclusive",
+            "reasons": [
+              "calibration_missing",
+              "calibration_out_of_domain"
+            ],
+            "when": {
+              "calibration.status": {
+                "ne": "valid"
+              },
+              "claim.id": {
+                "ne": "A1"
+              }
+            }
+          },
+          {
+            "id": "coverage",
+            "outcome": "inconclusive",
+            "reasons": [
+              "coverage_insufficient"
+            ],
+            "when": {
+              "coverage": "examined != total"
+            }
+          },
+          {
+            "id": "accept",
+            "outcome": "satisfied",
+            "reasons": [],
+            "set": {
+              "outcome": "satisfied"
+            },
+            "when": {
+              "score": {
+                ">=": "policy.acceptAt"
+              }
+            }
+          },
+          {
+            "id": "reject",
+            "outcome": "contradicted",
+            "reasons": [],
+            "when": {
+              "negativeEntailment": "exhaustive",
+              "score": {
+                "<=": "policy.rejectAt"
+              }
+            }
+          },
+          {
+            "id": "band",
+            "outcome": "inconclusive",
+            "reasons": [
+              "score_in_abstention_band"
+            ],
+            "when": {
+              "score": {
+                "between": [
+                  "policy.rejectAt",
+                  "policy.acceptAt"
+                ]
+              }
+            }
+          }
+        ],
+        "step": "score-to-outcome"
+      },
+      {
+        "rules": [
+          {
+            "id": "stored-outcome",
+            "notes": "consumer returns invalid",
+            "outcome": "inconclusive",
+            "reasons": [
+              "score_outcome_inconsistent"
+            ],
+            "when": {
+              "decision.outcome": {
+                "ne": "computed outcome"
+              }
+            }
+          },
+          {
+            "id": "readback",
+            "notes": "consumer returns invalid",
+            "outcome": "inconclusive",
+            "reasons": [
+              "run_binding_mismatch"
+            ],
+            "when": {
+              "score/calibration/relation/transformationClass/coverage": "must equal cited run"
+            }
+          }
+        ],
+        "step": "consistency"
+      }
+    ],
+    "scopeDefinitions": {
+      "conflict": "decision scope; same issuer only",
+      "decision": {
+        "calibrationDigest": "result.value.calibration.digest",
+        "candidateAndReferenceSetDigests": "sorted run input digests for roles candidate and reference_set",
+        "claim": "claim.predicate and the complete canonical claim.parameters object (claimClass included)",
+        "contract": {
+          "digest": "contract.digest",
+          "id": "contract.id",
+          "version": "contract.version"
+        },
+        "issuer": "decision.issuer",
+        "method": "run.method id/version/digest",
+        "policy": {
+          "digest": "policy.digest",
+          "id": "policy.id",
+          "version": "policy.version"
+        },
+        "relation": "result.value.relation",
+        "subjects": "sorted subject role/kind/type/digest",
+        "transformationClass": "result.value.transformationClass"
+      },
+      "excluded": [
+        "record id",
+        "issuedAt",
+        "expiresAt",
+        "result.value",
+        "decision.outcome",
+        "lifecycle",
+        "tested rep:tensor-subset digest"
+      ]
+    }
+  },
+  "source": "docs/records/contracts/lineage.md",
+  "title": "Lineage assessment contract",
+  "version": "1.0"
+}

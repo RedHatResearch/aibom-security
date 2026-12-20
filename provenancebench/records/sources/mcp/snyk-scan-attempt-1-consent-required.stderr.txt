@@ -1,0 +1,24 @@
+Agent Scan must contact MCP servers to inspect their tools.
+Stdio servers launch local subprocesses; remote servers make outbound network 
+requests.
+Review each server below and confirm whether Agent Scan may contact it.
+Tip: pass --dangerously-run-mcp-servers to skip these prompts, or set 
+--suppress-mcpserver-io=true to hide server stderr output.
+
+Stdio MCP servers (require consent):
+
+  [1] filesystem
+      config : 
+<WORK>/snyk-mc
+p-config.json
+      command: node 
+node_modules/@modelcontextprotocol/server-filesystem/dist/index.js 
+../sandbox/allowed
+      Allow Agent Scan to start 'filesystem'? [y/N]:       Declined: 'filesystem' will not be started.
+
+Proceeding with 0 of 1 MCP servers. Skipped: 1.
+
+Note: declined servers will not be contacted by Agent Scan. Agent Scan may still
+show analysis results for them if Snyk recognizes the server from prior scans — 
+these results are not based on your own machine's behavior.
+

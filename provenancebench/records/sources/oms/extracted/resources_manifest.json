@@ -1,0 +1,12 @@
+[
+  {
+    "name": "config.json",
+    "digest": "75fc0adcda3ba9b53162e646dbbe1753f21f7df41b45dff5e3c5497d9eb18a49",
+    "algorithm": "sha256"
+  },
+  {
+    "name": "weights.bin",
+    "digest": "bb7e2079326de24044e19a808bb05b5a02338f14a70893c52f5e89f5bdc4c641",
+    "algorithm": "sha256"
+  }
+]

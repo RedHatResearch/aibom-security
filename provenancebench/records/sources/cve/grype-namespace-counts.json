@@ -1,0 +1,26 @@
+[
+  {
+    "namespace": "ubuntu:distro:ubuntu:22.04",
+    "count": 5673
+  },
+  {
+    "namespace": "github:language:python",
+    "count": 313
+  },
+  {
+    "namespace": "nvd:cpe",
+    "count": 231
+  },
+  {
+    "namespace": "nvd:language:python",
+    "count": 105
+  },
+  {
+    "namespace": "github:language:java",
+    "count": 22
+  },
+  {
+    "namespace": "govulndb:language:go",
+    "count": 1
+  }
+]

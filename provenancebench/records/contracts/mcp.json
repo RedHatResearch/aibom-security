@@ -1,0 +1,687 @@
+{
+  "contractRequiredOnRun": true,
+  "decisionTable": [
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "run_not_completed"
+      ],
+      "when": "run cannot_analyse"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "not_assessed"
+      ],
+      "when": "run out_of_scope"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "ruleset_mismatch"
+      ],
+      "when": "ruleset id/version/digest differs from policy"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "run_withdrawn"
+      ],
+      "when": "run withdrawn"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "freshness_requirement_missing",
+        "stale_observation"
+      ],
+      "when": "live endpoint lacks maxObservationAgeSeconds or run not current"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "protocol_version_not_allowed",
+        "allowed_rule_unknown"
+      ],
+      "when": "protocol version not allowed or allowedRules unknown"
+    },
+    {
+      "outcome": "contradicted",
+      "reasons": [
+        "unrestricted_tool_present"
+      ],
+      "when": "no_unrestricted_tool: an assessed non-exempt tool has no non-exempt restrict finding"
+    },
+    {
+      "outcome": "contradicted",
+      "reasons": [
+        "finding_at_or_above_fail_on"
+      ],
+      "when": "no_high_severity_findings: non-exempt finding >= failOn"
+    },
+    {
+      "outcome": "contradicted",
+      "reasons": [
+        "tool_not_allowed"
+      ],
+      "when": "only_allowed_tools: enumerated tool outside allowedTools"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "inventory_incomplete"
+      ],
+      "when": "no violation and inventory incomplete"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "coverage_insufficient"
+      ],
+      "when": "no violation and assessed coverage below minAssessedCoverage"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "empty_tool_inventory"
+      ],
+      "when": "complete empty inventory and requireNonEmptyInventory"
+    },
+    {
+      "outcome": "satisfied",
+      "reasons": [
+        "all_tools_restricted",
+        "no_findings_at_or_above_fail_on",
+        "all_tools_allowed",
+        "no_tools_in_scope",
+        "empty_tool_inventory"
+      ],
+      "when": "no violations and evidence complete"
+    }
+  ],
+  "deterministic": true,
+  "domain": "mcp",
+  "extensions": {
+    "envelope": "core critical/value rules",
+    "payload": "server.capabilities and ruleset method members are open; no general payload extension"
+  },
+  "id": "urn:aibom:contract:mcp:1",
+  "mediaType": "application/json",
+  "payloads": {
+    "decision": {
+      "closed": true,
+      "description": "predicate, rulesetDigest, evaluated/exempt/violating tools and findings, suppressedFindings, coverage, score",
+      "schema": "urn:aibom:schema:mcp-server-decision:1"
+    },
+    "run": {
+      "closed": true,
+      "description": "observationMode, server, tools, findings, ruleset, enumeration, inventoryDigest, snapshot, score, summary",
+      "schema": "urn:aibom:schema:mcp-server-observation:1"
+    }
+  },
+  "reasonCodes": {
+    "decision": [
+      "run_not_completed",
+      "not_assessed",
+      "ruleset_mismatch",
+      "run_withdrawn",
+      "stale_observation",
+      "freshness_requirement_missing",
+      "protocol_version_not_allowed",
+      "allowed_rule_unknown",
+      "unrestricted_tool_present",
+      "finding_at_or_above_fail_on",
+      "tool_not_allowed",
+      "inventory_incomplete",
+      "coverage_insufficient",
+      "empty_tool_inventory",
+      "no_tools_in_scope",
+      "all_tools_restricted",
+      "no_findings_at_or_above_fail_on",
+      "all_tools_allowed"
+    ],
+    "run": [
+      "endpoint_unreachable",
+      "transport_error",
+      "authentication_required",
+      "handshake_failed",
+      "protocol_version_unsupported",
+      "tools_capability_absent",
+      "not_mcp_server",
+      "enumeration_failed",
+      "enumeration_incomplete",
+      "duplicate_tool_name",
+      "descriptor_invalid",
+      "descriptor_too_large",
+      "descriptor_unavailable",
+      "ruleset_unavailable",
+      "ruleset_invalid",
+      "rule_evaluation_error",
+      "external_dependencies_unresolved",
+      "unsupported_file_type",
+      "transcript_unavailable",
+      "timeout",
+      "method_error",
+      "empty_inventory",
+      "not_assessed"
+    ]
+  },
+  "reasonVocabulary": "open",
+  "requirements": {
+    "claims": {
+      "predicates": [
+        "urn:aibom:claim:mcp:no-unrestricted-tool:1",
+        "urn:aibom:claim:mcp:no-high-severity-findings:1",
+        "urn:aibom:claim:mcp:only-allowed-tools:1"
+      ],
+      "semanticTokens": [
+        "no_unrestricted_tool",
+        "no_high_severity_findings",
+        "only_allowed_tools"
+      ]
+    },
+    "coverage": "unit tools; decision.coverage equals run.coverage",
+    "evidence": [
+      {
+        "required": "completed",
+        "role": "inventory"
+      },
+      {
+        "required": "completed live_endpoint",
+        "role": "transcript"
+      },
+      {
+        "required": "requireExternalReport",
+        "role": "external_report"
+      },
+      {
+        "required": "optional live_endpoint",
+        "role": "package_binding"
+      }
+    ],
+    "inputs": [
+      {
+        "required": true,
+        "role": "ruleset",
+        "types": [
+          "rep:mcp-ruleset"
+        ]
+      },
+      {
+        "required": "static_package",
+        "role": "package",
+        "types": [
+          "rep:mcp-package",
+          "rep:mcp-package-manifest"
+        ]
+      }
+    ],
+    "method": {
+      "digest": "required",
+      "id": "urn:aibom:method:mcp-audit",
+      "version": "publisher-defined"
+    },
+    "observations": "exactly one run; no aggregation",
+    "offline": true,
+    "ordering": {
+      "findings": "(tool,rule) ascending UTF-8; unique",
+      "severity": "info < low < medium < high < critical",
+      "tools": "name ascending UTF-8; unique"
+    },
+    "policy": {
+      "parameters": {
+        "allowPartialInventory": "boolean",
+        "allowedProtocolVersions": "[string,...]",
+        "allowedRules": "[string,...]",
+        "allowedTools": "[string,...]",
+        "failOn": "severity token (predicate dependent)",
+        "maxObservationAgeSeconds": "uint",
+        "minAssessedCoverage": "Decimal in (0,1]",
+        "requireCurrentRun": "boolean",
+        "requireExternalReport": "boolean",
+        "requireNonEmptyInventory": "boolean",
+        "ruleset": "{id,version,digest}"
+      }
+    },
+    "subjects": {
+      "decision": [
+        "exactly the run subject"
+      ],
+      "representations": [
+        "rep:mcp-package",
+        "rep:mcp-package-manifest",
+        "rep:mcp-endpoint-snapshot"
+      ],
+      "run": [
+        "exactly one tested mcp-server"
+      ]
+    }
+  },
+  "resultTypes": {
+    "decision": {
+      "type": "urn:aibom:result:mcp-decision:1",
+      "typeVersion": "1.0"
+    },
+    "run": {
+      "type": "urn:aibom:result:mcp-run:1",
+      "typeVersion": "1.0"
+    }
+  },
+  "schemaLess": false,
+  "schemas": {
+    "decision": {
+      "digest": {
+        "alg": "sha256",
+        "value": "994a17d3a4655be830641dd315fb9b34d944d8a0372237a5822a1b4663399a3d"
+      },
+      "file": "schemas/mcp-decision.schema.json",
+      "uri": "urn:aibom:schema:mcp-server-decision:1",
+      "version": "1.0"
+    },
+    "run": {
+      "digest": {
+        "alg": "sha256",
+        "value": "71b773fb23933f27d469fd26ae75ab84e3e681f08b75e6aa299109c4b717dc42"
+      },
+      "file": "schemas/mcp-run.schema.json",
+      "uri": "urn:aibom:schema:mcp-server-observation:1",
+      "version": "1.0"
+    }
+  },
+  "scope": {
+    "decisionConflict": [
+      "contract id/digest",
+      "claim",
+      "policy id/digest",
+      "subject",
+      "rulesetDigest"
+    ],
+    "decisionSupersession": [
+      "issuer",
+      "contract id/digest",
+      "claim predicate/parameters",
+      "policy id/digest",
+      "subject"
+    ],
+    "excluded": [
+      "run id",
+      "outcome",
+      "timestamps",
+      "lifecycle",
+      "issuer (conflict only)",
+      "method (conflict only)"
+    ],
+    "runSupersession": [
+      "issuer",
+      "contract id/digest",
+      "result type/version",
+      "subject",
+      "observationMode",
+      "method",
+      "sorted inputs"
+    ]
+  },
+  "semantics": {
+    "claims": [
+      {
+        "parameters": {
+          "maxProperties": 0,
+          "type": "object"
+        },
+        "policyRules": {
+          "allowedRules": "exempt",
+          "allowedTools": "exempt",
+          "failOn": "absent"
+        },
+        "predicate": "urn:aibom:claim:mcp:no-unrestricted-tool:1",
+        "semanticToken": "no_unrestricted_tool"
+      },
+      {
+        "parameters": {
+          "severity": {
+            "default": "high",
+            "enum": [
+              "info",
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          }
+        },
+        "policyRules": {
+          "failOn": "required and equal to effective claim severity"
+        },
+        "predicate": "urn:aibom:claim:mcp:no-high-severity-findings:1",
+        "semanticToken": "no_high_severity_findings"
+      },
+      {
+        "parameters": {
+          "maxProperties": 0,
+          "type": "object"
+        },
+        "policyRules": {
+          "allowedRules": "absent",
+          "allowedTools": "required allowlist",
+          "failOn": "absent"
+        },
+        "predicate": "urn:aibom:claim:mcp:only-allowed-tools:1",
+        "semanticToken": "only_allowed_tools"
+      }
+    ],
+    "consistencyRules": [
+      "decision subject equals run subject",
+      "decision contract equals run contract",
+      "decision.coverage and result.value.coverage equal run.coverage",
+      "rulesetDigest equals policy.parameters.ruleset.digest and run ruleset digest",
+      "inventoryDigest equals inventory evidence digest",
+      "violating arrays and score equal the deterministic procedure",
+      "tools sorted by name; findings sorted by (tool, rule)"
+    ],
+    "policyParameters": {
+      "allowPartialInventory": {
+        "default": false,
+        "type": "boolean"
+      },
+      "allowedProtocolVersions": {
+        "items": "string",
+        "required": false,
+        "type": "array"
+      },
+      "allowedRules": {
+        "default": [],
+        "items": "string",
+        "type": "array",
+        "uniqueItems": true
+      },
+      "allowedTools": {
+        "default": [],
+        "items": "string",
+        "type": "array",
+        "uniqueItems": true
+      },
+      "constraints": [
+        "members not applicable to selected predicate MUST be absent",
+        "allowedRules entries must exist in the pinned ruleset",
+        "all outcome-affecting defaults must be materialized"
+      ],
+      "failOn": {
+        "enum": [
+          "info",
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ],
+        "required": "no_high_severity_findings"
+      },
+      "maxObservationAgeSeconds": {
+        "required": "live_endpoint",
+        "type": "uint"
+      },
+      "minAssessedCoverage": {
+        "default": "1",
+        "range": "(0,1]",
+        "type": "Decimal"
+      },
+      "requireCurrentRun": {
+        "default": true,
+        "type": "boolean"
+      },
+      "requireExternalReport": {
+        "default": false,
+        "type": "boolean"
+      },
+      "requireNonEmptyInventory": {
+        "default": false,
+        "type": "boolean"
+      },
+      "ruleset": {
+        "required": true,
+        "type": "{id,version,digest}"
+      }
+    },
+    "procedure": [
+      {
+        "rules": [
+          {
+            "id": "cannot-analyse",
+            "outcome": "inconclusive",
+            "reasons": [
+              "run_not_completed"
+            ],
+            "when": {
+              "run.status": "cannot_analyse"
+            }
+          },
+          {
+            "id": "out-of-scope",
+            "outcome": "inconclusive",
+            "reasons": [
+              "not_assessed"
+            ],
+            "when": {
+              "run.status": "out_of_scope"
+            }
+          },
+          {
+            "id": "ruleset",
+            "outcome": "inconclusive",
+            "reasons": [
+              "ruleset_mismatch"
+            ],
+            "when": {
+              "ruleset": "id/version/digest != policy.ruleset"
+            }
+          },
+          {
+            "id": "withdrawn",
+            "outcome": "inconclusive",
+            "reasons": [
+              "run_withdrawn"
+            ],
+            "when": {
+              "run.lifecycle.state": "withdrawn"
+            }
+          },
+          {
+            "id": "freshness-missing",
+            "outcome": "inconclusive",
+            "reasons": [
+              "freshness_requirement_missing"
+            ],
+            "when": {
+              "maxObservationAgeSeconds": "absent",
+              "observationMode": "live_endpoint"
+            }
+          },
+          {
+            "id": "stale",
+            "outcome": "inconclusive",
+            "reasons": [
+              "stale_observation"
+            ],
+            "when": {
+              "run": "not current or older than maxObservationAgeSeconds"
+            }
+          },
+          {
+            "id": "protocol",
+            "outcome": "inconclusive",
+            "reasons": [
+              "protocol_version_not_allowed"
+            ],
+            "when": {
+              "allowedProtocolVersions": "present and observed not member"
+            }
+          },
+          {
+            "id": "allowed-rule",
+            "outcome": "inconclusive",
+            "reasons": [
+              "allowed_rule_unknown"
+            ],
+            "when": {
+              "allowedRules": "contains rule absent from ruleset"
+            }
+          }
+        ],
+        "step": "applicability"
+      },
+      {
+        "rules": [
+          {
+            "id": "unrestricted",
+            "outcome": "contradicted",
+            "reasons": [
+              "unrestricted_tool_present"
+            ],
+            "when": {
+              "candidate": "assessed, not allowedTools, no non-exempt restrict finding",
+              "predicate": "no_unrestricted_tool"
+            }
+          },
+          {
+            "id": "severity",
+            "outcome": "contradicted",
+            "reasons": [
+              "finding_at_or_above_fail_on"
+            ],
+            "when": {
+              "finding": "severity >= failOn, tool/rule not exempt",
+              "predicate": "no_high_severity_findings"
+            }
+          },
+          {
+            "id": "not-allowed",
+            "outcome": "contradicted",
+            "reasons": [
+              "tool_not_allowed"
+            ],
+            "when": {
+              "predicate": "only_allowed_tools",
+              "tool": "not in allowedTools"
+            }
+          }
+        ],
+        "step": "violations"
+      },
+      {
+        "rules": [
+          {
+            "id": "partial",
+            "outcome": "inconclusive",
+            "reasons": [
+              "inventory_incomplete"
+            ],
+            "when": {
+              "allowPartialInventory": {
+                "ne": true
+              },
+              "enumeration.complete": false
+            }
+          },
+          {
+            "id": "partial-empty",
+            "outcome": "inconclusive",
+            "reasons": [
+              "inventory_incomplete"
+            ],
+            "when": {
+              "enumeration.complete": false,
+              "tools": []
+            }
+          },
+          {
+            "id": "coverage",
+            "outcome": "inconclusive",
+            "reasons": [
+              "coverage_insufficient"
+            ],
+            "when": {
+              "coverage.ratio": {
+                "<": "minAssessedCoverage"
+              }
+            }
+          },
+          {
+            "id": "empty-required",
+            "outcome": "inconclusive",
+            "reasons": [
+              "empty_tool_inventory"
+            ],
+            "when": {
+              "enumeration.complete": true,
+              "requireNonEmptyInventory": true,
+              "tools": []
+            }
+          },
+          {
+            "id": "empty-allowed",
+            "outcome": "satisfied",
+            "reasons": [
+              "empty_tool_inventory"
+            ],
+            "when": {
+              "enumeration.complete": true,
+              "requireNonEmptyInventory": false,
+              "tools": []
+            }
+          },
+          {
+            "id": "no-scope",
+            "outcome": "satisfied",
+            "reasons": [
+              "no_tools_in_scope"
+            ],
+            "when": {
+              "evaluatedTools": 0,
+              "tools": "nonempty"
+            }
+          },
+          {
+            "id": "success",
+            "outcome": "satisfied",
+            "reasons": [
+              "all_tools_restricted",
+              "no_findings_at_or_above_fail_on",
+              "all_tools_allowed"
+            ],
+            "when": {
+              "violations": []
+            }
+          }
+        ],
+        "step": "completeness"
+      }
+    ],
+    "scopeDefinitions": {
+      "conflict": {
+        "claim": "predicate/parameters",
+        "contract": "id/digest",
+        "policy": "id/digest",
+        "rulesetDigest": "result.value.rulesetDigest",
+        "subject": "role/kind/type/digest"
+      },
+      "decision": {
+        "claim": "predicate/parameters",
+        "contract": "id/digest",
+        "issuer": "decision.issuer",
+        "policy": "id/digest",
+        "subject": "role/kind/type/digest"
+      },
+      "run": {
+        "contract": "id/digest",
+        "inputs": "sorted role/type/digest",
+        "issuer": "run.issuer",
+        "method": "id/version/digest",
+        "observationMode": "result.value.observationMode",
+        "resultType": "type/typeVersion",
+        "subject": "role/kind/type/digest"
+      }
+    }
+  },
+  "source": "docs/records/contracts/mcp.md",
+  "title": "MCP Server Assessment Contract",
+  "version": "1.0"
+}

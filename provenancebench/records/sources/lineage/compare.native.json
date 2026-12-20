@@ -1,0 +1,35 @@
+{
+  "model_a": "provenancebench/records/sources/lineage/.work/base",
+  "model_b": "provenancebench/records/sources/lineage/.work/child",
+  "signals": {
+    "eas": 0.9985,
+    "nlf": 1.0,
+    "lep": 1.0,
+    "end": 0.9912,
+    "wvc": 0.992,
+    "tfv": 0.96,
+    "voa": 1.0
+  },
+  "scores": {
+    "mfi_score": 0.9,
+    "mfi_tier": 2,
+    "mfi_match": "family",
+    "identity_score": 0.9961,
+    "tokenizer_score": 0.99,
+    "pipeline_score": 0.9961,
+    "provenance_decision": "Confirmed Match",
+    "verification": "weights_agree"
+  },
+  "interpretation": {
+    "label": "High-Confidence Match",
+    "colour": "#2ecc71"
+  },
+  "time_seconds": 5.002,
+  "timing": {
+    "total_seconds": 5.002,
+    "metadata_extract_seconds": 1.728,
+    "weight_feature_extract_seconds": 3.167,
+    "cache_hit": "False"
+  },
+  "config_inconsistent": []
+}

@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "declared-licence-metadata",
+  "collected_at": "2026-12-20",
+  "sources": [
+    {
+      "role": "base",
+      "repository": "microsoft/layoutlmv3-base",
+      "revision": "cfbbbff0762e6aab37086fdd4739ad14fe7d5db4",
+      "files": [
+        {
+          "url": "https://huggingface.co/microsoft/layoutlmv3-base/resolve/cfbbbff0762e6aab37086fdd4739ad14fe7d5db4/README.md",
+          "path": "huggingface.co/microsoft/layoutlmv3-base/cfbbbff0762e6aab37086fdd4739ad14fe7d5db4/README.md",
+          "sha256": "a16e24acb9cf8f602b27135a7a24d0a95c1388f522234e26222fa2a6438cf4ba",
+          "bytes": 1672
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "repository": "flowxai/docformner",
+      "revision": "d1ae7369cc06ff5468d134b4e1b8f06616bc81be",
+      "files": [
+        {
+          "url": "https://huggingface.co/flowxai/docformner/resolve/d1ae7369cc06ff5468d134b4e1b8f06616bc81be/README.md",
+          "path": "huggingface.co/flowxai/docformner/d1ae7369cc06ff5468d134b4e1b8f06616bc81be/README.md",
+          "sha256": "157dd254b885a43bb4a45436eb1bede8f3cbb88b9372584c107140f16335f72d",
+          "bytes": 3886
+        },
+        {
+          "url": "https://huggingface.co/flowxai/docformner/resolve/d1ae7369cc06ff5468d134b4e1b8f06616bc81be/NOTICE",
+          "path": "huggingface.co/flowxai/docformner/d1ae7369cc06ff5468d134b4e1b8f06616bc81be/NOTICE",
+          "sha256": "3c401be278bee521742a40f8a47cce5b1f83a662f6961d6a69cd8f1eac9f7f5f",
+          "bytes": 342
+        }
+      ]
+    }
+  ],
+  "scancode": {
+    "tool_name": "scancode-toolkit",
+    "version": "33.0.0",
+    "output_format_version": "4.1.0",
+    "spdx_license_list_version": "3.28",
+    "command": "scancode --license --info --json-pp scancode-report.json huggingface.co",
+    "working_directory": "provenancebench/records/sources/licence",
+    "environment": {
+      "TYPECODE_LIBMAGIC_PATH": "/opt/homebrew/lib/libmagic.dylib",
+      "TYPECODE_LIBMAGIC_DB_PATH": "/opt/homebrew/share/misc/magic.mgc"
+    },
+    "environment_note": "Homebrew libmagic 5.48 was installed because the scancode-toolkit 33.0.0 installation lacked a usable libmagic; these variables point ScanCode at it.",
+    "report": {
+      "path": "scancode-report.json",
+      "sha256": "b0d2c3c98b6587485e34e356cd382a9126eb078598102f7f0efafff95f2a92ac",
+      "bytes": 23063
+    },
+    "scan_start": "2026-12-20T18:37:14.348041+00:00",
+    "scan_end": "2026-12-20T18:37:20.148776+00:00",
+    "errors": []
+  },
+  "observed": {
+    "base_expression": "CC-BY-NC-SA-4.0",
+    "base_scancode_expression": "cc-by-nc-sa-4.0",
+    "candidate_expression": "Apache-2.0",
+    "candidate_scancode_expression": "apache-2.0",
+    "per_file": [
+      {
+        "path": "huggingface.co/microsoft/layoutlmv3-base/cfbbbff0762e6aab37086fdd4739ad14fe7d5db4/README.md",
+        "sha256": "a16e24acb9cf8f602b27135a7a24d0a95c1388f522234e26222fa2a6438cf4ba",
+        "detected_license_expression": "cc-by-nc-sa-4.0",
+        "detected_license_expression_spdx": "CC-BY-NC-SA-4.0",
+        "matches": [
+          {
+            "rule_id": "cc-by-nc-sa-4.0_32.RULE",
+            "score": 100.0,
+            "matcher": "2-aho",
+            "start_line": 3,
+            "end_line": 3
+          },
+          {
+            "rule_id": "cc-by-nc-sa-4.0_27.RULE",
+            "score": 78.26,
+            "matcher": "3-seq",
+            "start_line": 32,
+            "end_line": 32
+          },
+          {
+            "rule_id": "spdx_license_id_cc-by-nc-sa-4.0_for_cc-by-nc-sa-4.0.RULE",
+            "score": 50.0,
+            "matcher": "2-aho",
+            "start_line": 32,
+            "end_line": 32
+          }
+        ]
+      },
+      {
+        "path": "huggingface.co/flowxai/docformner/d1ae7369cc06ff5468d134b4e1b8f06616bc81be/README.md",
+        "sha256": "157dd254b885a43bb4a45436eb1bede8f3cbb88b9372584c107140f16335f72d",
+        "detected_license_expression": "apache-2.0",
+        "detected_license_expression_spdx": "Apache-2.0",
+        "matches": [
+          {
+            "rule_id": "apache-2.0_65.RULE",
+            "score": 100.0,
+            "matcher": "2-aho",
+            "start_line": 2,
+            "end_line": 2
+          },
+          {
+            "rule_id": "apache-2.0_313.RULE",
+            "score": 100.0,
+            "matcher": "2-aho",
+            "start_line": 60,
+            "end_line": 60
+          }
+        ]
+      },
+      {
+        "path": "huggingface.co/flowxai/docformner/d1ae7369cc06ff5468d134b4e1b8f06616bc81be/NOTICE",
+        "sha256": "3c401be278bee521742a40f8a47cce5b1f83a662f6961d6a69cd8f1eac9f7f5f",
+        "detected_license_expression": "apache-2.0",
+        "detected_license_expression_spdx": "Apache-2.0",
+        "matches": [
+          {
+            "rule_id": "apache-2.0_1068.RULE",
+            "score": 76.0,
+            "matcher": "3-seq",
+            "start_line": 5,
+            "end_line": 8
+          }
+        ]
+      }
+    ]
+  },
+  "caveat": "This is declared-metadata evidence only: licence statements detected in the pinned repository README/NOTICE files. It is not a legal derivative-use conclusion, not a compatibility determination, and not evidence that either licence grant is valid or effective for the model weights or for any derivative model."
+}

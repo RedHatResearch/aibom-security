@@ -1,0 +1,1 @@
+{"description":"Write a caller-selected path.","inputSchema":{"type":"object"},"name":"fs_write"}

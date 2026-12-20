@@ -1,0 +1,75 @@
+{
+  "contracts": [
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "1ed4adf937c3f61fa958769f422e22f168cad40bc0e009592a26f13f0ad35c79"
+      },
+      "domain": "lineage",
+      "file": "contracts/lineage.json",
+      "id": "urn:aibom:contract:lineage:1",
+      "mediaType": "application/json",
+      "version": "1.0"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "b9a1fa3d1f0c805390326f856973a85606cc19c775da09d7c95f89fdf410c334"
+      },
+      "domain": "licence",
+      "file": "contracts/licence.json",
+      "id": "urn:aibom:contract:licence:1",
+      "mediaType": "application/json",
+      "version": "1.0"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "74f095bba7c37be2c659614091b452b60ee8ca7d98d9f3d7dbe6c13306201e83"
+      },
+      "domain": "cve",
+      "file": "contracts/cve.json",
+      "id": "urn:aibom:contract:cve:1",
+      "mediaType": "application/json",
+      "version": "1.0"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "52aea94e5705b86166a11feae5d4398a157d3add0b167fc2ce5d36c8f18537a4"
+      },
+      "domain": "mcp",
+      "file": "contracts/mcp.json",
+      "id": "urn:aibom:contract:mcp:1",
+      "mediaType": "application/json",
+      "version": "1.0"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "804a8aa5ad11c24ac66ac85c41bab91d272dcae2fcca5217612c9d574e0c006d"
+      },
+      "domain": "skills",
+      "file": "contracts/skills.json",
+      "id": "urn:aibom:contract:skills:1",
+      "mediaType": "application/json",
+      "version": "1.0"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "c1bd00b6e85df7de00cbfd0e037edbff111f130cab25b9431d0ae65bf9a97af5"
+      },
+      "domain": "benchmark",
+      "file": "contracts/benchmark.json",
+      "id": "urn:aibom:contract:benchmark:1",
+      "mediaType": "application/json",
+      "version": "1.0"
+    }
+  ],
+  "digestRole": "exact bytes of the machine-readable JSON contract",
+  "format": "urn:aibom:contract-index:1",
+  "mediaType": "application/json",
+  "sourceRole": "normative prose; not digest-pinned",
+  "version": "1.0"
+}

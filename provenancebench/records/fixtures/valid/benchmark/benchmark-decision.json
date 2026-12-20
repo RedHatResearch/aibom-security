@@ -1,0 +1,149 @@
+{
+  "claim": {
+    "id": "benchmark-claim-1",
+    "parameters": {
+      "metric": {
+        "aggregation": "mean",
+        "name": "accuracy",
+        "slice": "overall"
+      }
+    },
+    "predicate": "urn:aibom:benchmark:predicate:metric_at_least:1"
+  },
+  "contract": {
+    "digest": {
+      "alg": "sha256",
+      "value": "c1bd00b6e85df7de00cbfd0e037edbff111f130cab25b9431d0ae65bf9a97af5"
+    },
+    "id": "urn:aibom:contract:benchmark:1",
+    "mediaType": "application/json",
+    "version": "1.0"
+  },
+  "decision": {
+    "coverage": {
+      "examined": 14042,
+      "total": 14042,
+      "unit": "samples"
+    },
+    "outcome": "satisfied"
+  },
+  "envelope": "urn:aibom:assessment-record:1",
+  "envelopeVersion": "1.0",
+  "id": "sha256:95dc161b17855f2fb78310ed46f66d9d335545032b20446af6a6ca0db5a8b114",
+  "issuedAt": "2026-12-20T10:00:00Z",
+  "issuer": "https://example.org/policy-service",
+  "kind": "decision",
+  "lifecycle": {
+    "expiresAt": "2027-12-20T10:00:00Z",
+    "state": "active"
+  },
+  "observations": [
+    {
+      "id": "sha256:73da2ad909a10df785ecfdbfcb0628c93cb2954050ff8d3cc9df27e5608e10cd",
+      "mediaType": "application/vnd.aibom.assessment-record+json",
+      "uri": "urn:aibom:record:sha256:73da2ad909a10df785ecfdbfcb0628c93cb2954050ff8d3cc9df27e5608e10cd"
+    }
+  ],
+  "policy": {
+    "digest": {
+      "alg": "sha256",
+      "value": "636089b3090d7b8a6dea4fdd0c5d37e06a51ab051b83d2c97b14745cbc8dbd29"
+    },
+    "id": "urn:example:policy:mmlu-accuracy-floor",
+    "parameters": {
+      "direction": "higher_is_better",
+      "minimumCoverage": "0.995",
+      "minimumSampleCount": 10000,
+      "threshold": "0.70",
+      "unit": "fraction"
+    },
+    "uri": "https://example.org/aibom/policies/benchmark-policy-1.0.json",
+    "version": "1.0"
+  },
+  "result": {
+    "schema": {
+      "digest": {
+        "alg": "sha256",
+        "value": "d21ba2ad132a1e9c1d0bcb5c38ba587d15046b9530509f69b6197b1a2f962ede"
+      },
+      "uri": "urn:aibom:schema:benchmark-decision:1",
+      "version": "1.0"
+    },
+    "type": "urn:aibom:result:benchmark-decision:1",
+    "typeVersion": "1.0",
+    "value": {
+      "binding": {
+        "benchmark": {
+          "digest": {
+            "alg": "sha256",
+            "value": "2c608bf01f7ed9092b371248692ebd5c415cfbf3c98bc9ce21646448a252d534"
+          },
+          "id": "urn:example:benchmark:mmlu",
+          "revision": "2026-11-01",
+          "version": "1.0"
+        },
+        "configurationDigest": {
+          "alg": "sha256",
+          "value": "7cbaea4b1a3469e747b7098bce5dd8fc348eb886c58b2cf8ba3e5215d4cccf60"
+        },
+        "dataset": {
+          "digest": {
+            "alg": "sha256",
+            "value": "06dcc42d57fe67f56da6d79815254f2e7162cca184e864a480638924449ff046"
+          },
+          "id": "urn:example:dataset:mmlu",
+          "revision": "2026-11-01",
+          "split": "test"
+        },
+        "harness": {
+          "digest": {
+            "alg": "sha256",
+            "value": "e6ffa10fa06e2cb9da83c0beba8811c363ec9903b9fd0ba12e4da7edb24c9499"
+          },
+          "id": "urn:example:harness:inspect",
+          "revision": "2f1c9a7",
+          "version": "0.4.12"
+        },
+        "method": {
+          "digest": {
+            "alg": "sha256",
+            "value": "dde62dcd59de2e86b356d1ea56171d08375857154b9c9d16b5e9d207b7eb768a"
+          },
+          "id": "urn:example:method:mmlu-five-shot-exact-match",
+          "version": "1.0"
+        },
+        "subject": {
+          "digest": {
+            "alg": "sha256",
+            "value": "667dee62f2f20235740f9932a573f19be09bc395aff80d7a170935d4e3ead755"
+          },
+          "locator": "https://example.org/models/x@r7",
+          "revision": "r7",
+          "type": "rep:manifest"
+        }
+      },
+      "metric": {
+        "aggregation": "mean",
+        "name": "accuracy",
+        "slice": "overall"
+      },
+      "score": {
+        "unit": "fraction",
+        "value": "0.71"
+      },
+      "state": "evaluated"
+    }
+  },
+  "subjects": [
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "667dee62f2f20235740f9932a573f19be09bc395aff80d7a170935d4e3ead755"
+      },
+      "kind": "model",
+      "locator": "https://example.org/models/x@r7",
+      "role": "tested",
+      "type": "rep:manifest"
+    }
+  ]
+}

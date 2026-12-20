@@ -1,0 +1,11 @@
+total 64
+drwxr-xr-x  1 root root  4096 Sep 13  2025 .
+drwxr-xr-x  1 root root  4096 Dec 20 11:14 ..
+drwxr-xr-x 10 root root  4096 Sep 13  2025 benchmarks
+-rw-r--r--  1 root root 28332 Sep 13  2025 collect_env.py
+drwxr-xr-x  7 root root  4096 Sep 13  2025 ep_kernels_workspace
+drwxr-xr-x  5 root root  4096 Sep 13  2025 examples
+-rw-r--r--  1 root root  3218 Sep 13  2025 install_nixl.sh
+-rw-r--r--  1 root root  3768 Sep 13  2025 install_python_libraries.sh
+drwxr-xr-x  5 root root  4096 Sep 13  2025 nixl_installer
+drwxr-xr-x  1 root root  4096 Sep 13  2025 requirements

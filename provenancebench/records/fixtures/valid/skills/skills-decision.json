@@ -1,0 +1,117 @@
+{
+  "claim": {
+    "id": "skills-claim-1",
+    "parameters": {
+      "denied": [
+        "shell.exec"
+      ]
+    },
+    "predicate": "urn:aibom:skills:predicate:no-denied-permission:1"
+  },
+  "contract": {
+    "digest": {
+      "alg": "sha256",
+      "value": "804a8aa5ad11c24ac66ac85c41bab91d272dcae2fcca5217612c9d574e0c006d"
+    },
+    "id": "urn:aibom:contract:skills:1",
+    "mediaType": "application/json",
+    "version": "1.0"
+  },
+  "decision": {
+    "coverage": {
+      "examined": 4,
+      "total": 4,
+      "unit": "files"
+    },
+    "outcome": "satisfied"
+  },
+  "envelope": "urn:aibom:assessment-record:1",
+  "envelopeVersion": "1.0",
+  "id": "sha256:a628b5dfa90307502326ecef23201e50a3cc3dd672137eafce376225eb2a3bd9",
+  "issuedAt": "2026-12-20T10:00:00Z",
+  "issuer": "https://example.org/verifier",
+  "kind": "decision",
+  "lifecycle": {
+    "expiresAt": "2027-12-20T10:00:00Z",
+    "state": "active"
+  },
+  "observations": [
+    {
+      "id": "sha256:d55aa98084f43e70e0c0350d6d63ffca95d54e27e12e32441dc92ff16bf694da",
+      "mediaType": "application/vnd.aibom.assessment-record+json",
+      "uri": "urn:aibom:record:sha256:d55aa98084f43e70e0c0350d6d63ffca95d54e27e12e32441dc92ff16bf694da"
+    }
+  ],
+  "policy": {
+    "digest": {
+      "alg": "sha256",
+      "value": "eb1ca824cd2076c5a6fd6e16226baf81ca032ba383cc6643e71fae974609387a"
+    },
+    "id": "urn:example:policy:skills:1",
+    "parameters": {
+      "allowed": [
+        "filesystem.read"
+      ],
+      "denied": [
+        "shell.exec"
+      ],
+      "minimumCoverage": "complete",
+      "requireDeclaredPermissions": true,
+      "requiredReview": {
+        "acceptedReviewers": [
+          "urn:example:security-review"
+        ],
+        "allNotAllowed": true,
+        "capabilities": [
+          "network.egress"
+        ],
+        "minimumApprovals": 1,
+        "notBefore": "2026-01-01T00:00:00Z"
+      }
+    },
+    "uri": "https://example.org/aibom/policies/skills-policy-1.0.json",
+    "version": "1.0"
+  },
+  "result": {
+    "schema": {
+      "digest": {
+        "alg": "sha256",
+        "value": "5f93fbf250db8f52b664db71150ca544cc67fa4e5cd91849226d98e5c462a92d"
+      },
+      "uri": "urn:aibom:schema:skills-decision:1",
+      "version": "1.0"
+    },
+    "type": "urn:aibom:result:skills-decision:1",
+    "typeVersion": "1.0",
+    "value": {
+      "bundleDigest": {
+        "alg": "sha256",
+        "value": "dd8fc4e1583bc1a0be6297ac4ecccd6fd716d7d74ea0730604f90726172d65c4"
+      },
+      "deniedPermissions": [],
+      "limitations": [
+        "static_inspection_only"
+      ],
+      "reviewedCapabilities": [],
+      "reviews": [],
+      "score": {
+        "unit": "denied_permissions",
+        "value": 0
+      },
+      "unreviewedCapabilities": []
+    }
+  },
+  "subjects": [
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "dd8fc4e1583bc1a0be6297ac4ecccd6fd716d7d74ea0730604f90726172d65c4"
+      },
+      "kind": "skill",
+      "locator": "https://example.org/skills/release-notes/1.4.0",
+      "mediaType": "application/x-tar",
+      "role": "assessed",
+      "type": "urn:aibom:rep:skill-bundle"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+HTTP/2 200 
+date: Sun, 20 Dec 2026 18:45:03 GMT
+content-type: application/json
+content-length: 251
+cache-control: public,max-age=300
+etag: "b5d5865ef0d1bf1a3a351a5a985fb6b7"
+last-modified: Sun, 20 Dec 2026 07:15:07 GMT
+accept-ranges: bytes
+server: cloudflare
+cf-cache-status: DYNAMIC
+cf-ray: a6d0cd474f793ed7-PRG
+
