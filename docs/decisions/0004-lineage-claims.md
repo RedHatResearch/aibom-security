@@ -1,6 +1,6 @@
 # ADR-0004: Verify a scoped lineage claim
 
-Status: proposed · Date: 2026-12-08 · Supersedes: ADR-0003 (single-detector assumption only) · Related: ADR-0002, ADR-0003
+Status: proposed · Date: 2026-12-08 · Supersedes: ADR-0003 (single-detector assumption only) · Related: ADR-0002, ADR-0003 · Record-shape clauses superseded by [ADR-0005](0005-assessment-record-envelope.md)
 
 ## Context and Problem Statement
 
@@ -22,16 +22,18 @@ Bad, because claim truth needs evaluator adjudication and chain reconstruction; 
 
 ## Contract
 
+Items 2–7 and 10 specified the prototype record shape. They are superseded by [ADR-0005](0005-assessment-record-envelope.md) and the [assessment-record specification](../records/assessment-record-v1.md). Items 1, 8 and 9 stand.
+
 1. `score()` remains the pair primitive and stays label-blind. It receives ids, pinned revisions, and stack only ([detect.py](../../provenancebench/detect.py)); the harness passes exactly those and joins labels for review after the call ([eval.py](../../provenancebench/src/pbench/eval.py)).
-2. A claim is evaluated as one `urn:aibom:edge:1` finding per asserted hop plus one `urn:aibom:lineage:1` decision per judged sub-claim ([edge schema](../../provenancebench/records/schema/edge.schema.json), [lineage schema](../../provenancebench/records/schema/profiles/lineage.schema.json), [records gate](../records/README.md)).
-3. Direction is fixed in the record, not inferred from the score. The edge `source` is the derived copy and `target` the ancestor; the inverse is derived by the reader ([edge schema](../../provenancebench/records/schema/edge.schema.json)). A positive ancestry decision requires an ordered edge; without one the outcome is `inconclusive`.
-4. Proximity and completeness are separate sub-claims. A known omitted hop yields `inconclusive` on proximity, never `satisfied`; a `satisfied` chain has one edge per declared hop and resolving evidence for each ([records gate](../records/README.md)).
-5. Relation typing is decision-level. The edge uses the three-value enum; the decision relation is an open lowercase token ([lineage schema](../../provenancebench/records/schema/profiles/lineage.schema.json)). No relation is marked `satisfied` without a transformation witness in evidence.
-6. Every satisfied decision names its transformation class and attack or utility grid. A calibration outside that domain is `out_of_domain`, and the decision is `inconclusive` ([lineage schema](../../provenancebench/records/schema/profiles/lineage.schema.json)); a result from R1 or R2 is not reused in R3 or R4 without re-scoring.
-7. A decisive outcome requires `calibration.status: valid` with null and fit refs, plus resolving evidence. Missing calibration holds ([lineage schema](../../provenancebench/records/schema/profiles/lineage.schema.json), [records gate](../records/README.md)).
+2. Superseded by [ADR-0005](0005-assessment-record-envelope.md). A claim is evaluated as one `urn:aibom:edge:1` finding per asserted hop plus one `urn:aibom:lineage:1` decision per judged sub-claim.
+3. Superseded by [ADR-0005](0005-assessment-record-envelope.md). Direction is fixed in the record, not inferred from the score. The edge `source` is the derived copy and `target` the ancestor; the inverse is derived by the reader. A positive ancestry decision requires an ordered edge; without one the outcome is `inconclusive`.
+4. Superseded by [ADR-0005](0005-assessment-record-envelope.md). Proximity and completeness are separate sub-claims. A known omitted hop yields `inconclusive` on proximity, never `satisfied`; a `satisfied` chain has one edge per declared hop and resolving evidence for each.
+5. Superseded by [ADR-0005](0005-assessment-record-envelope.md). Relation typing is decision-level. The edge uses the three-value enum; the decision relation is an open lowercase token. No relation is marked `satisfied` without a transformation witness in evidence.
+6. Superseded by [ADR-0005](0005-assessment-record-envelope.md). Every satisfied decision names its transformation class and attack or utility grid. A calibration outside that domain is `out_of_domain`, and the decision is `inconclusive`; a result from R1 or R2 is not reused in R3 or R4 without re-scoring.
+7. Superseded by [ADR-0005](0005-assessment-record-envelope.md). A decisive outcome requires `calibration.status: valid` with null and fit refs, plus resolving evidence. Missing calibration holds.
 8. Existing `pairs.yaml` rows are never edited. The claim surface is a new append-only manifest that references pinned pair ids and adds `neg_mistag` and hop rows ([ADR-0002](0002-one-pair-registry.md), [pairs.yaml](../../provenancebench/pairs.yaml)).
 9. Each round freezes its claim ids, metrics, thresholds, and attack budget in a pre-registration before the first scored run ([ADR-0003](0003-smoke-workflow.md), gate G2). No target number is set in this ADR.
-10. A pair score does not make a hop `observed_transform`; a card hop is `reported`. A contradicted `neg_mistag` claim emits no edge and a `contradicted` existence decision ([edge schema](../../provenancebench/records/schema/edge.schema.json), [lineage-claim.md](../research/lineage-claim.md)).
+10. Superseded by [ADR-0005](0005-assessment-record-envelope.md). A pair score does not make a hop `observed_transform`; a card hop is `reported`. A contradicted `neg_mistag` claim emits no edge and a `contradicted` existence decision ([lineage-claim.md](../research/lineage-claim.md)).
 
 ## Considered Options
 

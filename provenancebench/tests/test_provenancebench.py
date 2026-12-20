@@ -449,23 +449,3 @@ def score(subject, reference, *, subject_rev=None, reference_rev=None, stack):
 ''',
         encoding="utf-8",
     )
-
-
-def test_records_check_gate_reads() -> None:
-    """The record pack's gate reads case-1 pass, case-2 fail, case-3/4 hold (Refs #78)."""
-    script = bench_root() / "records" / "check.py"
-    completed = subprocess.run(
-        ["uv", "run", "--script", str(script)],
-        capture_output=True,
-        text=True,
-        cwd=bench_root().parent,
-        check=False,
-    )
-    assert completed.returncode == 0, completed.stdout + completed.stderr
-    for rel, verdict in (
-        ("fixtures/cases/case-1.json", "pass"),
-        ("fixtures/cases/case-2.json", "fail"),
-        ("fixtures/cases/case-3.json", "hold"),
-        ("fixtures/cases/case-4.json", "hold"),
-    ):
-        assert f"gate  {rel}: {verdict} (" in completed.stdout

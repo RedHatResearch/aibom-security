@@ -14,10 +14,13 @@ dependencies = [
     "ml-dtypes>=0.5",
     "gguf>=0.19",
     "huggingface_hub>=1.0",
+    "jsonschema>=4.23",
+    "rfc8785>=0.1.4",
 ]
 
 [project.scripts]
 pbench-eval = "pbench.eval:main"
+pbench-records = "pbench.records.generate:main"
 
 [build-system]
 requires = ["uv_build>=0.11.28,<0.12.0"]

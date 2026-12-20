@@ -37,6 +37,13 @@ jobs:
           uv run --group docs python scripts/sota_lint.py
           uv run --group docs python scripts/sota_render.py --check
 
+      # The records pack must regenerate byte-for-byte and verify offline before
+      # the suite runs; the record tests consume its fixtures.
+      - name: Records pack (generate --check, verify)
+        run: |
+          uv run pbench-records generate --check
+          uv run pbench-records verify
+
       # Model-download/network integration tests are excluded from CI on purpose —
       # they hit the Hugging Face Hub and shouldn't gate every push. Run them
       # locally with `uv run pytest -m network`.
