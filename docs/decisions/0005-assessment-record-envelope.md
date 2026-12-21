@@ -1,6 +1,6 @@
 # ADR-0005: Two-kind assessment-record envelope
 
-Status: accepted · Date: 2026-12-20 · Supersedes: ADR-0004 (record-shape clauses only) · Related: ADR-0002, ADR-0003
+Status: accepted · Date: 2026-12-20 · Supersedes: ADR-0004 (record-shape clauses only) · Amended by ADR-0006 (claim model and subject shape only) · Related: ADR-0002
 
 ## Context and Problem Statement
 

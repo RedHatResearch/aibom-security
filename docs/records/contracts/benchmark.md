@@ -35,7 +35,7 @@ Candidate tools and formats, including HELM, Inspect AI, Every Eval Ever (EEE), 
 
 ## 2. Conventions and terminology
 
-The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **SHOULD**, **SHOULD NOT**, **RECOMMENDED**, **NOT RECOMMENDED**, **MAY**, and **OPTIONAL** are to be interpreted as described in BCP 14 when, and only when, they appear in all capitals.
+The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **SHOULD**, **SHOULD NOT**, **RECOMMENDED**, **NOT RECOMMENDED**, **MAY**, and **OPTIONAL** are to be interpreted as described in BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all capitals.
 
 The primitive forms are those of the core envelope:
 
@@ -1489,3 +1489,8 @@ Assume the subject run above is compared with baseline run `sha256:3333...`, who
 ```
 
 The allowed degradation is `0.02`. For a higher-is-better metric, the subject satisfies the claim when `score >= baseline - threshold`, here `0.71 >= 0.70 - 0.02 = 0.68`. A score of `0.67` would be `contradicted`; a missing or incompatible baseline would be `inconclusive`, not a pass or fail.
+
+## References
+
+- [RFC2119] Bradner, S., "Key words for use in RFCs to Indicate Requirement Levels", BCP 14, RFC 2119.
+- [RFC8174] Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words", BCP 14, RFC 8174.
