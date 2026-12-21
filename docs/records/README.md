@@ -37,8 +37,6 @@ Each contract defines its result types, decision procedure, evidence requirement
 | [examples-gallery/](examples-gallery/) | Generated annotated HTML gallery of every fixture (valid and invalid), one page per domain |
 | `reference/` | Generated schema reference (js_offline HTML) |
 
-[examples/](examples/) holds byte-identical mirrors of the machine pack's valid records and its three carriers.
-
 ## Try it
 
 From the repository root:
