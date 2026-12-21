@@ -1,6 +1,8 @@
 # Lineage assessment contract
 
-> Envelope specification: [Assessment Record v1](../assessment-record-v1.md). This document is the normative lineage assessment contract for that envelope; the envelope owns generic record structure, resolution, trust, and lifecycle mechanics.
+**Envelope specification:** [AI-BOM Assessment Record v1](../assessment-record-v1.md)
+
+This document is the normative lineage assessment contract for that envelope; the envelope owns generic record structure, resolution, trust, and lifecycle mechanics.
 
 ## 1. Scope and contract object
 
@@ -65,44 +67,46 @@ The envelope MUST NOT grow lineage-specific top-level members. In particular, `r
 
 ## 2. Terminology and claim model
 
-A **claim** is the assertion under test, not a detector's label. A **declared relation term** is the assertion's source vocabulary and spelling. The **assessed relation** is the verifier's canonical lowercase relation token. A **claim class** is the test class the weights can adjudicate; it is carried in `claim.parameters.claimClass`, never in `claim.id`.
+A **claim** is the assertion under test, not a detector's label. A **declared relation term** is the assertion's source vocabulary and spelling. The **assessed relation** is the mode token the verifier assessed, carried in `result.value.relation`. A **mode** is the epistemic class of the claim — the kind of test the weights can adjudicate; it is carried in `claim.parameters.mode`, never in `claim.id`.
 
 A claim is evaluated at pinned artifacts. `claim.asserter`, when present, identifies the party that made the assertion; it is not the verifier and is not authenticated by the verifier's signature. `claim.source` identifies the document or metadata from which the declaration was read; a digest binds those bytes but does not make the assertion true.
 
 When present, `claim.source` is an `EvidenceRef` as defined by the envelope specification: `uri`, `digest`, and `mediaType` are REQUIRED, `role` is OPTIONAL, and `recordId` is REQUIRED if and only if `mediaType` is the assessment-record media type (`application/vnd.aibom.assessment-record+json`). For an assessment-record source, `recordId` is the canonical record id committed to by `digest`; for any other media type, `recordId` MUST be absent.
 
-`claim.predicate` is an absolute URI naming the proposition under test. `claim.id`, when present, is a local identifier only; it MUST NOT carry the A1-A4 class. The profile-owned claim class lives in `claim.parameters.claimClass`, and the source's predicate wording lives in `claim.parameters.predicateLabel` and/or `declared_relation.term`. A1-A4 are classes of this contract, not core claim ids or predicates.
+`claim.predicate` is an absolute URI naming the proposition under test. `claim.id`, when present, is a local identifier only; it MUST NOT carry the mode. The profile-owned claim mode lives in `claim.parameters.mode`, and the source's predicate wording lives in `claim.parameters.predicateLabel` and/or `declared_relation.term`. Modes are classes of this contract, not core claim ids or predicates.
 
 Three predicate URIs are defined:
 
 | Predicate URI | Meaning |
 |---|---|
-| `urn:aibom:lineage:predicate:identical-content:1` | The tested artifact has the same canonical tensor content as the named candidate (A1). |
-| `urn:aibom:lineage:predicate:descends-from:1` | The tested artifact has the declared relation to the named candidate (A2, A3a, A3b, or A4 routing). |
-| `urn:aibom:lineage:predicate:quantized-from:1` | The tested artifact is the declared quantization of the named candidate (A2). |
+| `urn:aibom:lineage:predicate:identical-content:1` | The tested artifact has the same canonical tensor content as the named candidate (`identity` mode). |
+| `urn:aibom:lineage:predicate:descends-from:1` | The tested artifact has the declared relation to the named candidate (`recipe`, `correspondence`, `descent`, or `composition` mode). |
+| `urn:aibom:lineage:predicate:quantized-from:1` | The tested artifact is the declared quantization of the named candidate (`recipe` mode). |
 
 `claim.parameters.predicateLabel` is an OPTIONAL verbatim source label, retained for display only. It has no decision semantics. `declared_relation.term` remains the normative source term used by the crosswalk.
 
-### 2.1 Claim ids
+### 2.1 Claim modes
 
-The claim class is `claim.parameters.claimClass`, one of `A1`, `A2`, `A3a`, `A3b`, or `A4`. The term "claim id" below means that parameter value, not `claim.id`.
+The claim mode is `claim.parameters.mode`, one of `identity`, `recipe`, `correspondence`, `descent`, or `composition`. The term "claim mode" below means that parameter value, not `claim.id`.
 
-| Id | Normative meaning | Decisive evidence requirement |
+| Mode | Normative meaning | Decisive evidence requirement |
 |---|---|---|
-| `A1` | The tested and candidate artifacts contain the same canonical tensor content after dtype/layout normalization. | Identity comparison under the identity profile in §3.1. No null or LR calibration is used. |
-| `A2` | The tested artifact is the result of applying declared quantization recipe `R` to candidate `X`. | Decode and re-quantize comparison against the declared recipe's quantization-noise null; the recipe must be in the calibration domain. |
-| `A3a` | The tested artifact and candidate share an initialization under the declared orthogonal, permutation, or unitary transform group (homology). | A symmetric weight-correspondence test. A failed homology test is not contradiction, because the true transform may lie outside the tested group. |
-| `A3b` | The tested artifact descends from the candidate by training (fine-tune, continued pretraining, or adapter), at least one hop, directed. | A calibrated directed test over a declared reference set plus relation/direction entailment and the required transformation witness. |
-| `A4` | Anything the declared term names that this contract cannot test from weights, including composite/merge, membership, copying, and unspecified derivation. | Never a pass from this contract. `A4` is a routing class, not a weak positive claim. |
+| `identity` | The tested and candidate artifacts contain the same canonical tensor content after dtype/layout normalization. | Identity comparison under the identity profile in §3.1. No null or LR calibration is used. |
+| `recipe` | The tested artifact is the result of applying a declared quantization-or-transform recipe `R` to candidate `X`. | Decode and re-quantize comparison against the declared recipe's quantization-noise null; the recipe must be in the calibration domain. |
+| `correspondence` | The tested artifact and candidate share an initialization under the declared orthogonal, permutation, or unitary transform group (homology). | A symmetric weight-correspondence test. The mode is abstain-only in v1: a passed test never yields `satisfied` and a failed test is never `contradicted`, because the true transform may lie outside the tested group. |
+| `descent` | The tested artifact descends from the candidate by training (fine-tune, continued pretraining, or adapter), at least one hop, directed. | A calibrated directed test over a declared reference set plus relation/direction entailment and the required transformation witness. |
+| `composition` | The tested artifact is a composite of, or merged from, the named candidate and other artifacts. | Never a pass from this contract in v1. `composition` is non-decisive; it is a routing mode, not a weak positive claim. |
+
+Membership, copying, and unspecified-derivation claims fit no v1 mode: a producer cannot emit a conforming lineage run for them, and the decision is `inconclusive` under the residual routing in §2.4.
 
 The word "exhaustive" is claim-specific. A negative result can contradict a claim only when the claim's tested domain is exhaustive for the relation being asserted. It is not exhaustive merely because a score is low.
 
 ### 2.2 Declared claim parameters
 
-Every lineage decision MUST carry `claim.parameters.claimClass`, `claim.parameters.declared_relation`, `claim.parameters.declared_depth`, `claim.parameters.declared_origin`, `claim.parameters.declared_completeness`, and the class-specific parameters required below. `claim.predicate` MUST be one of the predicate URIs in §2.
+Every lineage decision MUST carry `claim.parameters.mode`, `claim.parameters.declared_relation`, `claim.parameters.declared_depth`, `claim.parameters.declared_origin`, `claim.parameters.declared_completeness`, and the mode-specific parameters required below. `claim.predicate` MUST be one of the predicate URIs in §2.
 
-- `claimClass` MUST be compatible with `claim.predicate`: `identical-content:1` requires `A1`; `quantized-from:1` requires `A2`; `descends-from:1` permits `A2`, `A3a`, `A3b`, or `A4`. A `claimClass` that violates this mapping is `invalid` (`claim_parameter_mismatch`).
-- `declared_relation.scheme` MUST be a versioned relation scheme. The initial vocabulary is `spdx@3.0.1`, `spdx@3.1-dev`, `c2pa@2.5`, `hf-card@1`, `urn:aibom:transform:1`, or the reserved `urn:aibom:identity:1`. `urn:aibom:identity:1` is permitted only for `claimClass = "A1"`; every other class MUST NOT use it.
+- `mode` MUST be compatible with `claim.predicate`: `identical-content:1` requires `mode = "identity"`; `quantized-from:1` requires `mode = "recipe"`; `descends-from:1` permits `recipe`, `correspondence`, `descent`, or `composition`. A `mode` that violates this mapping is `invalid` (`claim_parameter_mismatch`).
+- `declared_relation.scheme` MUST be a versioned relation scheme. The initial vocabulary is `spdx@3.0.1`, `spdx@3.1-dev`, `c2pa@2.5`, `hf-card@1`, `urn:aibom:transform:1`, or the reserved `urn:aibom:identity:1`. `urn:aibom:identity:1` is permitted only for `mode = "identity"`; every other mode MUST NOT use it.
 - `declared_relation.term` MUST be preserved verbatim, including case. A term MUST NOT be lowercased, normalized, or replaced by the assessed relation.
 - `declared_relation.qualifier` is an OPTIONAL scheme-local refinement, such as HF `base_model_relation`. It is a string when present; a missing qualifier is not the same as the empty string.
 - `declared_relation` is a closed object with exactly `scheme`, `term`, and optional `qualifier`; unknown members are `invalid`. `declared_depth` is `direct`, `any`, or `unknown`. `direct` asserts the named artifact is the proximate parent; `any` asserts descent by at least one hop; `unknown` means the declaration does not settle depth.
@@ -110,9 +114,9 @@ Every lineage decision MUST carry `claim.parameters.claimClass`, `claim.paramete
 - `declared_completeness` is `complete`, `incomplete`, or `unknown`. It describes the declaration's parent/hop set, not the verifier's coverage.
 - `candidate` is REQUIRED and is the `{type, digest}` of the claimed candidate manifest, with `type` REQUIRED and equal to `rep:manifest`. For a decisive decision it MUST equal the candidate `rep:manifest` input of the cited run.
 - `candidateTensor` is REQUIRED for a decisive decision and is the `{type, digest}` of the candidate tensor subset, with `type` REQUIRED and equal to `rep:tensor-subset`. It MUST equal the cited run's candidate `rep:tensor-subset` input.
-- `referenceSet` is REQUIRED when the class requires a reference set and is a `{type, digest}` equal to the cited run's `reference_set` input, with `type` REQUIRED and equal to `urn:aibom:rep:catalogue-rows`.
-- `quantizationRecipe` is REQUIRED for A2. It is a `ResourceRef`-shaped `{role, type, uri, digest, mediaType}` with `role = "quantization_recipe"` and `type = "urn:aibom:rep:quantization-recipe"`. It MUST also appear in the cited run's `run.inputs` with the same role, type, URI, digest, and media type. The A2 method MUST use exactly this recipe; a recipe digest not covered by the calibration domain makes the calibration `out_of_domain`.
-- `transformGroup` is REQUIRED for A3a. It has the same shape with `role = "transform_group"` and `type = "urn:aibom:rep:transform-group"`, and MUST also appear in `run.inputs`. The A3a method MUST test exactly this group; a group digest not covered by the calibration domain makes the calibration `out_of_domain`.
+- `referenceSet` is REQUIRED for `recipe`/`descent` and is a `{type, digest}` equal to the cited run's `reference_set` input, with `type` REQUIRED and equal to `urn:aibom:rep:catalogue-rows`.
+- `quantizationRecipe` is REQUIRED for `recipe`. It is a `ResourceRef`-shaped `{role, type, uri, digest, mediaType}` with `role = "quantization_recipe"` and `type = "urn:aibom:rep:quantization-recipe"`. It MUST also appear in the cited run's `run.inputs` with the same role, type, URI, digest, and media type. The `recipe` method MUST use exactly this recipe; a recipe digest not covered by the calibration domain makes the calibration `out_of_domain`.
+- `transformGroup` is REQUIRED for `correspondence`. It has the same shape with `role = "transform_group"` and `type = "urn:aibom:rep:transform-group"`, and MUST also appear in `run.inputs`. The `correspondence` method MUST test exactly this group; a group digest not covered by the calibration domain makes the calibration `out_of_domain`.
 - `evaluationContexts` is an OPTIONAL array of `{role, type, uri, digest, mediaType}` references for attack/utility/evaluation domains claimed by the decision, with `role = "evaluation_context"`. Each entry MUST also appear in `run.inputs` with the same fields. The array is sorted by `(type, digest.alg, digest.value, uri)` and MUST NOT contain duplicates.
 
 A reader MUST NOT infer a missing revision, depth, or parent set from a hub's display behavior. If the declaration does not say it, the corresponding parameter MUST be `unknown`, `inferred`, or `incomplete` as appropriate.
@@ -121,42 +125,38 @@ A reader MUST NOT infer a missing revision, depth, or parent set from a hub's di
 
 The decision payload is closed: its allowed members are exactly `relation`, `transformationClass`, `score`, and `calibration`. The run payload is closed: its allowed members are exactly `relation`, `transformationClass`, `statistic`, `calibration`, and `failure` (the last only on a failure run).
 
-`result.value.relation` is the verifier's canonical lowercase relation, matching `^[a-z][a-z0-9_]*$`. It MUST be compatible with `claim.parameters.claimClass`:
+`result.value.relation` is the assessed mode, one of `identity`, `recipe`, `correspondence`, `descent`, or `composition`, matching `^[a-z][a-z0-9_]*$`. It MUST equal `claim.parameters.mode`. The assessed relation is a conclusion term, not a copy of the declared term. A run and the decision that cites it MUST carry the same `relation` and the same `transformationClass`; both members are REQUIRED on both records.
 
-| Claim | Allowed assessed relations |
-|---|---|
-| `A1` | `identical_copy` |
-| `A2` | `quantized_from` |
-| `A3a` | `homologous_to` |
-| `A3b` | `fine_tuned_from`, `base_model`, `continued_pretraining`, `adapter` |
-| `A4` | `merged_from` |
-
-An assessed relation is a conclusion term, not a copy of the declared term. A run and the decision that cites it MUST carry the same `relation` and the same `transformationClass`; both members are REQUIRED on both records.
-
-`transformationClass` identifies the class the calibration covers. This revision uses an open token; the seed values are `identity`, `quantization`, `homology`, `training_descent`, and `composite`. A satisfied A2/A3a/A3b decision MUST name a transformation class in its calibration domain. A1 is exempt from that requirement under §3.1. An A3b `satisfied` decision MUST additionally resolve a transformation-witness evidence reference (§8.4).
+`transformationClass` identifies the class the calibration covers. This revision uses an open token; the seed values are `identity`, `quantization`, `homology`, `training_descent`, and `composite`. A satisfied `recipe`/`descent` decision MUST name a transformation class in its calibration domain. `identity` is exempt from that requirement under §3.1. A `descent` `satisfied` decision MUST additionally resolve a transformation-witness evidence reference (§8.4).
 
 `result.value.relation` and `result.value.transformationClass` are REQUIRED on every lineage run and every lineage decision, including `cannot_analyse` and `out_of_scope` runs and `inconclusive` decisions. A decision's `relation` MUST equal the cited run's `relation`, and its `transformationClass` MUST equal the run's `transformationClass`; omission or disagreement is `invalid`, not an opportunity to infer the missing value.
 
-## 3. A1 identity path
+### 2.4 Residual routing
+
+Membership claims, copying claims, and unspecified-derivation claims fit no v1 mode: no mode in §2.1 names what they assert, so a producer cannot emit a conforming completed run assessing them. The decision is `inconclusive`, with reason `relation_unmapped` when the declared term resolves to no crosswalk row, or the contract's applicable reason otherwise, and it cites a run that records `cannot_analyse` or `out_of_scope` only where a method actually ran or refused. Composite and merge claims are not residual: they take mode `composition` (§2.1) and are non-decisive in v1.
+
+A known predicate with an unmapped declared term is a valid `inconclusive` decision, not a consumer `unsupported` status. Consumer `unsupported` is reserved for unknown semantics: an unknown predicate, result type, schema, contract, or critical extension.
+
+## 3. Identity path
 
 ### 3.1 Decision: use a distinct identity path, not an identity crosswalk row
 
-The prototype's statement that "A1 is an identity check with no crosswalk row" is **retained as the design decision**, but its current implementation is deliberately rejected. The current table has no A1 row, so no declared relation can resolve to A1; at the same time the gate's generic claim checks admit A1, and `identical_copy` appears in the relation map. That combination makes A1 impossible to satisfy for any declared term and leaves the identity claim without a defined test. It MUST NOT be carried into the new specification.
+The prototype's statement that "identity is an identity check with no crosswalk row" is **retained as the design decision**, but its current implementation is deliberately rejected. The current table has no identity row, so no declared relation can resolve to identity; at the same time the gate's generic claim checks admit identity, and `identity` appears in the relation map. That combination makes identity impossible to satisfy for any declared term and leaves the identity claim without a defined test. It MUST NOT be carried into the new specification.
 
 A crosswalk maps a *declared relation term* onto a claim. Identity is not a relation-direction mapping: it is equality of canonical tensor content, and the declared relation term need not be a lineage term at all (for example `artifact digest` or `checksum`). Adding a synthetic crosswalk row would either force every identity claim through a fake relation term or make one arbitrary term the blessed identity term. Neither is correct.
 
 Accordingly:
 
-1. A1 MUST use a distinct identity assessment path within this contract.
-2. The crosswalk policy MUST NOT contain A1 rows.
-3. A1 decisions MUST NOT be evaluated by crosswalk equivalence or direction rules.
-4. A1 MUST use the reserved declared relation scheme `urn:aibom:identity:1`, term `canonical_tensor_equality`, with qualifier absent, `declared_depth = "any"`, `declared_origin = "explicit"`, and `declared_completeness = "complete"`. `claim.predicate` MUST be `urn:aibom:lineage:predicate:identical-content:1`; the source's checksum predicate, if any, is retained only as `claim.parameters.predicateLabel`.
-5. A1 run `result.value.relation` MUST be `identical_copy`, `result.value.transformationClass` MUST be `identity`, and the statistic unit MUST be `canonical_tensor_match` with value `1` for a match and `0` for a mismatch. `null` means the comparison could not be performed.
-6. The identity path's `calibration` object MUST be present on a completed run, but its `status` MAY be `missing` (with all references and `digest` null), because equality is not calibrated against a null. This is the only claim for which a decisive outcome does not require `calibration.status = "valid"`. When a null/fit is supplied it is informational only and MUST NOT turn the equality into an LR decision. A1 is exempt from the calibration-domain requirement in §8.3 and from the accept/reject band requirements in §6.4/§6.5.
+1. `identity` mode MUST use a distinct identity assessment path within this contract.
+2. The crosswalk policy MUST NOT contain `identity` rows.
+3. `identity` decisions MUST NOT be evaluated by crosswalk equivalence or direction rules.
+4. `identity` mode MUST use the reserved declared relation scheme `urn:aibom:identity:1`, term `canonical_tensor_equality`, with qualifier absent, `declared_depth = "any"`, `declared_origin = "explicit"`, and `declared_completeness = "complete"`. `claim.predicate` MUST be `urn:aibom:lineage:predicate:identical-content:1`; the source's checksum predicate, if any, is retained only as `claim.parameters.predicateLabel`.
+5. An `identity` run's `result.value.relation` MUST be `identity`, `result.value.transformationClass` MUST be `identity`, and the statistic unit MUST be `canonical_tensor_match` with value `1` for a match and `0` for a mismatch. `null` means the comparison could not be performed.
+6. The identity path's `calibration` object MUST be present on a completed run, but its `status` MAY be `missing` (with all references and `digest` null), because equality is not calibrated against a null. This is the only mode for which a decisive outcome does not require `calibration.status = "valid"`. When a null/fit is supplied it is informational only and MUST NOT turn the equality into an LR decision. `identity` is exempt from the calibration-domain requirement in §8.3 and from the accept/reject band requirements in §6.4/§6.5.
 7. Identity scoring MUST compare the normalized canonical tensor representation named by the tested and candidate `rep:tensor-subset` digests. This contract does not invent a second normalization: the exact normalization, tensor ordering, dtype/layout conversion, and byte encoding MUST be supplied by the method-registration profile named by `run.method.id`, version, and digest, and that profile MUST be authorized by the trust policy. A method without such a profile is `unsupported`; an unresolved required profile artifact is `indeterminate`. A digest-only shortcut is permitted only when the registered method verifies that the two artifacts have the same canonical tensor representation, not merely the same packaging bytes.
-8. A1 has exactly one outcome algorithm: if the run is `completed`, bound, and has `statistic.value = "1"`, the outcome is `satisfied`; if `statistic.value = "0"`, the outcome is `contradicted`; if the statistic is `null`, the outcome is `inconclusive` with `no_usable_score` or `probe_unavailable`. No other statistic value is valid for A1. `acceptAt`, `rejectAt`, and `policy.parameters.unit` MUST be absent for an A1 decision, and `policy.parameters.procedure` MUST be `urn:aibom:procedure:exact-identity:1`. The stored outcome MUST equal this result, or the decision is `invalid`; an accepted A1 decision maps to `pass`/`fail`/`hold` by `gate_read` exactly like any other accepted decision. The outcome is not an ancestry assertion: it is a scoped statement about canonical tensor content.
+8. `identity` has exactly one outcome algorithm: if the run is `completed`, bound, and has `statistic.value = "1"`, the outcome is `satisfied`; if `statistic.value = "0"`, the outcome is `contradicted`; if the statistic is `null`, the outcome is `inconclusive` with `no_usable_score` or `probe_unavailable`. No other statistic value is valid for `identity`. `acceptAt`, `rejectAt`, and `policy.parameters.unit` MUST be absent for an `identity` decision, and `policy.parameters.procedure` MUST be `urn:aibom:procedure:exact-identity:1`. The stored outcome MUST equal this result, or the decision is `invalid`; an accepted `identity` decision maps to `pass`/`fail`/`hold` by `gate_read` exactly like any other accepted decision. The outcome is not an ancestry assertion: it is a scoped statement about canonical tensor content.
 
-A decision that names `claim.parameters.claimClass = "A1"` but uses any predicate, scheme, or term other than the reserved identity declaration is `invalid`. A1 claims are never sent to the relation crosswalk. A non-A1 claim that uses `urn:aibom:identity:1` is `invalid`.
+A decision that names `claim.parameters.mode = "identity"` but uses any predicate, scheme, or term other than the reserved identity declaration is `invalid`. `identity` claims are never sent to the relation crosswalk. A non-`identity` claim that uses `urn:aibom:identity:1` is `invalid`.
 
 ## 4. Crosswalk policy
 
@@ -178,22 +178,22 @@ policy.parameters = { procedure, acceptAt?, rejectAt?, unit?, ... }
 The policy artifact MUST contain exactly `id`, `uri`, `version`, `entries`, and `relationClaims`. `entries` is sorted by the byte-wise key `(scheme, term, qualifier)` where an absent qualifier sorts as the empty string, and each entry is exactly:
 
 ```text
-[scheme, term, qualifier|null, claimClass, depth, direction, blocked|null, equivalence]
+[scheme, term, qualifier|null, mode, depth, direction, blocked|null, equivalence]
 ```
 
-`direction` is `directed` or `symmetric`; `relationClaims` is the sorted list of `[relation, [claimClass, ...]]` with each inner list sorted byte-wise. Strings are sorted by unsigned UTF-8 byte order. The `null` qualifier sorts before every string. A producer MUST NOT use locale collation or a JSON library's default object ordering for this array.
+`direction` is `directed` or `symmetric`; `relationClaims` is the sorted list of `[mode, [predicate, ...]]` with each inner list sorted byte-wise. Strings are sorted by unsigned UTF-8 byte order. The `null` qualifier sorts before every string. A producer MUST NOT use locale collation or a JSON library's default object ordering for this array.
 
-The `relationClaims` array is the compatibility map in §2.3, not a set of crosswalk rows. The crosswalk artifact contains exactly this `relationClaims` value; any other inner list or ordering makes the artifact `invalid`. Its exact value is:
+The `relationClaims` array is the mode-to-permitted-predicates map, not a set of crosswalk rows. The crosswalk artifact contains exactly this `relationClaims` value; any other inner list or ordering makes the artifact `invalid`. Its exact value is:
 
 ```json
-[["adapter",["A3b"]],["base_model",["A3b"]],["continued_pretraining",["A3b"]],["fine_tuned_from",["A3b"]],["homologous_to",["A3a"]],["identical_copy",["A1"]],["merged_from",["A4"]],["quantized_from",["A2"]]]
+[["composition",["urn:aibom:lineage:predicate:descends-from:1"]],["correspondence",["urn:aibom:lineage:predicate:descends-from:1"]],["descent",["urn:aibom:lineage:predicate:descends-from:1"]],["identity",["urn:aibom:lineage:predicate:identical-content:1"]],["recipe",["urn:aibom:lineage:predicate:descends-from:1","urn:aibom:lineage:predicate:quantized-from:1"]]]
 ```
 
-`identical_copy` appears here because the map describes relation/claim compatibility, while the `entries` array MUST NOT contain an A1 row. A1 remains outside crosswalk resolution.
+`identity` appears here because the map describes mode/predicate compatibility, while the `entries` array MUST NOT contain an `identity` row. `identity` remains outside crosswalk resolution.
 
 Because `policy.uri` is present, the core rule applies: `policy.digest` is the SHA-256 of the **exact artifact bytes** retrieved for that URI. This contract additionally requires those bytes to be the RFC 8785 canonical JSON serialization of the complete policy artifact, including `id`, `uri`, `version`, `entries`, and `relationClaims`; non-canonical bytes are `invalid` even if their digest matches. Thus the exact-byte digest and the JCS digest are the same value for a conformant artifact. The digest MUST NOT cover only the rows.
 
-The initial policy version is `2026-12-15.1`. Its artifact is the JCS canonical form of the object described above, with the 16 rows in §4.2 and the exact `relationClaims` array above. Its URI is `https://example.org/aibom/policies/crosswalk-2026-12-15.1.json`; verification is offline, so the artifact MUST be supplied from the consumer's local artifact store. The complete artifact and its computed digest are published as a test vector in §12.3.
+The initial policy version is `2026-12-15.1`. Its artifact is the JCS canonical form of the object described above, with the 12 rows in §4.2 and the exact `relationClaims` array above. Its URI is `https://example.org/aibom/policies/crosswalk-2026-12-15.1.json`; verification is offline, so the artifact MUST be supplied from the consumer's local artifact store. The complete artifact and its computed digest are published as a test vector in §12.3.
 
 This digest is **not** the legacy digest `1b6bb4…d0d60` produced by `provenancebench/records/check.py#CROSSWALK_ROWS`. The legacy digest covers a different object (ten-element rows with `directed`/`symmetric` booleans and a `note`, and snake_case `relation_claims`) and is **legacy-only**. It MUST NOT be used for a lineage v1 record. A migrated record MUST be re-pinned to the artifact digest above; a producer MUST NOT relabel the legacy value.
 
@@ -203,28 +203,49 @@ A trust policy MUST authorize the exact `(policy.id, policy.version, policy.dige
 
 These rows are normative for the seed policy. "No row" is a meaningful result, not an invitation to guess.
 
-| Scheme | Term | Qualifier | Claim | Depth | Direction | Blocked | Equivalence |
+| Scheme | Term | Qualifier | Mode | Depth | Direction | Blocked | Equivalence |
 |---|---|---|---|---|---|---|---|
-| `c2pa@2.5` | `componentOf` | — | A4 | direct | directed | `composite_unassessable` | unmatched |
-| `c2pa@2.5` | `parentOf` | — | A3b | direct | directed | — | wider |
-| `hf-card@1` | `base_model` | — | A3b | unknown | directed | — | inexact |
-| `hf-card@1` | `base_model` | `adapter` | A3b | direct | directed | — | wider |
-| `hf-card@1` | `base_model` | `finetune` | A3b | direct | directed | — | wider |
-| `hf-card@1` | `base_model` | `merge` | A4 | unknown | directed | `composite_unassessable` | unmatched |
-| `hf-card@1` | `base_model` | `quantized` | A2 | direct | directed | — | equivalent |
-| `spdx@3.0.1` | `ancestorOf` | — | A3b | any | directed | `direction_unverifiable` | unmatched |
-| `spdx@3.0.1` | `copiedTo` | — | A4 | unknown | directed | `direction_unverifiable` | unmatched |
-| `spdx@3.0.1` | `derivedFrom` | — | A4 | unknown | directed | — | unmatched |
-| `spdx@3.0.1` | `descendantOf` | — | A3b | any | directed | — | equivalent |
-| `spdx@3.0.1` | `hasVariant` | — | A4 | unknown | directed | `direction_unverifiable` | unmatched |
-| `spdx@3.1-dev` | `finetunedOn` | — | A3b | direct | directed | — | wider |
-| `urn:aibom:transform:1` | `continued_pretraining` | — | A3b | any | directed | — | equivalent |
-| `urn:aibom:transform:1` | `homology` | — | A3a | unknown | symmetric | — | equivalent |
-| `urn:aibom:transform:1` | `memberOf` | — | A4 | unknown | directed | — | unmatched |
+| `c2pa@2.5` | `componentOf` | — | composition | direct | directed | `composite_unassessable` | unmatched |
+| `c2pa@2.5` | `parentOf` | — | descent | direct | directed | — | wider |
+| `hf-card@1` | `base_model` | — | descent | unknown | directed | — | inexact |
+| `hf-card@1` | `base_model` | `adapter` | descent | direct | directed | — | wider |
+| `hf-card@1` | `base_model` | `finetune` | descent | direct | directed | — | wider |
+| `hf-card@1` | `base_model` | `merge` | composition | unknown | directed | `composite_unassessable` | unmatched |
+| `hf-card@1` | `base_model` | `quantized` | recipe | direct | directed | — | equivalent |
+| `spdx@3.0.1` | `ancestorOf` | — | descent | any | directed | `direction_unverifiable` | unmatched |
+| `spdx@3.0.1` | `descendantOf` | — | descent | any | directed | — | equivalent |
+| `spdx@3.1-dev` | `finetunedOn` | — | descent | direct | directed | — | wider |
+| `urn:aibom:transform:1` | `continued_pretraining` | — | descent | any | directed | — | equivalent |
+| `urn:aibom:transform:1` | `homology` | — | correspondence | unknown | symmetric | — | equivalent |
 
-These rows include deliberate corrections: `derivedFrom` is not an SPDX 3.0.1 relationship type; `finetunedOn` belongs to the 3.1-dev vocabulary; `ancestorOf` is inverse-oriented for the tested-derived-artifact convention; a direct term is `wider`, not `equivalent`, to an any-depth A3b claim; and family/component/merge declarations are not pair-decidable lineage.
+The former `copiedTo`, `derivedFrom`, `hasVariant`, and `memberOf` rows are removed: the claims they routed to the old catch-all class split into `composition` (composite/merge) and residual claims that fit no v1 mode (membership, copying, unspecified derivation). Their declared terms now resolve to no row and yield `relation_unmapped` under §4.3.
+
+These rows include deliberate corrections: `derivedFrom` is not an SPDX 3.0.1 relationship type; `finetunedOn` belongs to the 3.1-dev vocabulary; `ancestorOf` is inverse-oriented for the tested-derived-artifact convention; a direct term is `wider`, not `equivalent`, to an any-depth `descent` claim; and family/component/merge declarations are not pair-decidable lineage.
 
 ### 4.3 Resolution and semantics
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> Presented : claim carries declared relation
+    Presented : (scheme, term, qualifier)
+    Presented --> Unmapped : no row for scheme/term
+    Presented --> Ambiguous : qualifier mismatch or absent
+    Presented --> Mapped : exact row exists
+    Mapped : mode, depth, direction, blocked, equivalence
+    Mapped --> Blocked : row has blocked code
+    Mapped --> Equivalent : equivalence = equivalent
+    Mapped --> NonEquivalent : wider, narrower, inexact, unmatched, disjoint
+    Blocked --> Inconclusive : abstain, reason = blocked code
+    NonEquivalent --> RelationInconsistent : mode or depth mismatch
+    RelationInconsistent --> InvalidDecision : claim_parameter_mismatch
+    Unmapped --> Inconclusive : relation_unmapped
+    Ambiguous --> Inconclusive : relation_ambiguous
+    Equivalent --> Assessable : run can proceed
+    Assessable --> [*] : per-mode requirements, then run and decision
+```
+
+Crosswalk resolution states: mapped, unmapped, ambiguous, and blocked, plus the equivalence outcomes and where each terminal state leads. Every non-mapped or non-equivalent path ends in an abstaining outcome, never a negative one.
 
 Resolution is exact over `(scheme, term, qualifier)`. If qualifier is absent, an unqualified row is selected; if qualifier is present, only an exact qualifier row is selected. The complete edge-case table is:
 
@@ -249,11 +270,11 @@ The row's `blocked` value is evaluated before `equivalence`. Then:
 
 The direction semantics are:
 
-- A3b requires `directed`, and the direction is tested artifact → candidate (descendant → ancestor). The inverse direction MUST NOT be inferred from a symmetric score.
-- A3a requires `symmetric`. A symmetric test is not directed ancestry and MUST NOT be used as an A3b result.
-- A4 is a refusal class. No A4 row can yield `satisfied`; the row's blocked code, or `composite_unassessable` for the shipped merge/component rows, applies.
+- `descent` requires `directed`, and the direction is tested artifact → candidate (descendant → ancestor). The inverse direction MUST NOT be inferred from a symmetric score.
+- `correspondence` requires `symmetric`. A symmetric test is not directed ancestry and MUST NOT be used as a `descent` result.
+- `composition` is a non-decisive mode in v1. No `composition` row can yield `satisfied`; the row's blocked code, or `composite_unassessable` for the shipped merge/component rows, applies.
 
-For A2, the claim MUST satisfy `relation = "quantized_from"`, `declared_depth = "direct"`, and `transformationClass = "quantization"`; for A3a it MUST satisfy `relation = "homologous_to"`, a `symmetric` row, and `transformationClass = "homology"`. The recipe/group parameter is part of the claim identity even though the crosswalk row does not name it: two different A2 recipes or A3a groups are different claims. An assessed `result.value.relation` that is incompatible with `claim.parameters.claimClass`, a row `claimClass` that differs from `claim.parameters.claimClass`, or a `declared_depth` that differs from the row depth is `relation_inconsistent`. The declared depth MUST equal the row depth; a caller cannot "upgrade" an any-depth term to direct or downgrade a direct term to any. This is the contract's direction/depth honesty rule, and it is intentionally stricter than the current gate, which checks the row depth but does not independently validate the declared direction field.
+For `recipe`, the claim MUST satisfy `relation = "recipe"`, `declared_depth = "direct"`, and `transformationClass = "quantization"`; for `correspondence` it MUST satisfy `relation = "correspondence"`, a `symmetric` row, and `transformationClass = "homology"`. The recipe/group parameter is part of the claim identity even though the crosswalk row does not name it: two different `recipe` recipes or `correspondence` groups are different claims. An assessed `result.value.relation` that is incompatible with `claim.parameters.mode`, a row `mode` that differs from `claim.parameters.mode`, or a `declared_depth` that differs from the row depth is `relation_inconsistent`. The declared depth MUST equal the row depth; a caller cannot "upgrade" an any-depth term to direct or downgrade a direct term to any. This is the contract's direction/depth honesty rule, and it is intentionally stricter than the current gate, which checks the row depth but does not independently validate the declared direction field.
 
 ## 5. Inputs, subjects, and binding
 
@@ -279,12 +300,12 @@ An `rep:oms-root` value is a different digest construction and MUST NOT be compa
 | Role | Required type | Meaning |
 |---|---|---|
 | `candidate` | `rep:manifest` and, for decisive outcomes, `rep:tensor-subset` | The claimed parent artifact named by `claim.parameters.candidate` / `candidateTensor`. |
-| `reference_set` | `urn:aibom:rep:catalogue-rows` | The declared pool against which the candidate was ranked. Exactly one is required for A2/A3b; A3a may omit it only when the authorized method-registration profile explicitly states that the null is not pool-relative. |
+| `reference_set` | `urn:aibom:rep:catalogue-rows` | The declared pool against which the candidate was ranked. Exactly one is required for `recipe`/`descent`; `correspondence` may omit it only when the authorized method-registration profile explicitly states that the null is not pool-relative. |
 | `null` | `urn:aibom:rep:null-distribution` | The calibration null artifact, when calibration is valid. |
 | `fit` | `urn:aibom:rep:calibration-fit` | The fitted calibration artifact, when calibration is valid. |
 | `calibration_domain` | `urn:aibom:rep:calibration-domain` | The transformation/recipe/group/attack/utility domain the calibration covers. |
-| `quantization_recipe` | `urn:aibom:rep:quantization-recipe` | REQUIRED for A2; the declared recipe `R`. Must match `claim.parameters.quantizationRecipe`. |
-| `transform_group` | `urn:aibom:rep:transform-group` | REQUIRED for A3a; the declared transform group. Must match `claim.parameters.transformGroup`. |
+| `quantization_recipe` | `urn:aibom:rep:quantization-recipe` | REQUIRED for `recipe`; the declared recipe `R`. Must match `claim.parameters.quantizationRecipe`. |
+| `transform_group` | `urn:aibom:rep:transform-group` | REQUIRED for `correspondence`; the declared transform group. Must match `claim.parameters.transformGroup`. |
 | `evaluation_context` | contract-authorized type | An attack/utility/evaluation domain relied on by the decision. Must match `claim.parameters.evaluationContexts`. |
 
 The `null`, `fit`, and `calibration_domain` inputs use the role-mapped `ResourceRef` construction defined in §6.2. The calibration reference vocabulary is exactly `null`, `fit`, and `calibration_domain`; the legacy evidence roles `calibration_null` and `calibration_fit` are superseded and MUST NOT be used.
@@ -295,7 +316,7 @@ A candidate is an input, never a tested subject. A consumer MUST NOT infer that 
 
 If the method uses a background population, that background MUST be represented either as an additional distinct `evaluation_context` artifact, or as a value derived from the named null or reference-set artifacts by a derivation registered in the method profile. A derived background is not independently carried; the method profile MUST make the derivation recomputable from the named artifacts. An unregistered or non-recomputable background derivation is `unsupported`. This replaces the legacy `backgroundDistribution` field: lineage v1 does not carry an independent background member.
 
-For a declaration naming multiple candidates, v1 requires one decision per candidate pair. A multi-candidate or candidate-set decision is outside v1 and is `invalid` (`aggregation_unregistered`); a single-pair score over one member of a merge/composite declaration is not a decision about the composite claim. An A4 composite/merge declaration is recorded as `inconclusive`/`composite_unassessable` for the pair under test, not as a synthetic multi-candidate decision.
+For a declaration naming multiple candidates, v1 requires one decision per candidate pair. A multi-candidate or candidate-set decision is outside v1 and is `invalid` (`aggregation_unregistered`); a single-pair score over one member of a merge/composite declaration is not a decision about the composite claim. A `composition` composite/merge declaration is recorded as `inconclusive`/`composite_unassessable` for the pair under test, not as a synthetic multi-candidate decision.
 
 ### 5.3 Run binding and issuer match
 
@@ -350,7 +371,7 @@ The run's `result.value.statistic` is `{value, unit}`, where `value` is a JSON d
 The decision's derived `result.value.score` is REQUIRED on every lineage decision and uses the same shape. `unit` is part of the measurement. The initial units are:
 
 - `log10_lr` — base-10 logarithm of a calibrated likelihood ratio; thresholds are in the same unit;
-- `canonical_tensor_match` — A1 only, values `1` or `0`;
+- `canonical_tensor_match` — `identity` only, values `1` or `0`;
 - `violations` — reserved for the licence contract, not a lineage unit.
 
 A unit is not decorative. A consumer MUST NOT compare scores in different units, convert units by assumption, or compare an LR to a raw similarity. `method.id`, `method.version`, and `method.digest` identify the code/method that produced the statistic; `run.method.digest` MUST cover the executable/scoring configuration, including the normalization and any recipe needed to interpret the statistic.
@@ -367,7 +388,7 @@ A unit is not decorative. A consumer MUST NOT compare scores in different units,
 
 `CalibrationRef` is a contract profile of the envelope `EvidenceRef`: the object `{role, uri, digest, mediaType}` with no `type` member. `role` is REQUIRED and is one of `null`, `fit`, or `calibration_domain`; `uri`, `digest`, and `mediaType` are REQUIRED. No other members are allowed. A calibration reference is not a bare `{type, digest}` and is not a `RecordRef`. The role fixes the artifact's representation type in `run.inputs`: `null` → `urn:aibom:rep:null-distribution`, `fit` → `urn:aibom:rep:calibration-fit`, `calibration_domain` → `urn:aibom:rep:calibration-domain`. One role vocabulary is used in `calibration`, `run.inputs`, and top-level `evidence`: a calibration reference and its evidence entry are identical `EvidenceRef` values, and its run input is the `ResourceRef` whose `role`, `uri`, `digest`, and `mediaType` equal the calibration reference and whose `type` is the role-mapped value.
 
-When `status` is `valid`, all three references and `digest` MUST be present and non-null, and the three references MUST be distinct. Two references with the same digest make the calibration circular and are `invalid` (`calibration_population_overlap`). `nullDistribution.role` MUST be `null`, `fit.role` MUST be `fit`, and `domain.role` MUST be `calibration_domain`. The three references MUST also appear in `run.inputs` as `ResourceRef` values whose `role`, `uri`, `digest`, and `mediaType` equal the calibration reference and whose `type` is the role-mapped value; and each MUST resolve to retrievable bytes matching its digest. Top-level evidence for these artifacts is the identical `EvidenceRef`. For A2/A3a/A3b, `satisfied` or `contradicted` requires `status = "valid"`.
+When `status` is `valid`, all three references and `digest` MUST be present and non-null, and the three references MUST be distinct. Two references with the same digest make the calibration circular and are `invalid` (`calibration_population_overlap`). `nullDistribution.role` MUST be `null`, `fit.role` MUST be `fit`, and `domain.role` MUST be `calibration_domain`. The three references MUST also appear in `run.inputs` as `ResourceRef` values whose `role`, `uri`, `digest`, and `mediaType` equal the calibration reference and whose `type` is the role-mapped value; and each MUST resolve to retrievable bytes matching its digest. Top-level evidence for these artifacts is the identical `EvidenceRef`. For `recipe`/`correspondence`/`descent`, `satisfied` or `contradicted` requires `status = "valid"`.
 
 For `status = "missing"`, `nullDistribution`, `fit`, and `domain` MUST be `null`, and `digest` MAY be `null`; a completed run MUST still carry this explicit object. For `status = "out_of_domain"`, `nullDistribution`, `fit`, and `domain` MUST be present (they identify the calibration that exists) and `digest` MUST be non-null. When `digest` is non-null it is computed by the same rule. `calibration.digest` is the SHA-256 of the RFC 8785 canonical JSON of exactly this object:
 
@@ -397,7 +418,7 @@ CalibrationDomain = {
 }
 ```
 
-All five arrays are REQUIRED, may be empty, are sorted byte-wise by their canonical JSON encoding, and contain no duplicates. A domain artifact covers a run/decision only when: `transformationClass` is in `transformationClasses`; the exact candidate `{type, digest}` pair is in `candidates`; for A2, the `quantizationRecipe` digest is in `quantizationRecipes`; for A3a, the `transformGroup` digest is in `transformGroups`; and every claimed `evaluationContexts` `{type, digest}` pair is in `evaluations`. A failure of any applicable test makes the calibration `out_of_domain`.
+All five arrays are REQUIRED, may be empty, are sorted byte-wise by their canonical JSON encoding, and contain no duplicates. A domain artifact covers a run/decision only when: `transformationClass` is in `transformationClasses`; the exact candidate `{type, digest}` pair is in `candidates`; for `recipe`, the `quantizationRecipe` digest is in `quantizationRecipes`; for `correspondence`, the `transformGroup` digest is in `transformGroups`; and every claimed `evaluationContexts` `{type, digest}` pair is in `evaluations`. A failure of any applicable test makes the calibration `out_of_domain`.
 
 ### 6.3 Run/decision equality
 
@@ -415,7 +436,7 @@ A v1 decision MUST cite exactly one run. A multi-run decision is outside v1 and 
 
 ### 6.4 Band and outcome semantics
 
-For A2/A3a/A3b, `policy.parameters.procedure` MUST be `urn:aibom:procedure:calibrated-threshold:1`, and `policy.parameters.acceptAt` and `policy.parameters.rejectAt` are REQUIRED whenever the decision has a non-null score or a decisive outcome. `policy.parameters.unit` is REQUIRED for A2/A3a/A3b and MUST equal the score unit. For `score.value = null`, the unit is still the method/claim unit. `acceptAt` MUST be strictly greater than `rejectAt`. For A1, `procedure` MUST be `urn:aibom:procedure:exact-identity:1` and `acceptAt`, `rejectAt`, and `unit` MUST be absent.
+For `recipe`/`correspondence`/`descent`, `policy.parameters.procedure` MUST be `urn:aibom:procedure:calibrated-threshold:1`, and `policy.parameters.acceptAt` and `policy.parameters.rejectAt` are REQUIRED whenever the decision has a non-null score or a decisive outcome. `policy.parameters.unit` is REQUIRED for `recipe`/`correspondence`/`descent` and MUST equal the score unit. For `score.value = null`, the unit is still the method/claim unit. `acceptAt` MUST be strictly greater than `rejectAt`. For `identity`, `procedure` MUST be `urn:aibom:procedure:exact-identity:1` and `acceptAt`, `rejectAt`, and `unit` MUST be absent.
 
 The endpoints are inclusive:
 
@@ -437,13 +458,13 @@ Three functions are distinct:
 
 For a valid, fully bound decision, `F` is computed in this order:
 
-0. **A1 branch.** Apply §3.1 and stop. Do not consult crosswalk, calibration-domain, or threshold-band rules.
+0. **Identity branch.** Apply §3.1 and stop. Do not consult crosswalk, calibration-domain, or threshold-band rules.
 1. **Run usability.** If the run is `cannot_analyse`, the outcome is `inconclusive` and the decision reasons include `probe_unavailable` or the run's first reason. If the run is `out_of_scope`, the outcome is `inconclusive` and the decision reasons include `out_of_scope`. A run with a missing/invalid result shape is a processing failure, not an `inconclusive` assertion.
 2. **Null score.** If `statistic.value = null`, the outcome is `inconclusive`, with `no_usable_score` or `probe_unavailable`.
 3. **Calibration.** If `calibration.status = "missing"`, the outcome is `inconclusive` with `calibration_missing`. If `calibration.status = "out_of_domain"`, the outcome is `inconclusive` with `calibration_out_of_domain`. An unresolved required calibration artifact is a consumer `indeterminate` condition before `F` is evaluated, not a new outcome.
 4. **Coverage.** For a decisive outcome, `run.coverage` MUST be present, `unit` MUST equal the method profile's tensor-population unit, `total` MUST be non-null and greater than zero, and `examined` MUST equal `total`. Otherwise the outcome is `inconclusive` with `coverage_insufficient`, or `coverage_unknown` when `total` is null. Missing coverage or a unit mismatch uses `coverage_insufficient`; zero total uses `coverage_insufficient`.
 5. **Region candidate.** Score `>= acceptAt` gives candidate `satisfied`; score `<= rejectAt` gives candidate `contradicted`; otherwise the outcome is `inconclusive` with `score_in_abstention_band`.
-6. **Entailment and completeness.** Apply §7 to the candidate. A candidate `satisfied` that fails positive entailment or completeness becomes `inconclusive` with the applicable reason (`directness_unverifiable`, `relation_ambiguous`, `relation_unmapped`, `relation_inconsistent`, `entailment_block`, `omitted_hop`, etc.). A candidate `contradicted` that is not exhaustive becomes `inconclusive` with the applicable reason. A3a in the reject region is `inconclusive` with `entailment_block`.
+6. **Entailment and completeness.** Apply §7 to the candidate. A candidate `satisfied` that fails positive entailment or completeness becomes `inconclusive` with the applicable reason (`directness_unverifiable`, `relation_ambiguous`, `relation_unmapped`, `relation_inconsistent`, `entailment_block`, `omitted_hop`, etc.). A candidate `contradicted` that is not exhaustive becomes `inconclusive` with the applicable reason. `correspondence` is abstain-only: a candidate result in either region is `inconclusive` with `entailment_block`.
 7. **Stored outcome.** If `decision.outcome` is not equal to the result of steps 0-6, the record is `invalid`. In particular, `inconclusive` is not a wildcard that can be stored in place of a required decisive outcome.
 
 The first table is exhaustive for the gates that precede the score region. If the stored outcome differs from `expected`, the record is `invalid`; if it matches, the decision is accepted and the gate holds. A run whose own shape or result is invalid is a consumer `invalid`/`unsupported`/`indeterminate` condition before this table, not an `inconclusive` assertion.
@@ -452,7 +473,7 @@ The first table is exhaustive for the gates that precede the score region. If th
 |---|---|---|
 | run status `cannot_analyse` or `out_of_scope` | `inconclusive` | accepted; gate `hold`; `out_of_scope` reason for the latter |
 | run `completed`, statistic `null` | `inconclusive` | accepted; gate `hold` |
-| calibration status not `valid` (A2/A3a/A3b) | `inconclusive` | accepted; gate `hold` |
+| calibration status not `valid` (`recipe`/`correspondence`/`descent`) | `inconclusive` | accepted; gate `hold` |
 | coverage missing, null, zero-total, or incomplete | `inconclusive` | accepted; gate `hold` |
 | otherwise | evaluate the region table below | — |
 
@@ -483,17 +504,17 @@ A calibrated score tests a relation. It does not automatically entail the declar
 
 `satisfied` is permitted only when:
 
-- for A2/A3a/A3b, the crosswalk row resolves, is not blocked, and has equivalence `equivalent` or `narrower`; A1 follows its own branch and has no crosswalk row;
+- the claim's mode admits a decisive positive in v1: `recipe` and `descent` do; `identity` follows §3.1; `correspondence` is abstain-only and `composition` is non-decisive, so neither can yield `satisfied`;
+- for `recipe`/`descent`, the crosswalk row resolves, is not blocked, and has equivalence `equivalent` or `narrower`;
 - the assessed relation is compatible with the claim and row;
 - the row's direction matches the claim's direction requirement;
 - the declared depth equals the row depth;
 - the claim can carry the declared depth and direction:
-  - A2 carries direct recipe-based descent;
-  - A3a is symmetric and does not establish directed ancestry;
-  - A3b carries any-depth directed descent, and does not establish direct/proximate parentage;
-  - A1 follows §3.1;
-- calibration (for A2/A3a/A3b), tensor, run-binding, evidence, and deployed-digest requirements pass; A1 has already taken its own branch;
-- for A3b, at least one `transformation_witness` evidence reference resolves and supports the claimed transformation class. A pairwise similarity score alone is not a transformation witness.
+  - `recipe` carries direct recipe-based descent;
+  - `descent` carries any-depth directed descent, and does not establish direct/proximate parentage;
+  - `identity` follows §3.1;
+- calibration (for `recipe`/`descent`), tensor, run-binding, evidence, and deployed-digest requirements pass; `identity` has already taken its own branch;
+- for `descent`, at least one `transformation_witness` evidence reference resolves and supports the claimed transformation class. A pairwise similarity score alone is not a transformation witness.
 
 A `wider` row with a positive result yields `inconclusive`/`directness_unverifiable`: the evidence supports the broader assessed claim but not the narrower declared relation. An `inexact` row yields `relation_ambiguous`; `unmatched` or `disjoint` yields `relation_unmapped`; a blocked row yields its blocked code first.
 
@@ -501,16 +522,16 @@ A `wider` row with a positive result yields `inconclusive`/`directness_unverifia
 
 `contradicted` is permitted only when the claim is exhaustive for the relation actually tested:
 
-- A1: exhaustive over the declared canonical tensor representation; a mismatch contradicts identity.
-- A2: exhaustive over the declared quantization recipe; a residual in the reject region contradicts that recipe.
-- A3a: never contradicted by a failed homology test. The true transform may be outside the tested group; the result is `inconclusive`.
-- A3b:
+- `identity`: exhaustive over the declared canonical tensor representation; a mismatch contradicts identity.
+- `recipe`: exhaustive over the declared quantization recipe; a residual in the reject region contradicts that recipe.
+- `correspondence`: abstain-only. A failed homology test is never a contradiction, and a passed one never yields `satisfied`; the outcome is `inconclusive` either way.
+- `descent`:
   - an any-depth declaration on an `equivalent` row is contradicted by a reject-region score;
   - a `wider` row's negative is decisive for the narrower declared term (the direct-term case), because the assessed any-depth claim fails: a direct declaration on a `wider` row is `contradicted` when the any-depth claim fails;
   - a `narrower` row with a negative yields `relation_ambiguous`;
   - a direct or unknown-depth declaration on a non-`wider`, non-exhaustive row is not contradicted by an any-depth test; it yields `directness_unverifiable` or `relation_inconsistent` as applicable;
   - a missing true candidate means "not this candidate in this set", not "independent" or "no ancestor".
-- A4: never contradicted by a weight score; it is not assessable by this contract.
+- `composition`: never contradicted by a weight score; it is non-decisive in v1 and not assessable to a decisive outcome by this contract.
 
 An `inexact` row yields `relation_ambiguous`; an `unmatched` or `disjoint` row yields `relation_unmapped`. A missing required reference set yields `calibration_missing` or `evidence_unresolved` as applicable. None of these is a contradiction.
 
@@ -518,7 +539,7 @@ An `inexact` row yields `relation_ambiguous`; an `unmatched` or `disjoint` row y
 
 `declared_completeness` scopes what `satisfied` means:
 
-- `complete`: the declaration names every parent/hop it asserts; a satisfied A3b decision must be supported for that declared set.
+- `complete`: the declaration names every parent/hop it asserts; a satisfied `descent` decision must be supported for that declared set.
 - `incomplete`: known parents/hops are omitted. A positive pair result MUST NOT be reported as `satisfied` for the whole declaration; the decision is at most `inconclusive` with `relation_inconsistent` or an `omitted_hop` reason, even if the tested pair is supported.
 - `unknown`: the issuer does not say. A pair-level positive MAY satisfy only the pair-scoped claim; it MUST NOT be presented as a complete chain.
 
@@ -556,18 +577,18 @@ A run with `run.status = "cannot_analyse"` yields `decision.outcome = "inconclus
 
 `calibration.digest` covers the calibration body, not the bytes of the null/fit artifacts. Those artifacts have their own digests. A consumer MUST verify both levels. A valid calibration whose null/fit/domain cannot be resolved is consumer `indeterminate`; a calibration digest that does not recompute, or a reference that does not match its run input, is `invalid`. `calibration_unresolvable` is a consumer processing reason attached to `indeterminate`; it is not a valid producer decision reason and MUST NOT be converted into an `inconclusive` assertion. The only calibration states that drive the outcome function are `missing` → `calibration_missing` and `out_of_domain` → `calibration_out_of_domain`.
 
-The calibration domain MUST cover the transformation class, the candidate/model family, the quantization recipe (for A2), the transform group (for A3a), and every attack/utility evaluation the decision claims to rely on. The exact containment test is the `CalibrationDomain` test in §6.2. A calibration outside that domain is `out_of_domain`; the decision is `inconclusive`.
+The calibration domain MUST cover the transformation class, the candidate/model family, the quantization recipe (for `recipe`), the transform group (for `correspondence`), and every attack/utility evaluation the decision claims to rely on. The exact containment test is the `CalibrationDomain` test in §6.2. A calibration outside that domain is `out_of_domain`; the decision is `inconclusive`.
 
 ### 8.4 Transformation witness
 
-For A3b `satisfied`, at least one evidence reference with role `transformation_witness` MUST resolve. The weight score is not its own witness.
+For `descent` `satisfied`, at least one evidence reference with role `transformation_witness` MUST resolve. The weight score is not its own witness.
 
 The witness artifact MUST be the JCS canonical JSON of a closed object with media type `application/vnd.aibom.transformation-witness+json`. Its exact bytes are the canonical bytes, exactly as for the crosswalk policy; non-canonical witness bytes are `invalid`:
 
 ```text
 TransformationWitness = {
   "witnessType": "urn:aibom:transformation-witness:1",
-  "claimClass": "A3b",
+  "mode": "descent",
   "relation": Token,
   "transformationClass": Token,
   "tested": {type, digest},
@@ -581,9 +602,9 @@ TransformationWitness = {
 }
 ```
 
-`tested` and `candidate` MUST be the `rep:manifest` pairs; `testedTensor` and `candidateTensor` MUST be the `rep:tensor-subset` pairs; `method` MUST equal the run method. `quantizationRecipe` and `transformGroup` MUST be absent for A3b (they are used only by witnesses for A2/A3a if a future profile requires them). `tested`, `candidate`, `testedTensor`, `candidateTensor`, and `method` are REQUIRED; `statement` is the only other optional member. `statement` is an optional human note and is not an outcome input.
+`tested` and `candidate` MUST be the `rep:manifest` pairs; `testedTensor` and `candidateTensor` MUST be the `rep:tensor-subset` pairs; `method` MUST equal the run method. `quantizationRecipe` and `transformGroup` MUST be absent for `descent` (they are used only by witnesses for `recipe`/`correspondence` if a future profile requires them). `tested`, `candidate`, `testedTensor`, `candidateTensor`, and `method` are REQUIRED; `statement` is the only other optional member. `statement` is an optional human note and is not an outcome input.
 
-A witness **supports** the claim if and only if all of the following hold: the artifact digest matches the evidence reference; it parses as the closed object above; `claimClass = "A3b"`; `relation` equals the decision and run relation; `transformationClass` equals the decision and run class; `tested`, `candidate`, `testedTensor`, and `candidateTensor` equal the decision's tested and candidate bindings; and `method` equals the cited run's method id, version, and digest. Any failure means the witness does not support the claim; a decisive outcome is then not permitted. An unresolved witness is consumer `indeterminate`; a malformed or mismatched witness is `invalid`; a well-formed witness that simply does not match is `inconclusive` with `entailment_block`.
+A witness **supports** the claim if and only if all of the following hold: the artifact digest matches the evidence reference; it parses as the closed object above; `mode = "descent"`; `relation` equals the decision and run relation; `transformationClass` equals the decision and run class; `tested`, `candidate`, `testedTensor`, and `candidateTensor` equal the decision's tested and candidate bindings; and `method` equals the cited run's method id, version, and digest. Any failure means the witness does not support the claim; a decisive outcome is then not permitted. An unresolved witness is consumer `indeterminate`; a malformed or mismatched witness is `invalid`; a well-formed witness that simply does not match is `inconclusive` with `entailment_block`.
 
 A witness need not be a public document. A private evidence reference MAY carry a digest and a retrieval URI; a consumer that cannot resolve it MUST hold. A withdrawn witness cannot support a current decisive outcome; a current read returns `stale`. A witness does not make a symmetric score directed.
 
@@ -601,6 +622,8 @@ Reason tokens are open lowercase snake-case strings. The seed vocabulary include
 
 `aggregation_unregistered`, `calibration_missing`, `calibration_out_of_domain`, `calibration_population_overlap`, `calibration_unresolvable`, `candidate_unavailable`, `claim_parameter_mismatch`, `composite_unassessable`, `coverage_insufficient`, `coverage_unknown`, `directness_unverifiable`, `direction_unverifiable`, `entailment_block`, `evidence_unresolved`, `no_usable_score`, `not_assessable`, `omitted_hop`, `out_of_scope`, `policy_digest_mismatch`, `policy_version_mismatch`, `probe_unavailable`, `relation_ambiguous`, `relation_inconsistent`, `relation_unmapped`, `run_binding_mismatch`, `run_unresolved`, `score_in_abstention_band`, `score_outcome_inconsistent`, `tensor_unavailable`, `unbound`, `unsupported`.
 
+`composite_unassessable` is the row-level hold reason carried by crosswalk rows whose mode is `composition` (§4.2): a well-formed claim the verifier cannot assess from weights in v1. It is distinct from `composite_not_decisive`, a verifier validity check applied to the record itself: a `composition` decision that stores a decisive outcome is `invalid` because no calibrated decisive method exists for the mode in v1 (§2.1).
+
 Reasons never convert an `inconclusive` outcome into `contradicted`. They are for consumers to explain a hold, and for strict consumers to filter.
 
 ## 9. Scope, lifecycle, and conflict
@@ -614,7 +637,7 @@ Scope keys are **projections**. A scope MAY include contract-defined projections
 - issuer;
 - result type URI and exact version;
 - contract id, version, and digest when the run carries a contract;
-- sorted subject `(role, kind, type, digest)` tuples over every `subjects` entry;
+- sorted subject `(role, type, digest)` tuples over every `subjects` entry;
 - method id, version, and digest;
 - sorted input `(role, type, digest)` tuples.
 
@@ -624,7 +647,7 @@ Scope keys are **projections**. A scope MAY include contract-defined projections
 - contract id, version, digest, and `mediaType`;
 - claim predicate and the complete canonical `claim.parameters` object;
 - policy id, version, digest, `uri`, `mediaType`, and the complete canonical `policy.parameters` object;
-- sorted tested subject `(role, kind, type, digest)` tuples;
+- sorted tested subject `(role, type, digest)` tuples;
 - sorted candidate, reference-set, recipe, group, and evaluation-context bindings from the claim parameters, including the complete `quantizationRecipe`/`transformGroup` reference objects when present;
 - assessed relation and transformation class.
 
@@ -635,7 +658,7 @@ The complete effective `policy.parameters` object is in scope because an externa
 For the example decision in §12.2, the canonical scope projection is:
 
 ```json
-{"assessed":{"relation":"fine_tuned_from","transformationClass":"training_descent"},"bindings":{"candidate":[{"digest":{"alg":"sha256","value":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"type":"rep:manifest"}],"referenceSet":[{"digest":{"alg":"sha256","value":"4444444444444444444444444444444444444444444444444444444444444444"},"type":"urn:aibom:rep:catalogue-rows"}]},"claim":{"parameters":{"candidate":{"digest":{"alg":"sha256","value":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"type":"rep:manifest"},"candidateTensor":{"digest":{"alg":"sha256","value":"1111111111111111111111111111111111111111111111111111111111111111"},"type":"rep:tensor-subset"},"claimClass":"A3b","declared_completeness":"complete","declared_depth":"any","declared_origin":"explicit","declared_relation":{"scheme":"spdx@3.0.1","term":"descendantOf"},"evaluationContexts":[],"predicateLabel":"descendantOf","referenceSet":{"digest":{"alg":"sha256","value":"4444444444444444444444444444444444444444444444444444444444444444"},"type":"urn:aibom:rep:catalogue-rows"}},"predicate":"urn:aibom:lineage:predicate:descends-from:1"},"contract":{"digest":{"alg":"sha256","value":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"},"id":"urn:aibom:contract:lineage:1","mediaType":"application/json","version":"1.0"},"issuer":"urn:example:verifier","policy":{"digest":{"alg":"sha256","value":"46d6d02929e58b5c31b95e1b47c620384afd6178c2564888b818f28a6244d2c6"},"id":"urn:aibom:policy:crosswalk","mediaType":"application/json","parameters":{"acceptAt":"2","procedure":"urn:aibom:procedure:calibrated-threshold:1","rejectAt":"-2","unit":"log10_lr"},"uri":"https://example.org/aibom/policies/crosswalk-2026-12-15.1.json","version":"2026-12-15.1"},"tested":[{"digest":{"alg":"sha256","value":"7c1e5a0f4b9d2e8a6f3c1b0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f"},"kind":"model","role":"tested","type":"rep:manifest"},{"digest":{"alg":"sha256","value":"a3f1c9e7b5d3a1f0e8c6b4d2a0f9e7c5b3d1a9f8e6c4b2d0a8f7e5c3b1d9a7f6"},"kind":"model","role":"tested","type":"rep:tensor-subset"}]}
+{"assessed":{"relation":"descent","transformationClass":"training_descent"},"bindings":{"candidate":[{"digest":{"alg":"sha256","value":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"type":"rep:manifest"}],"referenceSet":[{"digest":{"alg":"sha256","value":"4444444444444444444444444444444444444444444444444444444444444444"},"type":"urn:aibom:rep:catalogue-rows"}]},"claim":{"parameters":{"candidate":{"digest":{"alg":"sha256","value":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"type":"rep:manifest"},"candidateTensor":{"digest":{"alg":"sha256","value":"1111111111111111111111111111111111111111111111111111111111111111"},"type":"rep:tensor-subset"},"declared_completeness":"complete","declared_depth":"any","declared_origin":"explicit","declared_relation":{"scheme":"spdx@3.0.1","term":"descendantOf"},"evaluationContexts":[],"mode":"descent","predicateLabel":"descendantOf","referenceSet":{"digest":{"alg":"sha256","value":"4444444444444444444444444444444444444444444444444444444444444444"},"type":"urn:aibom:rep:catalogue-rows"}},"predicate":"urn:aibom:lineage:predicate:descends-from:1"},"contract":{"digest":{"alg":"sha256","value":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"},"id":"urn:aibom:contract:lineage:1","mediaType":"application/json","version":"1.0"},"issuer":"urn:example:verifier","policy":{"digest":{"alg":"sha256","value":"49d1e7aa281e967a3571296b8148aea395148408e9fb4a491f52fbe99ce60044"},"id":"urn:aibom:policy:crosswalk","mediaType":"application/json","parameters":{"acceptAt":"2","procedure":"urn:aibom:procedure:calibrated-threshold:1","rejectAt":"-2","unit":"log10_lr"},"uri":"https://example.org/aibom/policies/crosswalk-2026-12-15.1.json","version":"2026-12-15.1"},"tested":[{"digest":{"alg":"sha256","value":"7c1e5a0f4b9d2e8a6f3c1b0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f"},"role":"tested","type":"rep:manifest"},{"digest":{"alg":"sha256","value":"a3f1c9e7b5d3a1f0e8c6b4d2a0f9e7c5b3d1a9f8e6c4b2d0a8f7e5c3b1d9a7f6"},"role":"tested","type":"rep:tensor-subset"}]}
 ```
 
 ### 9.2 Currentness
@@ -660,7 +683,7 @@ A consumer MUST distinguish a decision it can evaluate from one it cannot:
 - an unknown non-critical extension MAY be ignored only if the contract permits it; a must-understand extension that is unknown MUST make the record unsupported;
 - a result that is schema-valid but internally inconsistent (score/statistic mismatch, calibration digest mismatch, wrong run type, relation/claim mismatch, claim-parameter mismatch) → `invalid`;
 - a required artifact that cannot be resolved → `indeterminate`; an artifact whose digest does not match → `invalid`;
-- a valid claim and policy whose evidence supports neither decisive outcome → `inconclusive`; unsupported claim/policy semantics are `unsupported` or `invalid`, never a newly minted `inconclusive` decision;
+- a valid claim and policy whose evidence supports neither decisive outcome → `inconclusive`; unsupported claim/policy semantics are `unsupported` or `invalid`, never a newly minted `inconclusive` decision. A known predicate whose declared term is unmapped is a valid `inconclusive` decision under §2.4, not a consumer `unsupported` status;
 - only a validly bound, calibrated, exhaustive negative may produce `contradicted`.
 
 A consumer MUST NOT turn an unsupported or unresolved record into a negative result, and MUST NOT silently drop a field it does not understand when that field is part of the claim, policy, or evidence semantics.
@@ -695,7 +718,7 @@ A single component's licence string remains BOM metadata. It needs no assessment
 
 The examples use the envelope shape `result` (not `payload`), `{alg, value}` digests, `lifecycle`, `contract`, `observations`, and `decision`. They are compact but valid JSON. The run id, decision id, calibration digest, policy digest, and domain/witness digests were computed with RFC 8785 and SHA-256; the observations reference and every cross-record binding resolve to the shown values. Repeated-byte artifact digests are placeholders for example artifacts, not claims about real models or evidence bytes. The `contract.digest` and `result.schema.digest` values are placeholders for the generated machine-pack artifacts and are replaced when the pack is regenerated.
 
-The decision is a `satisfied` A3b case with score `3.1` in `log10_lr`, band `[-2, 2]`, full coverage, valid calibration, and the policy digest `46d6d02929e58b5c31b95e1b47c620384afd6178c2564888b818f28a6244d2c6`. The decision carries the required `contract`; the run omits it as the envelope permits. `claim.id` is only a local identifier; the A3b class is in `claim.parameters.claimClass`, and `predicateLabel` retains the source wording.
+The decision is a `satisfied` `descent` case with score `3.1` in `log10_lr`, band `[-2, 2]`, full coverage, valid calibration, and the policy digest `49d1e7aa281e967a3571296b8148aea395148408e9fb4a491f52fbe99ce60044`. The decision carries the required `contract`; the run omits it as the envelope permits. `claim.id` is only a local identifier; the mode is in `claim.parameters.mode`, and `predicateLabel` retains the source wording.
 
 ### 12.1 Run
 
@@ -712,7 +735,6 @@ The decision is a `satisfied` A3b case with score `3.1` in `log10_lr`, band `[-2
   "subjects": [
     {
       "role": "tested",
-      "kind": "model",
       "type": "rep:manifest",
       "digest": {
         "alg": "sha256",
@@ -722,7 +744,6 @@ The decision is a `satisfied` A3b case with score `3.1` in `log10_lr`, band `[-2
     },
     {
       "role": "tested",
-      "kind": "model",
       "type": "rep:tensor-subset",
       "digest": {
         "alg": "sha256",
@@ -742,7 +763,7 @@ The decision is a `satisfied` A3b case with score `3.1` in `log10_lr`, band `[-2
       }
     },
     "value": {
-      "relation": "fine_tuned_from",
+      "relation": "descent",
       "transformationClass": "training_descent",
       "statistic": {
         "value": "3.1",
@@ -858,7 +879,7 @@ The decision is a `satisfied` A3b case with score `3.1` in `log10_lr`, band `[-2
       "unit": "tensors"
     }
   },
-  "id": "sha256:7fe4459b0c7e6ab5cdeb95c0a367baf48e79a54f47c284f26a28451075c4252b"
+  "id": "sha256:321c0275a21cbbcda0c34c6cccad452b412b9ae363e3973efa6e0a0872dcbc20"
 }
 ```
 
@@ -878,7 +899,6 @@ The decision is a `satisfied` A3b case with score `3.1` in `log10_lr`, band `[-2
   "subjects": [
     {
       "role": "tested",
-      "kind": "model",
       "type": "rep:manifest",
       "digest": {
         "alg": "sha256",
@@ -888,7 +908,6 @@ The decision is a `satisfied` A3b case with score `3.1` in `log10_lr`, band `[-2
     },
     {
       "role": "tested",
-      "kind": "model",
       "type": "rep:tensor-subset",
       "digest": {
         "alg": "sha256",
@@ -908,7 +927,7 @@ The decision is a `satisfied` A3b case with score `3.1` in `log10_lr`, band `[-2
       }
     },
     "value": {
-      "relation": "fine_tuned_from",
+      "relation": "descent",
       "transformationClass": "training_descent",
       "score": {
         "value": "3.1",
@@ -960,7 +979,7 @@ The decision is a `satisfied` A3b case with score `3.1` in `log10_lr`, band `[-2
     "mediaType": "application/json"
   },
   "claim": {
-    "id": "claim-2026-12-05-a3b",
+    "id": "claim-2026-12-05-descent",
     "predicate": "urn:aibom:lineage:predicate:descends-from:1",
     "asserter": "urn:example:publisher",
     "source": {
@@ -972,7 +991,7 @@ The decision is a `satisfied` A3b case with score `3.1` in `log10_lr`, band `[-2
       "mediaType": "text/markdown"
     },
     "parameters": {
-      "claimClass": "A3b",
+      "mode": "descent",
       "predicateLabel": "descendantOf",
       "declared_relation": {
         "scheme": "spdx@3.0.1",
@@ -1007,7 +1026,7 @@ The decision is a `satisfied` A3b case with score `3.1` in `log10_lr`, band `[-2
   },
   "observations": [
     {
-      "id": "sha256:7fe4459b0c7e6ab5cdeb95c0a367baf48e79a54f47c284f26a28451075c4252b",
+      "id": "sha256:321c0275a21cbbcda0c34c6cccad452b412b9ae363e3973efa6e0a0872dcbc20",
       "mediaType": "application/vnd.aibom.assessment-record+json"
     }
   ],
@@ -1017,7 +1036,7 @@ The decision is a `satisfied` A3b case with score `3.1` in `log10_lr`, band `[-2
     "version": "2026-12-15.1",
     "digest": {
       "alg": "sha256",
-      "value": "46d6d02929e58b5c31b95e1b47c620384afd6178c2564888b818f28a6244d2c6"
+      "value": "49d1e7aa281e967a3571296b8148aea395148408e9fb4a491f52fbe99ce60044"
     },
     "mediaType": "application/json",
     "parameters": {
@@ -1068,18 +1087,18 @@ The decision is a `satisfied` A3b case with score `3.1` in `log10_lr`, band `[-2
       "uri": "https://example.org/evidence/witness-1.json",
       "digest": {
         "alg": "sha256",
-        "value": "6d690e4d63a4e223e6507671771320c7b416c776f622e566f2933a3bda55667b"
+        "value": "fb6735ba34d643faf824ddcf6dbd052ca469b5b5dd65e9c8880289e002be6fa0"
       },
       "mediaType": "application/vnd.aibom.transformation-witness+json"
     }
   ],
-  "id": "sha256:eff7071036b60418eaf24c38caf9f7f091a479b0381465b9c967577825c84d66"
+  "id": "sha256:424d410921daaa62a4def3a509381b2f62e2568ea91279578c25a091f5e4c9eb"
 }
 ```
 
 ### 12.3 Referenced artifacts and vectors
 
-The crosswalk policy artifact is the following JSON object. Its RFC 8785 canonical bytes are the artifact bytes, and their SHA-256 digest is `46d6d02929e58b5c31b95e1b47c620384afd6178c2564888b818f28a6244d2c6`:
+The crosswalk policy artifact is the following JSON object. Its RFC 8785 canonical bytes are the artifact bytes, and their SHA-256 digest is `49d1e7aa281e967a3571296b8148aea395148408e9fb4a491f52fbe99ce60044`:
 
 ```text
 {
@@ -1091,7 +1110,7 @@ The crosswalk policy artifact is the following JSON object. Its RFC 8785 canonic
       "c2pa@2.5",
       "componentOf",
       null,
-      "A4",
+      "composition",
       "direct",
       "directed",
       "composite_unassessable",
@@ -1101,7 +1120,7 @@ The crosswalk policy artifact is the following JSON object. Its RFC 8785 canonic
       "c2pa@2.5",
       "parentOf",
       null,
-      "A3b",
+      "descent",
       "direct",
       "directed",
       null,
@@ -1111,7 +1130,7 @@ The crosswalk policy artifact is the following JSON object. Its RFC 8785 canonic
       "hf-card@1",
       "base_model",
       null,
-      "A3b",
+      "descent",
       "unknown",
       "directed",
       null,
@@ -1121,7 +1140,7 @@ The crosswalk policy artifact is the following JSON object. Its RFC 8785 canonic
       "hf-card@1",
       "base_model",
       "adapter",
-      "A3b",
+      "descent",
       "direct",
       "directed",
       null,
@@ -1131,7 +1150,7 @@ The crosswalk policy artifact is the following JSON object. Its RFC 8785 canonic
       "hf-card@1",
       "base_model",
       "finetune",
-      "A3b",
+      "descent",
       "direct",
       "directed",
       null,
@@ -1141,7 +1160,7 @@ The crosswalk policy artifact is the following JSON object. Its RFC 8785 canonic
       "hf-card@1",
       "base_model",
       "merge",
-      "A4",
+      "composition",
       "unknown",
       "directed",
       "composite_unassessable",
@@ -1151,7 +1170,7 @@ The crosswalk policy artifact is the following JSON object. Its RFC 8785 canonic
       "hf-card@1",
       "base_model",
       "quantized",
-      "A2",
+      "recipe",
       "direct",
       "directed",
       null,
@@ -1161,57 +1180,27 @@ The crosswalk policy artifact is the following JSON object. Its RFC 8785 canonic
       "spdx@3.0.1",
       "ancestorOf",
       null,
-      "A3b",
+      "descent",
       "any",
       "directed",
       "direction_unverifiable",
-      "unmatched"
-    ],
-    [
-      "spdx@3.0.1",
-      "copiedTo",
-      null,
-      "A4",
-      "unknown",
-      "directed",
-      "direction_unverifiable",
-      "unmatched"
-    ],
-    [
-      "spdx@3.0.1",
-      "derivedFrom",
-      null,
-      "A4",
-      "unknown",
-      "directed",
-      null,
       "unmatched"
     ],
     [
       "spdx@3.0.1",
       "descendantOf",
       null,
-      "A3b",
+      "descent",
       "any",
       "directed",
       null,
       "equivalent"
     ],
     [
-      "spdx@3.0.1",
-      "hasVariant",
-      null,
-      "A4",
-      "unknown",
-      "directed",
-      "direction_unverifiable",
-      "unmatched"
-    ],
-    [
       "spdx@3.1-dev",
       "finetunedOn",
       null,
-      "A3b",
+      "descent",
       "direct",
       "directed",
       null,
@@ -1221,7 +1210,7 @@ The crosswalk policy artifact is the following JSON object. Its RFC 8785 canonic
       "urn:aibom:transform:1",
       "continued_pretraining",
       null,
-      "A3b",
+      "descent",
       "any",
       "directed",
       null,
@@ -1231,70 +1220,43 @@ The crosswalk policy artifact is the following JSON object. Its RFC 8785 canonic
       "urn:aibom:transform:1",
       "homology",
       null,
-      "A3a",
+      "correspondence",
       "unknown",
       "symmetric",
       null,
       "equivalent"
-    ],
-    [
-      "urn:aibom:transform:1",
-      "memberOf",
-      null,
-      "A4",
-      "unknown",
-      "directed",
-      null,
-      "unmatched"
     ]
   ],
   "relationClaims": [
     [
-      "adapter",
+      "composition",
       [
-        "A3b"
+        "urn:aibom:lineage:predicate:descends-from:1"
       ]
     ],
     [
-      "base_model",
+      "correspondence",
       [
-        "A3b"
+        "urn:aibom:lineage:predicate:descends-from:1"
       ]
     ],
     [
-      "continued_pretraining",
+      "descent",
       [
-        "A3b"
+        "urn:aibom:lineage:predicate:descends-from:1"
       ]
     ],
     [
-      "fine_tuned_from",
+      "identity",
       [
-        "A3b"
+        "urn:aibom:lineage:predicate:identical-content:1"
       ]
     ],
     [
-      "homologous_to",
+      "recipe",
       [
-        "A3a"
-      ]
-    ],
-    [
-      "identical_copy",
-      [
-        "A1"
-      ]
-    ],
-    [
-      "merged_from",
-      [
-        "A4"
-      ]
-    ],
-    [
-      "quantized_from",
-      [
-        "A2"
+        "urn:aibom:lineage:predicate:descends-from:1",
+        "urn:aibom:lineage:predicate:quantized-from:1"
       ]
     ]
   ]
@@ -1329,8 +1291,8 @@ Its JCS canonical bytes have digest `135fe7711e9f6ce085a359c6b29623276f2ce53949f
 ```json
 {
   "witnessType": "urn:aibom:transformation-witness:1",
-  "claimClass": "A3b",
-  "relation": "fine_tuned_from",
+  "mode": "descent",
+  "relation": "descent",
   "transformationClass": "training_descent",
   "tested": {
     "type": "rep:manifest",
@@ -1371,36 +1333,36 @@ Its JCS canonical bytes have digest `135fe7711e9f6ce085a359c6b29623276f2ce53949f
 }
 ```
 
-Its JCS canonical bytes have digest `6d690e4d63a4e223e6507671771320c7b416c776f622e566f2933a3bda55667b`. The calibration digest is `ef4360bf9db01ffeb869046267b674d3610e9df619487ea568dbe11b2dfdf21d`, the run id is `sha256:7fe4459b0c7e6ab5cdeb95c0a367baf48e79a54f47c284f26a28451075c4252b`, and the decision id is `sha256:eff7071036b60418eaf24c38caf9f7f091a479b0381465b9c967577825c84d66`. The decision's scope projection, canonicalized with RFC 8785, is:
+Its JCS canonical bytes have digest `fb6735ba34d643faf824ddcf6dbd052ca469b5b5dd65e9c8880289e002be6fa0`. The calibration digest is `ef4360bf9db01ffeb869046267b674d3610e9df619487ea568dbe11b2dfdf21d`, the run id is `sha256:321c0275a21cbbcda0c34c6cccad452b412b9ae363e3973efa6e0a0872dcbc20`, and the decision id is `sha256:424d410921daaa62a4def3a509381b2f62e2568ea91279578c25a091f5e4c9eb`. The decision's scope projection, canonicalized with RFC 8785, is:
 
 ```json
-{"assessed":{"relation":"fine_tuned_from","transformationClass":"training_descent"},"bindings":{"candidate":[{"digest":{"alg":"sha256","value":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"type":"rep:manifest"}],"referenceSet":[{"digest":{"alg":"sha256","value":"4444444444444444444444444444444444444444444444444444444444444444"},"type":"urn:aibom:rep:catalogue-rows"}]},"claim":{"parameters":{"candidate":{"digest":{"alg":"sha256","value":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"type":"rep:manifest"},"candidateTensor":{"digest":{"alg":"sha256","value":"1111111111111111111111111111111111111111111111111111111111111111"},"type":"rep:tensor-subset"},"claimClass":"A3b","declared_completeness":"complete","declared_depth":"any","declared_origin":"explicit","declared_relation":{"scheme":"spdx@3.0.1","term":"descendantOf"},"evaluationContexts":[],"predicateLabel":"descendantOf","referenceSet":{"digest":{"alg":"sha256","value":"4444444444444444444444444444444444444444444444444444444444444444"},"type":"urn:aibom:rep:catalogue-rows"}},"predicate":"urn:aibom:lineage:predicate:descends-from:1"},"contract":{"digest":{"alg":"sha256","value":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"},"id":"urn:aibom:contract:lineage:1","mediaType":"application/json","version":"1.0"},"issuer":"urn:example:verifier","policy":{"digest":{"alg":"sha256","value":"46d6d02929e58b5c31b95e1b47c620384afd6178c2564888b818f28a6244d2c6"},"id":"urn:aibom:policy:crosswalk","mediaType":"application/json","parameters":{"acceptAt":"2","procedure":"urn:aibom:procedure:calibrated-threshold:1","rejectAt":"-2","unit":"log10_lr"},"uri":"https://example.org/aibom/policies/crosswalk-2026-12-15.1.json","version":"2026-12-15.1"},"tested":[{"digest":{"alg":"sha256","value":"7c1e5a0f4b9d2e8a6f3c1b0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f"},"kind":"model","role":"tested","type":"rep:manifest"},{"digest":{"alg":"sha256","value":"a3f1c9e7b5d3a1f0e8c6b4d2a0f9e7c5b3d1a9f8e6c4b2d0a8f7e5c3b1d9a7f6"},"kind":"model","role":"tested","type":"rep:tensor-subset"}]}
+{"assessed":{"relation":"descent","transformationClass":"training_descent"},"bindings":{"candidate":[{"digest":{"alg":"sha256","value":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"type":"rep:manifest"}],"referenceSet":[{"digest":{"alg":"sha256","value":"4444444444444444444444444444444444444444444444444444444444444444"},"type":"urn:aibom:rep:catalogue-rows"}]},"claim":{"parameters":{"candidate":{"digest":{"alg":"sha256","value":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"type":"rep:manifest"},"candidateTensor":{"digest":{"alg":"sha256","value":"1111111111111111111111111111111111111111111111111111111111111111"},"type":"rep:tensor-subset"},"declared_completeness":"complete","declared_depth":"any","declared_origin":"explicit","declared_relation":{"scheme":"spdx@3.0.1","term":"descendantOf"},"evaluationContexts":[],"mode":"descent","predicateLabel":"descendantOf","referenceSet":{"digest":{"alg":"sha256","value":"4444444444444444444444444444444444444444444444444444444444444444"},"type":"urn:aibom:rep:catalogue-rows"}},"predicate":"urn:aibom:lineage:predicate:descends-from:1"},"contract":{"digest":{"alg":"sha256","value":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"},"id":"urn:aibom:contract:lineage:1","mediaType":"application/json","version":"1.0"},"issuer":"urn:example:verifier","policy":{"digest":{"alg":"sha256","value":"49d1e7aa281e967a3571296b8148aea395148408e9fb4a491f52fbe99ce60044"},"id":"urn:aibom:policy:crosswalk","mediaType":"application/json","parameters":{"acceptAt":"2","procedure":"urn:aibom:procedure:calibrated-threshold:1","rejectAt":"-2","unit":"log10_lr"},"uri":"https://example.org/aibom/policies/crosswalk-2026-12-15.1.json","version":"2026-12-15.1"},"tested":[{"digest":{"alg":"sha256","value":"7c1e5a0f4b9d2e8a6f3c1b0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f"},"role":"tested","type":"rep:manifest"},{"digest":{"alg":"sha256","value":"a3f1c9e7b5d3a1f0e8c6b4d2a0f9e7c5b3d1a9f8e6c4b2d0a8f7e5c3b1d9a7f6"},"role":"tested","type":"rep:tensor-subset"}]}
 ```
 
-A consumer reading this pair recomputes the run id and calibration digest, checks the tested manifest against the deployed bytes, verifies the policy artifact and crosswalk row (`spdx@3.0.1 descendantOf` → A3b, any, directed, equivalent), resolves the run and evidence, checks the domain and witness bindings, and only then maps `satisfied` to pass. If the deployed digest is absent, the same pair returns `unbound`.
+A consumer reading this pair recomputes the run id and calibration digest, checks the tested manifest against the deployed bytes, verifies the policy artifact and crosswalk row (`spdx@3.0.1 descendantOf` → descent, any, directed, equivalent), resolves the run and evidence, checks the domain and witness bindings, and only then maps `satisfied` to pass. If the deployed digest is absent, the same pair returns `unbound`.
 
 ## 13. Prototype behavior to drop deliberately
 
 The following are not compatibility requirements. They are defects or prototype accidents and SHOULD NOT be preserved:
 
-1. **The A1 "no row, no path" state.** No A1 crosswalk row plus a generic gate that admits A1 is a dead end. This contract chooses a distinct identity path and removes A1 from crosswalk evaluation.
+1. **The identity "no row, no path" state.** No identity crosswalk row plus a generic gate that admits identity is a dead end. This contract chooses a distinct identity path and removes `identity` from crosswalk evaluation.
 2. **Crosswalk digest over a code table at a source-code fragment URI.** A policy digest covers the policy artifact, not whichever table happens to be in `check.py`. The URI identifies the actual policy bytes, and the digest covers the id/URI/version/entries/relation claims. The legacy code-table digest is legacy-only.
 3. **Decision score/calibration as independent-looking copies.** The run is authoritative. A decision copy must equal the run or the decision is invalid; it cannot stand in for a missing run.
 4. **`payload`/top-level lineage fields in the generic envelope.** The new envelope's `result`, `decision`, and profile-specific `policy.parameters` replace them. Domain fields stay out of the core.
 5. **Stringly typed or multi-algorithm digest sets and legacy keys.** Drop `pk1`, `ws1`, `copy1`, `family1` as digest keys and the old `{sha256: ...}` shape. Use `{alg, value}` and a sibling representation `type`.
 6. **`status` as a catch-all at the top level.** Run state belongs in `run.status`; lifecycle state belongs in `lifecycle`; judgment belongs in `decision.outcome`. Do not reintroduce a top-level `status` that mixes them.
-7. **A1's calibrated-LR ambiguity.** The prototype admits A1 into transform claim and negative rules while its crosswalk cannot resolve it. Identity is an equality test and MUST NOT inherit LR thresholds or a requirement for a null fit.
+7. **Identity's calibrated-LR ambiguity.** The prototype admits identity into transform claim and negative rules while its crosswalk cannot resolve it. Identity is an equality test and MUST NOT inherit LR thresholds or a requirement for a null fit.
 8. **Implicit multi-run aggregation.** No averaging, best-score selection, or voting. A contract version must define aggregation before multiple runs can be decisive.
 9. **Decision-copy coverage as a fallback when the run is unresolved.** Consumer readback shows `runId = null` and `coverage = null`, not a reassuring denominator copied from the decision.
-10. **Direction inferred from a symmetric score.** A3a/homology is not A3b ancestry. The direction and depth must come from the declaration and crosswalk, not from the score's shape.
+10. **Direction inferred from a symmetric score.** `correspondence`/homology is not `descent` ancestry. The direction and depth must come from the declaration and crosswalk, not from the score's shape.
 11. **Reasons that can be mistaken for verdict changes.** The outcome is fixed by the contract; reasons explain it. Unknown reasons are carried, never interpreted as a hidden pass/fail bit.
-12. **`A4` as a weak positive.** Merge/component/membership/copy declarations are not pair-decidable. They are routing/refusal outcomes, not `satisfied` with a caveat.
+12. **The old catch-all class as a weak positive.** Merge/component declarations take the non-decisive `composition` mode; membership/copy declarations fit no v1 mode and are residual `inconclusive`. None is `satisfied` with a caveat.
 13. **A policy version/digest mismatch being treated as a different opinion.** A mismatched or stale policy is not an alternative valid verdict; it is an unresolved/unsupported input and must hold.
 14. **The old field-name aliases.** `mapping.status`, `assessed_transform`, `abstention` as a separate top-level object, `method` at top level, `ws1`-style digest keys, and `supersededBy` stored as a second source of truth are all dropped.
 
 ## 14. Remaining choices outside this contract
 
 - The production artifact bytes for the result schemas and the canonical JSON contract artifact are generated by the machine pack. Their digests replace the repeated-byte placeholders in §12; the contract does not change when those bytes are regenerated.
-- The concrete method-registration profiles for tensor normalization, A2 recipes, A3a transform groups, and non-pool-relative A3a nulls are trust-policy artifacts. This contract defines their required content but does not select a method.
+- The concrete method-registration profiles for tensor normalization, `recipe` recipes, `correspondence` transform groups, and non-pool-relative `correspondence` nulls are trust-policy artifacts. This contract defines their required content but does not select a method.
 - Multi-run aggregation is deliberately unregistered. If needed, it needs a separate contract major version before it can produce a decisive outcome.
 - The final licence sibling contract is outside this document. Its lineage-derivation route is fixed by §11.

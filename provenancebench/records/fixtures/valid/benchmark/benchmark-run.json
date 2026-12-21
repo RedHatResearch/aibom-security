@@ -2,7 +2,7 @@
   "contract": {
     "digest": {
       "alg": "sha256",
-      "value": "c1bd00b6e85df7de00cbfd0e037edbff111f130cab25b9431d0ae65bf9a97af5"
+      "value": "cca06c46eb3269cf7098ef812ecb9d84f9357283c704e212b33b61677a0fe45d"
     },
     "id": "urn:aibom:contract:benchmark:1",
     "mediaType": "application/json",
@@ -10,7 +10,7 @@
   },
   "envelope": "urn:aibom:assessment-record:1",
   "envelopeVersion": "1.0",
-  "id": "sha256:73da2ad909a10df785ecfdbfcb0628c93cb2954050ff8d3cc9df27e5608e10cd",
+  "id": "sha256:29a288320af03dc49bff4dfb684e60b696ceb5c24772e834124707149a834b54",
   "issuedAt": "2026-12-20T09:00:00Z",
   "issuer": "https://example.org/verifier",
   "kind": "run",
@@ -21,7 +21,7 @@
     "schema": {
       "digest": {
         "alg": "sha256",
-        "value": "b5f5218e420658177c7eae6eba38f3026b25f52448c54a55602b900cb302674c"
+        "value": "e6ecb76167d838e47ac804bced4b2d858757fb4cb58db72ac7f513b0804db897"
       },
       "uri": "urn:aibom:schema:benchmark-run:1",
       "version": "1.0"
@@ -178,7 +178,6 @@
         "alg": "sha256",
         "value": "667dee62f2f20235740f9932a573f19be09bc395aff80d7a170935d4e3ead755"
       },
-      "kind": "model",
       "locator": "https://example.org/models/x@r7",
       "role": "tested",
       "type": "rep:manifest"

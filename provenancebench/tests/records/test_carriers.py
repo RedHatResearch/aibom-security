@@ -37,12 +37,11 @@ def decision_record() -> dict:
         "subjects": [
             subject(
                 "tested",
-                "model",
                 "rep:manifest",
                 "carrier-model",
                 locator="https://example.org/m@1",
             ),
-            subject("candidate", "model", "rep:manifest", "carrier-candidate"),
+            subject("candidate", "rep:manifest", "carrier-candidate"),
         ],
         "contract": {
             "id": "urn:aibom:contract:lineage:1",
@@ -53,7 +52,7 @@ def decision_record() -> dict:
         "result": {
             "type": "urn:aibom:result:lineage-decision:1",
             "typeVersion": "1.0",
-            "value": {"relation": "fine_tuned_from"},
+            "value": {"relation": "descent"},
         },
         "claim": {"predicate": "urn:example:predicate", "parameters": {}},
         "observations": [
@@ -156,10 +155,11 @@ def test_cyclonedx_bom_round_trip_and_deterministic_serial():
     assert bom["components"][0]["hashes"] == [
         {"alg": "SHA-256", "content": record["subjects"][0]["digest"]["value"]}
     ]
-    assert bom["components"][0]["properties"][0] == {
-        "name": "aibom:representation",
-        "value": "rep:manifest",
-    }
+    assert bom["components"][0]["properties"] == [
+        {"name": "aibom:representation", "value": "rep:manifest"},
+        {"name": "aibom:role", "value": "tested"},
+    ]
+    assert bom["components"][0]["type"] == "application"
     result = verify_cyclonedx_bom(bom, expected_subject=expected_subject())
     assert result["valid"] is True
     assert result["authenticated"] is False

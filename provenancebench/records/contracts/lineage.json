@@ -4,7 +4,47 @@
     {
       "outcome": "satisfied when the identity statistic is \"1\"; contradicted when it is \"0\"",
       "reasons": [],
-      "when": "claimClass is A1 (identity path; crosswalk, calibration-domain, and band rules are not consulted)"
+      "when": "mode is identity (identity path; crosswalk, calibration-domain, and band rules are not consulted)"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "claim_parameter_mismatch",
+        "evidence_unresolved"
+      ],
+      "when": "mode is recipe and the quantization recipe is absent or does not equal the cited run input"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "claim_parameter_mismatch",
+        "evidence_unresolved"
+      ],
+      "when": "mode is correspondence and the transform group is absent or does not equal the cited run input"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "claim_parameter_mismatch",
+        "calibration_population_overlap"
+      ],
+      "when": "mode is descent and the reference set is absent or equals the null or fit reference"
+    },
+    {
+      "notes": "composition is non-decisive in v1; composite and merge claims keep a conforming representation but never pass or fail from weights",
+      "outcome": "inconclusive",
+      "reasons": [
+        "composite_unassessable"
+      ],
+      "when": "mode is composition"
+    },
+    {
+      "notes": "producer cannot emit a conforming lineage run; a known predicate with an unmapped declared term is a valid inconclusive decision, not a consumer unsupported status",
+      "outcome": "inconclusive",
+      "reasons": [
+        "relation_unmapped"
+      ],
+      "when": "declared term is membership, copying, or unspecified derivation (fits no v1 mode)"
     },
     {
       "outcome": "inconclusive",
@@ -51,7 +91,7 @@
         "calibration_missing",
         "calibration_out_of_domain"
       ],
-      "when": "calibration.status != valid (except A1)"
+      "when": "calibration.status != valid (except identity)"
     },
     {
       "outcome": "inconclusive",
@@ -66,6 +106,7 @@
       "when": "score >= acceptAt"
     },
     {
+      "notes": "negative entailment is per-mode: exhaustive for identity/recipe, limited to the wider/any-depth cases for descent, never available for correspondence or composition",
       "outcome": "contradicted",
       "reasons": [],
       "when": "score <= rejectAt and negative entailment is exhaustive"
@@ -149,9 +190,9 @@
   },
   "reasonVocabulary": "open",
   "requirements": {
-    "calibration": "valid requires nullDistribution, fit, domain, digest and matching inputs; A1 may be missing; evidence roles are null/fit/calibration_domain; legacy calibration_null/calibration_fit are superseded and MUST NOT be used",
+    "calibration": "valid requires nullDistribution, fit, domain, digest and matching inputs; identity may be missing; evidence roles are null/fit/calibration_domain; legacy calibration_null/calibration_fit are superseded and MUST NOT be used",
     "claims": {
-      "A1": {
+      "identity": {
         "declared_completeness": "complete",
         "declared_depth": "any",
         "declared_origin": "explicit",
@@ -159,16 +200,16 @@
         "scheme": "urn:aibom:identity:1",
         "term": "canonical_tensor_equality"
       },
-      "claimClass": {
+      "mode": {
         "enum": [
-          "A1",
-          "A2",
-          "A3a",
-          "A3b",
-          "A4"
+          "identity",
+          "recipe",
+          "correspondence",
+          "descent",
+          "composition"
         ],
-        "location": "claim.parameters.claimClass",
-        "note": "claim.id is an optional local identifier that MUST NOT carry the class",
+        "location": "claim.parameters.mode",
+        "note": "claim.id is an optional local identifier that MUST NOT carry the mode",
         "required": true
       },
       "parameters": {
@@ -182,7 +223,6 @@
           "required": "decisive",
           "type": "urn:aibom:rep:tensor-subset"
         },
-        "claimClass": "REQUIRED; one of A1/A2/A3a/A3b/A4; MUST be compatible with claim.predicate",
         "declared_completeness": [
           "complete",
           "incomplete",
@@ -210,38 +250,40 @@
           "term": "verbatim string"
         },
         "evaluationContexts": "optional sorted array of input-matched references",
+        "mode": "REQUIRED; one of identity/recipe/correspondence/descent/composition; MUST be compatible with claim.predicate",
         "predicateLabel": "optional verbatim source label; display only; no decision semantics",
-        "quantizationRecipe": "REQUIRED for A2; must equal the cited run input",
+        "quantizationRecipe": "REQUIRED for recipe; must equal the cited run input",
         "referenceSet": {
           "digest": "required",
-          "required": "A2/A3b",
+          "required": "recipe/descent",
           "type": "urn:aibom:rep:catalogue-rows"
         },
-        "transformGroup": "REQUIRED for A3a; must equal the cited run input"
+        "transformGroup": "REQUIRED for correspondence; must equal the cited run input"
       },
       "predicates": [
         {
           "requires": [
-            "A1"
+            "identity"
           ],
           "uri": "urn:aibom:lineage:predicate:identical-content:1"
         },
         {
           "requires": [
-            "A2"
+            "recipe"
           ],
           "uri": "urn:aibom:lineage:predicate:quantized-from:1"
         },
         {
           "permits": [
-            "A2",
-            "A3a",
-            "A3b",
-            "A4"
+            "recipe",
+            "correspondence",
+            "descent",
+            "composition"
           ],
           "uri": "urn:aibom:lineage:predicate:descends-from:1"
         }
-      ]
+      ],
+      "residual": "membership, copying, and unspecified derivation fit no v1 mode; a producer cannot emit a conforming lineage run for them and the decision is inconclusive with relation_unmapped or the applicable reason; a known predicate with an unmapped declared term is a valid inconclusive decision, not a consumer unsupported status"
     },
     "coverage": "decisive requires examined == total",
     "evidence": [
@@ -258,7 +300,7 @@
         "role": "calibration_domain"
       },
       {
-        "required": "A3b satisfied",
+        "required": "descent satisfied",
         "role": "transformation_witness"
       }
     ],
@@ -273,10 +315,26 @@
         ]
       },
       {
-        "required": "A2/A3b",
+        "required": "recipe/descent",
         "role": "reference_set",
         "types": [
           "urn:aibom:rep:catalogue-rows"
+        ]
+      },
+      {
+        "note": "must equal claim.parameters.quantizationRecipe",
+        "required": "recipe",
+        "role": "quantization_recipe",
+        "types": [
+          "urn:aibom:rep:quantization-recipe"
+        ]
+      },
+      {
+        "note": "must equal claim.parameters.transformGroup",
+        "required": "correspondence",
+        "role": "transform_group",
+        "types": [
+          "urn:aibom:rep:transform-group"
         ]
       },
       {
@@ -315,7 +373,7 @@
       "parameters": {
         "acceptAt": "Decimal",
         "constraint": "rejectAt < acceptAt; required for non-null score or decisive outcome",
-        "procedure": "urn:aibom:procedure:calibrated-threshold:1 for A2/A3a/A3b; urn:aibom:procedure:exact-identity:1 for A1, for which acceptAt/rejectAt/unit MUST be absent",
+        "procedure": "urn:aibom:procedure:calibrated-threshold:1 for recipe/correspondence/descent; urn:aibom:procedure:exact-identity:1 for identity, for which acceptAt/rejectAt/unit MUST be absent",
         "rejectAt": "Decimal",
         "unit": "optional Token equal to score unit"
       },
@@ -325,7 +383,7 @@
     "runDecisionEquality": [
       "decision.result.value.score == run.result.value.statistic",
       "decision.result.value.calibration.digest == run.result.value.calibration.digest",
-      "relation and transformationClass equal when both carry them"
+      "relation (the assessed mode) and transformationClass equal when both carry them"
     ],
     "subjects": {
       "decision": [
@@ -357,7 +415,7 @@
     "decision": {
       "digest": {
         "alg": "sha256",
-        "value": "7e8c11ac92eb443220aff4ae693619368589fbfc2a3940b81758628789cd54f0"
+        "value": "1c1e629c1a36f70235da6cc034d6f1f63152e9a6b8bf73bac3fd334c5ad6d626"
       },
       "file": "schemas/lineage-decision.schema.json",
       "uri": "urn:aibom:schema:lineage-decision:1",
@@ -366,7 +424,7 @@
     "run": {
       "digest": {
         "alg": "sha256",
-        "value": "90e319087f9c8809b1bc1551936bcd412c598e7290097ba4380806532424ab4d"
+        "value": "d83ebfb96a4c7dde6ab2821d8613a8e25075eb98f8edaa0dc481b4784971b750"
       },
       "file": "schemas/lineage-run.schema.json",
       "uri": "urn:aibom:schema:lineage-run:1",
@@ -378,10 +436,10 @@
     "decisionSupersession": [
       "issuer",
       "contract id/version/digest",
-      "claim predicate and complete canonical claim.parameters (claimClass included)",
+      "claim predicate and complete canonical claim.parameters (mode included)",
       "policy id/version/digest",
       "subjects",
-      "relation",
+      "relation (assessed mode)",
       "transformationClass",
       "method",
       "calibration digest",
@@ -407,19 +465,19 @@
   "semantics": {
     "claims": [
       {
-        "claimClass": {
+        "constraints": [
+          "identity requires scheme urn:aibom:identity:1 and term canonical_tensor_equality",
+          "recipe mode must assess a quantization transformation with a declared recipe",
+          "correspondence mode must assess a homology transformation with a declared group",
+          "descent mode assesses training-descent transformations (fine-tune, continued pretraining, adapter)",
+          "composition is non-decisive in v1; membership, copying, and unspecified derivation fit no v1 mode and cannot produce a conforming lineage run"
+        ],
+        "mode": {
           "enum": [
-            "A1"
+            "identity"
           ],
           "required": true
         },
-        "constraints": [
-          "A1 requires scheme urn:aibom:identity:1 and term canonical_tensor_equality",
-          "A2 relation must be quantized_from with a declared recipe",
-          "A3a relation must be homologous_to",
-          "A3b relation in fine_tuned_from, base_model, continued_pretraining, adapter",
-          "A4 never yields satisfied from weights"
-        ],
         "parameters": {
           "candidate": {
             "digest": {
@@ -438,17 +496,6 @@
             "type": {
               "const": "urn:aibom:rep:tensor-subset"
             }
-          },
-          "claimClass": {
-            "enum": [
-              "A1",
-              "A2",
-              "A3a",
-              "A3b",
-              "A4"
-            ],
-            "required": true,
-            "type": "string"
           },
           "declared_completeness": {
             "enum": [
@@ -499,37 +546,75 @@
             "sorted": "(type, digest.alg, digest.value, uri)",
             "type": "array"
           },
+          "mode": {
+            "enum": [
+              "identity",
+              "recipe",
+              "correspondence",
+              "descent",
+              "composition"
+            ],
+            "note": "epistemic mode of the assessment; replaces the former A1-A4 claimClass label and MUST be compatible with claim.predicate",
+            "required": true,
+            "type": "string"
+          },
           "predicateLabel": {
             "displayOnly": true,
             "required": false,
             "type": "string"
           },
+          "quantizationRecipe": {
+            "digest": {
+              "required": true
+            },
+            "note": "must equal the cited run input; the calibration domain must cover it",
+            "requiredWhen": "recipe",
+            "role": {
+              "const": "quantization_recipe"
+            },
+            "type": {
+              "const": "urn:aibom:rep:quantization-recipe"
+            }
+          },
           "referenceSet": {
             "digest": {
               "required": true
             },
-            "requiredWhen": "A2/A3b",
+            "requiredWhen": "recipe/descent",
             "type": {
               "const": "urn:aibom:rep:catalogue-rows"
+            }
+          },
+          "transformGroup": {
+            "digest": {
+              "required": true
+            },
+            "note": "must equal the cited run input; the calibration domain must cover it",
+            "requiredWhen": "correspondence",
+            "role": {
+              "const": "transform_group"
+            },
+            "type": {
+              "const": "urn:aibom:rep:transform-group"
             }
           }
         },
         "predicate": "urn:aibom:lineage:predicate:identical-content:1"
       },
       {
-        "claimClass": {
+        "constraints": [
+          "identity requires scheme urn:aibom:identity:1 and term canonical_tensor_equality",
+          "recipe mode must assess a quantization transformation with a declared recipe",
+          "correspondence mode must assess a homology transformation with a declared group",
+          "descent mode assesses training-descent transformations (fine-tune, continued pretraining, adapter)",
+          "composition is non-decisive in v1; membership, copying, and unspecified derivation fit no v1 mode and cannot produce a conforming lineage run"
+        ],
+        "mode": {
           "enum": [
-            "A2"
+            "recipe"
           ],
           "required": true
         },
-        "constraints": [
-          "A1 requires scheme urn:aibom:identity:1 and term canonical_tensor_equality",
-          "A2 relation must be quantized_from with a declared recipe",
-          "A3a relation must be homologous_to",
-          "A3b relation in fine_tuned_from, base_model, continued_pretraining, adapter",
-          "A4 never yields satisfied from weights"
-        ],
         "parameters": {
           "candidate": {
             "digest": {
@@ -548,17 +633,6 @@
             "type": {
               "const": "urn:aibom:rep:tensor-subset"
             }
-          },
-          "claimClass": {
-            "enum": [
-              "A1",
-              "A2",
-              "A3a",
-              "A3b",
-              "A4"
-            ],
-            "required": true,
-            "type": "string"
           },
           "declared_completeness": {
             "enum": [
@@ -609,40 +683,78 @@
             "sorted": "(type, digest.alg, digest.value, uri)",
             "type": "array"
           },
+          "mode": {
+            "enum": [
+              "identity",
+              "recipe",
+              "correspondence",
+              "descent",
+              "composition"
+            ],
+            "note": "epistemic mode of the assessment; replaces the former A1-A4 claimClass label and MUST be compatible with claim.predicate",
+            "required": true,
+            "type": "string"
+          },
           "predicateLabel": {
             "displayOnly": true,
             "required": false,
             "type": "string"
           },
+          "quantizationRecipe": {
+            "digest": {
+              "required": true
+            },
+            "note": "must equal the cited run input; the calibration domain must cover it",
+            "requiredWhen": "recipe",
+            "role": {
+              "const": "quantization_recipe"
+            },
+            "type": {
+              "const": "urn:aibom:rep:quantization-recipe"
+            }
+          },
           "referenceSet": {
             "digest": {
               "required": true
             },
-            "requiredWhen": "A2/A3b",
+            "requiredWhen": "recipe/descent",
             "type": {
               "const": "urn:aibom:rep:catalogue-rows"
+            }
+          },
+          "transformGroup": {
+            "digest": {
+              "required": true
+            },
+            "note": "must equal the cited run input; the calibration domain must cover it",
+            "requiredWhen": "correspondence",
+            "role": {
+              "const": "transform_group"
+            },
+            "type": {
+              "const": "urn:aibom:rep:transform-group"
             }
           }
         },
         "predicate": "urn:aibom:lineage:predicate:quantized-from:1"
       },
       {
-        "claimClass": {
+        "constraints": [
+          "identity requires scheme urn:aibom:identity:1 and term canonical_tensor_equality",
+          "recipe mode must assess a quantization transformation with a declared recipe",
+          "correspondence mode must assess a homology transformation with a declared group",
+          "descent mode assesses training-descent transformations (fine-tune, continued pretraining, adapter)",
+          "composition is non-decisive in v1; membership, copying, and unspecified derivation fit no v1 mode and cannot produce a conforming lineage run"
+        ],
+        "mode": {
           "enum": [
-            "A2",
-            "A3a",
-            "A3b",
-            "A4"
+            "recipe",
+            "correspondence",
+            "descent",
+            "composition"
           ],
           "required": true
         },
-        "constraints": [
-          "A1 requires scheme urn:aibom:identity:1 and term canonical_tensor_equality",
-          "A2 relation must be quantized_from with a declared recipe",
-          "A3a relation must be homologous_to",
-          "A3b relation in fine_tuned_from, base_model, continued_pretraining, adapter",
-          "A4 never yields satisfied from weights"
-        ],
         "parameters": {
           "candidate": {
             "digest": {
@@ -661,17 +773,6 @@
             "type": {
               "const": "urn:aibom:rep:tensor-subset"
             }
-          },
-          "claimClass": {
-            "enum": [
-              "A1",
-              "A2",
-              "A3a",
-              "A3b",
-              "A4"
-            ],
-            "required": true,
-            "type": "string"
           },
           "declared_completeness": {
             "enum": [
@@ -722,18 +823,56 @@
             "sorted": "(type, digest.alg, digest.value, uri)",
             "type": "array"
           },
+          "mode": {
+            "enum": [
+              "identity",
+              "recipe",
+              "correspondence",
+              "descent",
+              "composition"
+            ],
+            "note": "epistemic mode of the assessment; replaces the former A1-A4 claimClass label and MUST be compatible with claim.predicate",
+            "required": true,
+            "type": "string"
+          },
           "predicateLabel": {
             "displayOnly": true,
             "required": false,
             "type": "string"
           },
+          "quantizationRecipe": {
+            "digest": {
+              "required": true
+            },
+            "note": "must equal the cited run input; the calibration domain must cover it",
+            "requiredWhen": "recipe",
+            "role": {
+              "const": "quantization_recipe"
+            },
+            "type": {
+              "const": "urn:aibom:rep:quantization-recipe"
+            }
+          },
           "referenceSet": {
             "digest": {
               "required": true
             },
-            "requiredWhen": "A2/A3b",
+            "requiredWhen": "recipe/descent",
             "type": {
               "const": "urn:aibom:rep:catalogue-rows"
+            }
+          },
+          "transformGroup": {
+            "digest": {
+              "required": true
+            },
+            "note": "must equal the cited run input; the calibration domain must cover it",
+            "requiredWhen": "correspondence",
+            "role": {
+              "const": "transform_group"
+            },
+            "type": {
+              "const": "urn:aibom:rep:transform-group"
             }
           }
         },
@@ -746,10 +885,13 @@
       "a decision citing a failure run carries score {value: null, unit: run statistic unit} and the fixed calibration readback {status: missing, all refs null, digest: null}",
       "failure runs MUST NOT carry calibration and completed runs MUST NOT carry failure",
       "the three calibration references must be pairwise distinct (calibration_population_overlap)",
-      "decision relation and transformationClass equal run values",
+      "decision relation (the assessed mode) and transformationClass equal run values",
       "decision coverage equals cited run coverage",
       "decision and every cited run have the same issuer for decisive outcomes",
-      "A3b satisfied requires transformation_witness evidence"
+      "descent satisfied requires transformation_witness evidence",
+      "recipe requires quantizationRecipe equal to the cited run input",
+      "correspondence requires transformGroup equal to the cited run input",
+      "descent requires referenceSet distinct from the null and fit references"
     ],
     "policyParameters": {
       "acceptAt": {
@@ -762,10 +904,11 @@
         "band is open interval"
       ],
       "crosswalk": {
-        "a1": "no A1 rows; identity path is separate",
         "digest": "JCS over complete policy artifact including id, uri, version, entries, relationClaims",
         "id": "urn:aibom:policy:crosswalk",
-        "rows": "exact (scheme, term, qualifier) lookup; no wildcard; blocked before equivalence",
+        "identity": "no identity rows; the identity path is separate",
+        "residual": "membership, copying, and unspecified derivation fit no v1 mode; a known predicate with an unmapped declared term yields a valid inconclusive decision with relation_unmapped, not a consumer unsupported status",
+        "rows": "exact (scheme, term, qualifier) lookup; no wildcard; blocked before equivalence; mode column replaces the former claimClass column",
         "version": "2026-12-15.1"
       },
       "procedure": {
@@ -773,7 +916,7 @@
           "urn:aibom:procedure:calibrated-threshold:1",
           "urn:aibom:procedure:exact-identity:1"
         ],
-        "note": "calibrated-threshold for A2/A3a/A3b; exact-identity for A1, for which acceptAt/rejectAt/unit MUST be absent",
+        "note": "calibrated-threshold for recipe/correspondence/descent; exact-identity for identity, for which acceptAt/rejectAt/unit MUST be absent",
         "required": true
       },
       "rejectAt": {
@@ -790,17 +933,62 @@
       {
         "rules": [
           {
-            "id": "a1-identity-branch",
-            "notes": "A1 applies the identity path: predicate urn:aibom:lineage:predicate:identical-content:1, declared scheme urn:aibom:identity:1 / term canonical_tensor_equality, relation identical_copy, transformationClass identity, statistic unit canonical_tensor_match with value 1/0/null, procedure urn:aibom:procedure:exact-identity:1 with no band parameters (acceptAt/rejectAt/unit absent). statistic 1 -> satisfied, 0 -> contradicted, null -> inconclusive. Crosswalk, calibration-domain, and threshold-band rules are not consulted; stop after this branch",
+            "id": "identity-branch",
+            "notes": "the identity mode applies the identity path: predicate urn:aibom:lineage:predicate:identical-content:1, declared scheme urn:aibom:identity:1 / term canonical_tensor_equality, relation identity, transformationClass identity, statistic unit canonical_tensor_match with value 1/0/null, procedure urn:aibom:procedure:exact-identity:1 with no band parameters (acceptAt/rejectAt/unit absent). statistic 1 -> satisfied, 0 -> contradicted, null -> inconclusive. Crosswalk, calibration-domain, and threshold-band rules are not consulted; stop after this branch",
             "reasons": [],
             "when": {
-              "claim.parameters.claimClass": {
-                "const": "A1"
+              "claim.parameters.mode": {
+                "const": "identity"
               }
             }
           }
         ],
-        "step": "a1-identity-branch"
+        "step": "identity-branch"
+      },
+      {
+        "rules": [
+          {
+            "id": "mode-requirements",
+            "reasons": [
+              "claim_parameter_mismatch"
+            ],
+            "ruleKind": "procedure",
+            "when": {
+              "mode": {
+                "composition": "no calibrated decisive method in v1",
+                "correspondence": "transformGroup required and equal to the cited run input",
+                "descent": "referenceSet required, distinct from null and fit",
+                "identity": "reserved declaration only",
+                "recipe": "quantizationRecipe required and equal to the cited run input"
+              }
+            }
+          },
+          {
+            "id": "residual-routing",
+            "outcome": "inconclusive",
+            "reasons": [
+              "relation_unmapped"
+            ],
+            "ruleKind": "procedure",
+            "when": {
+              "consumer": "a known predicate with an unmapped declared term is a valid inconclusive decision, not an unsupported status; unsupported is reserved for unknown semantics",
+              "declared term": "membership, copying, or unspecified derivation fits no v1 mode",
+              "producer": "cannot emit a conforming lineage run; the decision is inconclusive with relation_unmapped or the applicable reason, on a run that records cannot_analyse or out_of_scope only where a method actually ran or refused"
+            }
+          },
+          {
+            "id": "composition-nondecisive",
+            "notes": "composition is kept as a conforming non-decisive mode in v1; it never yields satisfied or contradicted from weights",
+            "outcome": "inconclusive",
+            "reasons": [
+              "composite_unassessable"
+            ],
+            "when": {
+              "mode": "composition"
+            }
+          }
+        ],
+        "step": "mode-gates"
       },
       {
         "rules": [
@@ -871,8 +1059,8 @@
               "calibration.status": {
                 "ne": "valid"
               },
-              "claim.id": {
-                "ne": "A1"
+              "claim.parameters.mode": {
+                "ne": "identity"
               }
             }
           },
@@ -888,12 +1076,14 @@
           },
           {
             "id": "accept",
+            "notes": "contradictability attaches to mode + claim parameters + entailment rules, not the predicate alone: recipe is decisive when the test is exhaustive and calibration gates hold; descent is decisive under the entailment cases including its limited contradiction cases; correspondence is abstain-only in v1; composition is never decisive",
             "outcome": "satisfied",
             "reasons": [],
             "set": {
               "outcome": "satisfied"
             },
             "when": {
+              "mode": "decisive",
               "score": {
                 ">=": "policy.acceptAt"
               }
@@ -901,6 +1091,7 @@
           },
           {
             "id": "reject",
+            "notes": "per-mode negative entailment: identity is exhaustive over the declared canonical tensor representation; recipe is exhaustive over the declared quantization recipe; correspondence is never contradicted by a failed homology test; descent follows the limited any-depth/wider-row contradiction cases; composition is never contradicted from weights",
             "outcome": "contradicted",
             "reasons": [],
             "when": {
@@ -963,7 +1154,7 @@
       "decision": {
         "calibrationDigest": "result.value.calibration.digest",
         "candidateAndReferenceSetDigests": "sorted run input digests for roles candidate and reference_set",
-        "claim": "claim.predicate and the complete canonical claim.parameters object (claimClass included)",
+        "claim": "claim.predicate and the complete canonical claim.parameters object (mode included)",
         "contract": {
           "digest": "contract.digest",
           "id": "contract.id",
@@ -977,7 +1168,7 @@
           "version": "policy.version"
         },
         "relation": "result.value.relation",
-        "subjects": "sorted subject role/kind/type/digest",
+        "subjects": "sorted subject role/type/digest",
         "transformationClass": "result.value.transformationClass"
       },
       "excluded": [

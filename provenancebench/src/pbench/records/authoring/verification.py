@@ -30,6 +30,8 @@ from pbench.records.canonical import (
 from pbench.records.model import (
     DECISION_RESULT_TYPES,
     DOMAIN_NAMES,
+    LINEAGE_MODES,
+    LINEAGE_PREDICATE_MODES,
     RUN_RESULT_TYPES,
 )
 
@@ -130,7 +132,6 @@ def _subjects_key(subjects: list[JsonObject]) -> list[tuple[Any, ...]]:
     return sorted(
         (
             subject["role"],
-            subject["kind"],
             subject["type"],
             subject["digest"]["alg"],
             subject["digest"]["value"],
@@ -200,7 +201,6 @@ def verify_record_semantics(
     keys = [
         (
             subject["role"],
-            subject["kind"],
             subject["type"],
             subject["digest"]["alg"],
             subject["digest"]["value"],
@@ -261,12 +261,11 @@ def _verify_decision_common(
     return errors
 
 
-LINEAGE_CLAIM_CLASSES = frozenset({"A1", "A2", "A3a", "A3b", "A4"})
-LINEAGE_PREDICATES = {
-    "urn:aibom:lineage:predicate:identical-content:1": frozenset({"A1"}),
-    "urn:aibom:lineage:predicate:quantized-from:1": frozenset({"A2"}),
-    "urn:aibom:lineage:predicate:descends-from:1": frozenset({"A2", "A3a", "A3b", "A4"}),
-}
+# Modes whose decisive outcomes require a valid calibration; identity is exempt
+# because canonical tensor equality is not calibrated against a null.
+CALIBRATED_MODES = frozenset({"recipe", "correspondence", "descent"})
+# Modes that can never yield a decisive outcome from weights in v1.
+NON_DECISIVE_MODES = frozenset({"composition"})
 TENSOR_SUBSET_TYPE = "urn:aibom:rep:tensor-subset"
 CATALOGUE_ROWS_TYPE = "urn:aibom:rep:catalogue-rows"
 MANIFEST_TYPE = "rep:manifest"
@@ -383,13 +382,80 @@ def _check_calibration(calibration: JsonObject, inputs: list[JsonObject]) -> lis
 
 
 def _identity_requirements_met(record: JsonObject, parameters: JsonObject) -> bool:
-    """A1 decisive requirements: a tested tensor subject plus candidateTensor."""
+    """Identity decisive requirements: a tested tensor subject plus candidateTensor."""
     if "candidateTensor" not in parameters:
         return False
     return any(
         subject.get("role") == "tested" and subject.get("type") == TENSOR_SUBSET_TYPE
         for subject in record.get("subjects") or []
     )
+
+
+PINNED_INPUT_MEMBERS = {
+    "quantizationRecipe": ("quantization_recipe", "urn:aibom:rep:quantization-recipe"),
+    "transformGroup": ("transform_group", "urn:aibom:rep:transform-group"),
+    "referenceSet": ("reference_set", "urn:aibom:rep:catalogue-rows"),
+}
+
+
+def _pinned_inputs_match(value: JsonObject, inputs: list[JsonObject]) -> list[str]:
+    """Pinned payload members must equal role/type-matched run inputs."""
+    errors: list[str] = []
+    for member, (role, rep_type) in PINNED_INPUT_MEMBERS.items():
+        pinned = value.get(member)
+        if pinned is None:
+            continue
+        if not isinstance(pinned, dict):
+            errors.append("invalid: claim_parameter_mismatch")
+            continue
+        if not any(
+            item.get("role") == role
+            and item.get("type") == rep_type
+            and item.get("digest") == pinned.get("digest")
+            for item in inputs
+        ):
+            errors.append("invalid: claim_parameter_mismatch")
+    return errors
+
+
+def _mode_requirements(record: JsonObject, mode: str, parameters: JsonObject) -> list[str]:
+    """Per-mode claim requirements carried over from the former class rules."""
+    errors: list[str] = []
+    run_member = record.get("run")
+    run_member = run_member if isinstance(run_member, dict) else {}
+    run_inputs = run_member.get("inputs")
+    run_inputs = run_inputs if isinstance(run_inputs, list) else []
+    if mode in ("recipe", "correspondence"):
+        pinned = parameters.get("quantizationRecipe" if mode == "recipe" else "transformGroup")
+        role = "quantization_recipe" if mode == "recipe" else "transform_group"
+        rep_type = (
+            "urn:aibom:rep:quantization-recipe"
+            if mode == "recipe"
+            else "urn:aibom:rep:transform-group"
+        )
+        if not isinstance(pinned, dict):
+            errors.append("invalid: claim_parameter_missing")
+        elif (
+            pinned.get("role") != role
+            or pinned.get("type") != rep_type
+            or not isinstance(pinned.get("digest"), dict)
+            or not any(
+                item.get("role") == role
+                and item.get("type") == rep_type
+                and item.get("digest") == pinned.get("digest")
+                for item in run_inputs
+            )
+        ):
+            errors.append("invalid: claim_parameter_mismatch")
+    if mode == "descent":
+        reference = parameters.get("referenceSet")
+        if not isinstance(reference, dict):
+            errors.append("invalid: claim_parameter_missing")
+        elif reference.get("type") != CATALOGUE_ROWS_TYPE or not isinstance(
+            reference.get("digest"), dict
+        ):
+            errors.append("invalid: claim_parameter_mismatch")
+    return errors
 
 
 def _verify_lineage(record: JsonObject, records: dict[str, JsonObject], policies: Any) -> list[str]:
@@ -401,6 +467,10 @@ def _verify_lineage(record: JsonObject, records: dict[str, JsonObject], policies
         status = run_member.get("status")
         statistic = value.get("statistic")
         statistic_ok = isinstance(statistic, dict)
+        run_inputs = run_member.get("inputs")
+        run_inputs = run_inputs if isinstance(run_inputs, list) else []
+        if status not in FAILURE_STATUSES:
+            errors.extend(_pinned_inputs_match(value, run_inputs))
         if status in FAILURE_STATUSES:
             if not statistic_ok:
                 errors.append("invalid: statistic_required")
@@ -451,24 +521,26 @@ def _verify_lineage(record: JsonObject, records: dict[str, JsonObject], policies
     claim = claim if isinstance(claim, dict) else {}
     parameters = claim.get("parameters")
     parameters = parameters if isinstance(parameters, dict) else {}
-    claim_class = parameters.get("claimClass")
+    mode = parameters.get("mode")
     policy_parameters = record.get("policy", {}).get("parameters")
     policy_parameters = policy_parameters if isinstance(policy_parameters, dict) else {}
     decision_member = record.get("decision")
     decision_member = decision_member if isinstance(decision_member, dict) else {}
     stored_outcome = decision_member.get("outcome")
 
-    if claim_class is None:
-        errors.append("invalid: claim_class_required")
-    elif claim_class not in LINEAGE_CLAIM_CLASSES:
-        errors.append("invalid: claim_class_unknown")
-    if claim.get("id") in LINEAGE_CLAIM_CLASSES:
-        errors.append("invalid: claim_id_class_reserved")
-    allowed_classes = LINEAGE_PREDICATES.get(claim.get("predicate"))
-    if allowed_classes is None:
+    if mode is None:
+        errors.append("invalid: claim_mode_required")
+    elif mode not in LINEAGE_MODES:
+        errors.append("invalid: claim_mode_unknown")
+    if claim.get("id") in LINEAGE_MODES:
+        errors.append("invalid: claim_id_mode_reserved")
+    allowed_modes = LINEAGE_PREDICATE_MODES.get(claim.get("predicate"))
+    if allowed_modes is None:
         errors.append("invalid: claim_predicate_unsupported")
-    elif claim_class not in allowed_classes:
+    elif mode not in allowed_modes:
         errors.append("invalid: claim_parameter_mismatch")
+    if mode is not None:
+        errors.extend(_mode_requirements(run, mode, parameters))
     for key in (
         "declared_relation",
         "declared_depth",
@@ -489,6 +561,8 @@ def _verify_lineage(record: JsonObject, records: dict[str, JsonObject], policies
         ("candidate", MANIFEST_TYPE),
         ("candidateTensor", TENSOR_SUBSET_TYPE),
         ("referenceSet", CATALOGUE_ROWS_TYPE),
+        ("quantizationRecipe", "urn:aibom:rep:quantization-recipe"),
+        ("transformGroup", "urn:aibom:rep:transform-group"),
     ):
         reference = parameters.get(key)
         if reference is None:
@@ -498,6 +572,9 @@ def _verify_lineage(record: JsonObject, records: dict[str, JsonObject], policies
             or reference.get("type") != expected_type
             or not isinstance(reference.get("digest"), dict)
         ):
+            errors.append("invalid: claim_parameter_mismatch")
+        payload_member = value.get(key)
+        if payload_member is not None and payload_member.get("digest") != reference.get("digest"):
             errors.append("invalid: claim_parameter_mismatch")
 
     if run_status in FAILURE_STATUSES:
@@ -520,12 +597,15 @@ def _verify_lineage(record: JsonObject, records: dict[str, JsonObject], policies
         errors.append("invalid: relation_readback_mismatch")
     if value.get("transformationClass") != run_value.get("transformationClass"):
         errors.append("invalid: transformation_class_mismatch")
+    for member in PINNED_INPUT_MEMBERS:
+        if value.get(member) != run_value.get(member):
+            errors.append("invalid: run_binding_mismatch")
     if decision_member.get("coverage") != run_member.get("coverage"):
         errors.append("invalid: coverage_readback_mismatch")
 
     thresholds: tuple[Decimal, Decimal] | None = None
-    if claim_class == "A1":
-        if value.get("relation") != "identical_copy":
+    if mode == "identity":
+        if value.get("relation") != "identity":
             errors.append("invalid: relation_inconsistent")
         if value.get("transformationClass") != "identity":
             errors.append("invalid: identity_transformation_class_mismatch")
@@ -556,7 +636,7 @@ def _verify_lineage(record: JsonObject, records: dict[str, JsonObject], policies
                 errors.append("invalid: policy_threshold_order")
             else:
                 thresholds = (accept, reject)
-        if claim_class in ("A2", "A3a", "A3b"):
+        if mode in CALIBRATED_MODES:
             decision_score = value.get("score")
             score_unit = decision_score.get("unit") if isinstance(decision_score, dict) else None
             if policy_parameters.get("unit") != score_unit:
@@ -568,11 +648,14 @@ def _verify_lineage(record: JsonObject, records: dict[str, JsonObject], policies
     if (
         run_status != "completed"
         or statistic_value is None
-        or (calibration_status != "valid" and claim_class != "A1")
+        or (calibration_status != "valid" and mode != "identity")
         or not coverage_complete
+        or mode in NON_DECISIVE_MODES
     ):
         expected = "inconclusive"
-    elif claim_class == "A1":
+        if mode == "composition":
+            errors.append("invalid: composite_not_decisive")
+    elif mode == "identity":
         expected = "inconclusive"
         if statistic_value in IDENTITY_STATISTIC_VALUES and _identity_requirements_met(
             record, parameters
@@ -592,6 +675,12 @@ def _verify_lineage(record: JsonObject, records: dict[str, JsonObject], policies
             expected = "contradicted"
         else:
             expected = "inconclusive"
+    # The descent mode requires a resolved transformation_witness evidence
+    # reference for a satisfied outcome; a pairwise score alone is not a witness.
+    if expected == "satisfied" and mode == "descent":
+        witness_roles = {item.get("role") for item in record.get("evidence") or []}
+        if "transformation_witness" not in witness_roles:
+            errors.append("invalid: transformation_witness_missing")
     if stored_outcome != expected:
         errors.append("invalid: score_outcome_inconsistent")
     return errors

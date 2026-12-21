@@ -3,7 +3,7 @@
     {
       "digest": {
         "alg": "sha256",
-        "value": "1ed4adf937c3f61fa958769f422e22f168cad40bc0e009592a26f13f0ad35c79"
+        "value": "fb4b83d5491fe49d33b6cefec8b6da77a98fc36ee26ff9cbe87133a50c4a6f84"
       },
       "domain": "lineage",
       "file": "contracts/lineage.json",
@@ -14,7 +14,7 @@
     {
       "digest": {
         "alg": "sha256",
-        "value": "b9a1fa3d1f0c805390326f856973a85606cc19c775da09d7c95f89fdf410c334"
+        "value": "1ea1d94a335ee90091a23835d281117cfa09af5841ab078b405b20dfa9e24110"
       },
       "domain": "licence",
       "file": "contracts/licence.json",
@@ -25,7 +25,7 @@
     {
       "digest": {
         "alg": "sha256",
-        "value": "74f095bba7c37be2c659614091b452b60ee8ca7d98d9f3d7dbe6c13306201e83"
+        "value": "3969eae00afc95a2712433a23f55b231b6055479bfecde66f5af480f305018ad"
       },
       "domain": "cve",
       "file": "contracts/cve.json",
@@ -36,7 +36,7 @@
     {
       "digest": {
         "alg": "sha256",
-        "value": "52aea94e5705b86166a11feae5d4398a157d3add0b167fc2ce5d36c8f18537a4"
+        "value": "1c4adf68afd26433ef5f3cc3e1ee845ca89aac316e12a41f04143c86793dab9d"
       },
       "domain": "mcp",
       "file": "contracts/mcp.json",
@@ -47,7 +47,7 @@
     {
       "digest": {
         "alg": "sha256",
-        "value": "804a8aa5ad11c24ac66ac85c41bab91d272dcae2fcca5217612c9d574e0c006d"
+        "value": "8177185725e306f74db7377359cc3c7b76a17528971321f4c2a24386e30c5d66"
       },
       "domain": "skills",
       "file": "contracts/skills.json",
@@ -58,7 +58,7 @@
     {
       "digest": {
         "alg": "sha256",
-        "value": "c1bd00b6e85df7de00cbfd0e037edbff111f130cab25b9431d0ae65bf9a97af5"
+        "value": "cca06c46eb3269cf7098ef812ecb9d84f9357283c704e212b33b61677a0fe45d"
       },
       "domain": "benchmark",
       "file": "contracts/benchmark.json",

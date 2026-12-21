@@ -4,7 +4,7 @@ Every record id, schema digest, contract digest, policy digest, observation
 reference, and evidence digest is computed from the generated artifacts. The
 five lineage cases make the outcome/gate distinction explicit: satisfied/pass,
 contradicted/fail, cannot_analyse/inconclusive/hold, in-band inconclusive/hold,
-and the A1 identity path's satisfied/pass. The OMS-root run binds the real
+and the identity mode's satisfied/pass. The OMS-root run binds the real
 OpenSSF Model Signing fixture model as rep:manifest and rep:oms-root subjects
 and asserts no verdict.
 """
@@ -125,7 +125,6 @@ def artifact_index() -> JsonObject:
 
 def _subject(
     role: str,
-    kind: str,
     representation: str,
     digest: dict[str, str],
     *,
@@ -134,7 +133,6 @@ def _subject(
 ) -> JsonObject:
     result: JsonObject = {
         "role": role,
-        "kind": kind,
         "type": representation,
         "digest": digest,
     }
@@ -222,7 +220,7 @@ def _policy_ref(
 
 
 def _identity_policy_ref() -> JsonObject:
-    """Build the record-level, self-contained A1 identity policy reference.
+    """Build the record-level, self-contained identity-mode policy reference.
 
     The identity policy carries no ``uri``: under the core self-contained
     rule its digest covers the RFC 8785 canonical bytes of exactly
@@ -326,7 +324,7 @@ def _calibration(
 def _missing_calibration() -> JsonObject:
     """The closed missing-calibration readback.
 
-    Carried by a completed A1 identity run, whose equality test is not
+    Carried by a completed identity-mode run, whose equality test is not
     calibrated against a null, and by every decision that cites a failure
     run, which carries no calibration of its own.
     """
@@ -352,7 +350,10 @@ def _lineage_case(
     contracts: dict[str, ContractArtifact],
     schema_digests: dict[str, dict[str, str]],
     policies: dict[str, tuple[bytes, dict[str, str]]],
+    declared_term: str = "descendantOf",
 ) -> tuple[JsonObject, JsonObject]:
+    # declared_term overrides the source term only for the residual-routing
+    # case (a copying term with no crosswalk row, lineage.md section 2.4).
     if case == "case-5":
         return _lineage_identity_case(
             case,
@@ -380,6 +381,7 @@ def _lineage_case(
         "application/vnd.aibom.calibration-domain+json",
     )
     failure_run = run_status in ("cannot_analyse", "out_of_scope")
+    reference_set_digest = fixture_digest(f"lineage-{case}-refs")
     calibration = (
         _missing_calibration()
         if failure_run
@@ -391,15 +393,13 @@ def _lineage_case(
         )
     )
     subjects = [
-        _subject("tested", "model", "rep:manifest", manifest),
-        _subject("tested", "model", "urn:aibom:rep:tensor-subset", tensor),
+        _subject("tested", "rep:manifest", manifest),
+        _subject("tested", "urn:aibom:rep:tensor-subset", tensor),
     ]
     inputs = [
         _resource("candidate", "rep:manifest", candidate_manifest),
         _resource("candidate", "urn:aibom:rep:tensor-subset", candidate_tensor),
-        _resource(
-            "reference_set", "urn:aibom:rep:catalogue-rows", fixture_digest(f"lineage-{case}-refs")
-        ),
+        _resource("reference_set", "urn:aibom:rep:catalogue-rows", reference_set_digest),
     ]
     if not failure_run and calibration_status == "valid":
         inputs.extend(
@@ -420,8 +420,12 @@ def _lineage_case(
         contract=contracts["lineage"],
     )
     run_value: JsonObject = {
-        "relation": "fine_tuned_from",
+        "relation": "descent",
         "transformationClass": "training_descent",
+        "referenceSet": {
+            "type": "urn:aibom:rep:catalogue-rows",
+            "digest": reference_set_digest,
+        },
         "statistic": {"value": score, "unit": "log10_lr"},
     }
     if failure_run:
@@ -484,15 +488,19 @@ def _lineage_case(
         "lineage",
         "decision",
         {
-            "relation": "fine_tuned_from",
+            "relation": "descent",
             "transformationClass": "training_descent",
+            "referenceSet": {
+                "type": "urn:aibom:rep:catalogue-rows",
+                "digest": reference_set_digest,
+            },
             "score": {"value": score, "unit": "log10_lr"},
             "calibration": calibration,
         },
         schema_digests,
     )
     decision["claim"] = {
-        "id": "claim-2026-12-20-a3b",
+        "id": "claim-2026-12-20-descent",
         "predicate": "urn:aibom:lineage:predicate:descends-from:1",
         "asserter": "https://example.org/publisher",
         "source": _evidence(
@@ -502,9 +510,9 @@ def _lineage_case(
             "text/markdown",
         ),
         "parameters": {
-            "claimClass": "A3b",
-            "predicateLabel": "descendantOf",
-            "declared_relation": {"scheme": "spdx@3.0.1", "term": "descendantOf"},
+            "mode": "descent",
+            "predicateLabel": declared_term,
+            "declared_relation": {"scheme": "spdx@3.0.1", "term": declared_term},
             "declared_depth": "any",
             "declared_origin": "explicit",
             "declared_completeness": "complete",
@@ -515,7 +523,7 @@ def _lineage_case(
             },
             "referenceSet": {
                 "type": "urn:aibom:rep:catalogue-rows",
-                "digest": fixture_digest(f"lineage-{case}-refs"),
+                "digest": reference_set_digest,
             },
             "evaluationContexts": [],
         },
@@ -527,6 +535,7 @@ def _lineage_case(
         decision_member["reasons"] = decision_reasons
     decision["decision"] = decision_member
     if outcome == "satisfied":
+        # The descent mode requires a transformation witness for satisfied.
         evidence.append(
             _evidence(
                 "transformation_witness",
@@ -547,12 +556,12 @@ def _lineage_identity_case(
     contracts: dict[str, ContractArtifact],
     schema_digests: dict[str, dict[str, str]],
 ) -> tuple[JsonObject, JsonObject]:
-    """The A1 identity path: satisfied on canonical tensor equality.
+    """The identity mode: satisfied on canonical tensor equality.
 
-    A1 is never sent to the crosswalk: it uses the reserved identity
-    declaration, the canonical_tensor_match statistic, the self-contained
-    identity policy, and a missing calibration, because equality is not
-    calibrated against a null.
+    The identity mode is never sent to the crosswalk: it uses the reserved
+    identity declaration, the canonical_tensor_match statistic, the
+    self-contained identity policy, and a missing calibration, because
+    equality is not calibrated against a null.
     """
     manifest = fixture_digest(f"lineage-{case}-manifest")
     tensor = fixture_digest(f"lineage-{case}-tensor")
@@ -560,8 +569,8 @@ def _lineage_identity_case(
     candidate_tensor = fixture_digest(f"lineage-{case}-candidate-tensor")
     calibration = _missing_calibration()
     subjects = [
-        _subject("tested", "model", "rep:manifest", manifest),
-        _subject("tested", "model", "urn:aibom:rep:tensor-subset", tensor),
+        _subject("tested", "rep:manifest", manifest),
+        _subject("tested", "urn:aibom:rep:tensor-subset", tensor),
     ]
     inputs = [
         _resource("candidate", "rep:manifest", candidate_manifest),
@@ -579,7 +588,7 @@ def _lineage_identity_case(
         "lineage",
         "run",
         {
-            "relation": "identical_copy",
+            "relation": "identity",
             "transformationClass": "identity",
             "statistic": {"value": "1", "unit": "canonical_tensor_match"},
             "calibration": calibration,
@@ -616,7 +625,7 @@ def _lineage_identity_case(
         "lineage",
         "decision",
         {
-            "relation": "identical_copy",
+            "relation": "identity",
             "transformationClass": "identity",
             "score": {"value": "1", "unit": "canonical_tensor_match"},
             "calibration": calibration,
@@ -624,12 +633,12 @@ def _lineage_identity_case(
         schema_digests,
     )
     decision["claim"] = {
-        "id": "claim-2026-12-20-a1",
+        "id": "claim-2026-12-20-identity",
         "predicate": "urn:aibom:lineage:predicate:identical-content:1",
         "asserter": "https://example.org/publisher",
         "source": claim_source,
         "parameters": {
-            "claimClass": "A1",
+            "mode": "identity",
             "predicateLabel": "checksum",
             "declared_relation": {
                 "scheme": "urn:aibom:identity:1",
@@ -684,9 +693,10 @@ def _oms_root_run(
     bundle_bytes = bundle_path.read_bytes()
     bundle_digest = register_artifact_bytes(bundle_bytes, label="oms-bundle")
     subjects = [
-        _subject("tested", "model", "rep:manifest", manifest_digest),
-        _subject("tested", "model", "rep:oms-root", root_digest),
+        _subject("tested", "rep:manifest", manifest_digest),
+        _subject("tested", "rep:oms-root", root_digest),
     ]
+    reference_set_digest = fixture_digest("oms-reference-set")
     run = _base_record(
         "run",
         subjects,
@@ -698,8 +708,12 @@ def _oms_root_run(
         "lineage",
         "run",
         {
-            "relation": "fine_tuned_from",
+            "relation": "descent",
             "transformationClass": "training_descent",
+            "referenceSet": {
+                "type": "urn:aibom:rep:catalogue-rows",
+                "digest": reference_set_digest,
+            },
             "statistic": {"value": None, "unit": "log10_lr"},
             "failure": {
                 "status": "cannot_analyse",
@@ -736,8 +750,8 @@ def _licence_records(
     base_digest = fixture_digest("licence-base")
     candidate_digest = fixture_digest("licence-candidate")
     subjects = [
-        _subject("base", "model", "rep:manifest", base_digest),
-        _subject("candidate", "model", "rep:manifest", candidate_digest),
+        _subject("base", "rep:manifest", base_digest),
+        _subject("candidate", "rep:manifest", candidate_digest),
     ]
     inputs = [
         _resource("base", "rep:manifest", base_digest),
@@ -819,7 +833,7 @@ def _licence_records(
     run = _seal(run)
 
     attestation_value = {
-        "relation": "fine_tuned_from",
+        "relation": "descent",
         "base": {"type": "rep:manifest", "digest": base_digest},
         "candidate": {"type": "rep:manifest", "digest": candidate_digest},
         "issuer": "https://example.org/derivation-authority",
@@ -870,7 +884,7 @@ def _licence_records(
         "parameters": {
             "baseRole": "base",
             "candidateRole": "candidate",
-            "derivation": {"required": True, "relation": "fine_tuned_from"},
+            "derivation": {"required": True, "relation": "descent"},
             "acceptedBases": ["declared", "normalized"],
             "acceptedSourceKinds": ["hub-metadata", "licence-file", "spdx-document", "bom"],
         },
@@ -909,7 +923,6 @@ def _cve_records(
     subjects = [
         _subject(
             "tested",
-            "package",
             "urn:aibom:rep:cve:raw-bytes:1",
             subject_digest,
             locator="pkg:npm/@example/files@1.4.0",
@@ -1043,7 +1056,6 @@ def _mcp_records(
     package_digest = fixture_digest("mcp-package")
     subject = _subject(
         "tested",
-        "mcp-server",
         "rep:mcp-package",
         package_digest,
         locator="pkg:npm/@example/files@1.4.0",
@@ -1220,7 +1232,6 @@ def _skills_records(
     bundle_digest = fixture_digest("skills-bundle")
     subject = _subject(
         "assessed",
-        "skill",
         "urn:aibom:rep:skill-bundle",
         bundle_digest,
         locator="https://example.org/skills/release-notes/1.4.0",
@@ -1398,7 +1409,6 @@ def _benchmark_records(
     configuration_digest = fixture_digest("benchmark-configuration")
     subject = _subject(
         "tested",
-        "model",
         "rep:manifest",
         subject_digest,
         locator="https://example.org/models/x@r7",
@@ -1654,6 +1664,17 @@ def build_fixtures(
             [],
             "pass",
         ),
+        (
+            "case-6",
+            None,
+            "inconclusive",
+            "cannot_analyse",
+            "missing",
+            _coverage(0, 224, "tensors"),
+            ["not_assessable"],
+            ["relation_unmapped"],
+            "hold",
+        ),
     ]
     for (
         case,
@@ -1678,6 +1699,10 @@ def build_fixtures(
             contracts=contracts,
             schema_digests=schema_digests,
             policies=policies,
+            # Residual routing (lineage.md section 2.4): a copying term that
+            # resolves to no crosswalk row yields a valid inconclusive
+            # decision with relation_unmapped on a refusing run.
+            declared_term="copiedTo" if case == "case-6" else "descendantOf",
         )
         valid[f"lineage/cases/{case}-run.json"] = run
         valid[f"lineage/cases/{case}.json"] = decision

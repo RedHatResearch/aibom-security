@@ -87,58 +87,68 @@
       "case": "case-1",
       "file": "valid/lineage/cases/case-1.json",
       "gate": "pass",
-      "id": "sha256:40d7452e17542a1549f998fcc1a13847fd23294e94ce96e1a878b2e2cb3aa0a6",
+      "id": "sha256:1bf83e2face32e67097725b5c0c017ecbce63fd35f72fdaec72bc464eaa5e512",
       "outcome": "satisfied",
       "run": "valid/lineage/cases/case-1-run.json",
-      "runId": "sha256:1bc1c02680d8814da51bf12901c19a74313a71e15432bd9ceeed409b566577ec",
+      "runId": "sha256:993ef939dec8dd8a0a091f76f15596f7b853bb1f83490a33d1ea7f55212cf82c",
       "runStatus": "completed"
     },
     {
       "case": "case-2",
       "file": "valid/lineage/cases/case-2.json",
       "gate": "fail",
-      "id": "sha256:80f7eb0b2633f4b8779063d4d6466d5001aa737e58b713c35227deb5a7a3126f",
+      "id": "sha256:38560f88695c4bf23eaaa98a17a336df0a12efc3b711d91a4fe050d7acca4252",
       "outcome": "contradicted",
       "run": "valid/lineage/cases/case-2-run.json",
-      "runId": "sha256:12074dd44d54790c1735f8442487f0b399c648bf849ec819791aaa0af92664e2",
+      "runId": "sha256:c46e67a0ff460782a7bb3757a09bf0cdf5e12e6e63c330d3595886661296a24d",
       "runStatus": "completed"
     },
     {
       "case": "case-3",
       "file": "valid/lineage/cases/case-3.json",
       "gate": "hold",
-      "id": "sha256:e2edc59e7f5698e14bde5f068988efacc235eaf3b14236e8299f868569c84f55",
+      "id": "sha256:38c7ba66fbc5bb457b1248f495a2845f6a3b2daefd3b76ac9fc36af5e097c1b0",
       "outcome": "inconclusive",
       "run": "valid/lineage/cases/case-3-run.json",
-      "runId": "sha256:706df46c1109ee2d80b238ca2e4fdbdd841edc8fcd06dcac9664aed8ffac4bb9",
+      "runId": "sha256:d6e22251719cee88edc2d919116348408a0ced2434bc79642cea27c7d91f513f",
       "runStatus": "cannot_analyse"
     },
     {
       "case": "case-4",
       "file": "valid/lineage/cases/case-4.json",
       "gate": "hold",
-      "id": "sha256:7c0ac9091c2216767a577b7838060b26d984618de3d6b3c0b13663b4a39508df",
+      "id": "sha256:79349579381d7ce2ed242096c2444e865c1168d3dde69fa44758e585c2d1dea6",
       "outcome": "inconclusive",
       "run": "valid/lineage/cases/case-4-run.json",
-      "runId": "sha256:1eed57ff43dcf139c6a45b1e4128d6d8f20b920665a6be7cc3a903835ec889bb",
+      "runId": "sha256:40593a974495e4928e8d0096b7daf03c1ebe37d76d410ab7053b827b27ccd950",
       "runStatus": "completed"
     },
     {
       "case": "case-5",
       "file": "valid/lineage/cases/case-5.json",
       "gate": "pass",
-      "id": "sha256:11c5c166b3a22cb9445748daed6455e9ef983783cb29c9ce9c2303b75b203ee8",
+      "id": "sha256:4d9312bd05c2c065b7943bd2dbb061417366eeaeb5b4efc56a257432218dc2d5",
       "outcome": "satisfied",
       "run": "valid/lineage/cases/case-5-run.json",
-      "runId": "sha256:01333883e266a11082e13c2adf3c58a1f6fd0aa573346a0576424e45c4eee23f",
+      "runId": "sha256:3c5cc0417a030951e7437a4973ba4edafdbd1b02eeb92fef74cc96c829400fb7",
       "runStatus": "completed"
+    },
+    {
+      "case": "case-6",
+      "file": "valid/lineage/cases/case-6.json",
+      "gate": "hold",
+      "id": "sha256:6d0f63024d46bd4aa3897007027c94c42e6d04d4fba245273189846e5b88ca9b",
+      "outcome": "inconclusive",
+      "run": "valid/lineage/cases/case-6-run.json",
+      "runId": "sha256:cf32826eedf23db2432ea503de7f4157433326fe3747fd582e1d64714511c8ca",
+      "runStatus": "cannot_analyse"
     }
   ],
   "valid": [
     {
       "domain": "benchmark",
       "file": "valid/benchmark/benchmark-decision.json",
-      "id": "sha256:95dc161b17855f2fb78310ed46f66d9d335545032b20446af6a6ca0db5a8b114",
+      "id": "sha256:137b6d25990893a4e2c02474ab702a5f68ccafcf449748b874006bde93ed735c",
       "kind": "decision",
       "name": "benchmark-decision",
       "resultType": "urn:aibom:result:benchmark-decision:1"
@@ -146,7 +156,7 @@
     {
       "domain": "benchmark",
       "file": "valid/benchmark/benchmark-run.json",
-      "id": "sha256:73da2ad909a10df785ecfdbfcb0628c93cb2954050ff8d3cc9df27e5608e10cd",
+      "id": "sha256:29a288320af03dc49bff4dfb684e60b696ceb5c24772e834124707149a834b54",
       "kind": "run",
       "name": "benchmark-run",
       "resultType": "urn:aibom:result:benchmark-run:1"
@@ -154,7 +164,7 @@
     {
       "domain": "cve",
       "file": "valid/cve/cve-decision.json",
-      "id": "sha256:452ac17414dd83a7ba286952d4baaf466dd1a5454c3b0604af7bb2cac092cbc1",
+      "id": "sha256:06baf710ceae4f529af160245540bd4735bad2f15ea264f09223ded97e8f01a7",
       "kind": "decision",
       "name": "cve-decision",
       "resultType": "urn:aibom:result:cve-decision:1"
@@ -162,7 +172,7 @@
     {
       "domain": "cve",
       "file": "valid/cve/cve-run.json",
-      "id": "sha256:c4eddd0b070917b25266599df5b2f7a8b140314229ef31f447be8ab88713455a",
+      "id": "sha256:11e5ba2400ff49e86146aa9e75d889d879ae49ef9369b34bb891af4274b59d4b",
       "kind": "run",
       "name": "cve-run",
       "resultType": "urn:aibom:result:cve-run:1"
@@ -170,7 +180,7 @@
     {
       "domain": "licence",
       "file": "valid/licence/licence-decision.json",
-      "id": "sha256:7f1a66a4f1b37fe78b3a63d2b780d960fdbc40064321681134525ec1fbfea97e",
+      "id": "sha256:252d0d89259e9924cf8b0dd4620f53baf5236732a326fff6537b80ea3276f98d",
       "kind": "decision",
       "name": "licence-decision",
       "resultType": "urn:aibom:result:licence-decision:1"
@@ -178,7 +188,7 @@
     {
       "domain": "licence",
       "file": "valid/licence/licence-run.json",
-      "id": "sha256:2a01c314ffa7c322ffad67cf90f8972850c6af2578a07cc64095ecba79b832c7",
+      "id": "sha256:7a51e0bfa365878bcb9670c6a5f01e5510f8f182ac454022eb84ba83d90d87b5",
       "kind": "run",
       "name": "licence-run",
       "resultType": "urn:aibom:result:licence-run:1"
@@ -186,7 +196,7 @@
     {
       "domain": "lineage",
       "file": "valid/lineage/cases/case-1-run.json",
-      "id": "sha256:1bc1c02680d8814da51bf12901c19a74313a71e15432bd9ceeed409b566577ec",
+      "id": "sha256:993ef939dec8dd8a0a091f76f15596f7b853bb1f83490a33d1ea7f55212cf82c",
       "kind": "run",
       "name": "case-1-run",
       "resultType": "urn:aibom:result:lineage-run:1"
@@ -194,7 +204,7 @@
     {
       "domain": "lineage",
       "file": "valid/lineage/cases/case-1.json",
-      "id": "sha256:40d7452e17542a1549f998fcc1a13847fd23294e94ce96e1a878b2e2cb3aa0a6",
+      "id": "sha256:1bf83e2face32e67097725b5c0c017ecbce63fd35f72fdaec72bc464eaa5e512",
       "kind": "decision",
       "name": "case-1",
       "resultType": "urn:aibom:result:lineage-decision:1"
@@ -202,7 +212,7 @@
     {
       "domain": "lineage",
       "file": "valid/lineage/cases/case-2-run.json",
-      "id": "sha256:12074dd44d54790c1735f8442487f0b399c648bf849ec819791aaa0af92664e2",
+      "id": "sha256:c46e67a0ff460782a7bb3757a09bf0cdf5e12e6e63c330d3595886661296a24d",
       "kind": "run",
       "name": "case-2-run",
       "resultType": "urn:aibom:result:lineage-run:1"
@@ -210,7 +220,7 @@
     {
       "domain": "lineage",
       "file": "valid/lineage/cases/case-2.json",
-      "id": "sha256:80f7eb0b2633f4b8779063d4d6466d5001aa737e58b713c35227deb5a7a3126f",
+      "id": "sha256:38560f88695c4bf23eaaa98a17a336df0a12efc3b711d91a4fe050d7acca4252",
       "kind": "decision",
       "name": "case-2",
       "resultType": "urn:aibom:result:lineage-decision:1"
@@ -218,7 +228,7 @@
     {
       "domain": "lineage",
       "file": "valid/lineage/cases/case-3-run.json",
-      "id": "sha256:706df46c1109ee2d80b238ca2e4fdbdd841edc8fcd06dcac9664aed8ffac4bb9",
+      "id": "sha256:d6e22251719cee88edc2d919116348408a0ced2434bc79642cea27c7d91f513f",
       "kind": "run",
       "name": "case-3-run",
       "resultType": "urn:aibom:result:lineage-run:1"
@@ -226,7 +236,7 @@
     {
       "domain": "lineage",
       "file": "valid/lineage/cases/case-3.json",
-      "id": "sha256:e2edc59e7f5698e14bde5f068988efacc235eaf3b14236e8299f868569c84f55",
+      "id": "sha256:38c7ba66fbc5bb457b1248f495a2845f6a3b2daefd3b76ac9fc36af5e097c1b0",
       "kind": "decision",
       "name": "case-3",
       "resultType": "urn:aibom:result:lineage-decision:1"
@@ -234,7 +244,7 @@
     {
       "domain": "lineage",
       "file": "valid/lineage/cases/case-4-run.json",
-      "id": "sha256:1eed57ff43dcf139c6a45b1e4128d6d8f20b920665a6be7cc3a903835ec889bb",
+      "id": "sha256:40593a974495e4928e8d0096b7daf03c1ebe37d76d410ab7053b827b27ccd950",
       "kind": "run",
       "name": "case-4-run",
       "resultType": "urn:aibom:result:lineage-run:1"
@@ -242,7 +252,7 @@
     {
       "domain": "lineage",
       "file": "valid/lineage/cases/case-4.json",
-      "id": "sha256:7c0ac9091c2216767a577b7838060b26d984618de3d6b3c0b13663b4a39508df",
+      "id": "sha256:79349579381d7ce2ed242096c2444e865c1168d3dde69fa44758e585c2d1dea6",
       "kind": "decision",
       "name": "case-4",
       "resultType": "urn:aibom:result:lineage-decision:1"
@@ -250,7 +260,7 @@
     {
       "domain": "lineage",
       "file": "valid/lineage/cases/case-5-run.json",
-      "id": "sha256:01333883e266a11082e13c2adf3c58a1f6fd0aa573346a0576424e45c4eee23f",
+      "id": "sha256:3c5cc0417a030951e7437a4973ba4edafdbd1b02eeb92fef74cc96c829400fb7",
       "kind": "run",
       "name": "case-5-run",
       "resultType": "urn:aibom:result:lineage-run:1"
@@ -258,15 +268,31 @@
     {
       "domain": "lineage",
       "file": "valid/lineage/cases/case-5.json",
-      "id": "sha256:11c5c166b3a22cb9445748daed6455e9ef983783cb29c9ce9c2303b75b203ee8",
+      "id": "sha256:4d9312bd05c2c065b7943bd2dbb061417366eeaeb5b4efc56a257432218dc2d5",
       "kind": "decision",
       "name": "case-5",
       "resultType": "urn:aibom:result:lineage-decision:1"
     },
     {
       "domain": "lineage",
+      "file": "valid/lineage/cases/case-6-run.json",
+      "id": "sha256:cf32826eedf23db2432ea503de7f4157433326fe3747fd582e1d64714511c8ca",
+      "kind": "run",
+      "name": "case-6-run",
+      "resultType": "urn:aibom:result:lineage-run:1"
+    },
+    {
+      "domain": "lineage",
+      "file": "valid/lineage/cases/case-6.json",
+      "id": "sha256:6d0f63024d46bd4aa3897007027c94c42e6d04d4fba245273189846e5b88ca9b",
+      "kind": "decision",
+      "name": "case-6",
+      "resultType": "urn:aibom:result:lineage-decision:1"
+    },
+    {
+      "domain": "lineage",
       "file": "valid/lineage/oms-root-run.json",
-      "id": "sha256:177ab0e0e276f9f9122327a62e81046554dc5e5035607042864b2076b20a79ea",
+      "id": "sha256:fa9f66dfab077c01ae9fdb21a61c0592bbb1c3435868f2660b6c36bfe5148efa",
       "kind": "run",
       "name": "oms-root-run",
       "resultType": "urn:aibom:result:lineage-run:1"
@@ -274,7 +300,7 @@
     {
       "domain": "mcp",
       "file": "valid/mcp/mcp-decision.json",
-      "id": "sha256:0c312ecdf7967e5eb86e2d63b4b98bc32cec58baae3df5fce9f6a42f1178453d",
+      "id": "sha256:e76eed9cd416eee0e7dffe935b71c45c29bd9740bee378d9ab279f2419c6f30b",
       "kind": "decision",
       "name": "mcp-decision",
       "resultType": "urn:aibom:result:mcp-decision:1"
@@ -282,7 +308,7 @@
     {
       "domain": "mcp",
       "file": "valid/mcp/mcp-run.json",
-      "id": "sha256:fb2fb35212d5dfc54229db35aca3bf55c4ae86532579a31d84db6a2c69283f43",
+      "id": "sha256:680285da64a7e5b0adeb996291e7481187b40af2c95cf6bbaa8c53cea79e16e8",
       "kind": "run",
       "name": "mcp-run",
       "resultType": "urn:aibom:result:mcp-run:1"
@@ -290,7 +316,7 @@
     {
       "domain": "skills",
       "file": "valid/skills/skills-decision.json",
-      "id": "sha256:a628b5dfa90307502326ecef23201e50a3cc3dd672137eafce376225eb2a3bd9",
+      "id": "sha256:6c71038e597c73e4f3fbe09c53375544d3054e1a56ca70a8226163ef52c75df5",
       "kind": "decision",
       "name": "skills-decision",
       "resultType": "urn:aibom:result:skills-decision:1"
@@ -298,7 +324,7 @@
     {
       "domain": "skills",
       "file": "valid/skills/skills-run.json",
-      "id": "sha256:d55aa98084f43e70e0c0350d6d63ffca95d54e27e12e32441dc92ff16bf694da",
+      "id": "sha256:6717001fce9d24de7b1dbc7d986800a440971d667df461f1884e15f1be31f787",
       "kind": "run",
       "name": "skills-run",
       "resultType": "urn:aibom:result:skills-run:1"

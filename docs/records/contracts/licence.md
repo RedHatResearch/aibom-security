@@ -1,6 +1,8 @@
-# Licence Assessment Contract
+# Licence assessment contract
 
-> Envelope specification: [Assessment Record v1](../assessment-record-v1.md). This document is the normative licence assessment contract for that envelope; the envelope owns generic record structure, resolution, trust, and lifecycle mechanics.
+**Envelope specification:** [AI-BOM Assessment Record v1](../assessment-record-v1.md)
+
+This document is the normative licence assessment contract for that envelope; the envelope owns generic record structure, resolution, trust, and lifecycle mechanics.
 
 **Status:** Draft for review. All `urn:aibom:` identifiers, `application/vnd.aibom.*` media types, schema URIs, policy URIs, and example digests in this document are proposed, unregistered, and illustrative. This contract is not legal advice and does not encode a jurisdiction's licence law.
 
@@ -28,7 +30,7 @@ The policy supplies the licence sets and compatibility relation. The contract su
 
 ### 1.3 Conventions
 
-The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **SHOULD**, **SHOULD NOT**, **RECOMMENDED**, **NOT RECOMMENDED**, **MAY**, and **OPTIONAL** are to be interpreted as described in BCP 14 [RFC2119] [RFC8119] when, and only when, they appear in all capitals.
+The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **SHOULD**, **SHOULD NOT**, **RECOMMENDED**, **NOT RECOMMENDED**, **MAY**, and **OPTIONAL** are to be interpreted as described in BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all capitals.
 
 `Digest`, `RecordId`, `Version`, `DateTime`, `Coverage`, `ResourceRef`, `RecordRef`, `EvidenceRef`, and the envelope members have the meanings defined by the assessment-record core. In particular:
 
@@ -98,12 +100,12 @@ For version 1.0 the permitted schema digest for each result type is the digest o
 
 Every licence run and decision MUST contain exactly two subject entries:
 
-| Role | Kind | Representation | Meaning |
-|---|---|---|---|
-| `base` | `model` | `rep:manifest` | The artifact whose licence is the base side of the comparison |
-| `candidate` | `model` | `rep:manifest` | The artifact whose licence is the candidate side |
+| Role | Representation | Meaning |
+|---|---|---|
+| `base` | `rep:manifest` | The artifact whose licence is the base side of the comparison |
+| `candidate` | `rep:manifest` | The artifact whose licence is the candidate side |
 
-Each subject MUST carry a digest. A locator alone does not bind bytes. The base and candidate MUST NOT be the same `role`/`kind`/`type`/`digest` entry duplicated.
+Each subject MUST carry a digest. A locator alone does not bind bytes. The base and candidate MUST NOT be the same `role`/`type`/`digest` entry duplicated.
 
 The representation token `rep:manifest` has exactly one construction: the digest is the SHA-256 of the RFC 8785 canonical JSON of the sorted `{path, sha256}` entries for the model files, using the same entry shape and sort rule as the lineage contract. Here `path` is the repository-relative file path string and `sha256` is the lowercase hexadecimal digest of the exact file bytes. This is the same construction as the lineage contract's tested and candidate `rep:manifest`; licence and lineage references to `rep:manifest` are comparable only because the construction is identical, and only the same token may be compared. A different token, such as `rep:oms-root` or a deployment digest, is a different representation type and MUST NOT be compared with `rep:manifest`. A consumer holding another representation MUST use a separately verified binding record or a contract-defined binding rule. A `rep:manifest` digest does not, by itself, prove how the weights were produced.
 
@@ -200,7 +202,7 @@ LicenceSource = {
 
 `tool` identifies the implementation that produced the observations. `run.method` identifies the method semantics. Both are REQUIRED even when they name the same artifact. If `tool.id == run.method.id`, then `tool.version` and `tool.digest` MUST equal `run.method.version` and `run.method.digest`.
 
-`subjects` MUST equal the top-level `subjects` array in role, kind, type, and digest. `inputs` MUST equal `run.inputs`. `coverage` MUST equal `run.coverage`. These readbacks make the typed observation self-contained; a mismatch is `invalid`. They do not substitute for the envelope members.
+`subjects` MUST equal the top-level `subjects` array in role, type, and digest. `inputs` MUST equal `run.inputs`. `coverage` MUST equal `run.coverage`. These readbacks make the typed observation self-contained; a mismatch is `invalid`. They do not substitute for the envelope members.
 
 ### 4.2 Observation semantics
 
@@ -359,7 +361,7 @@ The violation rule `restrictive_to_permissive` describes a policy violation. It 
 
 Every cited run MUST:
 
-- use the same contract and the same base/candidate subject role, kind, type, and digest pair;
+- use the same contract and the same base/candidate subject role, type, and digest pair;
 - carry `run.inputs` matching those subjects;
 - be resolvable, digest-valid, and authenticated as required by the trust policy;
 - validate against its exact resolved result schema and the run payload rules of this contract, including readback, observation cardinality, and attempted-source rules; a schema-invalid or contract-invalid cited run is `invalid`; and
@@ -481,7 +483,7 @@ A licence decision's supersession scope consists of:
 - result type and exact `typeVersion`;
 - claim predicate and complete claim parameters, including `derivation.required` and `derivation.relation`;
 - policy `id`, `version`, and `digest`;
-- the ordered base and candidate subject role, kind, representation type, and digest; and
+- the ordered base and candidate subject role, representation type, and digest; and
 - `result.value.derivation.status` and `result.value.derivation.basis`.
 
 A licence run's supersession scope consists of:
@@ -489,7 +491,7 @@ A licence run's supersession scope consists of:
 - `issuer`;
 - result type and exact `typeVersion`;
 - contract `id`, `version`, and `digest` when the reference is present;
-- subject role, kind, representation type, and digest;
+- subject role, representation type, and digest;
 - `run.method.id`, `version`, and `digest`, and `result.value.tool.id`, `version`, and `digest`;
 - input role, representation type, and digest; and
 - evidence role and digest for the selected sources.
@@ -507,7 +509,7 @@ The conflict scope of a licence decision consists of:
 - result type and exact `typeVersion`;
 - claim predicate and complete claim parameters;
 - policy `id`, `version`, and `digest`;
-- the ordered base and candidate subject role, kind, representation type, and digest;
+- the ordered base and candidate subject role, representation type, and digest;
 - method and tool identity;
 - input role, representation type, and digest;
 - the effective source-evidence digests for each side; and
@@ -602,7 +604,7 @@ The following examples show the envelope shape. The top-level record `id` values
 {
   "envelope": "urn:aibom:assessment-record:1",
   "envelopeVersion": "1.0",
-  "id": "sha256:ef7161f7ff63ddb0933eb55d0f8afa6b2a7be72b0222d2746c4543e0b42f9ccf",
+  "id": "sha256:d61af7da1855c1d48446dbfce8e6fb32343d81c35bb05c03773c0219569751bb",
   "kind": "run",
   "issuer": "https://example.org/verifier",
   "issuedAt": "2026-12-20T09:00:00Z",
@@ -612,7 +614,6 @@ The following examples show the envelope shape. The top-level record `id` values
   "subjects": [
     {
       "role": "base",
-      "kind": "model",
       "type": "rep:manifest",
       "digest": {
         "alg": "sha256",
@@ -622,7 +623,6 @@ The following examples show the envelope shape. The top-level record `id` values
     },
     {
       "role": "candidate",
-      "kind": "model",
       "type": "rep:manifest",
       "digest": {
         "alg": "sha256",
@@ -664,7 +664,6 @@ The following examples show the envelope shape. The top-level record `id` values
       "subjects": [
         {
           "role": "base",
-          "kind": "model",
           "type": "rep:manifest",
           "digest": {
             "alg": "sha256",
@@ -674,7 +673,6 @@ The following examples show the envelope shape. The top-level record `id` values
         },
         {
           "role": "candidate",
-          "kind": "model",
           "type": "rep:manifest",
           "digest": {
             "alg": "sha256",
@@ -819,7 +817,7 @@ This decision cites the run above and a separately verified lineage decision. Th
 {
   "envelope": "urn:aibom:assessment-record:1",
   "envelopeVersion": "1.0",
-  "id": "sha256:33f3657b290246eabb7b5c594821157a6bf06a73876e6e921dda48c456c7f8a5",
+  "id": "sha256:6c469f717539a54be64d11dccfb634325bfcd2018ba4b21987177160e18aa961",
   "kind": "decision",
   "issuer": "https://example.org/verifier",
   "issuedAt": "2026-12-20T10:00:00Z",
@@ -830,7 +828,6 @@ This decision cites the run above and a separately verified lineage decision. Th
   "subjects": [
     {
       "role": "base",
-      "kind": "model",
       "type": "rep:manifest",
       "digest": {
         "alg": "sha256",
@@ -840,7 +837,6 @@ This decision cites the run above and a separately verified lineage decision. Th
     },
     {
       "role": "candidate",
-      "kind": "model",
       "type": "rep:manifest",
       "digest": {
         "alg": "sha256",
@@ -906,7 +902,7 @@ This decision cites the run above and a separately verified lineage decision. Th
       "candidateRole": "candidate",
       "derivation": {
         "required": true,
-        "relation": "fine_tuned_from"
+        "relation": "descent"
       },
       "acceptedBases": [
         "declared",
@@ -931,8 +927,8 @@ This decision cites the run above and a separately verified lineage decision. Th
   },
   "observations": [
     {
-      "id": "sha256:ef7161f7ff63ddb0933eb55d0f8afa6b2a7be72b0222d2746c4543e0b42f9ccf",
-      "uri": "urn:aibom:record:sha256:ef7161f7ff63ddb0933eb55d0f8afa6b2a7be72b0222d2746c4543e0b42f9ccf",
+      "id": "sha256:d61af7da1855c1d48446dbfce8e6fb32343d81c35bb05c03773c0219569751bb",
+      "uri": "urn:aibom:record:sha256:d61af7da1855c1d48446dbfce8e6fb32343d81c35bb05c03773c0219569751bb",
       "mediaType": "application/vnd.aibom.assessment-record+json"
     }
   ],
@@ -1006,5 +1002,5 @@ This decision cites the run above and a separately verified lineage decision. Th
 ## References
 
 - [RFC2119] Bradner, S., "Key words for use in RFCs to Indicate Requirement Levels", BCP 14, RFC 2119.
-- [RFC8119] Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words", BCP 14, RFC 8119.
+- [RFC8174] Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words", BCP 14, RFC 8174.
 - AI-BOM Assessment Record core draft, `docs/records/assessment-record-v1.md` (draft, unregistered identifiers).

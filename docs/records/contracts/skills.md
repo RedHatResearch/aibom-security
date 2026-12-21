@@ -1,6 +1,6 @@
-# Skill/package assessment contract
+# Skill and package assessment contract
 
-**Envelope spec:** [AI-BOM Assessment Record v1](../assessment-record-v1.md)  
+**Envelope specification:** [AI-BOM Assessment Record v1](../assessment-record-v1.md)
 **Status:** draft; all `urn:aibom:` names are unregistered  
 **Contract:** `urn:aibom:contract:skills:1`, version `1.0`  
 **Canonical contract bytes:** JSON, media type `application/json`; this Markdown is an informative rendering  
@@ -8,7 +8,7 @@
 **Run result type:** `urn:aibom:result:skills-run:1`, `typeVersion` `1.0`  
 **Decision result type:** `urn:aibom:result:skills-decision:1`, `typeVersion` `1.0`
 
-## 1. Scope and honest limits
+## 1. Scope and limitations
 
 This contract defines a **run**, which records a static inspection of one immutable skill bundle, and a **decision**, which records a deterministic policy judgment derived from one cited run and explicitly bound review evidence. Observation and judgment are separate: a run is not a verdict, and a decision is not a new observation.
 
@@ -63,7 +63,7 @@ A run without `contract` is acceptable only under the core contract-less-run rul
 
 ### 2.3 Subject and method
 
-Each record has exactly one subject in this version: `role: "assessed"`, `kind: "skill"`, `type: "urn:aibom:rep:skill-bundle"`, and a REQUIRED bundle `digest`. `locator` and `mediaType` are OPTIONAL.
+Each record has exactly one subject in this version: `role: "assessed"`, `type: "urn:aibom:rep:skill-bundle"`, and a REQUIRED bundle `digest`. `locator` and `mediaType` are OPTIONAL.
 
 `run.method` is REQUIRED with `{id, version, digest}` and OPTIONAL `uri` and `mediaType`. The digest binds the inspector code or immutable tool image. Different method digests are different inspection bases even when tool names match. A method is acceptable only when the trust policy authorizes its `id`, `version`, and `digest`, or the consumer possesses or reproduces the implementation bytes bound by that digest; an authorized method name alone is insufficient.
 
@@ -412,7 +412,7 @@ Scopes are computed RFC 8785 canonical JSON objects, not record members. Arrays 
   kind: "run",
   result: {type, typeVersion},
   contract: {id, version, digest, mediaType} or null,
-  subjects: [{role, kind, type, digest}, ...],
+  subjects: [{role, type, digest}, ...],
   method: {id, version, digest},
   inputs: [{role, type, digest}, ...],
   permissionSources: [{kind, path-or-null, uri-or-null, digest-or-null}, ...],
@@ -431,7 +431,7 @@ Scopes are computed RFC 8785 canonical JSON objects, not record members. Arrays 
   contract: {id, version, digest, mediaType},
   claim: {predicate, parameters},
   policy: {id, version, digest, parameters},
-  subjects: [{role, kind, type, digest}, ...],
+  subjects: [{role, type, digest}, ...],
   runScope: <the cited run's run-supersession scope>,
   reviews: [{role, uri, digest, mediaType}, ...]
 }
@@ -498,7 +498,7 @@ These examples are structurally complete test vectors: record `id` values are co
 {
   "envelope": "urn:aibom:assessment-record:1",
   "envelopeVersion": "1.0",
-  "id": "sha256:c41e5b4332af16e266213832bbc138f8901f02ec29c5292eb58f7befb8eb7f3f",
+  "id": "sha256:0d5753ea1d28d0fca0777d313a622ed631a1e3aede172ac75be75ce68b315bdd",
   "kind": "run",
   "issuer": "urn:example:skill-inspector",
   "issuedAt": "2026-12-20T10:05:00Z",
@@ -509,7 +509,6 @@ These examples are structurally complete test vectors: record `id` values are co
   "subjects": [
     {
       "role": "assessed",
-      "kind": "skill",
       "type": "urn:aibom:rep:skill-bundle",
       "digest": {
         "alg": "sha256",
@@ -716,7 +715,7 @@ These examples are structurally complete test vectors: record `id` values are co
 {
   "envelope": "urn:aibom:assessment-record:1",
   "envelopeVersion": "1.0",
-  "id": "sha256:8db456c7f5f8a994843c11ec17ba7bcc4679b3eb68eb51612fe1cf25fa7bf338",
+  "id": "sha256:fa6d17c99127df6ffcb1be54dda47de0288a1feecdf8f03e1f5741ab912ba11b",
   "kind": "decision",
   "issuer": "urn:example:skill-inspector",
   "issuedAt": "2026-12-20T10:06:00Z",
@@ -727,7 +726,6 @@ These examples are structurally complete test vectors: record `id` values are co
   "subjects": [
     {
       "role": "assessed",
-      "kind": "skill",
       "type": "urn:aibom:rep:skill-bundle",
       "digest": {
         "alg": "sha256",
@@ -809,7 +807,7 @@ These examples are structurally complete test vectors: record `id` values are co
   },
   "observations": [
     {
-      "id": "sha256:c41e5b4332af16e266213832bbc138f8901f02ec29c5292eb58f7befb8eb7f3f",
+      "id": "sha256:0d5753ea1d28d0fca0777d313a622ed631a1e3aede172ac75be75ce68b315bdd",
       "uri": "https://example.org/records/skills/run-1",
       "mediaType": "application/vnd.aibom.assessment-record+json"
     }

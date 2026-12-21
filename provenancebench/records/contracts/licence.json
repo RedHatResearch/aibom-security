@@ -248,7 +248,7 @@
     "decision": {
       "digest": {
         "alg": "sha256",
-        "value": "32185c798272835e4f59295df746328a660a93859d971874d69e7c95a767056f"
+        "value": "c7989adbe9b1e12cd87a22b345981e3c27afe911d2d2b0a69ca1c1b961eebf9b"
       },
       "file": "schemas/licence-decision.schema.json",
       "uri": "https://example.org/schemas/aibom/licence-decision/v1",
@@ -257,7 +257,7 @@
     "run": {
       "digest": {
         "alg": "sha256",
-        "value": "5612f8990cf2bd8e666d98520a3ff95bd20fc6fab1246bdec1df9fb3e5a52138"
+        "value": "a9b88e24fcdd43148b5f951c9b3f22730a3cb95076b2285ba077b1427a0926c2"
       },
       "file": "schemas/licence-run.schema.json",
       "uri": "https://example.org/schemas/aibom/licence-evidence/v1",
@@ -634,7 +634,7 @@
         "issuer": "decision.issuer",
         "policy": "id/version/digest",
         "resultType": "type/typeVersion",
-        "subjects": "ordered base and candidate role/kind/type/digest"
+        "subjects": "ordered base and candidate role/type/digest"
       },
       "run": {
         "contract": "id/version/digest when present",
@@ -643,7 +643,7 @@
         "issuer": "run.issuer",
         "method": "run.method id/version/digest",
         "resultType": "type/typeVersion",
-        "subjects": "ordered subject role/kind/type/digest",
+        "subjects": "ordered subject role/type/digest",
         "tool": "result.value.tool id/version/digest"
       }
     }

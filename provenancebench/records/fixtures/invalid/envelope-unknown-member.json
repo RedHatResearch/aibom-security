@@ -1,7 +1,7 @@
 {
   "claim": {
     "asserter": "https://example.org/publisher",
-    "id": "claim-2026-12-20-a3b",
+    "id": "claim-2026-12-20-descent",
     "parameters": {
       "candidate": {
         "digest": {
@@ -17,7 +17,6 @@
         },
         "type": "urn:aibom:rep:tensor-subset"
       },
-      "claimClass": "A3b",
       "declared_completeness": "complete",
       "declared_depth": "any",
       "declared_origin": "explicit",
@@ -26,6 +25,7 @@
         "term": "descendantOf"
       },
       "evaluationContexts": [],
+      "mode": "descent",
       "predicateLabel": "descendantOf",
       "referenceSet": {
         "digest": {
@@ -49,7 +49,7 @@
   "contract": {
     "digest": {
       "alg": "sha256",
-      "value": "1ed4adf937c3f61fa958769f422e22f168cad40bc0e009592a26f13f0ad35c79"
+      "value": "fb4b83d5491fe49d33b6cefec8b6da77a98fc36ee26ff9cbe87133a50c4a6f84"
     },
     "id": "urn:aibom:contract:lineage:1",
     "mediaType": "application/json",
@@ -103,7 +103,7 @@
       "uri": "https://example.org/evidence/witness.json"
     }
   ],
-  "id": "sha256:fad22baab7de4a1e049077f32e404cca83ca0074a57080689c7ea3a69830ef6c",
+  "id": "sha256:06fa1173ca004e93e4a5295821d53c363e146ca4c8e6e57fee754c64d3a94d4c",
   "issuedAt": "2026-12-20T10:00:00Z",
   "issuer": "https://example.org/verifier",
   "kind": "decision",
@@ -113,15 +113,15 @@
   },
   "observations": [
     {
-      "id": "sha256:1bc1c02680d8814da51bf12901c19a74313a71e15432bd9ceeed409b566577ec",
+      "id": "sha256:993ef939dec8dd8a0a091f76f15596f7b853bb1f83490a33d1ea7f55212cf82c",
       "mediaType": "application/vnd.aibom.assessment-record+json",
-      "uri": "urn:aibom:record:sha256:1bc1c02680d8814da51bf12901c19a74313a71e15432bd9ceeed409b566577ec"
+      "uri": "urn:aibom:record:sha256:993ef939dec8dd8a0a091f76f15596f7b853bb1f83490a33d1ea7f55212cf82c"
     }
   ],
   "policy": {
     "digest": {
       "alg": "sha256",
-      "value": "46d6d02929e58b5c31b95e1b47c620384afd6178c2564888b818f28a6244d2c6"
+      "value": "49d1e7aa281e967a3571296b8148aea395148408e9fb4a491f52fbe99ce60044"
     },
     "id": "urn:aibom:policy:crosswalk",
     "mediaType": "application/json",
@@ -138,7 +138,7 @@
     "schema": {
       "digest": {
         "alg": "sha256",
-        "value": "7e8c11ac92eb443220aff4ae693619368589fbfc2a3940b81758628789cd54f0"
+        "value": "1c1e629c1a36f70235da6cc034d6f1f63152e9a6b8bf73bac3fd334c5ad6d626"
       },
       "uri": "urn:aibom:schema:lineage-decision:1",
       "version": "1.0"
@@ -180,7 +180,14 @@
         },
         "status": "valid"
       },
-      "relation": "fine_tuned_from",
+      "referenceSet": {
+        "digest": {
+          "alg": "sha256",
+          "value": "9594dd1911360741a8285355631e52d1e47ca20121fda4da69de2140996713c9"
+        },
+        "type": "urn:aibom:rep:catalogue-rows"
+      },
+      "relation": "descent",
       "score": {
         "unit": "log10_lr",
         "value": "3.1"
@@ -194,7 +201,6 @@
         "alg": "sha256",
         "value": "81687bf81661ebddbff6d70fbd59a35677190218706a19b80f4061af5893bb0f"
       },
-      "kind": "model",
       "role": "tested",
       "type": "rep:manifest"
     },
@@ -203,7 +209,6 @@
         "alg": "sha256",
         "value": "dda5c277759d7dfe8ed3786552e2ce1171e60a343f576d04985078d590c508c6"
       },
-      "kind": "model",
       "role": "tested",
       "type": "urn:aibom:rep:tensor-subset"
     }

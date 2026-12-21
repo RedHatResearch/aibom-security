@@ -4,6 +4,7 @@
       "additionalProperties": false,
       "allOf": [
         {
+          "description": "A valid calibration carries all three references and a digest.",
           "if": {
             "properties": {
               "status": {
@@ -32,6 +33,7 @@
           }
         },
         {
+          "description": "A missing calibration carries all-null references.",
           "if": {
             "properties": {
               "status": {
@@ -57,6 +59,7 @@
           }
         },
         {
+          "description": "An out-of-domain calibration carries its references and digest.",
           "if": {
             "properties": {
               "status": {
@@ -85,48 +88,62 @@
           }
         }
       ],
+      "description": "Calibration state readback: null distribution, fit, domain, digest.",
       "properties": {
         "digest": {
           "anyOf": [
             {
-              "$ref": "#/$defs/Digest"
+              "$ref": "#/$defs/Digest",
+              "description": "Value when present."
             },
             {
+              "description": "Explicit null when the value is absent.",
               "type": "null"
             }
-          ]
+          ],
+          "description": "Digest over the calibration body (all members but this digest); null when status is missing."
         },
         "domain": {
           "anyOf": [
             {
-              "$ref": "#/$defs/DomainRef"
+              "$ref": "#/$defs/DomainRef",
+              "description": "Value when present."
             },
             {
+              "description": "Explicit null when the value is absent.",
               "type": "null"
             }
-          ]
+          ],
+          "description": "Calibration domain reference covering the transformation class and family; null when status is missing."
         },
         "fit": {
           "anyOf": [
             {
-              "$ref": "#/$defs/FitRef"
+              "$ref": "#/$defs/FitRef",
+              "description": "Value when present."
             },
             {
+              "description": "Explicit null when the value is absent.",
               "type": "null"
             }
-          ]
+          ],
+          "description": "Calibration fit reference; null when status is missing."
         },
         "nullDistribution": {
           "anyOf": [
             {
-              "$ref": "#/$defs/NullRef"
+              "$ref": "#/$defs/NullRef",
+              "description": "Value when present."
             },
             {
+              "description": "Explicit null when the value is absent.",
               "type": "null"
             }
-          ]
+          ],
+          "description": "Null distribution reference; null when status is missing."
         },
         "status": {
+          "description": "valid means the null/fit/domain references resolve and match; missing and out_of_domain make the outcome inconclusive.",
           "enum": [
             "valid",
             "missing",
@@ -146,24 +163,30 @@
     },
     "Claim": {
       "additionalProperties": false,
+      "description": "The assertion under test, not a detector's label.",
       "properties": {
         "asserter": {
+          "description": "Optional URI of the party that made the claim.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         },
         "id": {
+          "description": "Optional local identifier; MUST NOT carry the claim mode.",
           "minLength": 1,
           "type": "string"
         },
         "parameters": {
+          "description": "Claim parameters; shape fixed by the assessment contract.",
           "type": "object"
         },
         "predicate": {
+          "description": "URI naming the proposition under test.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         },
         "source": {
-          "$ref": "#/$defs/EvidenceRef"
+          "$ref": "#/$defs/EvidenceRef",
+          "description": "Optional artifact the claim was read from."
         }
       },
       "required": [
@@ -173,19 +196,24 @@
     },
     "ContractRef": {
       "additionalProperties": false,
+      "description": "A digest-pinned machine-readable assessment contract reference.",
       "properties": {
         "digest": {
-          "$ref": "#/$defs/Digest"
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the exact contract artifact bytes."
         },
         "id": {
+          "description": "URI identifying the assessment contract.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         },
         "mediaType": {
+          "description": "Media type of the contract artifact.",
           "minLength": 1,
           "type": "string"
         },
         "version": {
+          "description": "Contract version as MAJOR.MINOR.",
           "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
           "type": "string"
         }
@@ -200,8 +228,10 @@
     },
     "Coverage": {
       "additionalProperties": false,
+      "description": "How much of the declared population the method examined.",
       "properties": {
         "examined": {
+          "description": "Number of population units the method examined.",
           "maximum": 9007199254740991,
           "minimum": 0,
           "type": "integer"
@@ -209,16 +239,20 @@
         "total": {
           "anyOf": [
             {
+              "description": "Value when present.",
               "maximum": 9007199254740991,
               "minimum": 0,
               "type": "integer"
             },
             {
+              "description": "Explicit null when the value is absent.",
               "type": "null"
             }
-          ]
+          ],
+          "description": "Population size; null only when genuinely unknown."
         },
         "unit": {
+          "description": "Population unit token, such as tensors.",
           "pattern": "^[a-z][a-z0-9_.-]*$",
           "type": "string"
         }
@@ -234,6 +268,7 @@
       "additionalProperties": false,
       "allOf": [
         {
+          "description": "An inconclusive outcome must carry at least one reason token.",
           "if": {
             "properties": {
               "outcome": {
@@ -256,11 +291,14 @@
           }
         }
       ],
+      "description": "The policy outcome and its reasons.",
       "properties": {
         "coverage": {
-          "$ref": "#/$defs/Coverage"
+          "$ref": "#/$defs/Coverage",
+          "description": "Optional coverage readback copied from the cited run."
         },
         "outcome": {
+          "description": "The core policy judgment about the claim.",
           "enum": [
             "satisfied",
             "contradicted",
@@ -269,7 +307,9 @@
           "type": "string"
         },
         "reasons": {
+          "description": "Reasons; required non-empty for an inconclusive outcome.",
           "items": {
+            "description": "Open lowercase snake-case reason token.",
             "pattern": "^[a-z][a-z0-9_.-]*$",
             "type": "string"
           },
@@ -283,12 +323,15 @@
     },
     "Digest": {
       "additionalProperties": false,
+      "description": "Core Digest over exact bytes or RFC 8785 canonical bytes.",
       "properties": {
         "alg": {
           "const": "sha256",
+          "description": "Digest algorithm; v1 allows sha256 only.",
           "type": "string"
         },
         "value": {
+          "description": "64 lowercase hexadecimal digest octets.",
           "pattern": "^[0-9a-f]{64}$",
           "type": "string"
         }
@@ -301,19 +344,24 @@
     },
     "DomainRef": {
       "additionalProperties": false,
+      "description": "The calibration_domain calibration reference.",
       "properties": {
         "digest": {
-          "$ref": "#/$defs/Digest"
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the calibration artifact bytes."
         },
         "mediaType": {
+          "description": "Media type of the calibration artifact.",
           "minLength": 1,
           "type": "string"
         },
         "role": {
           "const": "calibration_domain",
+          "description": "Calibration role fixed to calibration_domain.",
           "type": "string"
         },
         "uri": {
+          "description": "Retrieval hint for the calibration artifact.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         }
@@ -330,6 +378,7 @@
       "additionalProperties": false,
       "allOf": [
         {
+          "description": "A record-typed evidence reference must carry recordId; other evidence must not.",
           "else": {
             "not": {
               "required": [
@@ -354,23 +403,29 @@
           }
         }
       ],
+      "description": "A digest-pinned artifact or record relied on as evidence.",
       "properties": {
         "digest": {
-          "$ref": "#/$defs/Digest"
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the evidence artifact bytes."
         },
         "mediaType": {
+          "description": "IANA media type of the evidence bytes.",
           "minLength": 1,
           "type": "string"
         },
         "recordId": {
+          "description": "Required id of the record carried as evidence.",
           "pattern": "^sha256:[0-9a-f]{64}$",
           "type": "string"
         },
         "role": {
+          "description": "Evidence role fixed by the contract, such as null or fit.",
           "pattern": "^[a-z][a-z0-9_.-]*$",
           "type": "string"
         },
         "uri": {
+          "description": "Retrieval hint; the digest is the identity.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         }
@@ -385,8 +440,10 @@
     "Extensions": {
       "additionalProperties": {
         "additionalProperties": false,
+        "description": "One extension: a criticality flag and a free-form value.",
         "properties": {
           "critical": {
+            "description": "True when a consumer that does not understand the extension MUST treat the record as unsupported.",
             "type": "boolean"
           },
           "value": true
@@ -397,26 +454,33 @@
         ],
         "type": "object"
       },
+      "description": "Contract-defined extensions; unknown critical members make the record unsupported for a must-understand consumer.",
       "propertyNames": {
+        "description": "Extension name as a URI.",
         "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:"
       },
       "type": "object"
     },
     "FitRef": {
       "additionalProperties": false,
+      "description": "The fit calibration reference.",
       "properties": {
         "digest": {
-          "$ref": "#/$defs/Digest"
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the calibration artifact bytes."
         },
         "mediaType": {
+          "description": "Media type of the calibration artifact.",
           "minLength": 1,
           "type": "string"
         },
         "role": {
           "const": "fit",
+          "description": "Calibration role fixed to fit.",
           "type": "string"
         },
         "uri": {
+          "description": "Retrieval hint for the calibration artifact.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         }
@@ -431,12 +495,15 @@
     },
     "Lifecycle": {
       "additionalProperties": false,
+      "description": "Lifecycle state and supersession links for this record.",
       "properties": {
         "expiresAt": {
+          "description": "Optional RFC 3339 expiry timestamp.",
           "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$",
           "type": "string"
         },
         "state": {
+          "description": "active records are current; withdrawn records retract themselves.",
           "enum": [
             "active",
             "withdrawn"
@@ -444,7 +511,9 @@
           "type": "string"
         },
         "supersedes": {
+          "description": "Record ids this record replaces under the same scope.",
           "items": {
+            "description": "Id of the superseded record.",
             "pattern": "^sha256:[0-9a-f]{64}$",
             "type": "string"
           },
@@ -460,24 +529,30 @@
     },
     "LineageFailure": {
       "additionalProperties": false,
+      "description": "The closed failure object carried by a refusing run.",
       "properties": {
         "attemptedRole": {
+          "description": "Role of the input the method attempted to use.",
           "pattern": "^[a-z][a-z0-9_.-]*$",
           "type": "string"
         },
         "attemptedType": {
+          "description": "Representation type the method attempted to probe.",
           "minLength": 1,
           "type": "string"
         },
         "locator": {
+          "description": "Optional retrieval hint for the attempted artifact.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         },
         "reason": {
+          "description": "Reason token carried from the run reasons.",
           "pattern": "^[a-z][a-z0-9_.-]*$",
           "type": "string"
         },
         "status": {
+          "description": "Run status the failure records; equals run.status.",
           "enum": [
             "cannot_analyse",
             "out_of_scope"
@@ -497,6 +572,7 @@
       "additionalProperties": false,
       "allOf": [
         {
+          "description": "Failure runs carry a null statistic and no calibration; completed runs carry calibration and no failure.",
           "else": {
             "not": {
               "required": [
@@ -531,23 +607,101 @@
               }
             }
           }
+        },
+        {
+          "description": "A recipe run must carry the quantization recipe it applied.",
+          "if": {
+            "properties": {
+              "relation": {
+                "const": "recipe"
+              }
+            },
+            "required": [
+              "relation"
+            ]
+          },
+          "then": {
+            "required": [
+              "quantizationRecipe"
+            ]
+          }
+        },
+        {
+          "description": "A correspondence run must carry the transform group it tested.",
+          "if": {
+            "properties": {
+              "relation": {
+                "const": "correspondence"
+              }
+            },
+            "required": [
+              "relation"
+            ]
+          },
+          "then": {
+            "required": [
+              "transformGroup"
+            ]
+          }
+        },
+        {
+          "description": "A descent run must carry the reference set it ranked against.",
+          "if": {
+            "properties": {
+              "relation": {
+                "const": "descent"
+              }
+            },
+            "required": [
+              "relation"
+            ]
+          },
+          "then": {
+            "required": [
+              "referenceSet"
+            ]
+          }
         }
       ],
+      "description": "Lineage run observation: assessed mode, transformation, statistic.",
       "properties": {
         "calibration": {
-          "$ref": "#/$defs/Calibration"
+          "$ref": "#/$defs/Calibration",
+          "description": "Calibration readback; identity may carry the all-null missing calibration because equality is not calibrated against a null."
         },
         "failure": {
-          "$ref": "#/$defs/LineageFailure"
+          "$ref": "#/$defs/LineageFailure",
+          "description": "Failure object carried by cannot_analyse/out_of_scope runs."
+        },
+        "quantizationRecipe": {
+          "$ref": "#/$defs/QuantizationRecipe",
+          "description": "REQUIRED for recipe runs; must equal the cited run input."
+        },
+        "referenceSet": {
+          "$ref": "#/$defs/ReferenceSet",
+          "description": "REQUIRED for descent runs; distinct from null and fit."
         },
         "relation": {
-          "pattern": "^[a-z][a-z0-9_]*$",
+          "description": "Assessed mode of this run: identity, recipe, correspondence, descent, or composition.",
+          "enum": [
+            "identity",
+            "recipe",
+            "correspondence",
+            "descent",
+            "composition"
+          ],
           "type": "string"
         },
         "statistic": {
-          "$ref": "#/$defs/Statistic"
+          "$ref": "#/$defs/Statistic",
+          "description": "The run's statistic; identity uses unit canonical_tensor_match with value 1/0/null."
+        },
+        "transformGroup": {
+          "$ref": "#/$defs/TransformGroup",
+          "description": "REQUIRED for correspondence runs; must equal the cited run input."
         },
         "transformationClass": {
+          "description": "Open transformation token the calibration covers: identity, quantization, homology, training_descent, composite, or a registered extension.",
           "pattern": "^[a-z][a-z0-9_.-]*$",
           "type": "string"
         }
@@ -561,23 +715,29 @@
     },
     "Method": {
       "additionalProperties": false,
+      "description": "The digest-pinned code or procedure that produced the run.",
       "properties": {
         "digest": {
-          "$ref": "#/$defs/Digest"
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the method implementation bytes."
         },
         "id": {
+          "description": "URI identifying the method implementation.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         },
         "mediaType": {
+          "description": "Optional media type of the method artifact.",
           "minLength": 1,
           "type": "string"
         },
         "uri": {
+          "description": "Optional retrieval hint for the method implementation.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         },
         "version": {
+          "description": "Publisher-defined method version.",
           "minLength": 1,
           "type": "string"
         }
@@ -591,19 +751,24 @@
     },
     "NullRef": {
       "additionalProperties": false,
+      "description": "The null calibration reference.",
       "properties": {
         "digest": {
-          "$ref": "#/$defs/Digest"
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the calibration artifact bytes."
         },
         "mediaType": {
+          "description": "Media type of the calibration artifact.",
           "minLength": 1,
           "type": "string"
         },
         "role": {
           "const": "null",
+          "description": "Calibration role fixed to null.",
           "type": "string"
         },
         "uri": {
+          "description": "Retrieval hint for the calibration artifact.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         }
@@ -618,26 +783,33 @@
     },
     "Policy": {
       "additionalProperties": false,
+      "description": "The criteria and effective parameters used to reach the outcome.",
       "properties": {
         "digest": {
-          "$ref": "#/$defs/Digest"
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the exact policy artifact bytes."
         },
         "id": {
+          "description": "URI identifying the assessment policy artifact.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         },
         "mediaType": {
+          "description": "Media type of the policy artifact bytes.",
           "minLength": 1,
           "type": "string"
         },
         "parameters": {
+          "description": "Effective policy parameters; shape fixed by the contract.",
           "type": "object"
         },
         "uri": {
+          "description": "Retrieval hint for the policy artifact.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         },
         "version": {
+          "description": "Publisher-defined policy version.",
           "minLength": 1,
           "type": "string"
         }
@@ -650,18 +822,42 @@
       ],
       "type": "object"
     },
+    "QuantizationRecipe": {
+      "additionalProperties": false,
+      "description": "The declared quantization recipe R; must equal the cited run input.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the pinned artifact bytes."
+        },
+        "type": {
+          "const": "urn:aibom:rep:quantization-recipe",
+          "description": "Representation type urn:aibom:rep:quantization-recipe.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "digest"
+      ],
+      "type": "object"
+    },
     "RecordRef": {
       "additionalProperties": false,
+      "description": "A digest-pinned reference to another assessment record.",
       "properties": {
         "id": {
+          "description": "Content-addressed id of the cited record.",
           "pattern": "^sha256:[0-9a-f]{64}$",
           "type": "string"
         },
         "mediaType": {
           "const": "application/vnd.aibom.assessment-record+json",
+          "description": "Media type of an assessment record.",
           "type": "string"
         },
         "uri": {
+          "description": "Optional retrieval hint for the cited record.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         }
@@ -672,25 +868,51 @@
       ],
       "type": "object"
     },
-    "ResourceRef": {
+    "ReferenceSet": {
       "additionalProperties": false,
+      "description": "The declared reference set against which the candidate was ranked.",
       "properties": {
         "digest": {
-          "$ref": "#/$defs/Digest"
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the pinned artifact bytes."
+        },
+        "type": {
+          "const": "urn:aibom:rep:catalogue-rows",
+          "description": "Representation type urn:aibom:rep:catalogue-rows.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "digest"
+      ],
+      "type": "object"
+    },
+    "ResourceRef": {
+      "additionalProperties": false,
+      "description": "A digest-pinned input artifact consumed by the run.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the input artifact bytes."
         },
         "mediaType": {
+          "description": "Optional IANA media type of the input bytes.",
           "minLength": 1,
           "type": "string"
         },
         "role": {
+          "description": "Input role fixed by the contract, such as candidate.",
           "pattern": "^[a-z][a-z0-9_.-]*$",
           "type": "string"
         },
         "type": {
+          "description": "Representation type of the input artifact.",
           "minLength": 1,
           "type": "string"
         },
         "uri": {
+          "description": "Optional retrieval hint; the digest is the identity.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         }
@@ -703,19 +925,24 @@
     },
     "Result": {
       "additionalProperties": false,
+      "description": "The typed result: semantics id, version, schema, and payload.",
       "properties": {
         "schema": {
-          "$ref": "#/$defs/SchemaRef"
+          "$ref": "#/$defs/SchemaRef",
+          "description": "Optional digest-pinned schema that validates the value."
         },
         "type": {
+          "description": "Result type URI identifying the payload semantics.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         },
         "typeVersion": {
+          "description": "Major.minor version of the result type.",
           "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
           "type": "string"
         },
         "value": {
+          "description": "Typed payload validated by the result schema.",
           "type": "object"
         }
       },
@@ -730,6 +957,7 @@
       "additionalProperties": false,
       "allOf": [
         {
+          "description": "A refusing run must carry at least one reason token.",
           "if": {
             "properties": {
               "status": {
@@ -755,35 +983,45 @@
           }
         }
       ],
+      "description": "The execution record: method, inputs, status, coverage, reasons.",
       "properties": {
         "coverage": {
-          "$ref": "#/$defs/Coverage"
+          "$ref": "#/$defs/Coverage",
+          "description": "Population coverage of the execution."
         },
         "endedAt": {
+          "description": "RFC 3339 end of the execution.",
           "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$",
           "type": "string"
         },
         "inputs": {
+          "description": "Digest-pinned artifacts the method consumed.",
           "items": {
-            "$ref": "#/$defs/ResourceRef"
+            "$ref": "#/$defs/ResourceRef",
+            "description": "One digest-pinned input artifact."
           },
           "type": "array"
         },
         "method": {
-          "$ref": "#/$defs/Method"
+          "$ref": "#/$defs/Method",
+          "description": "The method that produced this run."
         },
         "reasons": {
+          "description": "Reasons; required non-empty for cannot_analyse and out_of_scope.",
           "items": {
+            "description": "Open lowercase snake-case reason token.",
             "pattern": "^[a-z][a-z0-9_.-]*$",
             "type": "string"
           },
           "type": "array"
         },
         "startedAt": {
+          "description": "RFC 3339 start of the execution.",
           "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$",
           "type": "string"
         },
         "status": {
+          "description": "completed means the method ran; the other tokens record refusals.",
           "enum": [
             "completed",
             "cannot_analyse",
@@ -800,15 +1038,19 @@
     },
     "SchemaRef": {
       "additionalProperties": false,
+      "description": "A digest-pinned JSON Schema artifact reference.",
       "properties": {
         "digest": {
-          "$ref": "#/$defs/Digest"
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the exact schema artifact bytes."
         },
         "uri": {
+          "description": "$id of the JSON Schema that validates the value.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         },
         "version": {
+          "description": "Schema version, independent of the result type.",
           "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
           "type": "string"
         }
@@ -822,21 +1064,26 @@
     },
     "Statistic": {
       "additionalProperties": false,
+      "description": "A score and its unit.",
       "properties": {
         "unit": {
+          "description": "Score unit token.",
           "pattern": "^[a-z][a-z0-9_.-]*$",
           "type": "string"
         },
         "value": {
           "anyOf": [
             {
+              "description": "Value when present.",
               "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
               "type": "string"
             },
             {
+              "description": "Explicit null when the value is absent.",
               "type": "null"
             }
-          ]
+          ],
+          "description": "Decimal score value; null when no usable score exists."
         }
       },
       "required": [
@@ -847,34 +1094,55 @@
     },
     "Subject": {
       "additionalProperties": false,
+      "description": "A digest-bound artifact the record is about; binding compares (role, type, digest).",
       "properties": {
         "digest": {
-          "$ref": "#/$defs/Digest"
-        },
-        "kind": {
-          "pattern": "^[a-z][a-z0-9_.-]*$",
-          "type": "string"
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the subject's representation bytes."
         },
         "locator": {
+          "description": "Optional retrieval hint; never a substitute for the digest.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         },
         "mediaType": {
+          "description": "Optional IANA media type of the bytes.",
           "minLength": 1,
           "type": "string"
         },
         "role": {
+          "description": "The subject's function in the assessment, such as tested.",
           "pattern": "^[a-z][a-z0-9_.-]*$",
           "type": "string"
         },
         "type": {
+          "description": "Representation type: what the digest covers, e.g. rep:manifest.",
           "minLength": 1,
           "type": "string"
         }
       },
       "required": [
         "role",
-        "kind",
+        "type",
+        "digest"
+      ],
+      "type": "object"
+    },
+    "TransformGroup": {
+      "additionalProperties": false,
+      "description": "The declared transform group; must equal the cited run input.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the pinned artifact bytes."
+        },
+        "type": {
+          "const": "urn:aibom:rep:transform-group",
+          "description": "Representation type urn:aibom:rep:transform-group.",
+          "type": "string"
+        }
+      },
+      "required": [
         "type",
         "digest"
       ],
@@ -886,6 +1154,7 @@
   "additionalProperties": false,
   "allOf": [
     {
+      "description": "Failure runs carry a null statistic and no calibration; completed runs carry calibration and no failure.",
       "else": {
         "not": {
           "required": [
@@ -920,23 +1189,101 @@
           }
         }
       }
+    },
+    {
+      "description": "A recipe run must carry the quantization recipe it applied.",
+      "if": {
+        "properties": {
+          "relation": {
+            "const": "recipe"
+          }
+        },
+        "required": [
+          "relation"
+        ]
+      },
+      "then": {
+        "required": [
+          "quantizationRecipe"
+        ]
+      }
+    },
+    {
+      "description": "A correspondence run must carry the transform group it tested.",
+      "if": {
+        "properties": {
+          "relation": {
+            "const": "correspondence"
+          }
+        },
+        "required": [
+          "relation"
+        ]
+      },
+      "then": {
+        "required": [
+          "transformGroup"
+        ]
+      }
+    },
+    {
+      "description": "A descent run must carry the reference set it ranked against.",
+      "if": {
+        "properties": {
+          "relation": {
+            "const": "descent"
+          }
+        },
+        "required": [
+          "relation"
+        ]
+      },
+      "then": {
+        "required": [
+          "referenceSet"
+        ]
+      }
     }
   ],
+  "description": "Lineage run observation: assessed mode, transformation, statistic.",
   "properties": {
     "calibration": {
-      "$ref": "#/$defs/Calibration"
+      "$ref": "#/$defs/Calibration",
+      "description": "Calibration readback; identity may carry the all-null missing calibration because equality is not calibrated against a null."
     },
     "failure": {
-      "$ref": "#/$defs/LineageFailure"
+      "$ref": "#/$defs/LineageFailure",
+      "description": "Failure object carried by cannot_analyse/out_of_scope runs."
+    },
+    "quantizationRecipe": {
+      "$ref": "#/$defs/QuantizationRecipe",
+      "description": "REQUIRED for recipe runs; must equal the cited run input."
+    },
+    "referenceSet": {
+      "$ref": "#/$defs/ReferenceSet",
+      "description": "REQUIRED for descent runs; distinct from null and fit."
     },
     "relation": {
-      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Assessed mode of this run: identity, recipe, correspondence, descent, or composition.",
+      "enum": [
+        "identity",
+        "recipe",
+        "correspondence",
+        "descent",
+        "composition"
+      ],
       "type": "string"
     },
     "statistic": {
-      "$ref": "#/$defs/Statistic"
+      "$ref": "#/$defs/Statistic",
+      "description": "The run's statistic; identity uses unit canonical_tensor_match with value 1/0/null."
+    },
+    "transformGroup": {
+      "$ref": "#/$defs/TransformGroup",
+      "description": "REQUIRED for correspondence runs; must equal the cited run input."
     },
     "transformationClass": {
+      "description": "Open transformation token the calibration covers: identity, quantization, homology, training_descent, composite, or a registered extension.",
       "pattern": "^[a-z][a-z0-9_.-]*$",
       "type": "string"
     }

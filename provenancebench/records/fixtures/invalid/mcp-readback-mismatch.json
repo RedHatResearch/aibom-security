@@ -9,7 +9,7 @@
   "contract": {
     "digest": {
       "alg": "sha256",
-      "value": "52aea94e5705b86166a11feae5d4398a157d3add0b167fc2ce5d36c8f18537a4"
+      "value": "1c4adf68afd26433ef5f3cc3e1ee845ca89aac316e12a41f04143c86793dab9d"
     },
     "id": "urn:aibom:contract:mcp:1",
     "mediaType": "application/json",
@@ -28,7 +28,7 @@
   },
   "envelope": "urn:aibom:assessment-record:1",
   "envelopeVersion": "1.0",
-  "id": "sha256:6295dea1e1714a64a4d4ff3be92bf8ed542b91445d868c7fc69da71a188b5b98",
+  "id": "sha256:cab7293f87bb85123750cffd881976e1c35b862b4971ec42d755badb11f6e7f4",
   "issuedAt": "2026-12-20T10:00:00Z",
   "issuer": "https://example.org/policy-service",
   "kind": "decision",
@@ -38,9 +38,9 @@
   },
   "observations": [
     {
-      "id": "sha256:fb2fb35212d5dfc54229db35aca3bf55c4ae86532579a31d84db6a2c69283f43",
+      "id": "sha256:680285da64a7e5b0adeb996291e7481187b40af2c95cf6bbaa8c53cea79e16e8",
       "mediaType": "application/vnd.aibom.assessment-record+json",
-      "uri": "urn:aibom:record:sha256:fb2fb35212d5dfc54229db35aca3bf55c4ae86532579a31d84db6a2c69283f43"
+      "uri": "urn:aibom:record:sha256:680285da64a7e5b0adeb996291e7481187b40af2c95cf6bbaa8c53cea79e16e8"
     }
   ],
   "policy": {
@@ -78,7 +78,7 @@
     "schema": {
       "digest": {
         "alg": "sha256",
-        "value": "994a17d3a4655be830641dd315fb9b34d944d8a0372237a5822a1b4663399a3d"
+        "value": "6700d76398ac093939e51b6cc4422bf4608f0179b0e49ad1830baa62fa16ee07"
       },
       "uri": "urn:aibom:schema:mcp-server-decision:1",
       "version": "1.0"
@@ -124,7 +124,6 @@
         "alg": "sha256",
         "value": "6cbdc8bedb34e1e5c19a7be59f0255c56dd33deb93495825706b864a205de4c6"
       },
-      "kind": "mcp-server",
       "locator": "pkg:npm/@example/files@1.4.0",
       "mediaType": "application/gzip",
       "role": "tested",

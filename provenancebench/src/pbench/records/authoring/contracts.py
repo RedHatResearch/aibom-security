@@ -284,7 +284,19 @@ REQUIREMENTS: dict[str, JsonObject] = {
             {
                 "role": "reference_set",
                 "types": ["urn:aibom:rep:catalogue-rows"],
-                "required": "A2/A3b",
+                "required": "recipe/descent",
+            },
+            {
+                "role": "quantization_recipe",
+                "types": ["urn:aibom:rep:quantization-recipe"],
+                "required": "recipe",
+                "note": "must equal claim.parameters.quantizationRecipe",
+            },
+            {
+                "role": "transform_group",
+                "types": ["urn:aibom:rep:transform-group"],
+                "required": "correspondence",
+                "note": "must equal claim.parameters.transformGroup",
             },
             {
                 "role": "null",
@@ -321,32 +333,33 @@ REQUIREMENTS: dict[str, JsonObject] = {
             {"role": "null", "required": "valid calibration"},
             {"role": "fit", "required": "valid calibration"},
             {"role": "calibration_domain", "required": "valid calibration"},
-            {"role": "transformation_witness", "required": "A3b satisfied"},
+            {"role": "transformation_witness", "required": "descent satisfied"},
         ],
         "claims": {
-            "claimClass": {
-                "enum": ["A1", "A2", "A3a", "A3b", "A4"],
-                "location": "claim.parameters.claimClass",
+            "mode": {
+                "enum": ["identity", "recipe", "correspondence", "descent", "composition"],
+                "location": "claim.parameters.mode",
                 "required": True,
-                "note": ("claim.id is an optional local identifier that MUST NOT carry the class"),
+                "note": ("claim.id is an optional local identifier that MUST NOT carry the mode"),
             },
             "predicates": [
                 {
                     "uri": "urn:aibom:lineage:predicate:identical-content:1",
-                    "requires": ["A1"],
+                    "requires": ["identity"],
                 },
                 {
                     "uri": "urn:aibom:lineage:predicate:quantized-from:1",
-                    "requires": ["A2"],
+                    "requires": ["recipe"],
                 },
                 {
                     "uri": "urn:aibom:lineage:predicate:descends-from:1",
-                    "permits": ["A2", "A3a", "A3b", "A4"],
+                    "permits": ["recipe", "correspondence", "descent", "composition"],
                 },
             ],
             "parameters": {
-                "claimClass": (
-                    "REQUIRED; one of A1/A2/A3a/A3b/A4; MUST be compatible with claim.predicate"
+                "mode": (
+                    "REQUIRED; one of identity/recipe/correspondence/descent/composition; "
+                    "MUST be compatible with claim.predicate"
                 ),
                 "predicateLabel": (
                     "optional verbatim source label; display only; no decision semantics"
@@ -364,10 +377,10 @@ REQUIREMENTS: dict[str, JsonObject] = {
                 "referenceSet": {
                     "type": "urn:aibom:rep:catalogue-rows",
                     "digest": "required",
-                    "required": "A2/A3b",
+                    "required": "recipe/descent",
                 },
-                "quantizationRecipe": "REQUIRED for A2; must equal the cited run input",
-                "transformGroup": "REQUIRED for A3a; must equal the cited run input",
+                "quantizationRecipe": ("REQUIRED for recipe; must equal the cited run input"),
+                "transformGroup": ("REQUIRED for correspondence; must equal the cited run input"),
                 "evaluationContexts": "optional sorted array of input-matched references",
                 "declared_relation": {
                     "scheme": [
@@ -385,7 +398,7 @@ REQUIREMENTS: dict[str, JsonObject] = {
                 "declared_origin": ["explicit", "inferred"],
                 "declared_completeness": ["complete", "incomplete", "unknown"],
             },
-            "A1": {
+            "identity": {
                 "scheme": "urn:aibom:identity:1",
                 "term": "canonical_tensor_equality",
                 "qualifier": "absent",
@@ -393,6 +406,13 @@ REQUIREMENTS: dict[str, JsonObject] = {
                 "declared_origin": "explicit",
                 "declared_completeness": "complete",
             },
+            "residual": (
+                "membership, copying, and unspecified derivation fit no v1 mode; a "
+                "producer cannot emit a conforming lineage run for them and the "
+                "decision is inconclusive with relation_unmapped or the applicable "
+                "reason; a known predicate with an unmapped declared term is a valid "
+                "inconclusive decision, not a consumer unsupported status"
+            ),
         },
         "policy": {
             "id": "urn:aibom:policy:crosswalk",
@@ -401,8 +421,9 @@ REQUIREMENTS: dict[str, JsonObject] = {
             "mediaType": "application/json for the crosswalk-pinned policy",
             "parameters": {
                 "procedure": (
-                    "urn:aibom:procedure:calibrated-threshold:1 for A2/A3a/A3b; "
-                    "urn:aibom:procedure:exact-identity:1 for A1, for which "
+                    "urn:aibom:procedure:calibrated-threshold:1 for "
+                    "recipe/correspondence/descent; "
+                    "urn:aibom:procedure:exact-identity:1 for identity, for which "
                     "acceptAt/rejectAt/unit MUST be absent"
                 ),
                 "acceptAt": "Decimal",
@@ -415,14 +436,14 @@ REQUIREMENTS: dict[str, JsonObject] = {
         },
         "calibration": (
             "valid requires nullDistribution, fit, domain, digest and matching inputs; "
-            "A1 may be missing; evidence roles are null/fit/calibration_domain; "
+            "identity may be missing; evidence roles are null/fit/calibration_domain; "
             "legacy calibration_null/calibration_fit are superseded and MUST NOT be used"
         ),
         "coverage": "decisive requires examined == total",
         "runDecisionEquality": [
             "decision.result.value.score == run.result.value.statistic",
             "decision.result.value.calibration.digest == run.result.value.calibration.digest",
-            "relation and transformationClass equal when both carry them",
+            "relation (the assessed mode) and transformationClass equal when both carry them",
         ],
         "failureRuns": (
             "cannot_analyse/out_of_scope runs carry result.value.failure {status equal "
@@ -734,13 +755,58 @@ DECISION_TABLES: dict[str, list[JsonObject]] = {
     "lineage": [
         {
             "when": (
-                "claimClass is A1 (identity path; crosswalk, calibration-domain, and "
+                "mode is identity (identity path; crosswalk, calibration-domain, and "
                 "band rules are not consulted)"
             ),
             "outcome": (
                 'satisfied when the identity statistic is "1"; contradicted when it is "0"'
             ),
             "reasons": [],
+        },
+        {
+            "when": (
+                "mode is recipe and the quantization recipe is absent or does not "
+                "equal the cited run input"
+            ),
+            "outcome": "inconclusive",
+            "reasons": ["claim_parameter_mismatch", "evidence_unresolved"],
+        },
+        {
+            "when": (
+                "mode is correspondence and the transform group is absent or does "
+                "not equal the cited run input"
+            ),
+            "outcome": "inconclusive",
+            "reasons": ["claim_parameter_mismatch", "evidence_unresolved"],
+        },
+        {
+            "when": (
+                "mode is descent and the reference set is absent or equals the null "
+                "or fit reference"
+            ),
+            "outcome": "inconclusive",
+            "reasons": ["claim_parameter_mismatch", "calibration_population_overlap"],
+        },
+        {
+            "when": "mode is composition",
+            "outcome": "inconclusive",
+            "reasons": ["composite_unassessable"],
+            "notes": (
+                "composition is non-decisive in v1; composite and merge claims keep a "
+                "conforming representation but never pass or fail from weights"
+            ),
+        },
+        {
+            "when": (
+                "declared term is membership, copying, or unspecified derivation (fits no v1 mode)"
+            ),
+            "outcome": "inconclusive",
+            "reasons": ["relation_unmapped"],
+            "notes": (
+                "producer cannot emit a conforming lineage run; a known predicate "
+                "with an unmapped declared term is a valid inconclusive decision, "
+                "not a consumer unsupported status"
+            ),
         },
         {
             "when": "run status cannot_analyse",
@@ -768,7 +834,7 @@ DECISION_TABLES: dict[str, list[JsonObject]] = {
             "reasons": ["no_usable_score"],
         },
         {
-            "when": "calibration.status != valid (except A1)",
+            "when": "calibration.status != valid (except identity)",
             "outcome": "inconclusive",
             "reasons": ["calibration_missing", "calibration_out_of_domain"],
         },
@@ -782,6 +848,11 @@ DECISION_TABLES: dict[str, list[JsonObject]] = {
             "when": "score <= rejectAt and negative entailment is exhaustive",
             "outcome": "contradicted",
             "reasons": [],
+            "notes": (
+                "negative entailment is per-mode: exhaustive for identity/recipe, "
+                "limited to the wider/any-depth cases for descent, never available "
+                "for correspondence or composition"
+            ),
         },
         {
             "when": "rejectAt < score < acceptAt",
@@ -1125,10 +1196,10 @@ SCOPES: dict[str, JsonObject] = {
         "decisionSupersession": [
             "issuer",
             "contract id/version/digest",
-            "claim predicate and complete canonical claim.parameters (claimClass included)",
+            "claim predicate and complete canonical claim.parameters (mode included)",
             "policy id/version/digest",
             "subjects",
-            "relation",
+            "relation (assessed mode)",
             "transformationClass",
             "method",
             "calibration digest",
@@ -1527,88 +1598,85 @@ REASON_CODES: dict[str, JsonObject] = {
 }
 
 
+# Crosswalk entry tuple: [scheme, term, qualifier|null, mode, depth, direction,
+# blocked|null, equivalence]. The mode column replaces the former claimClass
+# column. Identity claims keep the reserved urn:aibom:identity:1 declaration and
+# never appear here (ADR-0006 decision 3).
 CROSSWALK_ENTRIES = [
     [
         "c2pa@2.5",
         "componentOf",
         None,
-        "A4",
+        "composition",
         "direct",
         "directed",
         "composite_unassessable",
         "unmatched",
     ],
-    ["c2pa@2.5", "parentOf", None, "A3b", "direct", "directed", None, "wider"],
-    ["hf-card@1", "base_model", None, "A3b", "unknown", "directed", None, "inexact"],
-    ["hf-card@1", "base_model", "adapter", "A3b", "direct", "directed", None, "wider"],
-    ["hf-card@1", "base_model", "finetune", "A3b", "direct", "directed", None, "wider"],
+    ["c2pa@2.5", "parentOf", None, "descent", "direct", "directed", None, "wider"],
+    ["hf-card@1", "base_model", None, "descent", "unknown", "directed", None, "inexact"],
+    ["hf-card@1", "base_model", "adapter", "descent", "direct", "directed", None, "wider"],
+    ["hf-card@1", "base_model", "finetune", "descent", "direct", "directed", None, "wider"],
     [
         "hf-card@1",
         "base_model",
         "merge",
-        "A4",
+        "composition",
         "unknown",
         "directed",
         "composite_unassessable",
         "unmatched",
     ],
-    ["hf-card@1", "base_model", "quantized", "A2", "direct", "directed", None, "equivalent"],
+    ["hf-card@1", "base_model", "quantized", "recipe", "direct", "directed", None, "equivalent"],
     [
         "spdx@3.0.1",
         "ancestorOf",
         None,
-        "A3b",
+        "descent",
         "any",
         "directed",
         "direction_unverifiable",
         "unmatched",
     ],
-    [
-        "spdx@3.0.1",
-        "copiedTo",
-        None,
-        "A4",
-        "unknown",
-        "directed",
-        "direction_unverifiable",
-        "unmatched",
-    ],
-    ["spdx@3.0.1", "derivedFrom", None, "A4", "unknown", "directed", None, "unmatched"],
-    ["spdx@3.0.1", "descendantOf", None, "A3b", "any", "directed", None, "equivalent"],
-    [
-        "spdx@3.0.1",
-        "hasVariant",
-        None,
-        "A4",
-        "unknown",
-        "directed",
-        "direction_unverifiable",
-        "unmatched",
-    ],
-    ["spdx@3.1-dev", "finetunedOn", None, "A3b", "direct", "directed", None, "wider"],
+    ["spdx@3.0.1", "descendantOf", None, "descent", "any", "directed", None, "equivalent"],
+    ["spdx@3.1-dev", "finetunedOn", None, "descent", "direct", "directed", None, "wider"],
     [
         "urn:aibom:transform:1",
         "continued_pretraining",
         None,
-        "A3b",
+        "descent",
         "any",
         "directed",
         None,
         "equivalent",
     ],
-    ["urn:aibom:transform:1", "homology", None, "A3a", "unknown", "symmetric", None, "equivalent"],
-    ["urn:aibom:transform:1", "memberOf", None, "A4", "unknown", "directed", None, "unmatched"],
+    [
+        "urn:aibom:transform:1",
+        "homology",
+        None,
+        "correspondence",
+        "unknown",
+        "symmetric",
+        None,
+        "equivalent",
+    ],
 ]
 
+# relationClaims maps each mode to the predicates that may assess it, sorted
+# [[mode, [predicate, ...]]] with each inner list sorted byte-wise. identity
+# names the identity mode but has no crosswalk entries above.
 RELATION_CLAIMS = [
-    ["adapter", ["A3b"]],
-    ["base_model", ["A3b"]],
-    ["continued_pretraining", ["A3b"]],
-    ["fine_tuned_from", ["A3b"]],
-    ["homologous_to", ["A3a"]],
-    ["identical_copy", ["A1"]],
-    ["merged_from", ["A4"]],
-    ["quantized_from", ["A2"]],
+    ["composition", ["urn:aibom:lineage:predicate:descends-from:1"]],
+    ["correspondence", ["urn:aibom:lineage:predicate:descends-from:1"]],
+    ["descent", ["urn:aibom:lineage:predicate:descends-from:1"]],
+    ["identity", ["urn:aibom:lineage:predicate:identical-content:1"]],
+    [
+        "recipe",
+        [
+            "urn:aibom:lineage:predicate:descends-from:1",
+            "urn:aibom:lineage:predicate:quantized-from:1",
+        ],
+    ],
 ]
 
 

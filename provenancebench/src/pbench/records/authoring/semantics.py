@@ -41,10 +41,14 @@ def _rule(
 
 def _lineage_claim_parameters() -> JsonObject:
     return {
-        "claimClass": {
+        "mode": {
             "type": "string",
-            "enum": ["A1", "A2", "A3a", "A3b", "A4"],
+            "enum": ["identity", "recipe", "correspondence", "descent", "composition"],
             "required": True,
+            "note": (
+                "epistemic mode of the assessment; replaces the former A1-A4 "
+                "claimClass label and MUST be compatible with claim.predicate"
+            ),
         },
         "predicateLabel": {"type": "string", "required": False, "displayOnly": True},
         "candidate": {
@@ -60,7 +64,21 @@ def _lineage_claim_parameters() -> JsonObject:
         "referenceSet": {
             "type": {"const": "urn:aibom:rep:catalogue-rows"},
             "digest": {"required": True},
-            "requiredWhen": "A2/A3b",
+            "requiredWhen": "recipe/descent",
+        },
+        "quantizationRecipe": {
+            "role": {"const": "quantization_recipe"},
+            "type": {"const": "urn:aibom:rep:quantization-recipe"},
+            "digest": {"required": True},
+            "requiredWhen": "recipe",
+            "note": "must equal the cited run input; the calibration domain must cover it",
+        },
+        "transformGroup": {
+            "role": {"const": "transform_group"},
+            "type": {"const": "urn:aibom:rep:transform-group"},
+            "digest": {"required": True},
+            "requiredWhen": "correspondence",
+            "note": "must equal the cited run input; the calibration domain must cover it",
         },
         "evaluationContexts": {
             "type": "array",
@@ -93,11 +111,13 @@ def _lineage_claim_parameters() -> JsonObject:
 
 def _lineage_claim_constraints() -> list[str]:
     return [
-        "A1 requires scheme urn:aibom:identity:1 and term canonical_tensor_equality",
-        "A2 relation must be quantized_from with a declared recipe",
-        "A3a relation must be homologous_to",
-        "A3b relation in fine_tuned_from, base_model, continued_pretraining, adapter",
-        "A4 never yields satisfied from weights",
+        "identity requires scheme urn:aibom:identity:1 and term canonical_tensor_equality",
+        "recipe mode must assess a quantization transformation with a declared recipe",
+        "correspondence mode must assess a homology transformation with a declared group",
+        "descent mode assesses training-descent transformations (fine-tune, continued "
+        "pretraining, adapter)",
+        "composition is non-decisive in v1; membership, copying, and unspecified "
+        "derivation fit no v1 mode and cannot produce a conforming lineage run",
     ]
 
 
@@ -105,19 +125,22 @@ CLAIMS: dict[str, list[JsonObject]] = {
     "lineage": [
         {
             "predicate": "urn:aibom:lineage:predicate:identical-content:1",
-            "claimClass": {"enum": ["A1"], "required": True},
+            "mode": {"enum": ["identity"], "required": True},
             "parameters": _lineage_claim_parameters(),
             "constraints": _lineage_claim_constraints(),
         },
         {
             "predicate": "urn:aibom:lineage:predicate:quantized-from:1",
-            "claimClass": {"enum": ["A2"], "required": True},
+            "mode": {"enum": ["recipe"], "required": True},
             "parameters": _lineage_claim_parameters(),
             "constraints": _lineage_claim_constraints(),
         },
         {
             "predicate": "urn:aibom:lineage:predicate:descends-from:1",
-            "claimClass": {"enum": ["A2", "A3a", "A3b", "A4"], "required": True},
+            "mode": {
+                "enum": ["recipe", "correspondence", "descent", "composition"],
+                "required": True,
+            },
             "parameters": _lineage_claim_parameters(),
             "constraints": _lineage_claim_constraints(),
         },
@@ -276,8 +299,8 @@ POLICY_PARAMETERS: dict[str, JsonObject] = {
             ],
             "required": True,
             "note": (
-                "calibrated-threshold for A2/A3a/A3b; exact-identity for A1, for which "
-                "acceptAt/rejectAt/unit MUST be absent"
+                "calibrated-threshold for recipe/correspondence/descent; exact-identity "
+                "for identity, for which acceptAt/rejectAt/unit MUST be absent"
             ),
         },
         "acceptAt": {"type": "Decimal", "required": "non-null score or decisive outcome"},
@@ -292,9 +315,16 @@ POLICY_PARAMETERS: dict[str, JsonObject] = {
                 "relationClaims"
             ),
             "rows": (
-                "exact (scheme, term, qualifier) lookup; no wildcard; blocked before equivalence"
+                "exact (scheme, term, qualifier) lookup; no wildcard; blocked before "
+                "equivalence; mode column replaces the former claimClass column"
             ),
-            "a1": "no A1 rows; identity path is separate",
+            "identity": "no identity rows; the identity path is separate",
+            "residual": (
+                "membership, copying, and unspecified derivation fit no v1 mode; a "
+                "known predicate with an unmapped declared term yields a valid "
+                "inconclusive decision with relation_unmapped, not a consumer "
+                "unsupported status"
+            ),
         },
     },
     "licence": {
@@ -417,24 +447,78 @@ POLICY_PARAMETERS: dict[str, JsonObject] = {
 PROCEDURE: dict[str, list[JsonObject]] = {
     "lineage": [
         {
-            "step": "a1-identity-branch",
+            "step": "identity-branch",
             "rules": [
                 _rule(
-                    "a1-identity-branch",
-                    {"claim.parameters.claimClass": {"const": "A1"}},
+                    "identity-branch",
+                    {"claim.parameters.mode": {"const": "identity"}},
                     None,
                     [],
                     notes=(
-                        "A1 applies the identity path: predicate "
+                        "the identity mode applies the identity path: predicate "
                         "urn:aibom:lineage:predicate:identical-content:1, declared "
                         "scheme urn:aibom:identity:1 / term canonical_tensor_equality, "
-                        "relation identical_copy, transformationClass identity, statistic "
+                        "relation identity, transformationClass identity, statistic "
                         "unit canonical_tensor_match with value 1/0/null, procedure "
                         "urn:aibom:procedure:exact-identity:1 with no band parameters "
                         "(acceptAt/rejectAt/unit absent). statistic 1 -> satisfied, "
                         "0 -> contradicted, null -> inconclusive. Crosswalk, "
                         "calibration-domain, and threshold-band rules are not consulted; "
                         "stop after this branch"
+                    ),
+                ),
+            ],
+        },
+        {
+            "step": "mode-gates",
+            "rules": [
+                _rule(
+                    "mode-requirements",
+                    {
+                        "mode": {
+                            "recipe": "quantizationRecipe required and equal to the "
+                            "cited run input",
+                            "correspondence": "transformGroup required and equal to "
+                            "the cited run input",
+                            "descent": "referenceSet required, distinct from null and fit",
+                            "identity": "reserved declaration only",
+                            "composition": "no calibrated decisive method in v1",
+                        }
+                    },
+                    None,
+                    ["claim_parameter_mismatch"],
+                    kind="procedure",
+                ),
+                _rule(
+                    "residual-routing",
+                    {
+                        "declared term": (
+                            "membership, copying, or unspecified derivation fits no v1 mode"
+                        ),
+                        "producer": (
+                            "cannot emit a conforming lineage run; the decision is "
+                            "inconclusive with relation_unmapped or the applicable "
+                            "reason, on a run that records cannot_analyse or "
+                            "out_of_scope only where a method actually ran or refused"
+                        ),
+                        "consumer": (
+                            "a known predicate with an unmapped declared term is a "
+                            "valid inconclusive decision, not an unsupported status; "
+                            "unsupported is reserved for unknown semantics"
+                        ),
+                    },
+                    "inconclusive",
+                    ["relation_unmapped"],
+                    kind="procedure",
+                ),
+                _rule(
+                    "composition-nondecisive",
+                    {"mode": "composition"},
+                    "inconclusive",
+                    ["composite_unassessable"],
+                    notes=(
+                        "composition is kept as a conforming non-decisive mode in v1; "
+                        "it never yields satisfied or contradicted from weights"
                     ),
                 ),
             ],
@@ -473,7 +557,10 @@ PROCEDURE: dict[str, list[JsonObject]] = {
                 _rule("null-score", {"statistic.value": None}, "inconclusive", ["no_usable_score"]),
                 _rule(
                     "calibration",
-                    {"calibration.status": {"ne": "valid"}, "claim.id": {"ne": "A1"}},
+                    {
+                        "calibration.status": {"ne": "valid"},
+                        "claim.parameters.mode": {"ne": "identity"},
+                    },
                     "inconclusive",
                     ["calibration_missing", "calibration_out_of_domain"],
                     notes=(
@@ -491,16 +578,33 @@ PROCEDURE: dict[str, list[JsonObject]] = {
                 ),
                 _rule(
                     "accept",
-                    {"score": {">=": "policy.acceptAt"}},
+                    {"score": {">=": "policy.acceptAt"}, "mode": "decisive"},
                     "satisfied",
                     [],
                     set_values={"outcome": "satisfied"},
+                    notes=(
+                        "contradictability attaches to mode + claim parameters + "
+                        "entailment rules, not the predicate alone: recipe is "
+                        "decisive when the test is exhaustive and calibration gates "
+                        "hold; descent is decisive under the entailment cases "
+                        "including its limited contradiction cases; correspondence "
+                        "is abstain-only in v1; composition is never decisive"
+                    ),
                 ),
                 _rule(
                     "reject",
                     {"score": {"<=": "policy.rejectAt"}, "negativeEntailment": "exhaustive"},
                     "contradicted",
                     [],
+                    notes=(
+                        "per-mode negative entailment: identity is exhaustive over "
+                        "the declared canonical tensor representation; recipe is "
+                        "exhaustive over the declared quantization recipe; "
+                        "correspondence is never contradicted by a failed homology "
+                        "test; descent follows the limited any-depth/wider-row "
+                        "contradiction cases; composition is never contradicted "
+                        "from weights"
+                    ),
                 ),
                 _rule(
                     "band",
@@ -1162,11 +1266,10 @@ SCOPE_DEFINITIONS: dict[str, JsonObject] = {
                 "digest": "contract.digest",
             },
             "claim": (
-                "claim.predicate and the complete canonical claim.parameters object "
-                "(claimClass included)"
+                "claim.predicate and the complete canonical claim.parameters object (mode included)"
             ),
             "policy": {"id": "policy.id", "version": "policy.version", "digest": "policy.digest"},
-            "subjects": "sorted subject role/kind/type/digest",
+            "subjects": "sorted subject role/type/digest",
             "relation": "result.value.relation",
             "transformationClass": "result.value.transformationClass",
             "method": "run.method id/version/digest",
@@ -1193,13 +1296,13 @@ SCOPE_DEFINITIONS: dict[str, JsonObject] = {
             "resultType": "type/typeVersion",
             "claim": "predicate and complete parameters",
             "policy": "id/version/digest",
-            "subjects": "ordered base and candidate role/kind/type/digest",
+            "subjects": "ordered base and candidate role/type/digest",
         },
         "run": {
             "issuer": "run.issuer",
             "resultType": "type/typeVersion",
             "contract": "id/version/digest when present",
-            "subjects": "ordered subject role/kind/type/digest",
+            "subjects": "ordered subject role/type/digest",
             "method": "run.method id/version/digest",
             "tool": "result.value.tool id/version/digest",
             "inputs": "sorted role/type/digest",
@@ -1212,7 +1315,7 @@ SCOPE_DEFINITIONS: dict[str, JsonObject] = {
             "issuer": "run.issuer",
             "resultType": "type/typeVersion",
             "contract": "id/digest",
-            "subjects": "sorted role/kind/type/digest",
+            "subjects": "sorted role/type/digest",
             "method": "run.method id/version/digest",
             "inputs": "sorted role/type/digest",
         },
@@ -1222,7 +1325,7 @@ SCOPE_DEFINITIONS: dict[str, JsonObject] = {
             "contract": "id/digest",
             "claim": "predicate/parameters",
             "policy": "id/version/digest/parameters",
-            "subjects": "sorted role/kind/type/digest",
+            "subjects": "sorted role/type/digest",
         },
         "conflict": {
             "scopeType": "cve-decision-conflict",
@@ -1230,7 +1333,7 @@ SCOPE_DEFINITIONS: dict[str, JsonObject] = {
             "contract": "id/digest",
             "claim": "predicate/parameters",
             "policy": "id/version/digest",
-            "subjects": "sorted role/kind/type/digest",
+            "subjects": "sorted role/type/digest",
             "scanner": "id/version/digest",
             "database": "id/snapshot/digest",
             "reachability": "sorted method id/version/digest and evidence digests",
@@ -1241,7 +1344,7 @@ SCOPE_DEFINITIONS: dict[str, JsonObject] = {
             "issuer": "run.issuer",
             "contract": "id/digest",
             "resultType": "type/typeVersion",
-            "subject": "role/kind/type/digest",
+            "subject": "role/type/digest",
             "observationMode": "result.value.observationMode",
             "method": "id/version/digest",
             "inputs": "sorted role/type/digest",
@@ -1251,13 +1354,13 @@ SCOPE_DEFINITIONS: dict[str, JsonObject] = {
             "contract": "id/digest",
             "claim": "predicate/parameters",
             "policy": "id/digest",
-            "subject": "role/kind/type/digest",
+            "subject": "role/type/digest",
         },
         "conflict": {
             "contract": "id/digest",
             "claim": "predicate/parameters",
             "policy": "id/digest",
-            "subject": "role/kind/type/digest",
+            "subject": "role/type/digest",
             "rulesetDigest": "result.value.rulesetDigest",
         },
     },
@@ -1299,7 +1402,7 @@ SCOPE_DEFINITIONS: dict[str, JsonObject] = {
             "issuer": "run.issuer",
             "resultType": "type/typeVersion",
             "contract": "run.contract or null",
-            "subjects": "sorted role/kind/type/digest",
+            "subjects": "sorted role/type/digest",
             "binding": "ScopeBinding",
             "inputs": "sorted role/type/digest",
         },
@@ -1309,7 +1412,7 @@ SCOPE_DEFINITIONS: dict[str, JsonObject] = {
             "contract": "id/version/digest",
             "claim": "predicate/parameters",
             "policy": "id/version/digest",
-            "subjects": "sorted role/kind/type/digest",
+            "subjects": "sorted role/type/digest",
             "binding": "ScopeBinding from result.value.binding",
         },
         "decisionConflict": {
@@ -1333,10 +1436,13 @@ CONSISTENCY_RULES: dict[str, list[str]] = {
         "failure runs MUST NOT carry calibration and completed runs MUST NOT carry failure",
         "the three calibration references must be pairwise distinct "
         "(calibration_population_overlap)",
-        "decision relation and transformationClass equal run values",
+        "decision relation (the assessed mode) and transformationClass equal run values",
         "decision coverage equals cited run coverage",
         "decision and every cited run have the same issuer for decisive outcomes",
-        "A3b satisfied requires transformation_witness evidence",
+        "descent satisfied requires transformation_witness evidence",
+        "recipe requires quantizationRecipe equal to the cited run input",
+        "correspondence requires transformGroup equal to the cited run input",
+        "descent requires referenceSet distinct from the null and fit references",
     ],
     "licence": [
         "run result.value.subjects equals top-level subjects",

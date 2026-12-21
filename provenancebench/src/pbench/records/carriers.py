@@ -36,7 +36,6 @@ PLACEHOLDER_SIGNATURE = base64.b64encode(PLACEHOLDER_SIGNATURE_TEXT.encode("utf-
 RECORD_ATTACHMENT_PROPERTY = "aibom:record"
 REPRESENTATION_PROPERTY = "aibom:representation"
 ROLE_PROPERTY = "aibom:role"
-KIND_PROPERTY = "aibom:kind"
 
 _HEX64 = re.compile(r"^[0-9a-f]{64}$")
 _UUID_URN = re.compile(r"^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
@@ -70,7 +69,7 @@ def _subject_name(subject: Mapping[str, Any]) -> str:
     locator = subject.get("locator")
     if isinstance(locator, str) and locator:
         return locator
-    return f"{subject.get('role', 'subject')}:{subject.get('kind', 'artifact')}"
+    return f"{subject.get('role', 'subject')}:{subject.get('type', 'subject')}"
 
 
 def _subject_descriptor(subject: Mapping[str, Any]) -> dict[str, Any]:
@@ -81,7 +80,6 @@ def _subject_descriptor(subject: Mapping[str, Any]) -> dict[str, Any]:
         "annotations": {
             REPRESENTATION_PROPERTY: subject["type"],
             ROLE_PROPERTY: subject["role"],
-            KIND_PROPERTY: subject["kind"],
         },
     }
     if isinstance(subject.get("locator"), str):
@@ -299,19 +297,18 @@ def make_cyclonedx_bom(record: Any) -> dict[str, Any]:
     components = []
     for index, subject in enumerate(value["subjects"]):
         digest = subject["digest"]
+        # Subjects carry no component taxonomy since ADR-0006 removed `kind`.
+        # A representation URI is not a CycloneDX component type either, so
+        # every subject maps to the minimal "application" type; the exact
+        # representation stays in the aibom:representation property.
         component: dict[str, Any] = {
-            "type": "machine-learning-model"
-            if subject["kind"] == "model"
-            else "data"
-            if subject["kind"] == "dataset"
-            else "application",
+            "type": "application",
             "bom-ref": _bom_ref("component", record_id, index),
             "name": _subject_name(subject),
             "hashes": [{"alg": "SHA-256", "content": digest["value"]}],
             "properties": [
                 {"name": REPRESENTATION_PROPERTY, "value": subject["type"]},
                 {"name": ROLE_PROPERTY, "value": subject["role"]},
-                {"name": KIND_PROPERTY, "value": subject["kind"]},
             ],
         }
         if isinstance(subject.get("locator"), str):
@@ -440,8 +437,7 @@ def verify_cyclonedx_bom(
         }
         _require(
             properties.get(REPRESENTATION_PROPERTY) == subject["type"]
-            and properties.get(ROLE_PROPERTY) == subject["role"]
-            and properties.get(KIND_PROPERTY) == subject["kind"],
+            and properties.get(ROLE_PROPERTY) == subject["role"],
             "BOM component representation does not match record subject",
         )
     if expected_subject is not None:

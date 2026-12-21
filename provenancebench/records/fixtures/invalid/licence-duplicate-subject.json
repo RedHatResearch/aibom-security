@@ -2,7 +2,7 @@
   "contract": {
     "digest": {
       "alg": "sha256",
-      "value": "b9a1fa3d1f0c805390326f856973a85606cc19c775da09d7c95f89fdf410c334"
+      "value": "1ea1d94a335ee90091a23835d281117cfa09af5841ab078b405b20dfa9e24110"
     },
     "id": "urn:aibom:contract:licence:1",
     "mediaType": "application/json",
@@ -30,7 +30,7 @@
       "uri": "https://example.org/api/models/candidate"
     }
   ],
-  "id": "sha256:a7c046ea17c44477619d31c8956eb4a2e88b7684dc79ba2d06e3ecf852c1ba4d",
+  "id": "sha256:33786de53696c6bcf45dc9c5994cfc73167b63a763ef11351b2436f93d5fd40b",
   "issuedAt": "2026-12-20T09:00:00Z",
   "issuer": "https://example.org/verifier",
   "kind": "run",
@@ -41,7 +41,7 @@
     "schema": {
       "digest": {
         "alg": "sha256",
-        "value": "5612f8990cf2bd8e666d98520a3ff95bd20fc6fab1246bdec1df9fb3e5a52138"
+        "value": "a9b88e24fcdd43148b5f951c9b3f22730a3cb95076b2285ba077b1427a0926c2"
       },
       "uri": "https://example.org/schemas/aibom/licence-evidence/v1",
       "version": "1.0"
@@ -116,7 +116,6 @@
             "alg": "sha256",
             "value": "f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244"
           },
-          "kind": "model",
           "role": "base",
           "type": "rep:manifest"
         },
@@ -125,7 +124,6 @@
             "alg": "sha256",
             "value": "f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244"
           },
-          "kind": "model",
           "role": "base",
           "type": "rep:manifest"
         }
@@ -182,7 +180,6 @@
         "alg": "sha256",
         "value": "f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244"
       },
-      "kind": "model",
       "role": "base",
       "type": "rep:manifest"
     },
@@ -191,7 +188,6 @@
         "alg": "sha256",
         "value": "f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244"
       },
-      "kind": "model",
       "role": "base",
       "type": "rep:manifest"
     }

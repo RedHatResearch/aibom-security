@@ -272,7 +272,7 @@
     "decision": {
       "digest": {
         "alg": "sha256",
-        "value": "994a17d3a4655be830641dd315fb9b34d944d8a0372237a5822a1b4663399a3d"
+        "value": "6700d76398ac093939e51b6cc4422bf4608f0179b0e49ad1830baa62fa16ee07"
       },
       "file": "schemas/mcp-decision.schema.json",
       "uri": "urn:aibom:schema:mcp-server-decision:1",
@@ -281,7 +281,7 @@
     "run": {
       "digest": {
         "alg": "sha256",
-        "value": "71b773fb23933f27d469fd26ae75ab84e3e681f08b75e6aa299109c4b717dc42"
+        "value": "b3b2f4490fcc72581e76aba3e7d49ce7534e9753d708d914628020a7cda37f80"
       },
       "file": "schemas/mcp-run.schema.json",
       "uri": "urn:aibom:schema:mcp-server-observation:1",
@@ -661,14 +661,14 @@
         "contract": "id/digest",
         "policy": "id/digest",
         "rulesetDigest": "result.value.rulesetDigest",
-        "subject": "role/kind/type/digest"
+        "subject": "role/type/digest"
       },
       "decision": {
         "claim": "predicate/parameters",
         "contract": "id/digest",
         "issuer": "decision.issuer",
         "policy": "id/digest",
-        "subject": "role/kind/type/digest"
+        "subject": "role/type/digest"
       },
       "run": {
         "contract": "id/digest",
@@ -677,7 +677,7 @@
         "method": "id/version/digest",
         "observationMode": "result.value.observationMode",
         "resultType": "type/typeVersion",
-        "subject": "role/kind/type/digest"
+        "subject": "role/type/digest"
       }
     }
   },

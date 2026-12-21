@@ -2,24 +2,30 @@
   "$defs": {
     "Claim": {
       "additionalProperties": false,
+      "description": "The assertion under test, not a detector's label.",
       "properties": {
         "asserter": {
+          "description": "Optional URI of the party that made the claim.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         },
         "id": {
+          "description": "Optional local identifier; MUST NOT carry the claim mode.",
           "minLength": 1,
           "type": "string"
         },
         "parameters": {
+          "description": "Claim parameters; shape fixed by the assessment contract.",
           "type": "object"
         },
         "predicate": {
+          "description": "URI naming the proposition under test.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         },
         "source": {
-          "$ref": "#/$defs/EvidenceRef"
+          "$ref": "#/$defs/EvidenceRef",
+          "description": "Optional artifact the claim was read from."
         }
       },
       "required": [
@@ -29,19 +35,24 @@
     },
     "ContractRef": {
       "additionalProperties": false,
+      "description": "A digest-pinned machine-readable assessment contract reference.",
       "properties": {
         "digest": {
-          "$ref": "#/$defs/Digest"
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the exact contract artifact bytes."
         },
         "id": {
+          "description": "URI identifying the assessment contract.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         },
         "mediaType": {
+          "description": "Media type of the contract artifact.",
           "minLength": 1,
           "type": "string"
         },
         "version": {
+          "description": "Contract version as MAJOR.MINOR.",
           "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
           "type": "string"
         }
@@ -56,8 +67,10 @@
     },
     "Coverage": {
       "additionalProperties": false,
+      "description": "How much of the declared population the method examined.",
       "properties": {
         "examined": {
+          "description": "Number of population units the method examined.",
           "maximum": 9007199254740991,
           "minimum": 0,
           "type": "integer"
@@ -65,16 +78,20 @@
         "total": {
           "anyOf": [
             {
+              "description": "Value when present.",
               "maximum": 9007199254740991,
               "minimum": 0,
               "type": "integer"
             },
             {
+              "description": "Explicit null when the value is absent.",
               "type": "null"
             }
-          ]
+          ],
+          "description": "Population size; null only when genuinely unknown."
         },
         "unit": {
+          "description": "Population unit token, such as tensors.",
           "pattern": "^[a-z][a-z0-9_.-]*$",
           "type": "string"
         }
@@ -90,6 +107,7 @@
       "additionalProperties": false,
       "allOf": [
         {
+          "description": "An inconclusive outcome must carry at least one reason token.",
           "if": {
             "properties": {
               "outcome": {
@@ -112,11 +130,14 @@
           }
         }
       ],
+      "description": "The policy outcome and its reasons.",
       "properties": {
         "coverage": {
-          "$ref": "#/$defs/Coverage"
+          "$ref": "#/$defs/Coverage",
+          "description": "Optional coverage readback copied from the cited run."
         },
         "outcome": {
+          "description": "The core policy judgment about the claim.",
           "enum": [
             "satisfied",
             "contradicted",
@@ -125,7 +146,9 @@
           "type": "string"
         },
         "reasons": {
+          "description": "Reasons; required non-empty for an inconclusive outcome.",
           "items": {
+            "description": "Open lowercase snake-case reason token.",
             "pattern": "^[a-z][a-z0-9_.-]*$",
             "type": "string"
           },
@@ -139,12 +162,15 @@
     },
     "Digest": {
       "additionalProperties": false,
+      "description": "Core Digest over exact bytes or RFC 8785 canonical bytes.",
       "properties": {
         "alg": {
           "const": "sha256",
+          "description": "Digest algorithm; v1 allows sha256 only.",
           "type": "string"
         },
         "value": {
+          "description": "64 lowercase hexadecimal digest octets.",
           "pattern": "^[0-9a-f]{64}$",
           "type": "string"
         }
@@ -159,6 +185,7 @@
       "additionalProperties": false,
       "allOf": [
         {
+          "description": "A record-typed evidence reference must carry recordId; other evidence must not.",
           "else": {
             "not": {
               "required": [
@@ -183,23 +210,29 @@
           }
         }
       ],
+      "description": "A digest-pinned artifact or record relied on as evidence.",
       "properties": {
         "digest": {
-          "$ref": "#/$defs/Digest"
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the evidence artifact bytes."
         },
         "mediaType": {
+          "description": "IANA media type of the evidence bytes.",
           "minLength": 1,
           "type": "string"
         },
         "recordId": {
+          "description": "Required id of the record carried as evidence.",
           "pattern": "^sha256:[0-9a-f]{64}$",
           "type": "string"
         },
         "role": {
+          "description": "Evidence role fixed by the contract, such as null or fit.",
           "pattern": "^[a-z][a-z0-9_.-]*$",
           "type": "string"
         },
         "uri": {
+          "description": "Retrieval hint; the digest is the identity.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         }
@@ -214,8 +247,10 @@
     "Extensions": {
       "additionalProperties": {
         "additionalProperties": false,
+        "description": "One extension: a criticality flag and a free-form value.",
         "properties": {
           "critical": {
+            "description": "True when a consumer that does not understand the extension MUST treat the record as unsupported.",
             "type": "boolean"
           },
           "value": true
@@ -226,19 +261,24 @@
         ],
         "type": "object"
       },
+      "description": "Contract-defined extensions; unknown critical members make the record unsupported for a must-understand consumer.",
       "propertyNames": {
+        "description": "Extension name as a URI.",
         "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:"
       },
       "type": "object"
     },
     "Lifecycle": {
       "additionalProperties": false,
+      "description": "Lifecycle state and supersession links for this record.",
       "properties": {
         "expiresAt": {
+          "description": "Optional RFC 3339 expiry timestamp.",
           "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$",
           "type": "string"
         },
         "state": {
+          "description": "active records are current; withdrawn records retract themselves.",
           "enum": [
             "active",
             "withdrawn"
@@ -246,7 +286,9 @@
           "type": "string"
         },
         "supersedes": {
+          "description": "Record ids this record replaces under the same scope.",
           "items": {
+            "description": "Id of the superseded record.",
             "pattern": "^sha256:[0-9a-f]{64}$",
             "type": "string"
           },
@@ -262,23 +304,29 @@
     },
     "Method": {
       "additionalProperties": false,
+      "description": "The digest-pinned code or procedure that produced the run.",
       "properties": {
         "digest": {
-          "$ref": "#/$defs/Digest"
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the method implementation bytes."
         },
         "id": {
+          "description": "URI identifying the method implementation.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         },
         "mediaType": {
+          "description": "Optional media type of the method artifact.",
           "minLength": 1,
           "type": "string"
         },
         "uri": {
+          "description": "Optional retrieval hint for the method implementation.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         },
         "version": {
+          "description": "Publisher-defined method version.",
           "minLength": 1,
           "type": "string"
         }
@@ -292,26 +340,33 @@
     },
     "Policy": {
       "additionalProperties": false,
+      "description": "The criteria and effective parameters used to reach the outcome.",
       "properties": {
         "digest": {
-          "$ref": "#/$defs/Digest"
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the exact policy artifact bytes."
         },
         "id": {
+          "description": "URI identifying the assessment policy artifact.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         },
         "mediaType": {
+          "description": "Media type of the policy artifact bytes.",
           "minLength": 1,
           "type": "string"
         },
         "parameters": {
+          "description": "Effective policy parameters; shape fixed by the contract.",
           "type": "object"
         },
         "uri": {
+          "description": "Retrieval hint for the policy artifact.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         },
         "version": {
+          "description": "Publisher-defined policy version.",
           "minLength": 1,
           "type": "string"
         }
@@ -326,16 +381,20 @@
     },
     "RecordRef": {
       "additionalProperties": false,
+      "description": "A digest-pinned reference to another assessment record.",
       "properties": {
         "id": {
+          "description": "Content-addressed id of the cited record.",
           "pattern": "^sha256:[0-9a-f]{64}$",
           "type": "string"
         },
         "mediaType": {
           "const": "application/vnd.aibom.assessment-record+json",
+          "description": "Media type of an assessment record.",
           "type": "string"
         },
         "uri": {
+          "description": "Optional retrieval hint for the cited record.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         }
@@ -348,23 +407,29 @@
     },
     "ResourceRef": {
       "additionalProperties": false,
+      "description": "A digest-pinned input artifact consumed by the run.",
       "properties": {
         "digest": {
-          "$ref": "#/$defs/Digest"
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the input artifact bytes."
         },
         "mediaType": {
+          "description": "Optional IANA media type of the input bytes.",
           "minLength": 1,
           "type": "string"
         },
         "role": {
+          "description": "Input role fixed by the contract, such as candidate.",
           "pattern": "^[a-z][a-z0-9_.-]*$",
           "type": "string"
         },
         "type": {
+          "description": "Representation type of the input artifact.",
           "minLength": 1,
           "type": "string"
         },
         "uri": {
+          "description": "Optional retrieval hint; the digest is the identity.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         }
@@ -377,19 +442,24 @@
     },
     "Result": {
       "additionalProperties": false,
+      "description": "The typed result: semantics id, version, schema, and payload.",
       "properties": {
         "schema": {
-          "$ref": "#/$defs/SchemaRef"
+          "$ref": "#/$defs/SchemaRef",
+          "description": "Optional digest-pinned schema that validates the value."
         },
         "type": {
+          "description": "Result type URI identifying the payload semantics.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         },
         "typeVersion": {
+          "description": "Major.minor version of the result type.",
           "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
           "type": "string"
         },
         "value": {
+          "description": "Typed payload validated by the result schema.",
           "type": "object"
         }
       },
@@ -404,6 +474,7 @@
       "additionalProperties": false,
       "allOf": [
         {
+          "description": "A refusing run must carry at least one reason token.",
           "if": {
             "properties": {
               "status": {
@@ -429,35 +500,45 @@
           }
         }
       ],
+      "description": "The execution record: method, inputs, status, coverage, reasons.",
       "properties": {
         "coverage": {
-          "$ref": "#/$defs/Coverage"
+          "$ref": "#/$defs/Coverage",
+          "description": "Population coverage of the execution."
         },
         "endedAt": {
+          "description": "RFC 3339 end of the execution.",
           "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$",
           "type": "string"
         },
         "inputs": {
+          "description": "Digest-pinned artifacts the method consumed.",
           "items": {
-            "$ref": "#/$defs/ResourceRef"
+            "$ref": "#/$defs/ResourceRef",
+            "description": "One digest-pinned input artifact."
           },
           "type": "array"
         },
         "method": {
-          "$ref": "#/$defs/Method"
+          "$ref": "#/$defs/Method",
+          "description": "The method that produced this run."
         },
         "reasons": {
+          "description": "Reasons; required non-empty for cannot_analyse and out_of_scope.",
           "items": {
+            "description": "Open lowercase snake-case reason token.",
             "pattern": "^[a-z][a-z0-9_.-]*$",
             "type": "string"
           },
           "type": "array"
         },
         "startedAt": {
+          "description": "RFC 3339 start of the execution.",
           "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$",
           "type": "string"
         },
         "status": {
+          "description": "completed means the method ran; the other tokens record refusals.",
           "enum": [
             "completed",
             "cannot_analyse",
@@ -474,15 +555,19 @@
     },
     "SchemaRef": {
       "additionalProperties": false,
+      "description": "A digest-pinned JSON Schema artifact reference.",
       "properties": {
         "digest": {
-          "$ref": "#/$defs/Digest"
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the exact schema artifact bytes."
         },
         "uri": {
+          "description": "$id of the JSON Schema that validates the value.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         },
         "version": {
+          "description": "Schema version, independent of the result type.",
           "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
           "type": "string"
         }
@@ -496,12 +581,15 @@
     },
     "SkillReviewReadback": {
       "additionalProperties": false,
+      "description": "One capability review readback.",
       "properties": {
         "capability": {
+          "description": "Capability the review approves or rejects.",
           "minLength": 1,
           "type": "string"
         },
         "disposition": {
+          "description": "The review's disposition.",
           "enum": [
             "approved",
             "rejected"
@@ -509,13 +597,16 @@
           "type": "string"
         },
         "evidenceRef": {
-          "$ref": "#/$defs/EvidenceRef"
+          "$ref": "#/$defs/EvidenceRef",
+          "description": "Digest-pinned review artifact."
         },
         "reviewedAt": {
+          "description": "RFC 3339 review timestamp.",
           "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$",
           "type": "string"
         },
         "reviewer": {
+          "description": "URI of the reviewer.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         }
@@ -533,6 +624,7 @@
       "additionalProperties": false,
       "allOf": [
         {
+          "description": "The limitations must state static_inspection_only.",
           "properties": {
             "limitations": {
               "contains": {
@@ -542,41 +634,53 @@
           }
         }
       ],
+      "description": "Skills decision: permission and review evaluation readbacks.",
       "properties": {
         "bundleDigest": {
-          "$ref": "#/$defs/Digest"
+          "$ref": "#/$defs/Digest",
+          "description": "Digest of the reviewed bundle."
         },
         "deniedPermissions": {
+          "description": "Declared permissions denied by policy.",
           "items": {
+            "description": "One denied permission token.",
             "type": "string"
           },
           "type": "array",
           "uniqueItems": true
         },
         "limitations": {
+          "description": "Limitations carried from the inspection.",
           "items": {
+            "description": "One limitation token.",
             "pattern": "^[a-z][a-z0-9_.-]*$",
             "type": "string"
           },
           "type": "array"
         },
         "reviewedCapabilities": {
+          "description": "Capabilities with accepted reviews.",
           "items": {
+            "description": "One reviewed capability.",
             "type": "string"
           },
           "type": "array",
           "uniqueItems": true
         },
         "reviews": {
+          "description": "Reviews relied on by the decision.",
           "items": {
-            "$ref": "#/$defs/SkillReviewReadback"
+            "$ref": "#/$defs/SkillReviewReadback",
+            "description": "One review readback."
           },
           "type": "array"
         },
         "score": {
           "additionalProperties": false,
+          "description": "Predicate-dependent count score.",
           "properties": {
             "unit": {
+              "description": "Unit selected by the claim predicate.",
               "enum": [
                 "denied_permissions",
                 "unreviewed_capabilities"
@@ -586,14 +690,17 @@
             "value": {
               "anyOf": [
                 {
+                  "description": "Value when present.",
                   "maximum": 9007199254740991,
                   "minimum": 0,
                   "type": "integer"
                 },
                 {
+                  "description": "Explicit null when the value is absent.",
                   "type": "null"
                 }
-              ]
+              ],
+              "description": "Count; null when uncountable."
             }
           },
           "required": [
@@ -603,7 +710,9 @@
           "type": "object"
         },
         "unreviewedCapabilities": {
+          "description": "Capabilities lacking the required approvals.",
           "items": {
+            "description": "One unreviewed capability.",
             "type": "string"
           },
           "type": "array",
@@ -619,34 +728,35 @@
     },
     "Subject": {
       "additionalProperties": false,
+      "description": "A digest-bound artifact the record is about; binding compares (role, type, digest).",
       "properties": {
         "digest": {
-          "$ref": "#/$defs/Digest"
-        },
-        "kind": {
-          "pattern": "^[a-z][a-z0-9_.-]*$",
-          "type": "string"
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the subject's representation bytes."
         },
         "locator": {
+          "description": "Optional retrieval hint; never a substitute for the digest.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
           "type": "string"
         },
         "mediaType": {
+          "description": "Optional IANA media type of the bytes.",
           "minLength": 1,
           "type": "string"
         },
         "role": {
+          "description": "The subject's function in the assessment, such as tested.",
           "pattern": "^[a-z][a-z0-9_.-]*$",
           "type": "string"
         },
         "type": {
+          "description": "Representation type: what the digest covers, e.g. rep:manifest.",
           "minLength": 1,
           "type": "string"
         }
       },
       "required": [
         "role",
-        "kind",
         "type",
         "digest"
       ],
@@ -658,6 +768,7 @@
   "additionalProperties": false,
   "allOf": [
     {
+      "description": "The limitations must state static_inspection_only.",
       "properties": {
         "limitations": {
           "contains": {
@@ -667,41 +778,53 @@
       }
     }
   ],
+  "description": "Skills decision: permission and review evaluation readbacks.",
   "properties": {
     "bundleDigest": {
-      "$ref": "#/$defs/Digest"
+      "$ref": "#/$defs/Digest",
+      "description": "Digest of the reviewed bundle."
     },
     "deniedPermissions": {
+      "description": "Declared permissions denied by policy.",
       "items": {
+        "description": "One denied permission token.",
         "type": "string"
       },
       "type": "array",
       "uniqueItems": true
     },
     "limitations": {
+      "description": "Limitations carried from the inspection.",
       "items": {
+        "description": "One limitation token.",
         "pattern": "^[a-z][a-z0-9_.-]*$",
         "type": "string"
       },
       "type": "array"
     },
     "reviewedCapabilities": {
+      "description": "Capabilities with accepted reviews.",
       "items": {
+        "description": "One reviewed capability.",
         "type": "string"
       },
       "type": "array",
       "uniqueItems": true
     },
     "reviews": {
+      "description": "Reviews relied on by the decision.",
       "items": {
-        "$ref": "#/$defs/SkillReviewReadback"
+        "$ref": "#/$defs/SkillReviewReadback",
+        "description": "One review readback."
       },
       "type": "array"
     },
     "score": {
       "additionalProperties": false,
+      "description": "Predicate-dependent count score.",
       "properties": {
         "unit": {
+          "description": "Unit selected by the claim predicate.",
           "enum": [
             "denied_permissions",
             "unreviewed_capabilities"
@@ -711,14 +834,17 @@
         "value": {
           "anyOf": [
             {
+              "description": "Value when present.",
               "maximum": 9007199254740991,
               "minimum": 0,
               "type": "integer"
             },
             {
+              "description": "Explicit null when the value is absent.",
               "type": "null"
             }
-          ]
+          ],
+          "description": "Count; null when uncountable."
         }
       },
       "required": [
@@ -728,7 +854,9 @@
       "type": "object"
     },
     "unreviewedCapabilities": {
+      "description": "Capabilities lacking the required approvals.",
       "items": {
+        "description": "One unreviewed capability.",
         "type": "string"
       },
       "type": "array",

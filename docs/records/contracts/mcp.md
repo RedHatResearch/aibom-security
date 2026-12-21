@@ -1,6 +1,6 @@
-# MCP Server Assessment Contract
+# MCP server assessment contract
 
-**Envelope specification:** [AI-BOM Assessment Record v1](../assessment-record-v1.md)  
+**Envelope specification:** [AI-BOM Assessment Record v1](../assessment-record-v1.md)
 **Contract URI:** `urn:aibom:contract:mcp:1`  
 **Contract version:** `1.0`  
 **Status:** Draft. All `urn:aibom:` identifiers and `application/vnd.aibom.*` media types are proposed, unregistered names. The examples are test vectors whose record ids are computed; non-record placeholder digests remain illustrative.
@@ -27,7 +27,7 @@ These modes are not interchangeable. A package digest binds server bytes. A live
 
 ### 1.2 RFC 2119 conventions
 
-The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **SHOULD**, **SHOULD NOT**, **RECOMMENDED**, **NOT RECOMMENDED**, **MAY**, and **OPTIONAL** are to be interpreted as described in BCP 14 [RFC2119] [RFC8119] when, and only when, they appear in all capitals.
+The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **SHOULD**, **SHOULD NOT**, **RECOMMENDED**, **NOT RECOMMENDED**, **MAY**, and **OPTIONAL** are to be interpreted as described in BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all capitals.
 
 JSON, URI, date-time, `Digest`, `RecordId`, `Decimal`, `uint`, `Token`, and `Version` have the meanings given by the core assessment-record specification. `Digest` is `{"alg":"sha256","value":"<64 lowercase hex>"}`. `RecordId` is `sha256:<64 lowercase hex>` over the RFC 8785 canonical record body with `id` omitted.
 
@@ -116,7 +116,6 @@ Every run and decision under this contract MUST have exactly one `subjects` entr
 ```text
 Subject = {
   "role":      "tested",
-  "kind":      "mcp-server",
   "type":      "rep:mcp-package" | "rep:mcp-package-manifest"
                 | "rep:mcp-endpoint-snapshot" | "rep:mcp-endpoint-attempt",
   "digest":    Digest,
@@ -125,7 +124,7 @@ Subject = {
 }
 ```
 
-The decision subject MUST equal the run subject in `role`, `kind`, `type`, and `digest`. A mismatch is `unbound` or `invalid` under the core rules.
+The decision subject MUST equal the run subject in `role`, `type`, and `digest`. A mismatch is `unbound` or `invalid` under the core rules.
 
 A locator is a join key only. It never substitutes for the digest. A decision is bound to the artifact the relying party asked about only when that party's expected digest and representation type match, or when a separately verified binding record establishes the match.
 
@@ -686,7 +685,7 @@ A scope key is a contract-defined projection. Individual outcome-relevant member
   "issuer": issuer,
   "contract": {"id": contract.id, "digest": contract.digest},
   "result": {"type": result.type, "typeVersion": result.typeVersion},
-  "subject": {"role": role, "kind": kind, "type": type, "digest": digest},
+  "subject": {"role": role, "type": type, "digest": digest},
   "observationMode": observationMode,
   "method": {"id": method.id, "version": method.version, "digest": method.digest},
   "inputs": sort_by_role_type_digest([{"role": role, "type": type, "digest": digest}, ...])
@@ -703,7 +702,7 @@ A scope key is a contract-defined projection. Individual outcome-relevant member
   "contract": {"id": contract.id, "digest": contract.digest},
   "claim": {"predicate": claim.predicate, "parameters": claim.parameters},
   "policy": {"id": policy.id, "digest": policy.digest},
-  "subject": {"role": role, "kind": kind, "type": type, "digest": digest}
+  "subject": {"role": role, "type": type, "digest": digest}
 }
 ```
 
@@ -722,7 +721,7 @@ The conflict scope is:
   "contract": {"id": contract.id, "digest": contract.digest},
   "claim": {"predicate": claim.predicate, "parameters": claim.parameters},
   "policy": {"id": policy.id, "digest": policy.digest},
-  "subject": {"role": role, "kind": kind, "type": type, "digest": digest},
+  "subject": {"role": role, "type": type, "digest": digest},
   "rulesetDigest": rulesetDigest
 }
 ```
@@ -849,7 +848,7 @@ Record ids below are computed test vectors: SHA-256 over the RFC 8785 canonical 
 {
   "envelope": "urn:aibom:assessment-record:1",
   "envelopeVersion": "1.0",
-  "id": "sha256:f39880a4f447d0489c7a718bd9b2fb661b7332d3159b325313594064c4fecc0f",
+  "id": "sha256:7d24342519f5e6f47d5f603b5d6b062b0577361065c1b6d29ca4ad66e56395be",
   "kind": "run",
   "issuer": "https://example.org/mcp-verifier",
   "issuedAt": "2026-12-20T09:00:10Z",
@@ -860,7 +859,6 @@ Record ids below are computed test vectors: SHA-256 over the RFC 8785 canonical 
   "subjects": [
     {
       "role": "tested",
-      "kind": "mcp-server",
       "type": "rep:mcp-endpoint-snapshot",
       "digest": {
         "alg": "sha256",
@@ -1058,7 +1056,7 @@ Record ids below are computed test vectors: SHA-256 over the RFC 8785 canonical 
 {
   "envelope": "urn:aibom:assessment-record:1",
   "envelopeVersion": "1.0",
-  "id": "sha256:d9ca0337365002befd30cc0619a5ede862e2865ba362f0511fc31cc06e5bd78c",
+  "id": "sha256:66cd22a3ba6b54f76a1249f780b339a06464002d018cef8e7e8ff473bf09a485",
   "kind": "decision",
   "issuer": "https://example.org/policy-service",
   "issuedAt": "2026-12-20T09:05:00Z",
@@ -1069,7 +1067,6 @@ Record ids below are computed test vectors: SHA-256 over the RFC 8785 canonical 
   "subjects": [
     {
       "role": "tested",
-      "kind": "mcp-server",
       "type": "rep:mcp-endpoint-snapshot",
       "digest": {
         "alg": "sha256",
@@ -1142,8 +1139,8 @@ Record ids below are computed test vectors: SHA-256 over the RFC 8785 canonical 
   },
   "observations": [
     {
-      "id": "sha256:f39880a4f447d0489c7a718bd9b2fb661b7332d3159b325313594064c4fecc0f",
-      "uri": "urn:aibom:record:sha256:f39880a4f447d0489c7a718bd9b2fb661b7332d3159b325313594064c4fecc0f",
+      "id": "sha256:7d24342519f5e6f47d5f603b5d6b062b0577361065c1b6d29ca4ad66e56395be",
+      "uri": "urn:aibom:record:sha256:7d24342519f5e6f47d5f603b5d6b062b0577361065c1b6d29ca4ad66e56395be",
       "mediaType": "application/vnd.aibom.assessment-record+json"
     }
   ],
@@ -1201,7 +1198,6 @@ The following fragments show the normative differences for a static package run.
   "subjects": [
     {
       "role": "tested",
-      "kind": "mcp-server",
       "type": "rep:mcp-package",
       "digest": {
         "alg": "sha256",
@@ -1273,7 +1269,7 @@ Its RFC 8785 SHA-256 digest is `dab8f8dccc7de1068a244d8f5036ba003338c9fa858496e5
 {
   "envelope": "urn:aibom:assessment-record:1",
   "envelopeVersion": "1.0",
-  "id": "sha256:a1d44a1b92bcf5a80b4114691328e613c4c398593bcdf7492860a85472d7601b",
+  "id": "sha256:ded20f2c6515352abed42a2fbd24b8702d5a1af01eb682a82f85ce2f5bfd6dbc",
   "kind": "run",
   "issuer": "https://example.org/mcp-verifier",
   "issuedAt": "2026-12-20T09:01:10Z",
@@ -1284,7 +1280,6 @@ Its RFC 8785 SHA-256 digest is `dab8f8dccc7de1068a244d8f5036ba003338c9fa858496e5
   "subjects": [
     {
       "role": "tested",
-      "kind": "mcp-server",
       "type": "rep:mcp-endpoint-attempt",
       "digest": {
         "alg": "sha256",
@@ -1382,7 +1377,7 @@ Its RFC 8785 SHA-256 digest is `dab8f8dccc7de1068a244d8f5036ba003338c9fa858496e5
 {
   "envelope": "urn:aibom:assessment-record:1",
   "envelopeVersion": "1.0",
-  "id": "sha256:134f946a4d5f40efb6f4c9c074608c03ce373777bc66fcf8959d10fe20b6fedc",
+  "id": "sha256:04da0fa68cd5d226458d98d9527274743211828ab40b42fe36b0131b54a2c5aa",
   "kind": "decision",
   "issuer": "https://example.org/policy-service",
   "issuedAt": "2026-12-20T09:05:00Z",
@@ -1393,7 +1388,6 @@ Its RFC 8785 SHA-256 digest is `dab8f8dccc7de1068a244d8f5036ba003338c9fa858496e5
   "subjects": [
     {
       "role": "tested",
-      "kind": "mcp-server",
       "type": "rep:mcp-endpoint-attempt",
       "digest": {
         "alg": "sha256",
@@ -1456,8 +1450,8 @@ Its RFC 8785 SHA-256 digest is `dab8f8dccc7de1068a244d8f5036ba003338c9fa858496e5
   },
   "observations": [
     {
-      "id": "sha256:a1d44a1b92bcf5a80b4114691328e613c4c398593bcdf7492860a85472d7601b",
-      "uri": "urn:aibom:record:sha256:a1d44a1b92bcf5a80b4114691328e613c4c398593bcdf7492860a85472d7601b",
+      "id": "sha256:ded20f2c6515352abed42a2fbd24b8702d5a1af01eb682a82f85ce2f5bfd6dbc",
+      "uri": "urn:aibom:record:sha256:ded20f2c6515352abed42a2fbd24b8702d5a1af01eb682a82f85ce2f5bfd6dbc",
       "mediaType": "application/vnd.aibom.assessment-record+json"
     }
   ],

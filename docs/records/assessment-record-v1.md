@@ -42,7 +42,7 @@ A human assertion without an identified, digest-pinned method is a claim, not a 
 
 ### 1.3 Conventions
 
-The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **SHOULD**, **SHOULD NOT**, **RECOMMENDED**, **NOT RECOMMENDED**, **MAY**, and **OPTIONAL** in this document are to be interpreted as described in BCP 14 [RFC2119] [RFC8119] when, and only when, they appear in all capitals, as shown here.
+The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **SHOULD**, **SHOULD NOT**, **RECOMMENDED**, **NOT RECOMMENDED**, **MAY**, and **OPTIONAL** in this document are to be interpreted as described in BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all capitals, as shown here.
 
 JSON means RFC 8259 JSON encoded as UTF-8. URI means an RFC 3986 absolute URI; a URN is a URI and is not implicitly dereferenceable. Date-time values use RFC 3339 with an explicit offset. Media types use RFC 6838.
 
@@ -79,7 +79,7 @@ Conformance does not imply trustworthiness. A record can be well formed, correct
 |---|---|
 | **Assessment** | The overall activity of observing a subject and, optionally, applying a policy to a claim about that subject. |
 | **Artifact** | Bytes or structured content identified by a digest. |
-| **Subject** | An artifact that a record is about, qualified by role, kind, representation type, and digest. |
+| **Subject** | An artifact that a record is about, qualified by role, representation type, and digest. |
 | **Representation type** | An identifier that states what a subject digest covers, such as raw bytes, a canonical file manifest, or a defined tensor subset. Core-registered `rep:` types are defined in Section 4.2; other types are contract-namespaced. Digests of different representation types are not directly comparable. |
 | **Claim** | The assertion under test, including its predicate, parameters, and optionally its asserter and source. A claim is not presumed true. |
 | **Asserter** | The party that made the claim under test, identified by `claim.asserter` when known. The asserter can differ from every record issuer. |
@@ -152,7 +152,7 @@ If a contract has no machine-readable artifact, its single prose or declarative 
 A contract MUST state, in a form its consumers can implement:
 
 1. the run and decision result types, kinds, and versions it governs, and the allowed schema digests or an explicit schema-less mode;
-2. required subject roles, kinds, representation types, and subject-binding rules;
+2. required subject roles, representation types, and subject-binding rules;
 3. allowed method ids, versions, and implementation digests, or the rules by which they are accepted;
 4. required input and evidence roles, media types, authentication requirements, and currentness requirements;
 5. observation requirements, including permitted run statuses, score units, calibration requirements, and coverage requirements;
@@ -201,6 +201,81 @@ The `envelope` URI identifies the envelope schema family. A consumer uses its lo
 ### 3.2 Top-level shape
 
 A record has the following logical shape. Members marked "iff" are REQUIRED when the stated condition holds and MUST be absent otherwise.
+
+```mermaid
+erDiagram
+    RECORD ||--o| RUN : "iff kind is run"
+    RECORD ||--o| DECISION : "iff kind is decision"
+    RECORD ||--|{ SUBJECT : carries
+    RECORD ||--o| CONTRACTREF : references
+    RECORD ||--|| RESULT : contains
+    RECORD ||--o{ EVIDENCEREF : cites
+    DECISION ||--|{ OBSERVATION_REF : "observations"
+    OBSERVATION_REF }|--|| RECORD : "must cite a run"
+    RUN ||--|| METHOD : identifies
+    RUN ||--o{ RESOURCE_REF : "inputs"
+    DECISION ||--|| CLAIM : evaluates
+    DECISION ||--|| POLICY : applies
+    RESULT ||--o| SCHEMA : "validates value"
+    RESULT_VALUE ||--o| CALIBRATION : "lineage profile"
+    CALIBRATION ||--o{ CALIBRATIONREF : "null, fit, domain"
+    RECORD {
+        string envelope
+        string envelopeVersion
+        string id
+        string kind
+        string issuer
+        string issuedAt
+    }
+    RUN {
+        string status
+        string startedAt
+        string endedAt
+    }
+    DECISION {
+        string outcome
+        string reasons
+        string coverage
+    }
+    CLAIM {
+        string predicate
+        string parameters
+        string asserter
+    }
+    POLICY {
+        string id
+        string version
+        string digest
+        string parameters
+    }
+    SUBJECT {
+        string role
+        string type
+        string digest
+        string locator
+    }
+    CONTRACTREF {
+        string id
+        string version
+        string digest
+        string mediaType
+    }
+    RESULT {
+        string type
+        string typeVersion
+        string value
+    }
+    CALIBRATION {
+        string status
+        string digest
+    }
+    OBSERVATION_REF {
+        string id
+        string digest
+    }
+```
+
+Two record kinds share one closed envelope. References are digest-pinned, never name-based. A decision cites at least one run through `observations`; a run stands alone as a verified observation.
 
 ```text
 Record = {
@@ -297,6 +372,42 @@ If both timestamps are present, `startedAt` MUST NOT be later than `endedAt`. Ti
 
 ### 3.5 Decision member
 
+```mermaid
+stateDiagram-v2
+    direction TB
+    state "decision.outcome (asserted in the record)" as Outcome {
+        satisfied
+        contradicted
+        inconclusive
+    }
+    [*] --> Outcome : producer signs decision
+    Outcome --> Verify : consumer applies Section 8
+    Verify : binding, trust, semantics, evidence, lifecycle
+    Verify --> accepted : every required check passes
+    Verify --> unsupported : unknown semantics
+    Verify --> invalid : bad structure or digest
+    Verify --> untrusted : not authorized
+    Verify --> unbound : wrong subject
+    Verify --> indeterminate : missing inputs
+    Verify --> stale : expired or superseded
+    Verify --> conflict : opposite outcomes in scope
+    accepted --> pass : satisfied
+    accepted --> fail : contradicted
+    accepted --> hold : inconclusive
+    unsupported --> hold
+    invalid --> hold
+    untrusted --> hold
+    unbound --> hold
+    indeterminate --> hold
+    stale --> hold
+    conflict --> hold
+    pass --> [*]
+    fail --> [*]
+    hold --> [*] : abstain
+```
+
+The outcome/status lattice: three producer outcomes asserted in the record, the eight consumer statuses computed by verification, and the Section 8.3 gate mapping to `pass`/`fail`/`hold`.
+
 ```text
 Decision = {
   "outcome":  "satisfied" | "contradicted" | "inconclusive", // REQUIRED
@@ -323,7 +434,7 @@ Claim = {
 }
 ```
 
-`claim.predicate` is a URI identifying the predicate semantics. It is not a human-readable source label. Source labels, declared relation terms, and other source-vocabulary spellings belong in `claim.parameters`, preserved as asserted. A contract MAY define a claim-class parameter in `claim.parameters` (for example `claimClass: "A3b"`) to identify the class of claim its decision procedure evaluates; the complete effective value of that parameter MUST be present when the contract requires it. `claim.id` remains an optional local identifier and MUST NOT substitute for the required URI `claim.predicate`. A contract that defines a claim-class parameter MUST require that parameter when the class affects the outcome; it MUST NOT rely on a local `claim.id` as a hidden substitute.
+`claim.predicate` is a URI identifying the predicate semantics. It is not a human-readable source label. Source labels, declared relation terms, and other source-vocabulary spellings belong in `claim.parameters`, preserved as asserted. A contract MAY define a claim-mode parameter in `claim.parameters` (for example `mode: "descent"`) to identify the epistemic mode of the claim its decision procedure evaluates; the complete effective value of that parameter MUST be present when the contract requires it. `claim.id` remains an optional local identifier and MUST NOT substitute for the required URI `claim.predicate`. A contract that defines a claim-mode parameter MUST require that parameter when the mode affects the outcome; it MUST NOT rely on a local `claim.id` as a hidden substitute.
 
 `claim.parameters` contains the complete effective claim parameters. A consumer MUST NOT depend on hidden, out-of-record defaults. If `source` is present, it identifies evidence of the claim. A signature on that source is needed before the source authenticates the asserter's statement; the decision issuer's signature alone does not prove authorship by `claim.asserter`.
 
@@ -404,7 +515,6 @@ Payload extensions are governed by the result schema and contract, not by the en
 ```text
 Subject = {
   "role":      Token,             // REQUIRED
-  "kind":      Token,             // REQUIRED
   "type":      string,            // REQUIRED, representation type
   "digest":    Digest,            // REQUIRED
   "locator":   URI,               // OPTIONAL
@@ -412,11 +522,11 @@ Subject = {
 }
 ```
 
-`kind` identifies the component category, such as `model`, `dataset`, `prompt`, `tool`, `mcp-server`, `harness`, `package`, `infrastructure`, `access-policy`, or `skill`. The list is open. `role` identifies the subject's function in the assessment, such as `tested`. Both are contract-scoped tokens.
+`role` identifies the subject's function in the assessment, such as `tested`. It is a contract-scoped token. There is no subject `kind` member: subjects carry no component-category label, because the representation type plus the contract that assesses it state what the digest covers, and in-toto's digest-bound subjects work without one.
 
 `type` is REQUIRED because a digest has no useful meaning without the representation it covers. A subject with only a locator is not a bound subject in version 1. Multiple representations are expressed as repeated subject entries, each with its own type and digest.
 
-A record's `subjects` array MUST NOT contain two entries with the same `role`, `kind`, `type`, and `digest`. Repetition is for distinct roles or representations, not duplicate claims of the same subject.
+A record's `subjects` array MUST NOT contain two entries with the same `role`, `type`, and `digest`. Repetition is for distinct roles or representations, not duplicate claims of the same subject.
 
 A consumer MUST NOT compare digests across different representation types as though they were the same value, except when Section 4.2 establishes that the types have identical constructions. If a BOM carries one representation and a record carries another, a contract-defined binding rule or a separately verified binding record is required.
 
@@ -502,9 +612,9 @@ For example, a contract can define a canonical decision-scope projection as:
 ```json
 {
   "subject": {"role": "tested", "type": "rep:manifest", "digest": {"alg": "sha256", "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}},
-  "claim": {"predicate": "urn:example:lineage:descendantOf", "parameters": {"claimClass": "A3b"}},
+  "claim": {"predicate": "urn:example:lineage:descendantOf", "parameters": {"mode": "descent"}},
   "decisionValue": {
-    "relation": "fine_tuned_from",
+    "relation": "descent",
     "transformationClass": "training_descent"
   },
   "method": {"id": "urn:example:method:compare", "version": "2.0", "digest": {"alg": "sha256", "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}}
@@ -817,6 +927,42 @@ A consumer MAY short-circuit on the first failure and MAY choose a deterministic
 
 ### 8.2 Verification procedure
 
+```mermaid
+flowchart TD
+    IN["candidate record bytes<br/>+ local stores + trust policy + clock"] --> P["1 parse safely<br/>reject duplicates, limits, wrong envelope"]
+    P -->|"malformed"| INV["invalid"]
+    P -->|"unknown major/minor"| UNS["unsupported"]
+    P --> I["2 verify canonical identity<br/>RFC 8785 + hash == id"]
+    I -->|"mismatch"| INV
+    I --> A["3 authenticate issuer<br/>signature profile + trust policy"]
+    A -->|"bad signature"| INV
+    A -->|"unauthorized key"| UNT["untrusted"]
+    A --> B["4 bind subject<br/>expected digest + representation type"]
+    B -->|"digest mismatch"| INV
+    B -->|"wrong subject"| UBD["unbound"]
+    B -->|"unknown rep type"| UNS
+    B --> S["5 resolve semantics<br/>exact type, schema, contract"]
+    S -->|"unknown"| UNS
+    S --> V["6 validate typed result<br/>result.value vs schema + contract rules"]
+    V -->|"violation"| INV
+    V --> Y["7 verify assessment policy<br/>id, version, digest, parameters"]
+    Y -->|"mismatch"| INV
+    Y -->|"missing bytes"| IND["indeterminate"]
+    Y -->|"unauthorized"| UNT
+    Y --> O["8 resolve observations and evidence<br/>verify every cited run"]
+    O -->|"missing run"| IND
+    O -->|"bad cited run"| INV
+    O --> L["9 check lifecycle and conflict<br/>expiry, supersession, withdrawal, conflicts"]
+    L -->|"expired or superseded"| STL["stale"]
+    L -->|"opposite decisive outcomes"| CFL["conflict"]
+    L --> W["10 verify outcome<br/>apply contract decision procedure"]
+    W -->|"recompute mismatch"| INV
+    W --> OK["11 return accepted + outcome"]
+    OK --> G["gate mapping (Section 8.3)"]
+```
+
+The pipeline: parse, canonical id, issuer authentication, subject binding, semantics, schema, policy, observations, lifecycle, outcome, return. Failures short-circuit to a status; only `accepted` reaches the outcome and the Section 8.3 gate mapping.
+
 The following steps define what MUST be established before an outcome is used. A consumer MAY perform independent steps in a different order, but it MUST NOT read a decision outcome as authoritative before the binding, trust, semantics, evidence, and lifecycle checks succeed.
 
 1. **Parse safely.** Decode UTF-8 JSON and reject duplicate member names, trailing content, invalid JSON, and resource-limit violations. Determine the envelope major and minor. If the major is unknown, return `unsupported`. If the minor exceeds the supported minor, return `unsupported` before rejecting members introduced by that minor. Validate the closed envelope structure for the supported version.
@@ -900,6 +1046,12 @@ A signature does not prove:
 
 A valid but unauthorized signature is a fact, not a trust decision. A signature by the subject's publisher can be useful evidence of accountability, but it is not independent corroboration.
 
+### 9.4 Issuer, asserter, and verifier independence
+
+The core deliberately does not infer independence from a URI. `issuer` identifies who asserts the record; `claim.asserter` identifies whose claim is under test; the run issuer identifies the verifier. These can be the same party or different parties.
+
+A relying party that requires independence MUST express that requirement in its trust policy and obtain evidence for it. An optional extension can describe an issuer's relationship to the subject or candidate, such as `subject-publisher`, `candidate-publisher`, `both`, or `neither`. Until such an extension is trusted and verified, the consumer MUST treat independence as unknown.
+
 ### 9.5 OpenSSF Model Signing as an authenticity layer
 
 An OpenSSF Model Signing (OMS) v1.0 bundle can authenticate a model's file manifest and signer. OMS uses a Sigstore bundle containing a DSSE-signed in-toto Statement whose `predicateType` is `https://model_signing/signature/v1.0`; the predicate's `resources` list carries the per-file digests, and the Statement `subject` carries the model's root digest. OMS supports `key`, `certificate`, and `sigstore` signing methods.
@@ -914,12 +1066,6 @@ An assessment contract MAY use OMS as follows:
 - **Freshness and revocation.** OMS verification does not by itself establish that the model is current, unrevoked, or the version a workload deployed. The consumer still applies the binding, lifecycle, and deployed-digest rules in this specification.
 
 A typical composition is: verify the OMS bundle, verify that the model files match its manifest, record the OMS root as a subject or evidence, and then evaluate the assessment run and decision. Failure of OMS verification makes the associated subject binding `invalid` or `untrusted`; it does not make the lineage, licence, or vulnerability claim `contradicted`.
-
-### 9.4 Issuer, asserter, and verifier independence
-
-The core deliberately does not infer independence from a URI. `issuer` identifies who asserts the record; `claim.asserter` identifies whose claim is under test; the run issuer identifies the verifier. These can be the same party or different parties.
-
-A relying party that requires independence MUST express that requirement in its trust policy and obtain evidence for it. An optional extension can describe an issuer's relationship to the subject or candidate, such as `subject-publisher`, `candidate-publisher`, `both`, or `neither`. Until such an extension is trusted and verified, the consumer MUST treat independence as unknown.
 
 ## 10. Prior-art mapping (informative)
 
@@ -1007,7 +1153,6 @@ All ids and digests below are illustrative and have not been recomputed from the
   "subjects": [
     {
       "role": "tested",
-      "kind": "model",
       "type": "rep:manifest",
       "digest": {
         "alg": "sha256",
@@ -1017,7 +1162,6 @@ All ids and digests below are illustrative and have not been recomputed from the
     },
     {
       "role": "tested",
-      "kind": "model",
       "type": "urn:aibom:rep:tensor-subset",
       "digest": {
         "alg": "sha256",
@@ -1038,7 +1182,7 @@ All ids and digests below are illustrative and have not been recomputed from the
       }
     },
     "value": {
-      "relation": "fine_tuned_from",
+      "relation": "descent",
       "transformationClass": "training_descent",
       "statistic": {
         "value": "3.1",
@@ -1174,7 +1318,6 @@ All ids and digests below are illustrative and have not been recomputed from the
   "subjects": [
     {
       "role": "tested",
-      "kind": "model",
       "type": "rep:manifest",
       "digest": {
         "alg": "sha256",
@@ -1184,7 +1327,6 @@ All ids and digests below are illustrative and have not been recomputed from the
     },
     {
       "role": "tested",
-      "kind": "model",
       "type": "urn:aibom:rep:tensor-subset",
       "digest": {
         "alg": "sha256",
@@ -1214,7 +1356,7 @@ All ids and digests below are illustrative and have not been recomputed from the
       }
     },
     "value": {
-      "relation": "fine_tuned_from",
+      "relation": "descent",
       "transformationClass": "training_descent",
       "score": {
         "value": "3.1",
@@ -1258,7 +1400,7 @@ All ids and digests below are illustrative and have not been recomputed from the
     "predicate": "urn:example:lineage:descendantOf",
     "asserter": "https://example.org/publisher",
     "parameters": {
-      "claimClass": "A3b",
+      "mode": "descent",
       "declared_relation": {
         "scheme": "spdx@3.0.1",
         "term": "descendantOf"
@@ -1440,7 +1582,7 @@ This fragment shows a decision that could not look. The cited run has `status: "
 ## References
 
 - [RFC2119] Bradner, S., "Key words for use in RFCs to Indicate Requirement Levels", BCP 14, RFC 2119.
-- [RFC8119] Cotts, P., "New Keywords for Use in RFCs to Indicate Requirement Levels", BCP 14, RFC 8119.
+- [RFC8174] Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words", BCP 14, RFC 8174.
 - [RFC8259] Bray, T., "The JavaScript Object Notation (JSON) Data Interchange Format".
 - [RFC8785] Rundgren, A., Jordan, B., and S. Erdtman, "JSON Canonicalization Scheme (JCS)".
 - [RFC3339] Klyne, G. and C. Newman, "Date and Time on the Internet: Timestamps".

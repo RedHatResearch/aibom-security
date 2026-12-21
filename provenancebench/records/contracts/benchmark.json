@@ -254,7 +254,7 @@
     "decision": {
       "digest": {
         "alg": "sha256",
-        "value": "d21ba2ad132a1e9c1d0bcb5c38ba587d15046b9530509f69b6197b1a2f962ede"
+        "value": "cb356ec5ee366394b3d75aa233416563e8dbe0c5f228e83a1ab2b2f35c066b20"
       },
       "file": "schemas/benchmark-decision.schema.json",
       "uri": "urn:aibom:schema:benchmark-decision:1",
@@ -263,7 +263,7 @@
     "run": {
       "digest": {
         "alg": "sha256",
-        "value": "b5f5218e420658177c7eae6eba38f3026b25f52448c54a55602b900cb302674c"
+        "value": "e6ecb76167d838e47ac804bced4b2d858757fb4cb58db72ac7f513b0804db897"
       },
       "file": "schemas/benchmark-run.schema.json",
       "uri": "urn:aibom:schema:benchmark-run:1",
@@ -636,7 +636,7 @@
         "issuer": "decision.issuer",
         "policy": "id/version/digest",
         "scopeType": "urn:aibom:benchmark:decision-supersession-scope:1",
-        "subjects": "sorted role/kind/type/digest"
+        "subjects": "sorted role/type/digest"
       },
       "excluded": [
         "record id",
@@ -653,7 +653,7 @@
         "issuer": "run.issuer",
         "resultType": "type/typeVersion",
         "scopeType": "urn:aibom:benchmark:run-supersession-scope:1",
-        "subjects": "sorted role/kind/type/digest"
+        "subjects": "sorted role/type/digest"
       }
     }
   },

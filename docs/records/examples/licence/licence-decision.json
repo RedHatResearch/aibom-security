@@ -16,7 +16,7 @@
       "baseRole": "base",
       "candidateRole": "candidate",
       "derivation": {
-        "relation": "fine_tuned_from",
+        "relation": "descent",
         "required": true
       }
     },
@@ -34,7 +34,7 @@
   "contract": {
     "digest": {
       "alg": "sha256",
-      "value": "b9a1fa3d1f0c805390326f856973a85606cc19c775da09d7c95f89fdf410c334"
+      "value": "1ea1d94a335ee90091a23835d281117cfa09af5841ab078b405b20dfa9e24110"
     },
     "id": "urn:aibom:contract:licence:1",
     "mediaType": "application/json",
@@ -66,14 +66,14 @@
     {
       "digest": {
         "alg": "sha256",
-        "value": "695548a38e23bd4bf4e12c5410ab27b082bf54db387ddca3283b37522a9c2043"
+        "value": "bf7777e818b4a3e37bed97c3f62b151bb3eee5f1485bd842e54101af658c3bd5"
       },
       "mediaType": "application/vnd.aibom.derivation-attestation+json",
       "role": "derivation-attestation",
       "uri": "https://example.org/attestations/derivation.json"
     }
   ],
-  "id": "sha256:7f1a66a4f1b37fe78b3a63d2b780d960fdbc40064321681134525ec1fbfea97e",
+  "id": "sha256:252d0d89259e9924cf8b0dd4620f53baf5236732a326fff6537b80ea3276f98d",
   "issuedAt": "2026-12-20T10:00:00Z",
   "issuer": "https://example.org/policy-service",
   "kind": "decision",
@@ -83,9 +83,9 @@
   },
   "observations": [
     {
-      "id": "sha256:2a01c314ffa7c322ffad67cf90f8972850c6af2578a07cc64095ecba79b832c7",
+      "id": "sha256:7a51e0bfa365878bcb9670c6a5f01e5510f8f182ac454022eb84ba83d90d87b5",
       "mediaType": "application/vnd.aibom.assessment-record+json",
-      "uri": "urn:aibom:record:sha256:2a01c314ffa7c322ffad67cf90f8972850c6af2578a07cc64095ecba79b832c7"
+      "uri": "urn:aibom:record:sha256:7a51e0bfa365878bcb9670c6a5f01e5510f8f182ac454022eb84ba83d90d87b5"
     }
   ],
   "policy": {
@@ -125,7 +125,7 @@
     "schema": {
       "digest": {
         "alg": "sha256",
-        "value": "32185c798272835e4f59295df746328a660a93859d971874d69e7c95a767056f"
+        "value": "c7989adbe9b1e12cd87a22b345981e3c27afe911d2d2b0a69ca1c1b961eebf9b"
       },
       "uri": "https://example.org/schemas/aibom/licence-decision/v1",
       "version": "1.0"
@@ -138,7 +138,7 @@
         "evidence": [
           {
             "alg": "sha256",
-            "value": "695548a38e23bd4bf4e12c5410ab27b082bf54db387ddca3283b37522a9c2043"
+            "value": "bf7777e818b4a3e37bed97c3f62b151bb3eee5f1485bd842e54101af658c3bd5"
           }
         ],
         "status": "established"
@@ -166,7 +166,6 @@
         "alg": "sha256",
         "value": "f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244"
       },
-      "kind": "model",
       "role": "base",
       "type": "rep:manifest"
     },
@@ -175,7 +174,6 @@
         "alg": "sha256",
         "value": "2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264"
       },
-      "kind": "model",
       "role": "candidate",
       "type": "rep:manifest"
     }

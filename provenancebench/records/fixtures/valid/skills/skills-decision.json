@@ -11,7 +11,7 @@
   "contract": {
     "digest": {
       "alg": "sha256",
-      "value": "804a8aa5ad11c24ac66ac85c41bab91d272dcae2fcca5217612c9d574e0c006d"
+      "value": "8177185725e306f74db7377359cc3c7b76a17528971321f4c2a24386e30c5d66"
     },
     "id": "urn:aibom:contract:skills:1",
     "mediaType": "application/json",
@@ -27,7 +27,7 @@
   },
   "envelope": "urn:aibom:assessment-record:1",
   "envelopeVersion": "1.0",
-  "id": "sha256:a628b5dfa90307502326ecef23201e50a3cc3dd672137eafce376225eb2a3bd9",
+  "id": "sha256:6c71038e597c73e4f3fbe09c53375544d3054e1a56ca70a8226163ef52c75df5",
   "issuedAt": "2026-12-20T10:00:00Z",
   "issuer": "https://example.org/verifier",
   "kind": "decision",
@@ -37,9 +37,9 @@
   },
   "observations": [
     {
-      "id": "sha256:d55aa98084f43e70e0c0350d6d63ffca95d54e27e12e32441dc92ff16bf694da",
+      "id": "sha256:6717001fce9d24de7b1dbc7d986800a440971d667df461f1884e15f1be31f787",
       "mediaType": "application/vnd.aibom.assessment-record+json",
-      "uri": "urn:aibom:record:sha256:d55aa98084f43e70e0c0350d6d63ffca95d54e27e12e32441dc92ff16bf694da"
+      "uri": "urn:aibom:record:sha256:6717001fce9d24de7b1dbc7d986800a440971d667df461f1884e15f1be31f787"
     }
   ],
   "policy": {
@@ -76,7 +76,7 @@
     "schema": {
       "digest": {
         "alg": "sha256",
-        "value": "5f93fbf250db8f52b664db71150ca544cc67fa4e5cd91849226d98e5c462a92d"
+        "value": "35662033a4f73ce3100d07e1ebaab942170543d7e3d64128d74bef5e44b3bf63"
       },
       "uri": "urn:aibom:schema:skills-decision:1",
       "version": "1.0"
@@ -107,7 +107,6 @@
         "alg": "sha256",
         "value": "dd8fc4e1583bc1a0be6297ac4ecccd6fd716d7d74ea0730604f90726172d65c4"
       },
-      "kind": "skill",
       "locator": "https://example.org/skills/release-notes/1.4.0",
       "mediaType": "application/x-tar",
       "role": "assessed",

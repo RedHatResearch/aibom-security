@@ -214,7 +214,6 @@ def _subject_key(subject: Mapping[str, Any]) -> tuple[Any, ...]:
     digest = subject.get("digest") or {}
     return (
         subject.get("role"),
-        subject.get("kind"),
         subject.get("type"),
         digest.get("alg"),
         digest.get("value"),
@@ -661,15 +660,13 @@ def _validate_digest_member(value: Any, *, where: str) -> None:
 def _validate_subject(subject: Any) -> None:
     _require(_is_mapping(subject), "invalid", "subject_invalid")
     _require(
-        set(subject) <= {"role", "kind", "type", "digest", "locator", "mediaType"},
+        set(subject) <= {"role", "type", "digest", "locator", "mediaType"},
         "invalid",
         "subject_invalid",
     )
     _require(
         isinstance(subject.get("role"), str)
         and bool(_TOKEN.fullmatch(subject["role"]))
-        and isinstance(subject.get("kind"), str)
-        and bool(_TOKEN.fullmatch(subject["kind"]))
         and isinstance(subject.get("type"), str)
         and bool(subject["type"]),
         "invalid",
@@ -1507,10 +1504,10 @@ def _scope_for(
         )
         scope_method = scope_run.get("run", {}).get("method", {})
         base["subjects"] = [
-            subject for subject in base["subjects"] if subject[2] != "urn:aibom:rep:tensor-subset"
+            subject for subject in base["subjects"] if subject[1] != "urn:aibom:rep:tensor-subset"
         ]
         # The claim key already carries the predicate and the complete
-        # parameters (claimClass, declaration, candidate bindings); the policy
+        # parameters (mode, declaration, candidate bindings); the policy
         # scope carries the complete effective parameters.
         base["policy"] = {
             **_policy_key(policy),
@@ -1810,95 +1807,19 @@ def _require_reason(
 
 
 LINEAGE_CROSSWALK_VERSION = "2026-12-15.1"
-LINEAGE_CROSSWALK_ROWS = [
-    (
-        "c2pa@2.5",
-        "componentOf",
-        None,
-        "A4",
-        "direct",
-        "directed",
-        "composite_unassessable",
-        "unmatched",
-    ),
-    ("c2pa@2.5", "parentOf", None, "A3b", "direct", "directed", None, "wider"),
-    ("hf-card@1", "base_model", None, "A3b", "unknown", "directed", None, "inexact"),
-    ("hf-card@1", "base_model", "adapter", "A3b", "direct", "directed", None, "wider"),
-    ("hf-card@1", "base_model", "finetune", "A3b", "direct", "directed", None, "wider"),
-    (
-        "hf-card@1",
-        "base_model",
-        "merge",
-        "A4",
-        "unknown",
-        "directed",
-        "composite_unassessable",
-        "unmatched",
-    ),
-    ("hf-card@1", "base_model", "quantized", "A2", "direct", "directed", None, "equivalent"),
-    (
-        "spdx@3.0.1",
-        "ancestorOf",
-        None,
-        "A3b",
-        "any",
-        "directed",
-        "direction_unverifiable",
-        "unmatched",
-    ),
-    (
-        "spdx@3.0.1",
-        "copiedTo",
-        None,
-        "A4",
-        "unknown",
-        "directed",
-        "direction_unverifiable",
-        "unmatched",
-    ),
-    ("spdx@3.0.1", "derivedFrom", None, "A4", "unknown", "directed", None, "unmatched"),
-    ("spdx@3.0.1", "descendantOf", None, "A3b", "any", "directed", None, "equivalent"),
-    (
-        "spdx@3.0.1",
-        "hasVariant",
-        None,
-        "A4",
-        "unknown",
-        "directed",
-        "direction_unverifiable",
-        "unmatched",
-    ),
-    ("spdx@3.1-dev", "finetunedOn", None, "A3b", "direct", "directed", None, "wider"),
-    (
-        "urn:aibom:transform:1",
-        "continued_pretraining",
-        None,
-        "A3b",
-        "any",
-        "directed",
-        None,
-        "equivalent",
-    ),
-    ("urn:aibom:transform:1", "homology", None, "A3a", "unknown", "symmetric", None, "equivalent"),
-    ("urn:aibom:transform:1", "memberOf", None, "A4", "unknown", "directed", None, "unmatched"),
-]
-LINEAGE_RELATION_CLAIMS = {
-    "identical_copy": {"A1"},
-    "quantized_from": {"A2"},
-    "homologous_to": {"A3a"},
-    "fine_tuned_from": {"A3b"},
-    "base_model": {"A3b"},
-    "continued_pretraining": {"A3b"},
-    "adapter": {"A3b"},
-    "merged_from": {"A4"},
+# The closed claim-mode vocabulary and the predicate-to-mode constraint
+# (ADR-0006): claim.parameters.mode replaces the removed claimClass label.
+LINEAGE_MODES = {"identity", "recipe", "correspondence", "descent", "composition"}
+LINEAGE_PREDICATE_MODES = {
+    "urn:aibom:lineage:predicate:identical-content:1": {"identity"},
+    "urn:aibom:lineage:predicate:quantized-from:1": {"recipe"},
+    "urn:aibom:lineage:predicate:descends-from:1": {
+        "recipe",
+        "correspondence",
+        "descent",
+        "composition",
+    },
 }
-
-LINEAGE_PREDICATE_CLASSES = {
-    "urn:aibom:lineage:predicate:identical-content:1": {"A1"},
-    "urn:aibom:lineage:predicate:quantized-from:1": {"A2"},
-    "urn:aibom:lineage:predicate:descends-from:1": {"A2", "A3a", "A3b", "A4"},
-}
-LINEAGE_CLAIM_CLASSES = {"A1", "A2", "A3a", "A3b", "A4"}
 LINEAGE_CALIBRATION_REF_ROLES = {
     "nullDistribution": "null",
     "fit": "fit",
@@ -1955,12 +1876,12 @@ def _lineage_crosswalk(policy: Mapping[str, Any], policy_bytes: Any) -> dict[str
     previous = None
     for entry in entries:
         _require(isinstance(entry, list) and len(entry) == 8, "invalid", "crosswalk_policy_invalid")
-        scheme, term, qualifier, claim_id, depth, direction, blocked, equivalence = entry
+        scheme, term, qualifier, mode, depth, direction, blocked, equivalence = entry
         _require(
             isinstance(scheme, str)
             and isinstance(term, str)
             and (qualifier is None or isinstance(qualifier, str))
-            and claim_id in {"A1", "A2", "A3a", "A3b", "A4"}
+            and mode in LINEAGE_MODES
             and depth in {"direct", "any", "unknown"}
             and direction in {"directed", "symmetric"}
             and (blocked is None or isinstance(blocked, str))
@@ -1969,7 +1890,7 @@ def _lineage_crosswalk(policy: Mapping[str, Any], policy_bytes: Any) -> dict[str
             "invalid",
             "crosswalk_policy_invalid",
         )
-        _require(claim_id != "A1", "invalid", "crosswalk_policy_has_identity_row")
+        _require(mode != "identity", "invalid", "crosswalk_policy_has_identity_row")
         key = (scheme, term, qualifier)
         _require(key not in parsed, "invalid", "crosswalk_policy_invalid")
         sort_key = (scheme, term, qualifier or "")
@@ -1990,10 +1911,27 @@ def _lineage_crosswalk(policy: Mapping[str, Any], policy_bytes: Any) -> dict[str
             "invalid",
             "crosswalk_policy_invalid",
         )
+        relation_mode, predicates = item
+        _require(
+            relation_mode in LINEAGE_MODES
+            and all(isinstance(predicate, str) for predicate in predicates),
+            "invalid",
+            "crosswalk_policy_invalid",
+        )
+        _require(
+            set(predicates) <= set(LINEAGE_PREDICATE_MODES),
+            "invalid",
+            "crosswalk_policy_invalid",
+        )
+        previous_predicate = None
+        for predicate in predicates:
+            if previous_predicate is not None:
+                _require(previous_predicate <= predicate, "invalid", "crosswalk_policy_unsorted")
+            previous_predicate = predicate
         if previous_relation is not None:
-            _require(previous_relation <= item[0], "invalid", "crosswalk_policy_unsorted")
-        previous_relation = item[0]
-        relation_claims[item[0]] = set(item[1])
+            _require(previous_relation <= relation_mode, "invalid", "crosswalk_policy_unsorted")
+        previous_relation = relation_mode
+        relation_claims[relation_mode] = set(predicates)
     return {"entries": parsed, "relationClaims": relation_claims, "document": document}
 
 
@@ -2124,57 +2062,50 @@ def _resolve_calibration_evidence(
         _verify_digest_bytes(data, ref["digest"], "calibration_digest_mismatch")
 
 
-def _lineage_run_for_decision(
-    run: Mapping[str, Any], decision: Mapping[str, Any], ctx: _Context
-) -> None:
-    _require(run["kind"] == "run", "invalid", "run_kind_invalid")
+# Mode-required {type, digest} readbacks carried in a run/decision result
+# value; each is required exactly when the assessed mode calls for it.
+LINEAGE_MODE_BINDINGS = {
+    "recipe": ("quantizationRecipe", "urn:aibom:rep:quantization-recipe"),
+    "correspondence": ("transformGroup", "urn:aibom:rep:transform-group"),
+    "descent": ("referenceSet", "urn:aibom:rep:catalogue-rows"),
+}
+
+
+def _lineage_mode_binding(value: Mapping[str, Any], member: str, rep: str) -> dict[str, Any] | None:
+    """Validate one mode-required {type, digest} readback, if present."""
+    binding = value.get(member)
+    if binding is None:
+        return None
     _require(
-        run["result"]["type"] == RUN_RESULT_TYPES["lineage"],
+        _is_mapping(binding)
+        and set(binding) == {"type", "digest"}
+        and binding["type"] == rep
+        and _is_digest(binding["digest"]),
         "invalid",
-        "run_type_mismatch",
+        "lineage_run_value_invalid",
     )
-    _require(run["issuer"] == decision["issuer"], "invalid", "run_issuer_mismatch")
-    decision_manifests = {
-        _digest_text(subject["digest"])
-        for subject in decision["subjects"]
-        if subject["role"] == "tested" and subject["type"] == "rep:manifest"
-    }
-    run_manifests = {
-        _digest_text(subject["digest"])
-        for subject in run["subjects"]
-        if subject["role"] == "tested" and subject["type"] == "rep:manifest"
-    }
-    _require(decision_manifests <= run_manifests, "invalid", "run_binding_mismatch")
-    params = decision.get("claim", {}).get("parameters", {})
-    inputs = run.get("run", {}).get("inputs", [])
-    candidate = params.get("candidate") or {}
-    candidate_manifests = [
-        ref
-        for ref in inputs
-        if ref.get("role") == "candidate" and ref.get("type") == "rep:manifest"
-    ]
-    _require(
-        any(
-            _same_digest(ref.get("digest"), candidate.get("digest")) for ref in candidate_manifests
-        ),
-        "invalid",
-        "run_binding_mismatch",
-    )
-    candidate_tensor = params.get("candidateTensor")
-    if candidate_tensor is not None:
-        tensor_inputs = [
-            ref
-            for ref in inputs
-            if ref.get("role") == "candidate" and ref.get("type") == "urn:aibom:rep:tensor-subset"
-        ]
-        _require(
-            any(
-                _same_digest(ref.get("digest"), candidate_tensor.get("digest"))
-                for ref in tensor_inputs
-            ),
-            "invalid",
-            "run_binding_mismatch",
-        )
+    return dict(binding)
+
+
+def _lineage_value_mode_bindings(
+    value: Mapping[str, Any],
+    allowed: set[str],
+    relation: Any,
+    *,
+    reason: str,
+) -> dict[str, dict[str, Any]]:
+    """Validate the mode-required readbacks present in a run/decision value."""
+    bindings: dict[str, dict[str, Any]] = {}
+    for _mode, (member, rep) in LINEAGE_MODE_BINDINGS.items():
+        if member in value:
+            _require(member in allowed, "invalid", reason)
+            binding = _lineage_mode_binding(value, member, rep)
+            assert binding is not None
+            bindings[member] = binding
+    if relation in LINEAGE_MODE_BINDINGS:
+        member, _rep = LINEAGE_MODE_BINDINGS[relation]
+        _require(member in bindings, "invalid", reason)
+    return bindings
 
 
 def _lineage_run_payload_shape(record: Mapping[str, Any]) -> None:
@@ -2185,7 +2116,15 @@ def _lineage_run_payload_shape(record: Mapping[str, Any]) -> None:
     if status in {"cannot_analyse", "out_of_scope"}:
         _reject_unknown(
             value,
-            {"relation", "transformationClass", "statistic", "failure"},
+            {
+                "relation",
+                "transformationClass",
+                "statistic",
+                "failure",
+                "quantizationRecipe",
+                "transformGroup",
+                "referenceSet",
+            },
             reason="lineage_run_value_invalid",
         )
         _required(
@@ -2197,7 +2136,15 @@ def _lineage_run_payload_shape(record: Mapping[str, Any]) -> None:
     else:
         _reject_unknown(
             value,
-            {"relation", "transformationClass", "statistic", "calibration"},
+            {
+                "relation",
+                "transformationClass",
+                "statistic",
+                "calibration",
+                "quantizationRecipe",
+                "transformGroup",
+                "referenceSet",
+            },
             reason="lineage_run_value_invalid",
         )
         _required(
@@ -2206,6 +2153,12 @@ def _lineage_run_payload_shape(record: Mapping[str, Any]) -> None:
             reason="lineage_run_value_invalid",
         )
         _require("failure" not in value, "invalid", "lineage_run_value_invalid")
+    _lineage_value_mode_bindings(
+        value,
+        {"quantizationRecipe", "transformGroup", "referenceSet"},
+        value["relation"],
+        reason="lineage_run_value_invalid",
+    )
     statistic = value["statistic"]
     _require(
         _is_mapping(statistic) and set(statistic) == {"value", "unit"},
@@ -2253,12 +2206,26 @@ def _lineage_procedure(
     params = claim.get("parameters", {})
     _reject_unknown(
         value,
-        {"relation", "transformationClass", "score", "calibration"},
+        {
+            "relation",
+            "transformationClass",
+            "score",
+            "calibration",
+            "quantizationRecipe",
+            "transformGroup",
+            "referenceSet",
+        },
         reason="lineage_decision_value_invalid",
     )
     _required(
         value,
         ["relation", "transformationClass", "score", "calibration"],
+        reason="lineage_decision_value_invalid",
+    )
+    _lineage_value_mode_bindings(
+        value,
+        {"quantizationRecipe", "transformGroup", "referenceSet"},
+        value["relation"],
         reason="lineage_decision_value_invalid",
     )
     _require(
@@ -2273,27 +2240,29 @@ def _lineage_procedure(
         "transformation_class_invalid",
     )
     predicate = claim.get("predicate")
-    _require(predicate in LINEAGE_PREDICATE_CLASSES, "unsupported", "claim_unsupported")
-    _require("claimClass" in params, "invalid", "claim_parameter_mismatch")
-    claim_class = params["claimClass"]
-    _require(claim_class in LINEAGE_CLAIM_CLASSES, "unsupported", "claim_unsupported")
+    _require(predicate in LINEAGE_PREDICATE_MODES, "unsupported", "claim_unsupported")
+    _require("mode" in params, "invalid", "claim_parameter_mismatch")
+    mode = params["mode"]
+    # An out-of-set mode is a producer error, not unknown semantics; consumer
+    # `unsupported` is reserved for unknown predicates and semantics.
+    _require(mode in LINEAGE_MODES, "invalid", "claim_parameter_mismatch")
     _require(
-        claim_class in LINEAGE_PREDICATE_CLASSES[predicate],
+        mode in LINEAGE_PREDICATE_MODES[predicate],
         "invalid",
         "claim_parameter_mismatch",
     )
     if "id" in claim:
-        _require(claim["id"] not in LINEAGE_CLAIM_CLASSES, "invalid", "claim_parameter_mismatch")
+        _require(claim["id"] not in LINEAGE_MODES, "invalid", "claim_parameter_mismatch")
+    # The assessed relation is the claim's mode; run and decision carry it.
     _require(
-        value["relation"] in LINEAGE_RELATION_CLAIMS
-        and claim_class in LINEAGE_RELATION_CLAIMS[value["relation"]],
+        value["relation"] == mode,
         "invalid",
         "relation_inconsistent",
     )
     _reject_unknown(
         params,
         {
-            "claimClass",
+            "mode",
             "predicateLabel",
             "declared_relation",
             "declared_depth",
@@ -2333,8 +2302,8 @@ def _lineage_procedure(
     if "qualifier" in declared:
         _require(isinstance(declared["qualifier"], str), "invalid", "declared_relation_invalid")
     if declared.get("scheme") == "urn:aibom:identity:1":
-        # The reserved identity scheme is permitted only for the A1 class.
-        _require(claim_class == "A1", "invalid", "claim_parameter_mismatch")
+        # The reserved identity scheme is permitted only for the identity mode.
+        _require(mode == "identity", "invalid", "claim_parameter_mismatch")
     _require(
         params["declared_depth"] in {"direct", "any", "unknown"}
         and params["declared_origin"] in {"explicit", "inferred"}
@@ -2368,6 +2337,32 @@ def _lineage_procedure(
             "invalid",
             "claim_parameters_invalid",
         )
+    quantization_recipe = params.get("quantizationRecipe")
+    if quantization_recipe is not None:
+        _require(
+            _is_mapping(quantization_recipe)
+            and quantization_recipe.get("type") == "urn:aibom:rep:quantization-recipe"
+            and _is_digest(quantization_recipe.get("digest")),
+            "invalid",
+            "claim_parameters_invalid",
+        )
+    transform_group = params.get("transformGroup")
+    if transform_group is not None:
+        _require(
+            _is_mapping(transform_group)
+            and transform_group.get("type") == "urn:aibom:rep:transform-group"
+            and _is_digest(transform_group.get("digest")),
+            "invalid",
+            "claim_parameters_invalid",
+        )
+    # Per-mode claim requirements: the mode carries the class-conditional
+    # parameters the removed claim-class label used to carry (ADR-0006).
+    if mode == "recipe":
+        _require(quantization_recipe is not None, "invalid", "claim_parameters_invalid")
+    elif mode == "correspondence":
+        _require(transform_group is not None, "invalid", "claim_parameters_invalid")
+    elif mode == "descent":
+        _require(reference_set is not None, "invalid", "claim_parameters_invalid")
     _require(
         decision["result"]["type"] == DECISION_RESULT_TYPES["lineage"],
         "unsupported",
@@ -2427,6 +2422,32 @@ def _lineage_procedure(
         "invalid",
         "run_decision_readback_mismatch",
     )
+    # The mode-required {type, digest} readbacks match between run and
+    # decision, and the run consumed each as the corresponding input.
+    for member in ("quantizationRecipe", "transformGroup", "referenceSet"):
+        _require(
+            run_value.get(member) == value.get(member),
+            "invalid",
+            "run_decision_readback_mismatch",
+        )
+        binding = value.get(member)
+        if binding is None:
+            continue
+        input_role = {
+            "quantizationRecipe": "quantization_recipe",
+            "transformGroup": "transform_group",
+            "referenceSet": "reference_set",
+        }[member]
+        _require(
+            any(
+                ref.get("role") == input_role
+                and ref.get("type") == binding["type"]
+                and _same_digest(ref.get("digest"), binding["digest"])
+                for ref in run_record["run"].get("inputs", [])
+            ),
+            "invalid",
+            "run_binding_mismatch",
+        )
     if "coverage" in decision["decision"]:
         _require(
             decision["decision"]["coverage"] == run_record["run"].get("coverage"),
@@ -2434,7 +2455,7 @@ def _lineage_procedure(
             "coverage_readback_mismatch",
         )
 
-    if claim_class == "A1":
+    if mode == "identity":
         return _lineage_identity_procedure(decision, run, ctx)
 
     # Calibrated path: crosswalk resolution, calibration gate, band, entailment.
@@ -2443,20 +2464,19 @@ def _lineage_procedure(
     row = _lineage_lookup(crosswalk, declared["scheme"], declared["term"], qualifier)
     if row is None:
         return "inconclusive", ["relation_unmapped"], {}
-    _, _, _, row_claim, row_depth, row_direction, blocked, equivalence = row
+    _, _, _, row_mode, row_depth, row_direction, blocked, equivalence = row
     if blocked:
         return "inconclusive", [blocked], {}
-    _require(row_claim == claim_class, "invalid", "relation_inconsistent")
+    _require(row_mode == mode, "invalid", "relation_inconsistent")
     _require(row_depth == params["declared_depth"], "invalid", "relation_inconsistent")
-    if claim_class == "A3b":
+    if mode == "descent":
         _require(row_direction == "directed", "invalid", "relation_inconsistent")
-    if claim_class == "A3a":
+    if mode == "correspondence":
         _require(row_direction == "symmetric", "invalid", "relation_inconsistent")
     relation_claims = crosswalk["relationClaims"]
     if relation_claims:
         _require(
-            value["relation"] in relation_claims
-            and claim_class in relation_claims[value["relation"]],
+            mode in relation_claims and predicate in relation_claims[mode],
             "invalid",
             "relation_inconsistent",
         )
@@ -2485,6 +2505,17 @@ def _lineage_procedure(
         )
         return "inconclusive", [reason], {}
     _resolve_calibration_evidence(run_calibration, run_record, ctx)
+    if mode == "descent":
+        # The declared reference pool must be distinct from the calibration
+        # populations it is ranked against (per-mode requirement, ADR-0006).
+        population = {
+            _digest_text(run_calibration[name]["digest"]) for name in ("nullDistribution", "fit")
+        }
+        _require(
+            _digest_text(reference_set["digest"]) not in population,
+            "invalid",
+            "calibration_population_overlap",
+        )
 
     policy_params = decision["policy"]["parameters"]
     _reject_unknown(
@@ -2501,7 +2532,7 @@ def _lineage_procedure(
     accept_at = _decimal(policy_params["acceptAt"], field_name="acceptAt")
     reject_at = _decimal(policy_params["rejectAt"], field_name="rejectAt")
     _require(reject_at < accept_at, "invalid", "policy_band_invalid")
-    if claim_class in {"A2", "A3a", "A3b"}:
+    if mode in {"recipe", "correspondence", "descent"}:
         _required(policy_params, ["unit"], reason="policy_parameters_invalid")
     if "unit" in policy_params:
         _require(policy_params["unit"] == score["unit"], "invalid", "policy_unit_mismatch")
@@ -2513,8 +2544,13 @@ def _lineage_procedure(
     else:
         return "inconclusive", ["score_in_abstention_band"], {}
 
-    if claim_class == "A4":
-        return "inconclusive", ["not_assessable"], {}
+    if mode == "composition":
+        return "inconclusive", ["composite_unassessable"], {}
+    if mode == "correspondence":
+        # Abstain-only in v1: a passed test never yields satisfied and a
+        # failed test is never contradicted; the true transform may lie
+        # outside the tested group.
+        return "inconclusive", ["entailment_block"], {}
     if region == "accept":
         if equivalence in {"equivalent", "narrower"}:
             candidate_outcome = "satisfied"
@@ -2525,13 +2561,14 @@ def _lineage_procedure(
         else:
             return "inconclusive", ["relation_unmapped"], {}
     else:
-        if claim_class == "A2":
+        if mode == "recipe":
             if equivalence not in {"equivalent", "narrower"}:
                 return "inconclusive", ["relation_ambiguous"], {}
             candidate_outcome = "contradicted"
-        elif claim_class == "A3a":
-            return "inconclusive", ["not_assessable"], {}
-        elif claim_class == "A3b":
+        elif mode == "correspondence":
+            # Unreachable: handled before region evaluation.
+            return "inconclusive", ["entailment_block"], {}
+        elif mode == "descent":
             if (
                 equivalence == "equivalent"
                 and params["declared_depth"] == "any"
@@ -2544,17 +2581,27 @@ def _lineage_procedure(
                 return "inconclusive", ["directness_unverifiable"], {}
             else:
                 return "inconclusive", ["relation_unmapped"], {}
-        else:  # A4
-            return "inconclusive", ["not_assessable"], {}
+        else:  # composition; unreachable, handled above
+            return "inconclusive", ["composite_unassessable"], {}
 
-    if claim_class in {"A2", "A3b"}:
-        reference_sets = [
-            ref
+    # A decisive candidate must rest on the exact mode-required input: the
+    # claim parameter names the pool, recipe, or group the run consumed.
+    mode_inputs: list[tuple[str, str, Any]] = []
+    if mode == "recipe":
+        mode_inputs.append(
+            ("quantization_recipe", "urn:aibom:rep:quantization-recipe", quantization_recipe)
+        )
+    elif mode == "correspondence":
+        mode_inputs.append(("transform_group", "urn:aibom:rep:transform-group", transform_group))
+    elif mode == "descent":
+        mode_inputs.append(("reference_set", "urn:aibom:rep:catalogue-rows", reference_set))
+    for input_role, rep, param in mode_inputs:
+        if not any(
+            ref.get("role") == input_role
+            and ref.get("type") == rep
+            and _same_digest(ref.get("digest"), param.get("digest"))
             for ref in run.record["run"].get("inputs", [])
-            if ref.get("role") == "reference_set"
-            and ref.get("type") == "urn:aibom:rep:catalogue-rows"
-        ]
-        if not reference_sets:
+        ):
             return "inconclusive", ["relation_unmapped"], {}
     # Decisive outcomes have additional binding/evidence requirements.
     decisive_requirements = _lineage_decisive_requirements(decision, run, ctx)
@@ -2563,7 +2610,7 @@ def _lineage_procedure(
     if candidate_outcome == "satisfied":
         if params["declared_completeness"] == "incomplete":
             return "inconclusive", ["relation_inconsistent"], {}
-        if claim_class == "A3b":
+        if mode == "descent":
             witnesses = _evidence_by_role(decision, "transformation_witness")
             if not witnesses:
                 _fail(
@@ -2637,12 +2684,12 @@ def _lineage_identity_procedure(
         and params["declared_depth"] == "any"
         and params["declared_origin"] == "explicit"
         and params["declared_completeness"] == "complete",
-        "unsupported",
+        "invalid",
         "identity_path_required",
     )
     value = decision["result"]["value"]
     _require(
-        value["relation"] == "identical_copy" and value["transformationClass"] == "identity",
+        value["relation"] == "identity" and value["transformationClass"] == "identity",
         "invalid",
         "relation_inconsistent",
     )
@@ -2698,11 +2745,7 @@ def _licence_subjects(record: Mapping[str, Any]) -> None:
     roles = {subject["role"] for subject in subjects}
     _require(roles == {"base", "candidate"}, "invalid", "licence_subjects_invalid")
     for subject in subjects:
-        _require(
-            subject["kind"] == "model" and subject["type"] == "rep:manifest",
-            "invalid",
-            "licence_subjects_invalid",
-        )
+        _require(subject["type"] == "rep:manifest", "invalid", "licence_subjects_invalid")
 
 
 def _licence_run_payload(run: Mapping[str, Any]) -> dict[str, Any]:
@@ -4023,7 +4066,6 @@ def _mcp_subject(record: Mapping[str, Any]) -> dict[str, Any]:
     subject = subjects[0]
     _require(
         subject["role"] == "tested"
-        and subject["kind"] == "mcp-server"
         and subject["type"]
         in {
             "rep:mcp-package",
@@ -4991,9 +5033,7 @@ def _skills_subject(record: Mapping[str, Any]) -> dict[str, Any]:
     _require(len(record["subjects"]) == 1, "invalid", "skills_subject_invalid")
     subject = record["subjects"][0]
     _require(
-        subject["role"] == "assessed"
-        and subject["kind"] == "skill"
-        and subject["type"] == "urn:aibom:rep:skill-bundle",
+        subject["role"] == "assessed" and subject["type"] == "urn:aibom:rep:skill-bundle",
         "invalid",
         "skills_subject_invalid",
     )
@@ -5621,7 +5661,6 @@ def _benchmark_metric_selector(value: Any, *, reason: str) -> dict[str, Any]:
 def _benchmark_subject(record: Mapping[str, Any]) -> dict[str, Any]:
     tested = [subject for subject in record["subjects"] if subject["role"] == "tested"]
     _require(len(tested) == 1, "invalid", "benchmark_subject_invalid")
-    _require(tested[0]["kind"] == "model", "invalid", "benchmark_subject_invalid")
     return tested[0]
 
 
@@ -6277,7 +6316,15 @@ def _validate_closed_payloads(record: Mapping[str, Any], domain: str) -> None:
         else:
             _reject_unknown(
                 record["result"]["value"],
-                {"relation", "transformationClass", "score", "calibration"},
+                {
+                    "relation",
+                    "transformationClass",
+                    "score",
+                    "calibration",
+                    "quantizationRecipe",
+                    "transformGroup",
+                    "referenceSet",
+                },
                 reason="lineage_decision_value_invalid",
             )
     elif domain == "mcp" and record["kind"] == "decision":

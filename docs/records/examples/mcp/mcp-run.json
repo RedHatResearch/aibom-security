@@ -2,7 +2,7 @@
   "contract": {
     "digest": {
       "alg": "sha256",
-      "value": "52aea94e5705b86166a11feae5d4398a157d3add0b167fc2ce5d36c8f18537a4"
+      "value": "1c4adf68afd26433ef5f3cc3e1ee845ca89aac316e12a41f04143c86793dab9d"
     },
     "id": "urn:aibom:contract:mcp:1",
     "mediaType": "application/json",
@@ -21,7 +21,7 @@
       "uri": "urn:aibom:blob:sha256:56073daf6b337d1e882383c5acfc45ce7609f273eb5a48aedfc4b34779b1bbf6"
     }
   ],
-  "id": "sha256:fb2fb35212d5dfc54229db35aca3bf55c4ae86532579a31d84db6a2c69283f43",
+  "id": "sha256:680285da64a7e5b0adeb996291e7481187b40af2c95cf6bbaa8c53cea79e16e8",
   "issuedAt": "2026-12-20T09:00:00Z",
   "issuer": "https://example.org/verifier",
   "kind": "run",
@@ -32,7 +32,7 @@
     "schema": {
       "digest": {
         "alg": "sha256",
-        "value": "71b773fb23933f27d469fd26ae75ab84e3e681f08b75e6aa299109c4b717dc42"
+        "value": "b3b2f4490fcc72581e76aba3e7d49ce7534e9753d708d914628020a7cda37f80"
       },
       "uri": "urn:aibom:schema:mcp-server-observation:1",
       "version": "1.0"
@@ -171,7 +171,6 @@
         "alg": "sha256",
         "value": "6cbdc8bedb34e1e5c19a7be59f0255c56dd33deb93495825706b864a205de4c6"
       },
-      "kind": "mcp-server",
       "locator": "pkg:npm/@example/files@1.4.0",
       "mediaType": "application/gzip",
       "role": "tested",

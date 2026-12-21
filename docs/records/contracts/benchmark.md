@@ -1,6 +1,8 @@
-# Benchmark Assessment Contract
+# Benchmark assessment contract
 
-> Envelope specification: [Assessment Record v1](../assessment-record-v1.md). This document is the normative benchmark assessment contract for that envelope; the envelope owns generic record structure, resolution, trust, and lifecycle mechanics.
+**Envelope specification:** [AI-BOM Assessment Record v1](../assessment-record-v1.md)
+
+This document is the normative benchmark assessment contract for that envelope; the envelope owns generic record structure, resolution, trust, and lifecycle mechanics.
 
 **Status:** Draft for review under issue #78. This is not a standard and implies no endorsement by a standards body. All `urn:aibom:` identifiers, schema URIs, and media types are proposed names.
 
@@ -138,10 +140,9 @@ The decision issuer MAY differ from the run issuer. A consumer MUST authenticate
 A benchmark record MUST have exactly one subject with:
 
 ```text
-role   = "tested"
-kind   = "model"
-digest = Digest, REQUIRED
-type   = representation type, REQUIRED
+role    = "tested"
+digest  = Digest, REQUIRED
+type    = representation type, REQUIRED
 locator = URI, OPTIONAL
 ```
 
@@ -804,7 +805,7 @@ A benchmark run's supersession scope is:
   "issuer": run.issuer,
   "resultType": {"type": run.result.type, "typeVersion": run.result.typeVersion},
   "contract": run.contract or null,
-  "subjects": sorted [{role, kind, type, digest}],
+  "subjects": sorted [{role, type, digest}],
   "binding": ScopeBinding,
   "inputs": sorted [{role, type, digest}]
 }
@@ -823,7 +824,7 @@ A benchmark decision's supersession scope is:
   "contract": {id, version, digest},
   "claim": {predicate, parameters},
   "policy": {id, version, digest},
-  "subjects": sorted [{role, kind, type, digest}],
+  "subjects": sorted [{role, type, digest}],
   "binding": ScopeBinding projected from decision.result.value.binding
 }
 ```
@@ -982,7 +983,7 @@ The following examples are informative, not normative requirements. The complete
 {
   "envelope": "urn:aibom:assessment-record:1",
   "envelopeVersion": "1.0",
-  "id": "sha256:bd1e89cb22ca4f2912da1f9ba457ec74dbd1d37917bf11fa5a21f4cf509a0a94",
+  "id": "sha256:47b93ec5d2f15f01696acc93bfc15577ba6b03ba40130ac4509b581a92da91a7",
   "kind": "run",
   "issuer": "https://example.org/verifier",
   "issuedAt": "2026-12-20T09:30:00Z",
@@ -992,7 +993,6 @@ The following examples are informative, not normative requirements. The complete
   "subjects": [
     {
       "role": "tested",
-      "kind": "model",
       "type": "rep:manifest",
       "digest": {
         "alg": "sha256",
@@ -1203,7 +1203,7 @@ This decision applies a 0.70 acceptance threshold to the run above. The threshol
 {
   "envelope": "urn:aibom:assessment-record:1",
   "envelopeVersion": "1.0",
-  "id": "sha256:fbfef32b435d7413c967938cb643fe90511c58d9d38fb79e980702bb36d57510",
+  "id": "sha256:11c9ad4dabfcaaca257c01e15c89b1076f4eb24405157835ad50abe526ca4a87",
   "kind": "decision",
   "issuer": "https://example.org/policy-service",
   "issuedAt": "2026-12-20T10:00:00Z",
@@ -1214,7 +1214,6 @@ This decision applies a 0.70 acceptance threshold to the run above. The threshol
   "subjects": [
     {
       "role": "tested",
-      "kind": "model",
       "type": "rep:manifest",
       "digest": {
         "alg": "sha256",
@@ -1320,8 +1319,8 @@ This decision applies a 0.70 acceptance threshold to the run above. The threshol
   },
   "observations": [
     {
-      "id": "sha256:bd1e89cb22ca4f2912da1f9ba457ec74dbd1d37917bf11fa5a21f4cf509a0a94",
-      "uri": "urn:aibom:record:sha256:bd1e89cb22ca4f2912da1f9ba457ec74dbd1d37917bf11fa5a21f4cf509a0a94",
+      "id": "sha256:47b93ec5d2f15f01696acc93bfc15577ba6b03ba40130ac4509b581a92da91a7",
+      "uri": "urn:aibom:record:sha256:47b93ec5d2f15f01696acc93bfc15577ba6b03ba40130ac4509b581a92da91a7",
       "mediaType": "application/vnd.aibom.assessment-record+json"
     }
   ],

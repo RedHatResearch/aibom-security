@@ -95,10 +95,9 @@ def minimal_schema(domain: str, kind: str) -> dict[str, Any]:
     }
 
 
-def subject(role: str, kind: str, representation: str, label: str, **extra: Any) -> dict[str, Any]:
+def subject(role: str, representation: str, label: str, **extra: Any) -> dict[str, Any]:
     value = {
         "role": role,
-        "kind": kind,
         "type": representation,
         "digest": digest(label),
     }
@@ -326,6 +325,7 @@ def test_generated_valid_records_accepted_and_cases_gate():
         "case-3": ("inconclusive", "hold"),
         "case-4": ("inconclusive", "hold"),
         "case-5": ("satisfied", "pass"),
+        "case-6": ("inconclusive", "hold"),
     }
     for case in index["lineageCases"]:
         assert outcomes[case["id"]] == expected_cases[case["case"]]
@@ -428,7 +428,7 @@ def test_unknown_result_type_is_unsupported_not_negative():
         "issuer": ISSUER,
         "issuedAt": "2026-12-20T09:00:00Z",
         "lifecycle": {"state": "active"},
-        "subjects": [subject("tested", "model", "rep:manifest", "s")],
+        "subjects": [subject("tested", "rep:manifest", "s")],
         "result": {"type": "urn:example:unknown:1", "typeVersion": "1.0", "value": {}},
         "run": {"status": "completed", "method": method()},
     }
@@ -448,7 +448,7 @@ def test_unknown_result_type_is_unsupported_not_negative():
 
 def test_missing_run_is_indeterminate():
     store, registry, _ = provision(["benchmark"], [])
-    run = base_record("benchmark", "run", [subject("tested", "model", "rep:manifest", "m")])
+    run = base_record("benchmark", "run", [subject("tested", "rep:manifest", "m")])
     run["result"]["value"] = {
         "benchmark": {
             "id": "urn:b",
@@ -604,20 +604,24 @@ def lineage_pair(
         "lineage",
         "run",
         [
-            {"role": "tested", "kind": "model", "type": "rep:manifest", "digest": manifest},
+            {"role": "tested", "type": "rep:manifest", "digest": manifest},
             {
                 "role": "tested",
-                "kind": "model",
                 "type": "urn:aibom:rep:tensor-subset",
                 "digest": tensor,
             },
         ],
     )
+    reference_set_value = {
+        "type": "urn:aibom:rep:catalogue-rows",
+        "digest": digest("refs"),
+    }
     if failure_run:
         run["result"]["value"] = {
-            "relation": "fine_tuned_from",
+            "relation": "descent",
             "transformationClass": "training_descent",
             "statistic": {"value": None, "unit": "log10_lr"},
+            "referenceSet": reference_set_value,
             "failure": {
                 "status": run_status,
                 "attemptedRole": "candidate",
@@ -627,9 +631,10 @@ def lineage_pair(
         }
     else:
         run["result"]["value"] = {
-            "relation": "fine_tuned_from",
+            "relation": "descent",
             "transformationClass": "training_descent",
             "statistic": {"value": score, "unit": "log10_lr"},
+            "referenceSet": reference_set_value,
             "calibration": calibration,
         }
     inputs = [
@@ -662,9 +667,10 @@ def lineage_pair(
     decision = base_record("lineage", "decision", run["subjects"])
     if failure_run:
         decision["result"]["value"] = {
-            "relation": "fine_tuned_from",
+            "relation": "descent",
             "transformationClass": "training_descent",
             "score": {"value": None, "unit": "log10_lr"},
+            "referenceSet": reference_set_value,
             "calibration": {
                 "status": "missing",
                 "nullDistribution": None,
@@ -675,16 +681,17 @@ def lineage_pair(
         }
     else:
         decision["result"]["value"] = {
-            "relation": "fine_tuned_from",
+            "relation": "descent",
             "transformationClass": "training_descent",
             "score": {"value": score, "unit": "log10_lr"},
+            "referenceSet": reference_set_value,
             "calibration": calibration,
         }
     decision["claim"] = {
         "id": claim_id,
         "predicate": "urn:aibom:lineage:predicate:descends-from:1",
         "parameters": {
-            "claimClass": "A3b",
+            "mode": "descent",
             "declared_relation": {"scheme": "spdx@3.0.1", "term": "descendantOf"},
             "declared_depth": "any",
             "declared_origin": "explicit",
@@ -710,14 +717,14 @@ def lineage_pair(
                 "spdx@3.0.1",
                 "descendantOf",
                 None,
-                "A3b",
+                "descent",
                 "any",
                 "directed",
                 None,
                 "equivalent",
             ],
         ],
-        "relationClaims": [["fine_tuned_from", ["A3b"]]],
+        "relationClaims": [["descent", ["urn:aibom:lineage:predicate:descends-from:1"]]],
     }
     decision["policy"] = {
         "id": "urn:aibom:policy:crosswalk",
@@ -849,8 +856,8 @@ def licence_pair(
     base="CC-BY-NC-4.0",
 ):
     store, registry, _ = provision(["licence"], ["base-source", "candidate-source", "derivation"])
-    base_subject = subject("base", "model", "rep:manifest", "licence-base")
-    candidate_subject = subject("candidate", "model", "rep:manifest", "licence-candidate")
+    base_subject = subject("base", "rep:manifest", "licence-base")
+    candidate_subject = subject("candidate", "rep:manifest", "licence-candidate")
     run = base_record("licence", "run", [base_subject, candidate_subject])
     base_source = {
         "kind": "hub-metadata",
@@ -951,7 +958,7 @@ def licence_pair(
             "candidateRole": "candidate",
             "derivation": {
                 "required": derivation_required,
-                "relation": "fine_tuned_from",
+                "relation": "descent",
             },
             "acceptedBases": ["declared"],
             "acceptedSourceKinds": ["hub-metadata"],
@@ -969,7 +976,7 @@ def licence_pair(
         },
     )
     attestation = {
-        "relation": "fine_tuned_from",
+        "relation": "descent",
         "base": {"type": "rep:manifest", "digest": base_subject["digest"]},
         "candidate": {"type": "rep:manifest", "digest": candidate_subject["digest"]},
     }
@@ -1053,7 +1060,6 @@ def cve_pair(*, reachable="reachable", outcome="contradicted", severity="high"):
     store, registry, _ = provision(["cve"], ["scanner-db", "reachability"])
     package = subject(
         "tested",
-        "package",
         "urn:aibom:rep:cve:raw-bytes:1",
         "cve-package",
         locator="pkg:npm/example@1.0.0",
@@ -1265,7 +1271,6 @@ def mcp_pair(*, outcome="contradicted"):
     inventory = {"server": None, "descriptors": [descriptor_read, descriptor_write]}
     package = subject(
         "tested",
-        "mcp-server",
         "rep:mcp-package",
         "mcp-package",
         locator="pkg:npm/mcp@1",
@@ -1461,7 +1466,6 @@ def skills_pair(*, outcome="satisfied"):
     store, registry, _ = provision(["skills"], ["bundle-file", "script"])
     bundle = subject(
         "assessed",
-        "skill",
         "urn:aibom:rep:skill-bundle",
         "skill-bundle",
         mediaType="application/x-tar",
@@ -1623,7 +1627,7 @@ def test_skills_incomplete_coverage_is_inconclusive():
 
 def benchmark_pair(*, outcome="satisfied", score="0.80", threshold="0.70"):
     store, registry, _ = provision(["benchmark"], ["bd", "cfg", "dd", "mm"])
-    tested = subject("tested", "model", "rep:manifest", "bench-model")
+    tested = subject("tested", "rep:manifest", "bench-model")
     run = base_record("benchmark", "run", [tested])
     run_value = {
         "benchmark": {

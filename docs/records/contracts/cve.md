@@ -1,6 +1,8 @@
-**Envelope:** [AI-BOM Assessment Record v1](../assessment-record-v1.md)
+# CVE and vulnerability assessment contract
 
-# CVE / Vulnerability Assessment Contract, version 1.0
+**Envelope specification:** [AI-BOM Assessment Record v1](../assessment-record-v1.md)
+
+This document is the normative vulnerability assessment contract for that envelope; the envelope owns generic record structure, resolution, trust, and lifecycle mechanics.
 
 **Status:** draft for review. The `urn:aibom:` identifiers and media types are proposed, unregistered names. This document is an assessment contract under the AI-BOM Assessment Record core specification; it is not a standard and does not imply endorsement by a standards body.
 
@@ -19,7 +21,7 @@ Candidate tools such as Grype, Trivy, or OSV-Scanner are **non-normative example
 
 ### 1.2 Normative conventions
 
-The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **SHOULD**, **SHOULD NOT**, **RECOMMENDED**, **NOT RECOMMENDED**, **MAY**, and **OPTIONAL** are to be interpreted as described in BCP 14 [RFC2119] [RFC8119] when, and only when, they appear in all capitals.
+The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **SHOULD**, **SHOULD NOT**, **RECOMMENDED**, **NOT RECOMMENDED**, **MAY**, and **OPTIONAL** are to be interpreted as described in BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all capitals.
 
 This contract uses the core forms `Version`, `Digest`, `RecordId`, `Token`, `Decimal`, `uint`, `DateTime`, `EvidenceRef`, `ResourceRef`, `RecordRef`, `Method`, and `Coverage`. In particular:
 
@@ -90,7 +92,7 @@ For version 1, both result payloads are closed: an unknown member in either `res
 
 ### 3.1 Tested subject
 
-Every run and decision MUST have at least one subject with `role: "tested"`. A decision MUST reproduce the run's complete `subjects` array exactly, including roles, kinds, representation types, and digests. A locator-only match is not a binding.
+Every run and decision MUST have at least one subject with `role: "tested"`. A decision MUST reproduce the run's complete `subjects` array exactly, including roles, representation types, and digests. A locator-only match is not a binding.
 
 Version 1 permits these representation types:
 
@@ -645,7 +647,7 @@ The run supersession scope is the RFC 8785 canonical JSON of:
   "issuer": issuer,
   "contract": {"id": contract.id, "digest": contract.digest},
   "result": {"type": result.type, "typeVersion": result.typeVersion},
-  "subjects": sort([{"role": role, "kind": kind, "type": type,
+  "subjects": sort([{"role": role, "type": type,
                       "digest": digest}, ...]),
   "method": {"id": run.method.id, "version": run.method.version,
              "digest": run.method.digest},
@@ -666,7 +668,7 @@ The decision supersession scope is the RFC 8785 canonical JSON of:
   "claim": {"predicate": claim.predicate, "parameters": claim.parameters},
   "policy": {"id": policy.id, "version": policy.version,
              "digest": policy.digest, "parameters": policy.parameters},
-  "subjects": sort([{"role": role, "kind": kind, "type": type,
+  "subjects": sort([{"role": role, "type": type,
                       "digest": digest}, ...]),
   "scope": "cve-decision-supersession"
 }
@@ -687,7 +689,7 @@ The conflict scope is the RFC 8785 canonical JSON of:
   "claim": {"predicate": claim.predicate, "parameters": claim.parameters},
   "policy": {"id": policy.id, "version": policy.version,
              "digest": policy.digest},
-  "subjects": sort([{"role": role, "kind": kind, "type": type,
+  "subjects": sort([{"role": role, "type": type,
                       "digest": digest}, ...]),
   "scanner": {"id": run.method.id, "version": run.method.version,
               "digest": run.method.digest},
@@ -777,7 +779,7 @@ The scanner observed one high finding and one medium finding. The high finding h
 {
   "envelope": "urn:aibom:assessment-record:1",
   "envelopeVersion": "1.0",
-  "id": "sha256:0e738f82974408c31a407c8b553fc9658a2688ea0e5f21ddf02f9843b0c4fa96",
+  "id": "sha256:7870a2a849851b511bf811bd73e882dee2e4c80282154e682c7cbd8e8f92507a",
   "kind": "run",
   "issuer": "https://example.org/verifiers/cve",
   "issuedAt": "2026-12-20T09:30:00Z",
@@ -787,7 +789,6 @@ The scanner observed one high finding and one medium finding. The high finding h
   "subjects": [
     {
       "role": "tested",
-      "kind": "package",
       "type": "urn:aibom:rep:cve:raw-bytes:1",
       "digest": {
         "alg": "sha256",
@@ -966,7 +967,7 @@ The high finding meets the severity threshold, but its reachability is unknown. 
 {
   "envelope": "urn:aibom:assessment-record:1",
   "envelopeVersion": "1.0",
-  "id": "sha256:d37ca23fee052d220a34ec8b592ce2ae7b0197e4af31e45c9b66616d530f520c",
+  "id": "sha256:614969ad2ba497f4905d41e740852fb6c210dea212789c5987f920317790d18e",
   "kind": "decision",
   "issuer": "https://example.org/policy-services/cve",
   "issuedAt": "2026-12-20T10:00:00Z",
@@ -977,7 +978,6 @@ The high finding meets the severity threshold, but its reachability is unknown. 
   "subjects": [
     {
       "role": "tested",
-      "kind": "package",
       "type": "urn:aibom:rep:cve:raw-bytes:1",
       "digest": {
         "alg": "sha256",
@@ -1029,7 +1029,7 @@ The high finding meets the severity threshold, but its reachability is unknown. 
   },
   "observations": [
     {
-      "id": "sha256:0e738f82974408c31a407c8b553fc9658a2688ea0e5f21ddf02f9843b0c4fa96",
+      "id": "sha256:7870a2a849851b511bf811bd73e882dee2e4c80282154e682c7cbd8e8f92507a",
       "mediaType": "application/vnd.aibom.assessment-record+json"
     }
   ],

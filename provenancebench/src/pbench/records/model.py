@@ -76,6 +76,23 @@ DECISION_SCHEMA_IDS = {
 }
 SCHEMA_VERSION = "1.0"
 
+# ADR-0006: the closed claim-mode vocabulary replaces the A1-A4 claim classes.
+LINEAGE_MODES = ("identity", "recipe", "correspondence", "descent", "composition")
+
+# A claim mode MUST be compatible with its predicate: identical-content:1
+# requires identity; quantized-from:1 requires recipe; descends-from:1 permits
+# every non-identity mode. A violation is invalid (claim_parameter_mismatch).
+LINEAGE_PREDICATE_MODES = {
+    "urn:aibom:lineage:predicate:identical-content:1": ("identity",),
+    "urn:aibom:lineage:predicate:quantized-from:1": ("recipe",),
+    "urn:aibom:lineage:predicate:descends-from:1": (
+        "recipe",
+        "correspondence",
+        "descent",
+        "composition",
+    ),
+}
+
 
 def _require(condition: bool, message: str) -> None:
     if not condition:
@@ -140,8 +157,14 @@ class SchemaRef:
 
 @dataclass(frozen=True, slots=True)
 class Subject:
+    """A digest-bound artifact a record is about.
+
+    ADR-0006 removed the ``kind`` member: subjects carry role, representation
+    type, digest, and optional locator/mediaType. Binding compares
+    (role, type, digest).
+    """
+
     role: str
-    kind: str
     type: str
     digest: Digest
     locator: str | None = None
@@ -151,7 +174,6 @@ class Subject:
     def from_dict(cls, value: Mapping[str, Any]) -> Subject:
         return cls(
             role=value["role"],
-            kind=value["kind"],
             type=value["type"],
             digest=Digest.from_dict(value["digest"]),
             locator=value.get("locator"),
@@ -161,7 +183,6 @@ class Subject:
     def to_dict(self) -> dict[str, Any]:
         result: dict[str, Any] = {
             "role": self.role,
-            "kind": self.kind,
             "type": self.type,
             "digest": self.digest.to_dict(),
         }

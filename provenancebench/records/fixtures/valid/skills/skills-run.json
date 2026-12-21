@@ -2,7 +2,7 @@
   "contract": {
     "digest": {
       "alg": "sha256",
-      "value": "804a8aa5ad11c24ac66ac85c41bab91d272dcae2fcca5217612c9d574e0c006d"
+      "value": "8177185725e306f74db7377359cc3c7b76a17528971321f4c2a24386e30c5d66"
     },
     "id": "urn:aibom:contract:skills:1",
     "mediaType": "application/json",
@@ -10,7 +10,7 @@
   },
   "envelope": "urn:aibom:assessment-record:1",
   "envelopeVersion": "1.0",
-  "id": "sha256:d55aa98084f43e70e0c0350d6d63ffca95d54e27e12e32441dc92ff16bf694da",
+  "id": "sha256:6717001fce9d24de7b1dbc7d986800a440971d667df461f1884e15f1be31f787",
   "issuedAt": "2026-12-20T09:00:00Z",
   "issuer": "https://example.org/verifier",
   "kind": "run",
@@ -21,7 +21,7 @@
     "schema": {
       "digest": {
         "alg": "sha256",
-        "value": "3839bf10c59370df709216821b9aad6530d6fb402cfc75e642789ee414c14245"
+        "value": "88355854d0325525bd2914d40be5f69dfb55b2083888763be884b3e30eaa1aa3"
       },
       "uri": "urn:aibom:schema:skills-run:1",
       "version": "1.0"
@@ -200,7 +200,6 @@
         "alg": "sha256",
         "value": "dd8fc4e1583bc1a0be6297ac4ecccd6fd716d7d74ea0730604f90726172d65c4"
       },
-      "kind": "skill",
       "locator": "https://example.org/skills/release-notes/1.4.0",
       "mediaType": "application/x-tar",
       "role": "assessed",

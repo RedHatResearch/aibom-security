@@ -269,7 +269,7 @@
     "decision": {
       "digest": {
         "alg": "sha256",
-        "value": "28e26118bc682c86226aa56bc5cb0e26dd0cdce3fd309bc4112c689cc698a2bb"
+        "value": "7bdc2e44145c51362f3d65c9a45012a7fdade48eb2969b27b091e1f7a391a991"
       },
       "file": "schemas/cve-decision.schema.json",
       "uri": "urn:aibom:schema:cve-decision:1",
@@ -278,7 +278,7 @@
     "run": {
       "digest": {
         "alg": "sha256",
-        "value": "a494e0bb434cde7333e1de9c9424ef5345e9ce68c87e79313291d39b14f91ff3"
+        "value": "2aedab9681ddf0cbcccec2778dde206225f7d167471aa57e9c4e393d4e6d127d"
       },
       "file": "schemas/cve-run.schema.json",
       "uri": "urn:aibom:schema:cve-run:1",
@@ -657,7 +657,7 @@
         "reachability": "sorted method id/version/digest and evidence digests",
         "scanner": "id/version/digest",
         "scopeType": "cve-decision-conflict",
-        "subjects": "sorted role/kind/type/digest"
+        "subjects": "sorted role/type/digest"
       },
       "decision": {
         "claim": "predicate/parameters",
@@ -665,7 +665,7 @@
         "issuer": "decision.issuer",
         "policy": "id/version/digest/parameters",
         "scopeType": "cve-decision-supersession",
-        "subjects": "sorted role/kind/type/digest"
+        "subjects": "sorted role/type/digest"
       },
       "run": {
         "contract": "id/digest",
@@ -673,7 +673,7 @@
         "issuer": "run.issuer",
         "method": "run.method id/version/digest",
         "resultType": "type/typeVersion",
-        "subjects": "sorted role/kind/type/digest"
+        "subjects": "sorted role/type/digest"
       }
     }
   },

@@ -5,7 +5,7 @@
         {
           "digest": {
             "alg": "sha256",
-            "value": "c1bd00b6e85df7de00cbfd0e037edbff111f130cab25b9431d0ae65bf9a97af5"
+            "value": "cca06c46eb3269cf7098ef812ecb9d84f9357283c704e212b33b61677a0fe45d"
           },
           "id": "urn:aibom:contract:benchmark:1",
           "mediaType": "application/json",
@@ -16,7 +16,7 @@
       "schema": {
         "digest": {
           "alg": "sha256",
-          "value": "d21ba2ad132a1e9c1d0bcb5c38ba587d15046b9530509f69b6197b1a2f962ede"
+          "value": "cb356ec5ee366394b3d75aa233416563e8dbe0c5f228e83a1ab2b2f35c066b20"
         },
         "uri": "urn:aibom:schema:benchmark-decision:1",
         "version": "1.0"
@@ -30,7 +30,7 @@
         {
           "digest": {
             "alg": "sha256",
-            "value": "c1bd00b6e85df7de00cbfd0e037edbff111f130cab25b9431d0ae65bf9a97af5"
+            "value": "cca06c46eb3269cf7098ef812ecb9d84f9357283c704e212b33b61677a0fe45d"
           },
           "id": "urn:aibom:contract:benchmark:1",
           "mediaType": "application/json",
@@ -41,7 +41,7 @@
       "schema": {
         "digest": {
           "alg": "sha256",
-          "value": "b5f5218e420658177c7eae6eba38f3026b25f52448c54a55602b900cb302674c"
+          "value": "e6ecb76167d838e47ac804bced4b2d858757fb4cb58db72ac7f513b0804db897"
         },
         "uri": "urn:aibom:schema:benchmark-run:1",
         "version": "1.0"
@@ -55,7 +55,7 @@
         {
           "digest": {
             "alg": "sha256",
-            "value": "74f095bba7c37be2c659614091b452b60ee8ca7d98d9f3d7dbe6c13306201e83"
+            "value": "3969eae00afc95a2712433a23f55b231b6055479bfecde66f5af480f305018ad"
           },
           "id": "urn:aibom:contract:cve:1",
           "mediaType": "application/json",
@@ -66,7 +66,7 @@
       "schema": {
         "digest": {
           "alg": "sha256",
-          "value": "28e26118bc682c86226aa56bc5cb0e26dd0cdce3fd309bc4112c689cc698a2bb"
+          "value": "7bdc2e44145c51362f3d65c9a45012a7fdade48eb2969b27b091e1f7a391a991"
         },
         "uri": "urn:aibom:schema:cve-decision:1",
         "version": "1.0"
@@ -80,7 +80,7 @@
         {
           "digest": {
             "alg": "sha256",
-            "value": "74f095bba7c37be2c659614091b452b60ee8ca7d98d9f3d7dbe6c13306201e83"
+            "value": "3969eae00afc95a2712433a23f55b231b6055479bfecde66f5af480f305018ad"
           },
           "id": "urn:aibom:contract:cve:1",
           "mediaType": "application/json",
@@ -91,7 +91,7 @@
       "schema": {
         "digest": {
           "alg": "sha256",
-          "value": "a494e0bb434cde7333e1de9c9424ef5345e9ce68c87e79313291d39b14f91ff3"
+          "value": "2aedab9681ddf0cbcccec2778dde206225f7d167471aa57e9c4e393d4e6d127d"
         },
         "uri": "urn:aibom:schema:cve-run:1",
         "version": "1.0"
@@ -105,7 +105,7 @@
         {
           "digest": {
             "alg": "sha256",
-            "value": "b9a1fa3d1f0c805390326f856973a85606cc19c775da09d7c95f89fdf410c334"
+            "value": "1ea1d94a335ee90091a23835d281117cfa09af5841ab078b405b20dfa9e24110"
           },
           "id": "urn:aibom:contract:licence:1",
           "mediaType": "application/json",
@@ -116,7 +116,7 @@
       "schema": {
         "digest": {
           "alg": "sha256",
-          "value": "32185c798272835e4f59295df746328a660a93859d971874d69e7c95a767056f"
+          "value": "c7989adbe9b1e12cd87a22b345981e3c27afe911d2d2b0a69ca1c1b961eebf9b"
         },
         "uri": "https://example.org/schemas/aibom/licence-decision/v1",
         "version": "1.0"
@@ -130,7 +130,7 @@
         {
           "digest": {
             "alg": "sha256",
-            "value": "b9a1fa3d1f0c805390326f856973a85606cc19c775da09d7c95f89fdf410c334"
+            "value": "1ea1d94a335ee90091a23835d281117cfa09af5841ab078b405b20dfa9e24110"
           },
           "id": "urn:aibom:contract:licence:1",
           "mediaType": "application/json",
@@ -141,7 +141,7 @@
       "schema": {
         "digest": {
           "alg": "sha256",
-          "value": "5612f8990cf2bd8e666d98520a3ff95bd20fc6fab1246bdec1df9fb3e5a52138"
+          "value": "a9b88e24fcdd43148b5f951c9b3f22730a3cb95076b2285ba077b1427a0926c2"
         },
         "uri": "https://example.org/schemas/aibom/licence-evidence/v1",
         "version": "1.0"
@@ -155,7 +155,7 @@
         {
           "digest": {
             "alg": "sha256",
-            "value": "1ed4adf937c3f61fa958769f422e22f168cad40bc0e009592a26f13f0ad35c79"
+            "value": "fb4b83d5491fe49d33b6cefec8b6da77a98fc36ee26ff9cbe87133a50c4a6f84"
           },
           "id": "urn:aibom:contract:lineage:1",
           "mediaType": "application/json",
@@ -166,7 +166,7 @@
       "schema": {
         "digest": {
           "alg": "sha256",
-          "value": "7e8c11ac92eb443220aff4ae693619368589fbfc2a3940b81758628789cd54f0"
+          "value": "1c1e629c1a36f70235da6cc034d6f1f63152e9a6b8bf73bac3fd334c5ad6d626"
         },
         "uri": "urn:aibom:schema:lineage-decision:1",
         "version": "1.0"
@@ -180,7 +180,7 @@
         {
           "digest": {
             "alg": "sha256",
-            "value": "1ed4adf937c3f61fa958769f422e22f168cad40bc0e009592a26f13f0ad35c79"
+            "value": "fb4b83d5491fe49d33b6cefec8b6da77a98fc36ee26ff9cbe87133a50c4a6f84"
           },
           "id": "urn:aibom:contract:lineage:1",
           "mediaType": "application/json",
@@ -191,7 +191,7 @@
       "schema": {
         "digest": {
           "alg": "sha256",
-          "value": "90e319087f9c8809b1bc1551936bcd412c598e7290097ba4380806532424ab4d"
+          "value": "d83ebfb96a4c7dde6ab2821d8613a8e25075eb98f8edaa0dc481b4784971b750"
         },
         "uri": "urn:aibom:schema:lineage-run:1",
         "version": "1.0"
@@ -205,7 +205,7 @@
         {
           "digest": {
             "alg": "sha256",
-            "value": "52aea94e5705b86166a11feae5d4398a157d3add0b167fc2ce5d36c8f18537a4"
+            "value": "1c4adf68afd26433ef5f3cc3e1ee845ca89aac316e12a41f04143c86793dab9d"
           },
           "id": "urn:aibom:contract:mcp:1",
           "mediaType": "application/json",
@@ -216,7 +216,7 @@
       "schema": {
         "digest": {
           "alg": "sha256",
-          "value": "994a17d3a4655be830641dd315fb9b34d944d8a0372237a5822a1b4663399a3d"
+          "value": "6700d76398ac093939e51b6cc4422bf4608f0179b0e49ad1830baa62fa16ee07"
         },
         "uri": "urn:aibom:schema:mcp-server-decision:1",
         "version": "1.0"
@@ -230,7 +230,7 @@
         {
           "digest": {
             "alg": "sha256",
-            "value": "52aea94e5705b86166a11feae5d4398a157d3add0b167fc2ce5d36c8f18537a4"
+            "value": "1c4adf68afd26433ef5f3cc3e1ee845ca89aac316e12a41f04143c86793dab9d"
           },
           "id": "urn:aibom:contract:mcp:1",
           "mediaType": "application/json",
@@ -241,7 +241,7 @@
       "schema": {
         "digest": {
           "alg": "sha256",
-          "value": "71b773fb23933f27d469fd26ae75ab84e3e681f08b75e6aa299109c4b717dc42"
+          "value": "b3b2f4490fcc72581e76aba3e7d49ce7534e9753d708d914628020a7cda37f80"
         },
         "uri": "urn:aibom:schema:mcp-server-observation:1",
         "version": "1.0"
@@ -255,7 +255,7 @@
         {
           "digest": {
             "alg": "sha256",
-            "value": "804a8aa5ad11c24ac66ac85c41bab91d272dcae2fcca5217612c9d574e0c006d"
+            "value": "8177185725e306f74db7377359cc3c7b76a17528971321f4c2a24386e30c5d66"
           },
           "id": "urn:aibom:contract:skills:1",
           "mediaType": "application/json",
@@ -266,7 +266,7 @@
       "schema": {
         "digest": {
           "alg": "sha256",
-          "value": "5f93fbf250db8f52b664db71150ca544cc67fa4e5cd91849226d98e5c462a92d"
+          "value": "35662033a4f73ce3100d07e1ebaab942170543d7e3d64128d74bef5e44b3bf63"
         },
         "uri": "urn:aibom:schema:skills-decision:1",
         "version": "1.0"
@@ -280,7 +280,7 @@
         {
           "digest": {
             "alg": "sha256",
-            "value": "804a8aa5ad11c24ac66ac85c41bab91d272dcae2fcca5217612c9d574e0c006d"
+            "value": "8177185725e306f74db7377359cc3c7b76a17528971321f4c2a24386e30c5d66"
           },
           "id": "urn:aibom:contract:skills:1",
           "mediaType": "application/json",
@@ -291,7 +291,7 @@
       "schema": {
         "digest": {
           "alg": "sha256",
-          "value": "3839bf10c59370df709216821b9aad6530d6fb402cfc75e642789ee414c14245"
+          "value": "88355854d0325525bd2914d40be5f69dfb55b2083888763be884b3e30eaa1aa3"
         },
         "uri": "urn:aibom:schema:skills-run:1",
         "version": "1.0"
@@ -302,7 +302,7 @@
     }
   ],
   "format": "urn:aibom:result-type-registry:1",
-  "id": "sha256:283d6e2116425c293663b726099dc7aa1e71dd1e230f2c9bab3fe7d179db4390",
+  "id": "sha256:e3a4cb1863ecb04705f7cbfa6e938253fe50833e6985351de951a05ab4c99ca1",
   "issuedAt": "2026-12-20T00:00:00Z",
   "revision": 1,
   "version": "1.0"
