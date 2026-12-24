@@ -238,6 +238,8 @@ State is native: open/closed, assignee, draft PR, and blocked-by links. There ar
 
 Issues, PRs, and wiki pages are public. Write for any colleague or external reader.
 
+Before posting public issue or PR prose, run a humanizer pass on the draft. Then choose the visual that fits the content or no visual: a diagram per **Board Mermaid and diagrams**, a table, or plain prose. Post the result, not the checklist.
+
 | On the board | Off the board |
 |--------------|---------------|
 | Requirements, acceptance criteria, test plans | Private email, DM, or 1:1 quotes |
