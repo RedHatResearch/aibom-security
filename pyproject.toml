@@ -57,7 +57,7 @@ src = ["verifier/src", "cli/src", "server/src", "provenancebench/src", "brain/sr
 select = ["E", "F", "I", "UP", "B", "SIM"]
 
 [tool.ty.environment]
-root = ["./verifier/src", "./cli/src", "./provenancebench/src", "./verifier/tests", "./server/src", "./brain/src"]
+root = ["./verifier/src", "./cli/src", "./provenancebench/src", "./verifier/tests", "./server/src", "./brain/src", "./brain/tests"]
 
 [tool.ty.src]
 include = ["verifier/src", "cli/src", "provenancebench/src", "verifier/tests", "server/src", "scripts", "brain/src", "brain/tests"]

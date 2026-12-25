@@ -61,7 +61,7 @@ def assert_skill_rule(rc: int, capsys: CaptureFixture[str]) -> str:
 # -- record factories ------------------------------------------------------
 
 
-def make_claim(statement: str = "model X descends from Y") -> dict[str, object]:
+def make_claim(statement: str = "model X descends from Y") -> dict[str, Any]:
     return {
         "id": claim_id(
             {
@@ -84,7 +84,7 @@ def make_assessment(
     supersedes: str | None = None,
     rid: str = "a-000000000001",
     from_proposal: str | None = None,
-) -> dict[str, object]:
+) -> dict[str, Any]:
     return {
         "id": rid,
         "claim": claim,
@@ -101,8 +101,8 @@ def make_assessment(
 
 def make_proposal_claim(
     statement: str = "model X descends from Y", pid: str | None = None
-) -> dict[str, object]:
-    doc: dict[str, object] = {
+) -> dict[str, Any]:
+    doc: dict[str, Any] = {
         "kind": "claim",
         "statement": statement,
         "scope": "weights",
@@ -115,7 +115,7 @@ def make_proposal_claim(
     return doc
 
 
-def make_disposition(pid: str) -> dict[str, object]:
+def make_disposition(pid: str) -> dict[str, Any]:
     return {
         "proposal": pid,
         "status": "returned",
@@ -127,7 +127,7 @@ def make_disposition(pid: str) -> dict[str, object]:
     }
 
 
-def write(root: Path, dirname: str, record: dict[str, object], name: str | None = None) -> Path:
+def write(root: Path, dirname: str, record: dict[str, Any], name: str | None = None) -> Path:
     directory = root / dirname
     directory.mkdir(parents=True, exist_ok=True)
     key = name or str(record.get("id") or record.get("proposal"))
