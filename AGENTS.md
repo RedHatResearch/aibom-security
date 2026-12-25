@@ -37,6 +37,12 @@ uv run ruff format .
 uv run ty check
 ```
 
+Before pushing, run CI's exact commands, not scoped approximations. A scoped
+`ty check <dir>` passes while bare `uv run ty check` fails: `[tool.ty.src]`
+`include` and `[tool.ty.environment] root` are different lists, and anything in
+`include` but not `root` fails unresolved-import in CI. Same for pytest and
+ruff — match [.github/workflows/ci.yml](.github/workflows/ci.yml) step for step.
+
 Architecture PoC (local laptop): `docker compose up -d --scale worker=2`, host CLI with `.env` from `.env.example` (`AIBOM_STORE=proxy`, ports on `127.0.0.1`).
 
 Survey smokes: `uv sync --all-packages --group smokes` then `uv run --group smokes python smokes/<topic>/smoke.py` — see [smokes/README.md](smokes/README.md), pairs in [smokes/fixtures.yaml](smokes/fixtures.yaml).
@@ -74,6 +80,15 @@ Survey smokes: `uv sync --all-packages --group smokes` then `uv run --group smok
 - When shipping code: prefer suitable skills (`verify-before-done`, `finishing-a-development-branch`, simplify / code-review); simplify, review deeply (not rubber-stamp), fix findings, verify before calling done.
 
 **Agent definition of done (code):** `ruff check .`, `ruff format --check .` (or format), `ty check`, `uv run pytest -m "not network"` pass; scope matches the issue; no unrelated edits.
+
+**Multi-file delegated builds:** keep a gitignored `CONTRACT.md` under
+`.scratch/<topic>/` that reconciles the issue spec with mid-session decisions;
+every subagent reads it first, and every material user decision gets appended
+to its decision log immediately. When the spec's worked examples and its rules
+disagree, implement the rules and post a `Decision:` comment on the issue.
+
+**Agent-facing prose** (SKILL.md, READMEs, docs): run the humanizer and
+technical-writing skills before first review, not as a retrofit.
 
 ## Git and pull requests
 
@@ -253,6 +268,7 @@ Translate private context into neutral technical language — not who said it or
 ## Package-specific guidance
 
 - **[verifier/AGENTS.md](verifier/AGENTS.md)** — orchestrator, PoC stack, execution backends, proxy store, CLI verify path.
+- **[brain/README.md](brain/README.md)** — research-brain ledger CLI. Conventions: new verbs or flags land in the `brain schema cli` contract first (it is the anti-drift source of truth); shared test helpers live in `brain/tests/helpers.py`, never copied per file; hand-duplicated schema blocks get an identity test (see `test_evidence_items_blocks_identical`) because the pinned validator forbids `$ref`.
 - **[smokes/README.md](smokes/README.md)** — fingerprint survey runnable checks. Issue deep-dives: link `smokes/<topic>/` when our smoke code exists.
 
 ## Learned preferences
@@ -264,3 +280,6 @@ Translate private context into neutral technical language — not who said it or
 - Fit process to the task; do not run plan → implement → review on every turn.
 - Issue/PR comments: short prefixed bullets only. No scaffolding or board-side approve rituals. Report hard blockers in chat first.
 - On GitHub issues/PRs: pick the **Mermaid diagram type** that fits the content (flowchart, sequence, state, class, ER, block, timeline, …) or use tables — see **Board Mermaid and diagrams**.
+- Present design choices as concrete worked artifacts (documents, tables, diffs) with a one-sentence tradeoff and a recommendation; abstract option catalogs get bounced back. For material design decisions, get an independent evaluator's web-cited take first.
+- Batch independent questions into one ask; keep the free-text escape. Standing decisions made outside the board belong on the board or here, or they will be re-asked.
+- Infrastructure-ish work carries no milestone unless asked.
