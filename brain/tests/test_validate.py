@@ -512,3 +512,36 @@ def test_finding_path_and_message_shape() -> None:
         finding.path == "$" and "missing required property 'statement'" in finding.message
         for finding in findings
     )
+
+
+def test_evidence_items_blocks_identical() -> None:
+    """The evidence-items object must be identical everywhere it appears.
+
+    The pinned subset forbids $ref, so the {source, pin, location} block is
+    duplicated by hand across the record schemas. This converts a partial
+    edit during a future schema_version bump into a test failure.
+    """
+
+    def evidence_items(schema: dict[str, Any]) -> list[dict[str, Any]]:
+        found: list[dict[str, Any]] = []
+
+        def walk_schema(node: Any) -> None:
+            if isinstance(node, dict):
+                props: Any = node.get("properties", {})
+                evidence: Any = props.get("evidence", {})
+                if isinstance(evidence, dict) and "items" in evidence:
+                    found.append(evidence["items"])
+                for sub in node.values():
+                    walk_schema(sub)
+            elif isinstance(node, list):
+                for sub in node:
+                    walk_schema(sub)
+
+        walk_schema(schema)
+        return found
+
+    blocks: list[dict[str, Any]] = []
+    for name in ("claim", "assessment", "proposal-claim", "proposal-assessment"):
+        blocks.extend(evidence_items(load_schema(name)))
+    assert len(blocks) == 5
+    assert all(block == blocks[0] for block in blocks[1:])
