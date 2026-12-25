@@ -11,6 +11,14 @@
     },
     {
       "domain": "cve",
+      "file": "invalid/cve-supersession-wrong-scope.json",
+      "layer": "contract",
+      "mutation": "changes the superseding decision's tested subject so its supersedes link falls outside the superseded decision's scope (cve.md section 7.2) and is ignored",
+      "name": "cve-supersession-wrong-scope",
+      "reason": "subject_mismatch"
+    },
+    {
+      "domain": "cve",
       "file": "invalid/cve-unknown-payload-member.json",
       "layer": "schema",
       "mutation": "adds an unknown member to result.value",
@@ -163,16 +171,48 @@
     },
     {
       "domain": "cve",
+      "file": "valid/cve/cve-decision-i1.json",
+      "id": "sha256:f05fe517ece734d8dcf0f0a471f0fdbdd1f25a69ec56c366161b55f37131f287",
+      "kind": "decision",
+      "name": "cve-decision-i1",
+      "resultType": "urn:aibom:result:cve-decision:1"
+    },
+    {
+      "domain": "cve",
+      "file": "valid/cve/cve-decision-i2.json",
+      "id": "sha256:fa41c43cd562015cc4af2ac5e533c13983af2763e71577bdc6c6687666a4427f",
+      "kind": "decision",
+      "name": "cve-decision-i2",
+      "resultType": "urn:aibom:result:cve-decision:1"
+    },
+    {
+      "domain": "cve",
       "file": "valid/cve/cve-decision.json",
-      "id": "sha256:06baf710ceae4f529af160245540bd4735bad2f15ea264f09223ded97e8f01a7",
+      "id": "sha256:061b62fc821e48f52b20d4c541a8f7209d0a1dcad9acf1708be54ade87e5a399",
       "kind": "decision",
       "name": "cve-decision",
       "resultType": "urn:aibom:result:cve-decision:1"
     },
     {
       "domain": "cve",
+      "file": "valid/cve/cve-run-i1.json",
+      "id": "sha256:646fcc6a4ccaf2546f80baad64e1f3a5432d3366f13909d09e7c9cdd37421a9f",
+      "kind": "run",
+      "name": "cve-run-i1",
+      "resultType": "urn:aibom:result:cve-run:1"
+    },
+    {
+      "domain": "cve",
+      "file": "valid/cve/cve-run-i2.json",
+      "id": "sha256:a15a0f60d2bb16f96751df9f45312ead9be581b73557d6aecda8cbc65825139d",
+      "kind": "run",
+      "name": "cve-run-i2",
+      "resultType": "urn:aibom:result:cve-run:1"
+    },
+    {
+      "domain": "cve",
       "file": "valid/cve/cve-run.json",
-      "id": "sha256:11e5ba2400ff49e86146aa9e75d889d879ae49ef9369b34bb891af4274b59d4b",
+      "id": "sha256:95b927ce7cd451f0da564f0b834a78a9f3b67cea3a8d5d514d884faf2ece377d",
       "kind": "run",
       "name": "cve-run",
       "resultType": "urn:aibom:result:cve-run:1"

@@ -300,6 +300,14 @@ def test_generated_valid_records_accepted_and_cases_gate():
     # The fixture store pins the derivation attestation bytes; trust them
     # explicitly rather than treating a digest as self-authenticating.
     trust = TrustPolicy(trusted_derivations=frozenset(f"sha256:{key}" for key in store))
+    # A valid same-issuer, same-scope supersession link makes the target
+    # record stale (superseded) over the full set; only records that no other
+    # valid record supersedes must be accepted.
+    superseded = {
+        record_id
+        for other in records.values()
+        for record_id in other.get("lifecycle", {}).get("supersedes", [])
+    }
     outcomes: dict[str, tuple[str | None, str]] = {}
     for record in records.values():
         result = verify(
@@ -311,11 +319,21 @@ def test_generated_valid_records_accepted_and_cases_gate():
             _expected(record),
             CLOCK,
         )
-        assert result.status == "accepted", (
-            record["id"],
-            result.status,
-            result.reasons,
-        )
+        if record["id"] in superseded:
+            assert result.status == "stale", (
+                record["id"],
+                result.status,
+                result.reasons,
+            )
+            assert result.reasons == ("superseded",), (record["id"], result.reasons)
+            assert result.outcome is None
+            assert result.gate == "hold"
+        else:
+            assert result.status == "accepted", (
+                record["id"],
+                result.status,
+                result.reasons,
+            )
         outcomes[record["id"]] = (result.outcome, result.gate)
 
     index = json.loads((RECORDS_ROOT / "fixtures" / "index.json").read_text())
@@ -330,6 +348,12 @@ def test_generated_valid_records_accepted_and_cases_gate():
     for case in index["lineageCases"]:
         assert outcomes[case["id"]] == expected_cases[case["case"]]
     assert {case["case"] for case in index["lineageCases"]} == set(expected_cases)
+
+    # The two-revision CVE case: the superseded first decision holds while
+    # the current second decision gates per its satisfied outcome (cve.md 7.4).
+    by_name = {entry["name"]: entry["id"] for entry in index["valid"]}
+    assert outcomes[by_name["cve-decision-i1"]] == (None, "hold")
+    assert outcomes[by_name["cve-decision-i2"]] == ("satisfied", "pass")
 
 
 @pytest.mark.parametrize(

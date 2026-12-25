@@ -967,6 +967,7 @@ def _cve_records(
         },
     }
     coverage = _coverage(1, 1, "components")
+    inventory_digest = fixture_digest("cve-inventory-0")
     run = _base_record(
         "run", subjects, issuer=ISSUER, issued_at=RUN_ISSUED_AT, contract=contracts["cve"]
     )
@@ -989,7 +990,13 @@ def _cve_records(
                 "urn:aibom:rep:cve:scanner-db-snapshot:1",
                 database_digest,
                 media_type="application/json",
-            )
+            ),
+            _resource(
+                "inventory",
+                "urn:aibom:rep:cve:sbom:1",
+                inventory_digest,
+                media_type="application/json",
+            ),
         ],
         "startedAt": "2026-12-20T08:59:00Z",
         "endedAt": "2026-12-20T08:59:30Z",
@@ -1046,6 +1053,224 @@ def _cve_records(
     }
     decision = _seal(decision)
     return run, decision
+
+
+def _cve_revision_records(
+    contracts: dict[str, ContractArtifact],
+    schema_digests: dict[str, dict[str, str]],
+    policies: dict[str, tuple[bytes, dict[str, str]]],
+) -> tuple[JsonObject, JsonObject, JsonObject, JsonObject]:
+    """Two-revision worked case over one tested image (cve.md section 7).
+
+    The two runs share the scanner, database snapshot, and subject but carry
+    different inventory inputs, so they sit in distinct run supersession
+    scopes. The decisions share the claim series, so the second supersedes
+    the first under the decision supersession scope, which excludes the
+    cited run and its inputs. The inventories are canonical JSON documents
+    so the i1 finding binds through the digest-bound inventory (section 3.4).
+    """
+    image_digest = fixture_digest("cve-image")
+    subjects = [
+        _subject(
+            "tested",
+            "urn:aibom:rep:cve:oci-image-manifest:1",
+            image_digest,
+            locator="pkg:oci/example-files@1.4.0",
+            media_type="application/vnd.oci.image.manifest.v1+json",
+        )
+    ]
+    scanner_digest = fixture_digest("cve-scanner")
+    scanner_id = "urn:example:scanner:grype"
+    database_digest = fixture_digest("cve-scanner-db")
+    database = {
+        "id": "urn:example:scanner-db:osv",
+        "snapshot": "2026-12-19",
+        "digest": database_digest,
+        "retrievedAt": "2026-12-19T00:00:00Z",
+    }
+    scanner = {"id": scanner_id, "version": "0.80.0", "database": database}
+    coverage = _coverage(2, 2, "components")
+    scanner_db_evidence = _evidence(
+        "scanner_db",
+        "https://example.org/scanner-db/2026-12-19.json",
+        database_digest,
+        "application/json",
+    )
+    # Inventory I2 replaces util 2.1.0 with the fixed 2.1.1.
+    inventory_1 = canonical_artifact(
+        {
+            "components": [
+                {"locator": "pkg:npm/@example/util@2.1.0", "version": "2.1.0"},
+                {"locator": "pkg:npm/@example/files@1.4.0", "version": "1.4.0"},
+            ]
+        },
+        label="cve-inventory-1",
+    )
+    inventory_2 = canonical_artifact(
+        {
+            "components": [
+                {"locator": "pkg:npm/@example/util@2.1.1", "version": "2.1.1"},
+                {"locator": "pkg:npm/@example/files@1.4.0", "version": "1.4.0"},
+            ]
+        },
+        label="cve-inventory-2",
+    )
+    reachability_evidence_i1 = _evidence(
+        "reachability_evidence",
+        "https://example.org/evidence/reachability-i1.json",
+        fixture_digest("cve-reachability-evidence-i1"),
+        "application/json",
+    )
+    finding = {
+        "id": "CVE-2026-0002",
+        "severity": "high",
+        "fix": {"state": "fixed", "versions": ["2.1.1"]},
+        "source": "OSV",
+        "affected": [{"locator": "pkg:npm/@example/util@2.1.0", "version": "2.1.0"}],
+        "reachability": {
+            "state": "reachable",
+            "method": _method(
+                "urn:example:method:reachability", "1.0", fixture_digest("cve-reachability-method")
+            ),
+            "evidence": [reachability_evidence_i1],
+        },
+    }
+
+    def _revision_run(
+        *,
+        inventory: dict[str, str],
+        findings: list[JsonObject],
+        issued_at: str,
+        started_at: str,
+        ended_at: str,
+        evidence: list[JsonObject],
+    ) -> JsonObject:
+        run = _base_record(
+            "run", subjects, issuer=ISSUER, issued_at=issued_at, contract=contracts["cve"]
+        )
+        run["result"] = _result(
+            "cve",
+            "run",
+            {
+                "scanner": scanner,
+                "findings": findings,
+                "score": {"value": str(len(findings)), "unit": "findings"},
+            },
+            schema_digests,
+        )
+        run["run"] = {
+            "status": "completed",
+            "method": _method(scanner_id, "0.80.0", scanner_digest),
+            "inputs": [
+                _resource(
+                    "scanner_db",
+                    "urn:aibom:rep:cve:scanner-db-snapshot:1",
+                    database_digest,
+                    media_type="application/json",
+                ),
+                _resource(
+                    "inventory",
+                    "urn:aibom:rep:cve:sbom:1",
+                    inventory,
+                    media_type="application/json",
+                ),
+            ],
+            "startedAt": started_at,
+            "endedAt": ended_at,
+            "coverage": coverage,
+        }
+        run["evidence"] = evidence
+        return _seal(run)
+
+    def _revision_decision(
+        *,
+        run: JsonObject,
+        issued_at: str,
+        outcome: str,
+        reasons: list[str],
+        violations: int,
+        evaluated: int,
+        relevant: int,
+        supersedes: list[str] | None = None,
+    ) -> JsonObject:
+        decision = _base_record(
+            "decision",
+            subjects,
+            issuer=POLICY_ISSUER,
+            issued_at=issued_at,
+            contract=contracts["cve"],
+            expires_at=EXPIRES_AT,
+        )
+        decision["result"] = _result(
+            "cve",
+            "decision",
+            {
+                "procedure": "urn:aibom:procedure:cve-policy:1",
+                "score": {"value": str(violations), "unit": "policy_violations"},
+                "evaluatedFindings": evaluated,
+                "policyRelevantFindings": relevant,
+                "indeterminateFindings": [],
+                "exceptedFindings": [],
+                "coverageComplete": True,
+            },
+            schema_digests,
+        )
+        decision["claim"] = {
+            "id": "cve-claim-image",
+            "predicate": "urn:aibom:predicate:no-reachable-high-severity:1",
+            "parameters": {
+                "severityThreshold": "high",
+                "reachableOnly": True,
+                "coverageUnit": "components",
+            },
+        }
+        decision["observations"] = [_record_ref(run)]
+        decision["policy"] = _policy_ref("cve-policy-1.0.json", policies)
+        decision["decision"] = {
+            "outcome": outcome,
+            "reasons": reasons,
+            "coverage": coverage,
+        }
+        if supersedes is not None:
+            decision["lifecycle"]["supersedes"] = supersedes
+        return _seal(decision)
+
+    run_i1 = _revision_run(
+        inventory=inventory_1,
+        findings=[finding],
+        issued_at="2026-12-20T10:30:00Z",
+        started_at="2026-12-20T10:29:00Z",
+        ended_at="2026-12-20T10:29:30Z",
+        evidence=[scanner_db_evidence, reachability_evidence_i1],
+    )
+    decision_i1 = _revision_decision(
+        run=run_i1,
+        issued_at="2026-12-20T10:45:00Z",
+        outcome="contradicted",
+        reasons=["policy_violations_present"],
+        violations=1,
+        evaluated=1,
+        relevant=1,
+    )
+    run_i2 = _revision_run(
+        inventory=inventory_2,
+        findings=[],
+        issued_at="2026-12-20T11:00:00Z",
+        started_at="2026-12-20T10:59:00Z",
+        ended_at="2026-12-20T10:59:30Z",
+        evidence=[scanner_db_evidence],
+    )
+    decision_i2 = _revision_decision(
+        run=run_i2,
+        issued_at="2026-12-20T11:15:00Z",
+        outcome="satisfied",
+        reasons=["no_policy_violations"],
+        violations=0,
+        evaluated=0,
+        relevant=0,
+        supersedes=[decision_i1["id"]],
+    )
+    return run_i1, decision_i1, run_i2, decision_i2
 
 
 def _mcp_records(
@@ -1735,6 +1960,14 @@ def build_fixtures(
         valid[f"{domain}/{domain}-run.json"] = run
         valid[f"{domain}/{domain}-decision.json"] = decision
 
+    run_i1, decision_i1, run_i2, decision_i2 = _cve_revision_records(
+        contracts, schema_digests, policies
+    )
+    valid["cve/cve-run-i1.json"] = run_i1
+    valid["cve/cve-decision-i1.json"] = decision_i1
+    valid["cve/cve-run-i2.json"] = run_i2
+    valid["cve/cve-decision-i2.json"] = decision_i2
+
     lineage_decision = valid["lineage/cases/case-1.json"]
     lineage_case4 = valid["lineage/cases/case-4.json"]
     licence_run = valid["licence/licence-run.json"]
@@ -1742,6 +1975,7 @@ def build_fixtures(
     mcp_decision = valid["mcp/mcp-decision.json"]
     skills_decision = valid["skills/skills-decision.json"]
     benchmark_decision = valid["benchmark/benchmark-decision.json"]
+    cve_decision_i2 = valid["cve/cve-decision-i2.json"]
 
     mutations = [
         _mutation(
@@ -1829,6 +2063,19 @@ def build_fixtures(
             "kind_member_mismatch",
             "adds a decision member to a run",
             lambda record: record.update({"decision": {"outcome": "satisfied"}}),
+        ),
+        _mutation(
+            cve_decision_i2,
+            "cve-supersession-wrong-scope",
+            "cve",
+            "contract",
+            "subject_mismatch",
+            "changes the superseding decision's tested subject so its "
+            "supersedes link falls outside the superseded decision's scope "
+            "(cve.md section 7.2) and is ignored",
+            lambda record: record["subjects"][0].update(
+                {"digest": fixture_digest("cve-other-image")}
+            ),
         ),
     ]
     for name, record, entry in mutations:

@@ -1065,6 +1065,8 @@ An assessment contract MAY use OMS as follows:
 - **Issuer relationship.** OMS authenticates a signer of the model bytes. It does not prove that the signer is the publisher, the claim asserter, or an independent assessor. A trust policy MUST NOT infer assessment independence from an OMS signature.
 - **Freshness and revocation.** OMS verification does not by itself establish that the model is current, unrevoked, or the version a workload deployed. The consumer still applies the binding, lifecycle, and deployed-digest rules in this specification.
 
+OMS MAY also establish a deployed `rep:manifest` digest for a consumer that holds no bytes, when the trust policy authorizes the signer. The consumer verifies the bundle signature, checks that the signed root digest equals the root digest the workload declares, and rebuilds the per-file digest list in the predicate into a `rep:manifest` digest under the §4.2 construction. This is subject binding, not a comparison of `rep:oms-root` with `rep:manifest`. Establishing the digest this way does not by itself make any assessment claim satisfied; the consumer still evaluates the assessment records under their contract.
+
 A typical composition is: verify the OMS bundle, verify that the model files match its manifest, record the OMS root as a subject or evidence, and then evaluate the assessment run and decision. Failure of OMS verification makes the associated subject binding `invalid` or `untrusted`; it does not make the lineage, licence, or vulnerability claim `contradicted`.
 
 ## 10. Prior-art mapping (informative)

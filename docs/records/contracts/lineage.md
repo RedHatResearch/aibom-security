@@ -113,7 +113,7 @@ Every lineage decision MUST carry `claim.parameters.mode`, `claim.parameters.dec
 - `declared_origin` is `explicit` or `inferred`. `explicit` means the asserter states the relation; `inferred` means the asserter or a reader derived it.
 - `declared_completeness` is `complete`, `incomplete`, or `unknown`. It describes the declaration's parent/hop set, not the verifier's coverage.
 - `candidate` is REQUIRED and is the `{type, digest}` of the claimed candidate manifest, with `type` REQUIRED and equal to `rep:manifest`. For a decisive decision it MUST equal the candidate `rep:manifest` input of the cited run.
-- `candidateTensor` is REQUIRED for a decisive decision and is the `{type, digest}` of the candidate tensor subset, with `type` REQUIRED and equal to `rep:tensor-subset`. It MUST equal the cited run's candidate `rep:tensor-subset` input.
+- `candidateTensor` is REQUIRED for a decisive decision and is the `{type, digest}` of the candidate tensor subset, with `type` REQUIRED and equal to `urn:aibom:rep:tensor-subset`. It MUST equal the cited run's candidate `urn:aibom:rep:tensor-subset` input.
 - `referenceSet` is REQUIRED for `recipe`/`descent` and is a `{type, digest}` equal to the cited run's `reference_set` input, with `type` REQUIRED and equal to `urn:aibom:rep:catalogue-rows`.
 - `quantizationRecipe` is REQUIRED for `recipe`. It is a `ResourceRef`-shaped `{role, type, uri, digest, mediaType}` with `role = "quantization_recipe"` and `type = "urn:aibom:rep:quantization-recipe"`. It MUST also appear in the cited run's `run.inputs` with the same role, type, URI, digest, and media type. The `recipe` method MUST use exactly this recipe; a recipe digest not covered by the calibration domain makes the calibration `out_of_domain`.
 - `transformGroup` is REQUIRED for `correspondence`. It has the same shape with `role = "transform_group"` and `type = "urn:aibom:rep:transform-group"`, and MUST also appear in `run.inputs`. The `correspondence` method MUST test exactly this group; a group digest not covered by the calibration domain makes the calibration `out_of_domain`.
@@ -153,7 +153,7 @@ Accordingly:
 4. `identity` mode MUST use the reserved declared relation scheme `urn:aibom:identity:1`, term `canonical_tensor_equality`, with qualifier absent, `declared_depth = "any"`, `declared_origin = "explicit"`, and `declared_completeness = "complete"`. `claim.predicate` MUST be `urn:aibom:lineage:predicate:identical-content:1`; the source's checksum predicate, if any, is retained only as `claim.parameters.predicateLabel`.
 5. An `identity` run's `result.value.relation` MUST be `identity`, `result.value.transformationClass` MUST be `identity`, and the statistic unit MUST be `canonical_tensor_match` with value `1` for a match and `0` for a mismatch. `null` means the comparison could not be performed.
 6. The identity path's `calibration` object MUST be present on a completed run, but its `status` MAY be `missing` (with all references and `digest` null), because equality is not calibrated against a null. This is the only mode for which a decisive outcome does not require `calibration.status = "valid"`. When a null/fit is supplied it is informational only and MUST NOT turn the equality into an LR decision. `identity` is exempt from the calibration-domain requirement in §8.3 and from the accept/reject band requirements in §6.4/§6.5.
-7. Identity scoring MUST compare the normalized canonical tensor representation named by the tested and candidate `rep:tensor-subset` digests. This contract does not invent a second normalization: the exact normalization, tensor ordering, dtype/layout conversion, and byte encoding MUST be supplied by the method-registration profile named by `run.method.id`, version, and digest, and that profile MUST be authorized by the trust policy. A method without such a profile is `unsupported`; an unresolved required profile artifact is `indeterminate`. A digest-only shortcut is permitted only when the registered method verifies that the two artifacts have the same canonical tensor representation, not merely the same packaging bytes.
+7. Identity scoring MUST compare the normalized canonical tensor representation named by the tested and candidate `urn:aibom:rep:tensor-subset` digests. This contract does not invent a second normalization: the exact normalization, tensor ordering, dtype/layout conversion, and byte encoding MUST be supplied by the method-registration profile named by `run.method.id`, version, and digest, and that profile MUST be authorized by the trust policy. A method without such a profile is `unsupported`; an unresolved required profile artifact is `indeterminate`. A digest-only shortcut is permitted only when the registered method verifies that the two artifacts have the same canonical tensor representation, not merely the same packaging bytes.
 8. `identity` has exactly one outcome algorithm: if the run is `completed`, bound, and has `statistic.value = "1"`, the outcome is `satisfied`; if `statistic.value = "0"`, the outcome is `contradicted`; if the statistic is `null`, the outcome is `inconclusive` with `no_usable_score` or `probe_unavailable`. No other statistic value is valid for `identity`. `acceptAt`, `rejectAt`, and `policy.parameters.unit` MUST be absent for an `identity` decision, and `policy.parameters.procedure` MUST be `urn:aibom:procedure:exact-identity:1`. The stored outcome MUST equal this result, or the decision is `invalid`; an accepted `identity` decision maps to `pass`/`fail`/`hold` by `gate_read` exactly like any other accepted decision. The outcome is not an ancestry assertion: it is a scoped statement about canonical tensor content.
 
 A decision that names `claim.parameters.mode = "identity"` but uses any predicate, scheme, or term other than the reserved identity declaration is `invalid`. `identity` claims are never sent to the relation crosswalk. A non-`identity` claim that uses `urn:aibom:identity:1` is `invalid`.
@@ -284,12 +284,12 @@ A lineage decision MUST have at least one `subjects[]` entry with `role = "teste
 
 A decisive (`satisfied` or `contradicted`) lineage decision MUST additionally carry:
 
-- a tested `rep:tensor-subset` subject; and
+- a tested `urn:aibom:rep:tensor-subset` subject; and
 - a `claim.parameters.candidateTensor` naming the candidate tensor subset, with the cited run carrying that subset as a `candidate` input.
 
 A decision MUST NOT carry more than one tested manifest and one tested tensor-subject in this revision. A locator MAY identify where the bytes were read, but it does not bind them.
 
-The `rep:manifest` construction is the single normative construction in the envelope's representation registry (§4.2 of the envelope): the SHA-256 of the RFC 8785 canonical JSON of the path-sorted `{path, sha256}` entries for the complete file set. Lineage does not define a private manifest variant. The `rep:tensor-subset` digest identifies the exact normalized tensor population the method read; its normalization and byte encoding are supplied by the method-registration profile. A different tensor subset does not create a different scope, but it must be carried so a consumer can check the evidence actually used.
+The `rep:manifest` construction is the single normative construction in the envelope's representation registry (§4.2 of the envelope): the SHA-256 of the RFC 8785 canonical JSON of the path-sorted `{path, sha256}` entries for the complete file set. Lineage does not define a private manifest variant. The `urn:aibom:rep:tensor-subset` digest identifies the exact normalized tensor population the method read; its normalization and byte encoding are supplied by the method-registration profile. A different tensor subset does not create a different scope, but it must be carried so a consumer can check the evidence actually used.
 
 An `rep:oms-root` value is a different digest construction and MUST NOT be compared to `rep:manifest`. Where an OMS root is supplied, it is matched only against an `rep:oms-root` subject; a manifest binding is required independently.
 
@@ -299,7 +299,7 @@ An `rep:oms-root` value is a different digest construction and MUST NOT be compa
 
 | Role | Required type | Meaning |
 |---|---|---|
-| `candidate` | `rep:manifest` and, for decisive outcomes, `rep:tensor-subset` | The claimed parent artifact named by `claim.parameters.candidate` / `candidateTensor`. |
+| `candidate` | `rep:manifest` and, for decisive outcomes, `urn:aibom:rep:tensor-subset` | The claimed parent artifact named by `claim.parameters.candidate` / `candidateTensor`. |
 | `reference_set` | `urn:aibom:rep:catalogue-rows` | The declared pool against which the candidate was ranked. Exactly one is required for `recipe`/`descent`; `correspondence` may omit it only when the authorized method-registration profile explicitly states that the null is not pool-relative. |
 | `null` | `urn:aibom:rep:null-distribution` | The calibration null artifact, when calibration is valid. |
 | `fit` | `urn:aibom:rep:calibration-fit` | The fitted calibration artifact, when calibration is valid. |
@@ -320,7 +320,7 @@ For a declaration naming multiple candidates, v1 requires one decision per candi
 
 ### 5.3 Run binding and issuer match
 
-**V1 cardinality.** A lineage decision MUST cite exactly one run in `observations[]`, MUST carry exactly one candidate pair (one candidate `rep:manifest` and, for a decisive decision, one candidate `rep:tensor-subset`), and MUST carry at most one tested manifest and one tested tensor subject. A multi-run or candidate-set decision is outside v1 and is `invalid` with `aggregation_unregistered`; no multi-run decision can be decisive in v1. There is no aggregation profile, no "best" run, and no partial selection.
+**V1 cardinality.** A lineage decision MUST cite exactly one run in `observations[]`, MUST carry exactly one candidate pair (one candidate `rep:manifest` and, for a decisive decision, one candidate `urn:aibom:rep:tensor-subset`), and MUST carry at most one tested manifest and one tested tensor subject. A multi-run or candidate-set decision is outside v1 and is `invalid` with `aggregation_unregistered`; no multi-run decision can be decisive in v1. There is no aggregation profile, no "best" run, and no partial selection.
 
 A lineage decision whose claim has not yet been run, or whose outcome is `inconclusive` for a claim/policy reason, still cites exactly one run: the attempt is the evidence for the hold. A decision MUST NOT be used as a free-standing producer assertion with no run.
 
@@ -329,8 +329,8 @@ A lineage decision's `observations[]` MUST contain the id of the one run whose s
 - the cited run MUST resolve to a schema-valid, sealed `kind = "run"` record whose result type and version are `urn:aibom:result:lineage-run:1` / `1.0`;
 - the decision and the cited run MUST have the same `issuer`;
 - the cited run MUST have `run.status = "completed"`;
-- the cited run MUST carry the decision's tested `rep:manifest` and tested `rep:tensor-subset` role/type/digest pairs, exactly;
-- the cited run MUST carry the candidate `rep:manifest` and candidate `rep:tensor-subset` role/type/digest pairs named by `claim.parameters.candidate` and `candidateTensor`;
+- the cited run MUST carry the decision's tested `rep:manifest` and tested `urn:aibom:rep:tensor-subset` role/type/digest pairs, exactly;
+- the cited run MUST carry the candidate `rep:manifest` and candidate `urn:aibom:rep:tensor-subset` role/type/digest pairs named by `claim.parameters.candidate` and `candidateTensor`;
 - the cited run MUST carry the `reference_set`, `quantization_recipe`, `transform_group`, and `evaluation_context` inputs required by the claim, with role/type/digest equality to the claim parameters;
 - the decision's `result.value.relation` and `result.value.transformationClass` MUST equal the run's values unconditionally, as required by §2.3;
 - the decision's score and calibration MUST equal the run's statistic and calibration as defined in §6.3.
@@ -361,6 +361,9 @@ FailureValue = {
 ### 5.5 Deployed-digest binding
 
 A consumer that applies a decision to a deployed artifact MUST supply the deployed artifact's digest and verify it equals the decision's tested `rep:manifest` digest. A locator, repository name, tag, or model card match is insufficient. If no deployed digest is supplied, or it is not one of the decision's tested manifest digests, the consumer MUST return `unbound` for a decisive decision. This applies even when the stored `decision.outcome` is `satisfied` or `contradicted`.
+The binding above says what the consumer MUST verify, not who produced the bytes: the contract fixes the construction of `rep:manifest` (core §4.2), not who runs it. A consumer that does not hold the deployed artifact's bytes MAY establish the deployed `rep:manifest` digest as an attested assertion instead of recomputing it. It verifies an OpenSSF Model Signing bundle signature under core §9.5, checks that the signed root digest equals the root digest the workload declares (`rep:oms-root` compared only with `rep:oms-root`, never with `rep:manifest`), and recomputes the `rep:manifest` entries from the predicate's per-file digest list under the core §4.2 construction. This requires `serialization.method = "files"` with SHA-256 per-file digests, and the recomputed entries MUST cover the same file set the assessor's manifest covers. The trust policy then decides whether that signer may assert which files are deployed. OMS filters its own signature file and, by default, `.git`, `.gitignore`, `.gitattributes`, `.github`, and `ignore_paths`, so a recomputed manifest matches the assessor's manifest only when the signer's file set and the assessor's file set are the same files; a mismatch is `unbound`, never a binding to the wrong artifact.
+
+A consumer that holds no bytes and accepts no attestation cannot supply a deployed digest at all. Such a consumer can only carry a decisive lineage record as `unbound`, citing the decision's tested `rep:manifest` digest as the digest the decision is bound to. The decision remains usable as evidence about that artifact; it is not usable as a statement about the consumer's deployment.
 
 ## 6. Measurement, calibration, and decision band
 
@@ -602,7 +605,7 @@ TransformationWitness = {
 }
 ```
 
-`tested` and `candidate` MUST be the `rep:manifest` pairs; `testedTensor` and `candidateTensor` MUST be the `rep:tensor-subset` pairs; `method` MUST equal the run method. `quantizationRecipe` and `transformGroup` MUST be absent for `descent` (they are used only by witnesses for `recipe`/`correspondence` if a future profile requires them). `tested`, `candidate`, `testedTensor`, `candidateTensor`, and `method` are REQUIRED; `statement` is the only other optional member. `statement` is an optional human note and is not an outcome input.
+`tested` and `candidate` MUST be the `rep:manifest` pairs; `testedTensor` and `candidateTensor` MUST be the `urn:aibom:rep:tensor-subset` pairs; `method` MUST equal the run method. `quantizationRecipe` and `transformGroup` MUST be absent for `descent` (they are used only by witnesses for `recipe`/`correspondence` if a future profile requires them). `tested`, `candidate`, `testedTensor`, `candidateTensor`, and `method` are REQUIRED; `statement` is the only other optional member. `statement` is an optional human note and is not an outcome input.
 
 A witness **supports** the claim if and only if all of the following hold: the artifact digest matches the evidence reference; it parses as the closed object above; `mode = "descent"`; `relation` equals the decision and run relation; `transformationClass` equals the decision and run class; `tested`, `candidate`, `testedTensor`, and `candidateTensor` equal the decision's tested and candidate bindings; and `method` equals the cited run's method id, version, and digest. Any failure means the witness does not support the claim; a decisive outcome is then not permitted. An unresolved witness is consumer `indeterminate`; a malformed or mismatched witness is `invalid`; a well-formed witness that simply does not match is `inconclusive` with `entailment_block`.
 
@@ -658,7 +661,7 @@ The complete effective `policy.parameters` object is in scope because an externa
 For the example decision in §12.2, the canonical scope projection is:
 
 ```json
-{"assessed":{"relation":"descent","transformationClass":"training_descent"},"bindings":{"candidate":[{"digest":{"alg":"sha256","value":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"type":"rep:manifest"}],"referenceSet":[{"digest":{"alg":"sha256","value":"4444444444444444444444444444444444444444444444444444444444444444"},"type":"urn:aibom:rep:catalogue-rows"}]},"claim":{"parameters":{"candidate":{"digest":{"alg":"sha256","value":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"type":"rep:manifest"},"candidateTensor":{"digest":{"alg":"sha256","value":"1111111111111111111111111111111111111111111111111111111111111111"},"type":"rep:tensor-subset"},"declared_completeness":"complete","declared_depth":"any","declared_origin":"explicit","declared_relation":{"scheme":"spdx@3.0.1","term":"descendantOf"},"evaluationContexts":[],"mode":"descent","predicateLabel":"descendantOf","referenceSet":{"digest":{"alg":"sha256","value":"4444444444444444444444444444444444444444444444444444444444444444"},"type":"urn:aibom:rep:catalogue-rows"}},"predicate":"urn:aibom:lineage:predicate:descends-from:1"},"contract":{"digest":{"alg":"sha256","value":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"},"id":"urn:aibom:contract:lineage:1","mediaType":"application/json","version":"1.0"},"issuer":"urn:example:verifier","policy":{"digest":{"alg":"sha256","value":"49d1e7aa281e967a3571296b8148aea395148408e9fb4a491f52fbe99ce60044"},"id":"urn:aibom:policy:crosswalk","mediaType":"application/json","parameters":{"acceptAt":"2","procedure":"urn:aibom:procedure:calibrated-threshold:1","rejectAt":"-2","unit":"log10_lr"},"uri":"https://example.org/aibom/policies/crosswalk-2026-12-15.1.json","version":"2026-12-15.1"},"tested":[{"digest":{"alg":"sha256","value":"7c1e5a0f4b9d2e8a6f3c1b0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f"},"role":"tested","type":"rep:manifest"},{"digest":{"alg":"sha256","value":"a3f1c9e7b5d3a1f0e8c6b4d2a0f9e7c5b3d1a9f8e6c4b2d0a8f7e5c3b1d9a7f6"},"role":"tested","type":"rep:tensor-subset"}]}
+{"assessed":{"relation":"descent","transformationClass":"training_descent"},"bindings":{"candidate":[{"digest":{"alg":"sha256","value":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"type":"rep:manifest"}],"referenceSet":[{"digest":{"alg":"sha256","value":"4444444444444444444444444444444444444444444444444444444444444444"},"type":"urn:aibom:rep:catalogue-rows"}]},"claim":{"parameters":{"candidate":{"digest":{"alg":"sha256","value":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"type":"rep:manifest"},"candidateTensor":{"digest":{"alg":"sha256","value":"1111111111111111111111111111111111111111111111111111111111111111"},"type":"urn:aibom:rep:tensor-subset"},"declared_completeness":"complete","declared_depth":"any","declared_origin":"explicit","declared_relation":{"scheme":"spdx@3.0.1","term":"descendantOf"},"evaluationContexts":[],"mode":"descent","predicateLabel":"descendantOf","referenceSet":{"digest":{"alg":"sha256","value":"4444444444444444444444444444444444444444444444444444444444444444"},"type":"urn:aibom:rep:catalogue-rows"}},"predicate":"urn:aibom:lineage:predicate:descends-from:1"},"contract":{"digest":{"alg":"sha256","value":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"},"id":"urn:aibom:contract:lineage:1","mediaType":"application/json","version":"1.0"},"issuer":"urn:example:verifier","policy":{"digest":{"alg":"sha256","value":"49d1e7aa281e967a3571296b8148aea395148408e9fb4a491f52fbe99ce60044"},"id":"urn:aibom:policy:crosswalk","mediaType":"application/json","parameters":{"acceptAt":"2","procedure":"urn:aibom:procedure:calibrated-threshold:1","rejectAt":"-2","unit":"log10_lr"},"uri":"https://example.org/aibom/policies/crosswalk-2026-12-15.1.json","version":"2026-12-15.1"},"tested":[{"digest":{"alg":"sha256","value":"7c1e5a0f4b9d2e8a6f3c1b0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f"},"role":"tested","type":"rep:manifest"},{"digest":{"alg":"sha256","value":"a3f1c9e7b5d3a1f0e8c6b4d2a0f9e7c5b3d1a9f8e6c4b2d0a8f7e5c3b1d9a7f6"},"role":"tested","type":"urn:aibom:rep:tensor-subset"}]}
 ```
 
 ### 9.2 Currentness
@@ -744,7 +747,7 @@ The decision is a `satisfied` `descent` case with score `3.1` in `log10_lr`, ban
     },
     {
       "role": "tested",
-      "type": "rep:tensor-subset",
+      "type": "urn:aibom:rep:tensor-subset",
       "digest": {
         "alg": "sha256",
         "value": "a3f1c9e7b5d3a1f0e8c6b4d2a0f9e7c5b3d1a9f8e6c4b2d0a8f7e5c3b1d9a7f6"
@@ -827,7 +830,7 @@ The decision is a `satisfied` `descent` case with score `3.1` in `log10_lr`, ban
       },
       {
         "role": "candidate",
-        "type": "rep:tensor-subset",
+        "type": "urn:aibom:rep:tensor-subset",
         "digest": {
           "alg": "sha256",
           "value": "1111111111111111111111111111111111111111111111111111111111111111"
@@ -879,7 +882,7 @@ The decision is a `satisfied` `descent` case with score `3.1` in `log10_lr`, ban
       "unit": "tensors"
     }
   },
-  "id": "sha256:321c0275a21cbbcda0c34c6cccad452b412b9ae363e3973efa6e0a0872dcbc20"
+  "id": "sha256:bd77953c7d7d8d18073ec86f35692da016e7edc096dfc87e52fe93e1e6a483bc"
 }
 ```
 
@@ -908,7 +911,7 @@ The decision is a `satisfied` `descent` case with score `3.1` in `log10_lr`, ban
     },
     {
       "role": "tested",
-      "type": "rep:tensor-subset",
+      "type": "urn:aibom:rep:tensor-subset",
       "digest": {
         "alg": "sha256",
         "value": "a3f1c9e7b5d3a1f0e8c6b4d2a0f9e7c5b3d1a9f8e6c4b2d0a8f7e5c3b1d9a7f6"
@@ -1008,7 +1011,7 @@ The decision is a `satisfied` `descent` case with score `3.1` in `log10_lr`, ban
         }
       },
       "candidateTensor": {
-        "type": "rep:tensor-subset",
+        "type": "urn:aibom:rep:tensor-subset",
         "digest": {
           "alg": "sha256",
           "value": "1111111111111111111111111111111111111111111111111111111111111111"
@@ -1026,7 +1029,7 @@ The decision is a `satisfied` `descent` case with score `3.1` in `log10_lr`, ban
   },
   "observations": [
     {
-      "id": "sha256:321c0275a21cbbcda0c34c6cccad452b412b9ae363e3973efa6e0a0872dcbc20",
+      "id": "sha256:bd77953c7d7d8d18073ec86f35692da016e7edc096dfc87e52fe93e1e6a483bc",
       "mediaType": "application/vnd.aibom.assessment-record+json"
     }
   ],
@@ -1087,12 +1090,12 @@ The decision is a `satisfied` `descent` case with score `3.1` in `log10_lr`, ban
       "uri": "https://example.org/evidence/witness-1.json",
       "digest": {
         "alg": "sha256",
-        "value": "fb6735ba34d643faf824ddcf6dbd052ca469b5b5dd65e9c8880289e002be6fa0"
+        "value": "44693b596c7cd362bd479885f8d33e8bb552ca63c1da469b32b5ef98e29bde5e"
       },
       "mediaType": "application/vnd.aibom.transformation-witness+json"
     }
   ],
-  "id": "sha256:424d410921daaa62a4def3a509381b2f62e2568ea91279578c25a091f5e4c9eb"
+  "id": "sha256:ccd11774148ca24f05d2ac9d09eae9c09cb2e6fff4c2d9dddfbb9a1a3e6ab227"
 }
 ```
 
@@ -1309,14 +1312,14 @@ Its JCS canonical bytes have digest `135fe7711e9f6ce085a359c6b29623276f2ce53949f
     }
   },
   "testedTensor": {
-    "type": "rep:tensor-subset",
+    "type": "urn:aibom:rep:tensor-subset",
     "digest": {
       "alg": "sha256",
       "value": "a3f1c9e7b5d3a1f0e8c6b4d2a0f9e7c5b3d1a9f8e6c4b2d0a8f7e5c3b1d9a7f6"
     }
   },
   "candidateTensor": {
-    "type": "rep:tensor-subset",
+    "type": "urn:aibom:rep:tensor-subset",
     "digest": {
       "alg": "sha256",
       "value": "1111111111111111111111111111111111111111111111111111111111111111"
@@ -1333,10 +1336,10 @@ Its JCS canonical bytes have digest `135fe7711e9f6ce085a359c6b29623276f2ce53949f
 }
 ```
 
-Its JCS canonical bytes have digest `fb6735ba34d643faf824ddcf6dbd052ca469b5b5dd65e9c8880289e002be6fa0`. The calibration digest is `ef4360bf9db01ffeb869046267b674d3610e9df619487ea568dbe11b2dfdf21d`, the run id is `sha256:321c0275a21cbbcda0c34c6cccad452b412b9ae363e3973efa6e0a0872dcbc20`, and the decision id is `sha256:424d410921daaa62a4def3a509381b2f62e2568ea91279578c25a091f5e4c9eb`. The decision's scope projection, canonicalized with RFC 8785, is:
+Its JCS canonical bytes have digest `44693b596c7cd362bd479885f8d33e8bb552ca63c1da469b32b5ef98e29bde5e`. The calibration digest is `ef4360bf9db01ffeb869046267b674d3610e9df619487ea568dbe11b2dfdf21d`, the run id is `sha256:bd77953c7d7d8d18073ec86f35692da016e7edc096dfc87e52fe93e1e6a483bc`, and the decision id is `sha256:ccd11774148ca24f05d2ac9d09eae9c09cb2e6fff4c2d9dddfbb9a1a3e6ab227`. The decision's scope projection, canonicalized with RFC 8785, is:
 
 ```json
-{"assessed":{"relation":"descent","transformationClass":"training_descent"},"bindings":{"candidate":[{"digest":{"alg":"sha256","value":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"type":"rep:manifest"}],"referenceSet":[{"digest":{"alg":"sha256","value":"4444444444444444444444444444444444444444444444444444444444444444"},"type":"urn:aibom:rep:catalogue-rows"}]},"claim":{"parameters":{"candidate":{"digest":{"alg":"sha256","value":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"type":"rep:manifest"},"candidateTensor":{"digest":{"alg":"sha256","value":"1111111111111111111111111111111111111111111111111111111111111111"},"type":"rep:tensor-subset"},"declared_completeness":"complete","declared_depth":"any","declared_origin":"explicit","declared_relation":{"scheme":"spdx@3.0.1","term":"descendantOf"},"evaluationContexts":[],"mode":"descent","predicateLabel":"descendantOf","referenceSet":{"digest":{"alg":"sha256","value":"4444444444444444444444444444444444444444444444444444444444444444"},"type":"urn:aibom:rep:catalogue-rows"}},"predicate":"urn:aibom:lineage:predicate:descends-from:1"},"contract":{"digest":{"alg":"sha256","value":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"},"id":"urn:aibom:contract:lineage:1","mediaType":"application/json","version":"1.0"},"issuer":"urn:example:verifier","policy":{"digest":{"alg":"sha256","value":"49d1e7aa281e967a3571296b8148aea395148408e9fb4a491f52fbe99ce60044"},"id":"urn:aibom:policy:crosswalk","mediaType":"application/json","parameters":{"acceptAt":"2","procedure":"urn:aibom:procedure:calibrated-threshold:1","rejectAt":"-2","unit":"log10_lr"},"uri":"https://example.org/aibom/policies/crosswalk-2026-12-15.1.json","version":"2026-12-15.1"},"tested":[{"digest":{"alg":"sha256","value":"7c1e5a0f4b9d2e8a6f3c1b0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f"},"role":"tested","type":"rep:manifest"},{"digest":{"alg":"sha256","value":"a3f1c9e7b5d3a1f0e8c6b4d2a0f9e7c5b3d1a9f8e6c4b2d0a8f7e5c3b1d9a7f6"},"role":"tested","type":"rep:tensor-subset"}]}
+{"assessed":{"relation":"descent","transformationClass":"training_descent"},"bindings":{"candidate":[{"digest":{"alg":"sha256","value":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"type":"rep:manifest"}],"referenceSet":[{"digest":{"alg":"sha256","value":"4444444444444444444444444444444444444444444444444444444444444444"},"type":"urn:aibom:rep:catalogue-rows"}]},"claim":{"parameters":{"candidate":{"digest":{"alg":"sha256","value":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"type":"rep:manifest"},"candidateTensor":{"digest":{"alg":"sha256","value":"1111111111111111111111111111111111111111111111111111111111111111"},"type":"urn:aibom:rep:tensor-subset"},"declared_completeness":"complete","declared_depth":"any","declared_origin":"explicit","declared_relation":{"scheme":"spdx@3.0.1","term":"descendantOf"},"evaluationContexts":[],"mode":"descent","predicateLabel":"descendantOf","referenceSet":{"digest":{"alg":"sha256","value":"4444444444444444444444444444444444444444444444444444444444444444"},"type":"urn:aibom:rep:catalogue-rows"}},"predicate":"urn:aibom:lineage:predicate:descends-from:1"},"contract":{"digest":{"alg":"sha256","value":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"},"id":"urn:aibom:contract:lineage:1","mediaType":"application/json","version":"1.0"},"issuer":"urn:example:verifier","policy":{"digest":{"alg":"sha256","value":"49d1e7aa281e967a3571296b8148aea395148408e9fb4a491f52fbe99ce60044"},"id":"urn:aibom:policy:crosswalk","mediaType":"application/json","parameters":{"acceptAt":"2","procedure":"urn:aibom:procedure:calibrated-threshold:1","rejectAt":"-2","unit":"log10_lr"},"uri":"https://example.org/aibom/policies/crosswalk-2026-12-15.1.json","version":"2026-12-15.1"},"tested":[{"digest":{"alg":"sha256","value":"7c1e5a0f4b9d2e8a6f3c1b0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f"},"role":"tested","type":"rep:manifest"},{"digest":{"alg":"sha256","value":"a3f1c9e7b5d3a1f0e8c6b4d2a0f9e7c5b3d1a9f8e6c4b2d0a8f7e5c3b1d9a7f6"},"role":"tested","type":"urn:aibom:rep:tensor-subset"}]}
 ```
 
 A consumer reading this pair recomputes the run id and calibration digest, checks the tested manifest against the deployed bytes, verifies the policy artifact and crosswalk row (`spdx@3.0.1 descendantOf` → descent, any, directed, equivalent), resolves the run and evidence, checks the domain and witness bindings, and only then maps `satisfied` to pass. If the deployed digest is absent, the same pair returns `unbound`.

@@ -37,6 +37,8 @@ Each contract defines its result types, decision procedure, evidence requirement
 | [examples-gallery/](examples-gallery/) | Generated annotated HTML gallery of every fixture (valid and invalid), one page per domain |
 | `reference/` | Generated schema reference (js_offline HTML) |
 
+The Hub snapshot file sets hashed for `rep:manifest` are unfiltered per core §4.2. Local `.cache/` download bookkeeping lives under the `.work/` staging directory outside the artifact root, so it is absent from the hashed file set by root boundary, not by filtering.
+
 ## Try it
 
 From the repository root:
