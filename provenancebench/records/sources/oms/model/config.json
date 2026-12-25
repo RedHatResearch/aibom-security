@@ -1,0 +1,6 @@
+{
+  "architectures": ["OmsFixtureModel"],
+  "model_type": "oms_fixture",
+  "hidden_size": 8,
+  "note": "Synthetic fixture for OpenSSF Model Signing authenticity tests; not a real model."
+}

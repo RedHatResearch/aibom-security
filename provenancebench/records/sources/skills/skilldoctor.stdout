@@ -1,0 +1,12 @@
+/Users/aalsoreh/aibom-security/provenancebench/records/sources/skills/bundle/skills/dynamo-agent-harness/BENCHMARK.md [unknown]  A (100/100)
+  ✓ no findings
+
+/Users/aalsoreh/aibom-security/provenancebench/records/sources/skills/bundle/skills/dynamo-agent-harness/SKILL.md [skill]  A (100/100)
+  ✓ no findings
+
+/Users/aalsoreh/aibom-security/provenancebench/records/sources/skills/bundle/skills/dynamo-agent-harness/skill-card.md [unknown]  A (100/100)
+  ✓ no findings
+
+────────────────────────────────────────────────
+ Grade A  100/100  across 3 file(s)
+  0 error(s)  0 warning(s)  0 info

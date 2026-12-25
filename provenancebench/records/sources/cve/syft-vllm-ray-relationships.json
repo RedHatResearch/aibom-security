@@ -1,0 +1,12 @@
+[
+  {
+    "parent": "3b7b1756d5eaf527",
+    "child": "e705dde4df62a7f6",
+    "type": "dependency-of"
+  },
+  {
+    "parent": "e705dde4df62a7f6",
+    "child": "3b7b1756d5eaf527",
+    "type": "dependency-of"
+  }
+]

@@ -37,11 +37,49 @@ jobs:
           uv run --group docs python scripts/sota_lint.py
           uv run --group docs python scripts/sota_render.py --check
 
+      # The records pack must regenerate byte-for-byte and verify offline before
+      # the suite runs; the record tests consume its fixtures.
+      - name: Records pack (generate --check, verify)
+        run: |
+          uv run pbench-records generate --check
+          uv run pbench-records verify
+
       # Model-download/network integration tests are excluded from CI on purpose —
       # they hit the Hugging Face Hub and shouldn't gate every push. Run them
       # locally with `uv run pytest -m network`.
       - name: Test (pytest, offline only)
         run: uv run pytest -m "not network" -v
+
+  # The generated reference and gallery are committed; regenerate both (plus
+  # the RHDS skin) and fail if the tree is dirty. Must run after the same
+  # uv sync the existing jobs use.
+  docs-drift:
+    name: docs-drift (runs after the same uv sync the existing jobs use)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --all-packages --locked
+
+      # Regenerate the committed generated surfaces in place; a clean tree
+      # afterwards proves the committed artifacts are current. The RHDS skin
+      # must be idempotent for this check to be meaningful. The reference
+      # generator embeds a build timestamp footer; the skin strips it, making
+      # output deterministic — if the skin step is ever dropped, add
+      # --config footer_show_time=false to the generator or the diff will flake.
+      - name: Docs drift (regenerate + git diff --exit-code)
+        run: |
+          uv run --with json-schema-for-humans generate-schema-doc --config template_name=js_offline --config minimal=true provenancebench/records/schemas docs/records/reference/
+          uv run python scripts/build-example-gallery.py
+          uv run python scripts/rhds_skin.py
+          git diff --exit-code -- docs/records/reference docs/records/examples-gallery
 
   docker-smoke:
     runs-on: ubuntu-latest

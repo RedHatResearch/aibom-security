@@ -1,0 +1,464 @@
+{
+  "acceptance_checks": {
+    "amd64_manifest_digest_verified": true,
+    "commits_created": false,
+    "config_digest_verified": true,
+    "credentials_or_secrets_published": false,
+    "grype_db_pinned_and_checksum_verified": true,
+    "grype_report_present": true,
+    "image_pulled_by_amd64_digest": true,
+    "index_digest_verified": true,
+    "manifest_present": true,
+    "ray_CVE_2023_48022_observed": true,
+    "syft_report_present": true
+  },
+  "collected_at": "2026-12-20T19:15:39Z",
+  "collection_window": {
+    "docker_pull_completed": "2026-12-20T19:06:06Z",
+    "docker_pull_started": "2026-12-20T18:37:02Z",
+    "grype_db_archive_downloaded": "2026-12-20T18:41:51Z/2026-12-20T18:44:33Z",
+    "grype_db_downloaded": "2026-12-20T18:38:27Z/2026-12-20T18:40:57Z",
+    "grype_scan": "2026-12-20T19:07:14Z/2026-12-20T19:11:20Z",
+    "image_config_retrieved": "2026-12-20T18:41:08Z",
+    "registry_amd64_manifest_retrieved": "2026-12-20T18:37:00Z",
+    "registry_index_retrieved": "2026-12-20T18:36:52Z",
+    "syft_scan": "2026-12-20T19:06:08Z/2026-12-20T19:10:06Z"
+  },
+  "commands": {
+    "db": [
+      "GRYPE_CHECK_FOR_APP_UPDATE=false GRYPE_DB_AUTO_UPDATE=true grype db update",
+      "GRYPE_CHECK_FOR_APP_UPDATE=false GRYPE_DB_AUTO_UPDATE=false grype db status",
+      "grype db providers",
+      "curl -fsS 'https://grype.anchore.io/databases/v6/latest.json' -o db/v6-latest.json",
+      "curl -fsSL 'https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.11_2026-12-20T00:17:58Z_1797747511.tar.zst?checksum=sha256%3A62f8dda9990be848d4a7898a1211bda0ec619322c5354802ef4ee1108de4f1a4' -o /tmp/grype-vulnerability-db-v6.tar.zst",
+      "shasum -a 256 /tmp/grype-vulnerability-db-v6.tar.zst"
+    ],
+    "environment": {
+      "GRYPE_CHECK_FOR_APP_UPDATE": "false",
+      "GRYPE_DB_AUTO_UPDATE": "false",
+      "GRYPE_DB_VALIDATE_BY_HASH": "true",
+      "SYFT_CHECK_FOR_APP_UPDATE": "false"
+    },
+    "exit_codes": {
+      "docker_pull": 0,
+      "grype": 0,
+      "grype_db_update": 0,
+      "syft": 0
+    },
+    "grype": "GRYPE_CHECK_FOR_APP_UPDATE=false GRYPE_DB_AUTO_UPDATE=false GRYPE_DB_VALIDATE_BY_HASH=true grype 'docker:vllm/vllm-openai@sha256:df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6' --platform linux/amd64 --scope all-layers --by-cve -o json --file grype-report.json > grype.stdout 2> grype.stderr",
+    "post_scan": [
+      "shasum -a 256 grype-report.json syft-report.json > output-sha256.txt",
+      "GRYPE_CHECK_FOR_APP_UPDATE=false GRYPE_DB_AUTO_UPDATE=false grype db status > db/status-after-scans.txt",
+      "jq '<filters>' grype-report.json > grype-match-summary.json, grype-severity-counts.json, grype-namespace-counts.json, grype-CVE-2023-48022-matches.json",
+      "jq '<filters>' syft-report.json > syft-source-summary.json, syft-artifact-type-counts.json, syft-ray-artifacts.json, syft-vllm-artifacts.json"
+    ],
+    "registry_and_image": [
+      "curl -fsS --get 'https://auth.docker.io/token' --data-urlencode 'service=registry.docker.io' --data-urlencode 'scope=repository:vllm/vllm-openai:pull' | jq -r .token",
+      "curl -fsS -D registry/index.headers -o registry/index.json -H 'Authorization: Bearer <anonymous-token>' -H 'Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json' 'https://registry-1.docker.io/v2/vllm/vllm-openai/manifests/v0.10.2'",
+      "curl -fsS -D registry/linux-amd64-manifest.headers -o registry/linux-amd64-manifest.json -H 'Authorization: Bearer <anonymous-token>' -H 'Accept: application/vnd.docker.distribution.manifest.v2+json' 'https://registry-1.docker.io/v2/vllm/vllm-openai/manifests/sha256:df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6'",
+      "curl -fsSL -D registry/linux-amd64-config.headers -o registry/linux-amd64-config.json -H 'Authorization: Bearer <anonymous-token>' 'https://registry-1.docker.io/v2/vllm/vllm-openai/blobs/sha256:5791f8642d1b71d45d832e232250aeca6a9aeb99b89698dff3c1ca5eea7a9655'",
+      "docker pull --platform linux/amd64 vllm/vllm-openai@sha256:df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6",
+      "docker image inspect --platform linux/amd64 vllm/vllm-openai@sha256:df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6 > docker-image-inspect.json"
+    ],
+    "script_file": "commands.sh",
+    "script_sha256": "3b2fd458fde3c6503f37a6b0359f01c006090d56a06bd7ff9f829c7d48a96870",
+    "stdout_stderr": {
+      "grype_stderr_bytes": 0,
+      "grype_stdout_bytes": 0,
+      "syft_stderr_bytes": 0,
+      "syft_stdout_bytes": 0
+    },
+    "syft": "SYFT_CHECK_FOR_APP_UPDATE=false syft 'docker:vllm/vllm-openai@sha256:df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6' --platform linux/amd64 --scope all-layers --source-name 'vllm/vllm-openai' --source-version 'v0.10.2' -o syft-json=syft-report.json > syft.stdout 2> syft.stderr"
+  },
+  "evidence_kind": "local-container-vulnerability-scan",
+  "fallback": {
+    "note": "Docker and the target image were available; this is a local Grype run, not registry-published Clair/Quay evidence.",
+    "reason": null,
+    "used": false
+  },
+  "image": {
+    "config": {
+      "architecture": "amd64",
+      "bytes": 39019,
+      "created": "2025-09-13T17:17:12.04592793Z",
+      "digest": "sha256:5791f8642d1b71d45d832e232250aeca6a9aeb99b89698dff3c1ca5eea7a9655",
+      "entrypoint": [
+        "python3",
+        "-m",
+        "vllm.entrypoints.openai.api_server"
+      ],
+      "file": "registry/linux-amd64-config.json",
+      "headers_file": "registry/linux-amd64-config.headers",
+      "os": "linux",
+      "sha256": "5791f8642d1b71d45d832e232250aeca6a9aeb99b89698dff3c1ca5eea7a9655",
+      "workdir": "/vllm-workspace"
+    },
+    "docker_normalized_manifest": {
+      "bytes": 5477,
+      "digest_sha256_of_canonical_json": "sha256:8690901598142a8d39baeeced888012a3b3f3fca70c33a8be46aba3cac903d32",
+      "file": "registry/linux-amd64-manifest-normalized.json",
+      "note": "Syft 1.58.0 and Grype 0.124.0 report this digest as source.metadata.manifestDigest/source.target.manifestDigest. Docker Desktop's containerd store rewrote the registry manifest into canonical JSON and uncompressed layer descriptors; config digest and image content are unchanged. The registry manifest digest remains df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6, which is the digest used to pull and to bind the scan."
+    },
+    "index": {
+      "bytes": 743,
+      "digest": "sha256:607442e407b0fea97f8a132a78b787c121a996dd4de181fa08e8da06e71ec2db",
+      "dockerhub_tag_metadata_file": "registry/dockerhub-tag-v0.10.2.json",
+      "file": "registry/index.json",
+      "headers_file": "registry/index.headers",
+      "media_type": "application/vnd.docker.distribution.manifest.list.v2+json",
+      "sha256": "607442e407b0fea97f8a132a78b787c121a996dd4de181fa08e8da06e71ec2db"
+    },
+    "manifest": {
+      "bytes": 7034,
+      "compressed_layer_bytes": 11465533671,
+      "digest": "sha256:df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6",
+      "file": "registry/linux-amd64-manifest.json",
+      "headers_file": "registry/linux-amd64-manifest.headers",
+      "layer_count": 32,
+      "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+      "sha256": "df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6",
+      "uncompressed_image_bytes_docker": 11465579724,
+      "uncompressed_image_bytes_syft": 22490862695
+    },
+    "platform": "linux/amd64",
+    "pull": {
+      "command": "docker pull --platform linux/amd64 vllm/vllm-openai@sha256:df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6",
+      "digest_reported": "sha256:df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6",
+      "inspect_file": "docker-image-inspect.json",
+      "local_image_id": "sha256:df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6",
+      "log_file": "docker-pull.log",
+      "repo_digests": [
+        "vllm/vllm-openai@sha256:df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6"
+      ],
+      "status": "Downloaded newer image for vllm/vllm-openai@sha256:df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6"
+    },
+    "reference": "vllm/vllm-openai:v0.10.2",
+    "registry_access": {
+      "credential_check": "Docker config auths was empty; docker-credential-desktop get for https://index.docker.io/v1/ returned no entry; no credential helper was invoked by the scan commands.",
+      "credentials_used": false,
+      "method": "anonymous Docker Hub bearer token, scope repository:vllm/vllm-openai:pull",
+      "redactions": "Client IP addresses, the signed CloudFront blob redirect query string, and one Cloudflare cookie were replaced with [REDACTED_*] markers. No registry credentials, bearer tokens, or private keys are present.",
+      "registry_responses": [
+        "registry/index.headers",
+        "registry/linux-amd64-manifest.headers",
+        "registry/linux-amd64-config.headers"
+      ]
+    },
+    "repository": "docker.io/vllm/vllm-openai",
+    "tag": "v0.10.2"
+  },
+  "limits": {
+    "db_snapshot": "Findings are relative to Grype DB v6.1.11 built 2026-12-20T06:18:31Z. New advisories or DB corrections after that snapshot are not represented.",
+    "no_authenticated_scan": "Registry access and scans used anonymous pulls. No private registry credentials, entitlement data, or vendor authenticated feeds were used.",
+    "no_runtime_or_service_test": "No vLLM server, Ray job, or exploit workload was executed to test the vulnerability. The only container invocations were read-only metadata inspection commands against the image.",
+    "not_a_vex_statement": "The report is not VEX. Grype's 'not-fixed' state is scanner/advisory metadata, not a vendor statement that this product is unaffected. NVD marks CVE-2023-48022 as disputed and records the vendor's network-boundary position; that position is not a reachability verdict.",
+    "scanner_finding_is_not_reachability": "Grype and Syft establish that a package version exists in the image and that an advisory's version constraint matches. They do not establish that the vulnerable Ray job-submission code is reachable, that a Ray cluster/agent is started, that the affected API is exposed to an attacker, or that exploitation occurred. vLLM's installed metadata declares ray[cgraph]>=2.48.0 as an unconditional requirement; Ray's own metadata declares vllm>=0.10.0 under extra == \"llm\". These are declared requirements, not proof of a runtime call path. The SBOM's dependency-of edges are Syft-derived metadata and do not show reachability.",
+    "scanner_scope": "Grype used --scope all-layers and --platform linux/amd64. Results cover this image manifest only, not other tags, architectures, rebuilds, or later vLLM releases.",
+    "source_text_interpretation": "Do not call Ray optional from this evidence. vLLM declares ray[cgraph]>=2.48.0 unconditionally; Ray declares vllm>=0.10.0 only under extra == \"llm\". Syft dependency edges are derived metadata, not runtime call paths.",
+    "timestamp_normalization": "Grype descriptor.timestamp is recorded in local +01:00 form; collection window values are UTC from the commands that ran.",
+    "unsigned_report": "The Grype JSON, Syft JSON, and this manifest are unsigned. No cosign/Sigstore signature, transparency-log entry, or signed attestation was created or verified. Integrity is limited to the recorded local sha256 digests."
+  },
+  "observed_findings": {
+    "critical_findings_file": "grype-critical-findings.json",
+    "dependency_context": {
+      "metadata_files": [
+        "vllm-metadata-lines-60-105.txt",
+        "vllm-metadata-extras-ray.txt",
+        "vllm-ray-requires-dist.json",
+        "ray-vllm-requires-dist.json"
+      ],
+      "ray_is_declared_dependency_of_vllm": true,
+      "ray_requires_dist_for_vllm": "vllm>=0.10.0; extra == \"llm\"",
+      "ray_vllm_requirement_is_extra_gated": true,
+      "syft_dependency_edges_are_derived": true,
+      "syft_dependency_relationships_file": "syft-vllm-ray-relationships.json",
+      "vllm_provides_extras": [
+        "bench",
+        "tensorizer",
+        "fastsafetensors",
+        "runai",
+        "audio",
+        "video",
+        "flashinfer",
+        "petit-kernel"
+      ],
+      "vllm_requirement_is_unconditional_in_metadata": true,
+      "vllm_requires_dist": "ray[cgraph]>=2.48.0"
+    },
+    "grype_matches": 6345,
+    "ignored_matches": 8535,
+    "interpretation_note": "Do not describe Ray as optional based on these artifacts. vLLM's metadata has Requires-Dist: ray[cgraph]>=2.48.0 without an extra marker. Syft emits both dependency-of directions for vllm and ray, but those are derived package metadata, not runtime evidence.",
+    "namespace_counts": {
+      "github:language:java": 22,
+      "github:language:python": 313,
+      "govulndb:language:go": 1,
+      "nvd:cpe": 231,
+      "nvd:language:python": 105,
+      "ubuntu:distro:ubuntu:22.04": 5673
+    },
+    "other_ray_findings": [
+      {
+        "constraint": "<=2.52.0 (python)",
+        "fix_state": "not-fixed",
+        "id": "CVE-2025-34351",
+        "severity": "Critical"
+      },
+      {
+        "constraint": "<2.52.0 (python)",
+        "fix_state": "fixed",
+        "fixed_version": "2.52.0",
+        "id": "CVE-2025-62593",
+        "severity": "Critical"
+      },
+      {
+        "constraint": "<2.57.0 (python)",
+        "fix_state": "fixed",
+        "fixed_version": "2.57.0",
+        "id": "CVE-2026-126195",
+        "severity": "High"
+      },
+      {
+        "constraint": "<2.54.0 (python)",
+        "fix_state": "fixed",
+        "fixed_version": "2.54.0",
+        "id": "CVE-2026-27482",
+        "severity": "Medium"
+      },
+      {
+        "constraint": ">=2.49.0,<2.55.0 (python)",
+        "fix_state": "fixed",
+        "fixed_version": "2.55.0",
+        "id": "CVE-2026-41486",
+        "severity": "High"
+      },
+      {
+        "constraint": "<2.56.0 (python)",
+        "fix_state": "fixed",
+        "fixed_version": "2.56.0",
+        "id": "CVE-2026-57516",
+        "severity": "High"
+      }
+    ],
+    "ray_all_findings_file": "grype-ray-all-matches.json",
+    "ray_cve_2023_48022": {
+      "artifact": "ray",
+      "artifact_purl": "pkg:pypi/ray@2.49.1",
+      "artifact_type": "python",
+      "artifact_version": "2.49.1",
+      "cvss_base_score": 9.8,
+      "cvss_v3_1": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "cwe": "CWE-918",
+      "data_source": "https://github.com/advisories/GHSA-6wgj-66m2-xxp2",
+      "db_nvd_record_file": "db/search-CVE-2023-48022-nvd.json",
+      "db_nvd_status": "disputed; NVD description says the vendor's position is that Ray is not intended for use outside a strictly controlled network environment",
+      "description": "Ray has arbitrary code execution via jobs submission API",
+      "epss": 0.84841,
+      "epss_date": "2026-12-19",
+      "epss_percentile": 0.99714,
+      "evidence_file": "grype-CVE-2023-48022-matches.json",
+      "fix_state": "not-fixed",
+      "fix_versions": [],
+      "ignored_match_count": 0,
+      "match_count": 1,
+      "match_type": "exact-direct-match",
+      "matcher": "python-matcher",
+      "namespace": "github:language:python",
+      "observed": true,
+      "related_id": "GHSA-6wgj-66m2-xxp2",
+      "searched_by": {
+        "language": "python",
+        "namespace": "github:language:python",
+        "package": {
+          "name": "ray",
+          "version": "2.49.1"
+        }
+      },
+      "severity": "Critical",
+      "version_constraint": "<=2.49.2 (python)",
+      "vulnerability_id": "CVE-2023-48022"
+    },
+    "severity_counts": {
+      "Critical": 26,
+      "High": 292,
+      "Low": 456,
+      "Medium": 5533,
+      "Negligible": 38
+    },
+    "syft_inventory": {
+      "artifacts": 864,
+      "binary": 15,
+      "deb": 579,
+      "go-module": 3,
+      "java-archive": 32,
+      "model": 1,
+      "python": 234,
+      "ray": {
+        "artifact_id": "3b7b1756d5eaf527",
+        "layer_id": "sha256:dc86b892ece2e50222310afe94fdd7910e4866e92e030d82351e21607b2aaa42",
+        "locations": [
+          "/usr/local/lib/python3.12/dist-packages/ray-2.49.1.dist-info/METADATA",
+          "/usr/local/lib/python3.12/dist-packages/ray-2.49.1.dist-info/RECORD",
+          "/usr/local/lib/python3.12/dist-packages/ray-2.49.1.dist-info/top_level.txt"
+        ],
+        "name": "ray",
+        "purl": "pkg:pypi/ray@2.49.1",
+        "version": "2.49.1"
+      },
+      "vllm": {
+        "artifact_id": "e705dde4df62a7f6",
+        "name": "vllm",
+        "purl": "pkg:pypi/vllm@0.10.2",
+        "version": "0.10.2"
+      }
+    },
+    "unique_matched_artifacts": 297,
+    "unique_vulnerability_ids": 1477
+  },
+  "outputs": {
+    "grype_report": {
+      "bytes": 73231247,
+      "descriptor": "grype 0.124.0; db schema v6.1.11; source userInput vllm/vllm-openai@sha256:df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6; platform linux/amd64; scope all-layers; by-cve",
+      "descriptor_timestamp": "2026-12-20T20:11:17.535913+01:00",
+      "file": "grype-report.json",
+      "sanitization": "Only descriptor.db.status.path was changed from /Users/aalsoreh/Library/Caches/grype/db/6/vulnerability.db to $HOME/Library/Caches/grype/db/6/vulnerability.db. No findings or source identities were altered. The sha256 above is of the sanitized file.",
+      "sha256": "7de4c70696d736a2327c5e80fba3fc8b51adb98f2d95d0b5c06ffdbe2d966bd3"
+    },
+    "grype_report_note": "Full 73MB Grype JSON not committed to the repository. SHA-256 digest is authoritative; the report can be reproduced by running the commands in commands.sh against the pinned image digest and DB checksum. Extracted findings (grype-CVE-2023-48022-matches.json, grype-critical-findings.json, grype-ray-all-matches.json, grype-run-metadata.json, grype-severity-counts.json) are committed as the working evidence.",
+    "output_digest_file": "output-sha256.txt",
+    "supporting_extracts": [
+      "grype-match-summary.json",
+      "grype-severity-counts.json",
+      "grype-namespace-counts.json",
+      "grype-critical-findings.json",
+      "grype-ray-all-matches.json",
+      "grype-CVE-2023-48022-matches.json",
+      "grype-CVE-2023-48022-summary.json",
+      "grype-ray-CVE-related-ids.txt",
+      "grype-run-metadata.json",
+      "syft-ray-artifacts.json",
+      "syft-ray-layer-evidence.json",
+      "syft-ray-metadata-summary.json",
+      "syft-vllm-artifacts.json",
+      "syft-vllm-detail.json",
+      "syft-vllm-ray-relationships.json",
+      "vllm-ray-requires-dist.json",
+      "vllm-provides-extra.json",
+      "ray-vllm-requires-dist.json",
+      "vllm-metadata-ray-lines.txt",
+      "vllm-metadata-extras-ray.txt",
+      "vllm-metadata-lines-60-105.txt",
+      "vllm-workspace-ray-requirements.txt",
+      "db/search-CVE-2023-48022.txt",
+      "db/search-CVE-2023-48022-nvd.json"
+    ],
+    "syft_report": {
+      "artifact_count": 864,
+      "artifact_type_counts_file": "syft-artifact-type-counts.json",
+      "bytes": 29985535,
+      "file": "syft-report.json",
+      "file_count": 24545,
+      "relationship_count": 27633,
+      "relationship_type_counts_file": "syft-relationship-type-counts.json",
+      "schema": "16.1.13",
+      "sha256": "10083eed3205056ae4b1b4a74adcd78a08e8c95b35fe5ddc9da0e449c8e6ab52",
+      "source_image_id": "sha256:5791f8642d1b71d45d832e232250aeca6a9aeb99b89698dff3c1ca5eea7a9655",
+      "source_manifest_digest_reported": "sha256:8690901598142a8d39baeeced888012a3b3f3fca70c33a8be46aba3cac903d32",
+      "source_summary_file": "syft-source-summary.json",
+      "source_user_input": "vllm/vllm-openai@sha256:df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6"
+    },
+    "syft_report_note": "Full 30MB Syft JSON not committed to the repository. SHA-256 digest is authoritative; reproduce via commands.sh. Extracted inventory data (syft-ray-artifacts.json, syft-vllm-detail.json, syft-source-summary.json) are committed as the working evidence."
+  },
+  "schema_version": 1,
+  "tools": {
+    "docker": {
+      "client_api_version": "1.55",
+      "client_binary": "/opt/homebrew/bin/docker",
+      "client_binary_sha256": "49d98ab806e8678cd6341b09dad6389e5bcd8a46513de7651053bee3d8366e8d",
+      "client_version": "29.7.1",
+      "client_version_file": "docker-client-version.json",
+      "server_api_version": "1.55",
+      "server_platform": "linux/arm64",
+      "server_version": "29.7.2",
+      "server_version_file": "docker-server-version.json",
+      "storage_driver": "overlayfs"
+    },
+    "grype": {
+      "binary": "/opt/homebrew/bin/grype",
+      "binary_sha256": "259245b02a5e1062512cc95747aae9804d268895e583c07fc217f1c81d657e56",
+      "build_date": "2026-12-16T22:56:05Z",
+      "git_commit": "Homebrew",
+      "go_version": "go1.27.5",
+      "install": "brew install grype syft",
+      "platform": "darwin/arm64",
+      "supported_db_schema": 6,
+      "supported_syft": "v1.58.0",
+      "version": "0.124.0"
+    },
+    "jq": {
+      "binary": "/usr/bin/jq",
+      "binary_sha256": "e4d3227110f47972f7f026c24f626ecf828081b44005890dcf819244a87a3c0e",
+      "version": "jq-1.8.2"
+    },
+    "syft": {
+      "binary": "/opt/homebrew/bin/syft",
+      "binary_sha256": "85df195a120786f0e9d7b3d8217e0306baeb6964ff8414ab3b8c170846388f29",
+      "build_date": "2026-12-16T19:13:29Z",
+      "git_commit": "Homebrew",
+      "go_version": "go1.27.5",
+      "install": "brew install grype syft",
+      "json_schema_version": "16.1.13",
+      "platform": "darwin/arm64",
+      "version": "1.58.0"
+    },
+    "version_files": [
+      "tool-versions.txt",
+      "tool-binary-sha256.txt"
+    ]
+  },
+  "vulnerability_database": {
+    "addition": 11,
+    "archive": {
+      "archive_sha256_file": "db/archive-sha256.txt",
+      "archive_size_file": "db/archive-size.txt",
+      "bytes": 244421158,
+      "checksum_pin": "sha256:62f8dda9990be848d4a7898a1211bda0ec619322c5354802ef4ee1108de4f1a4",
+      "content_type": "application/zstd",
+      "download_window_file": [
+        "db/archive-download-start.utc",
+        "db/archive-download-end.utc"
+      ],
+      "inner_sha256_file": "db/archive-vulnerability-db-sha256.txt",
+      "inner_vulnerability_db_bytes": 3267153920,
+      "inner_vulnerability_db_sha256": "2512104e8441ef796539230b8ff281afc62c7b56f680704446365804031e47df",
+      "latest_metadata_file": "db/v6-latest.json",
+      "members": [
+        "vulnerability.db"
+      ],
+      "sha256": "62f8dda9990be848d4a7898a1211bda0ec619322c5354802ef4ee1108de4f1a4",
+      "url": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.11_2026-12-20T00:17:58Z_1797747511.tar.zst"
+    },
+    "built": "2026-12-20T06:18:31Z",
+    "descriptor_metadata_file": "db/descriptor-metadata.json",
+    "grype_db_status_after_scans_file": "db/status-after-scans.txt",
+    "grype_db_status_file": "db/status.txt",
+    "grype_db_update_log_file": "db/grype-db-update.log",
+    "installed_db": {
+      "bytes": 4331544576,
+      "note": "Path redacted to $HOME. The installed DB is created by Grype from the pinned archive.",
+      "path": "$HOME/Library/Caches/grype/db/6/vulnerability.db",
+      "sha256": "2a36d839853b06a1498e53337713f999573df5e1672370407dec0bd6d8eef6f3"
+    },
+    "installed_import_file": "db/installed-import.json",
+    "model": 6,
+    "pinning": {
+      "method": "Grype DB was updated once, then GRYPE_DB_AUTO_UPDATE=false and GRYPE_CHECK_FOR_APP_UPDATE=false were set for every status, provider, and scan invocation.",
+      "note": "The DB was built 2026-12-20T06:18:31Z and used for both the scan and the post-scan status check.",
+      "report_descriptor_matches_installed_source": true
+    },
+    "provider_count": 28,
+    "provider_metadata_file": "db/providers.json",
+    "revision": 1,
+    "schema": "v6.1.11",
+    "status": "valid"
+  }
+}

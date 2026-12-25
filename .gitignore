@@ -34,3 +34,9 @@ htmlcov/
 
 # Generated smoke records: reproducible by rerunning the smoke.
 smokes/*/results.json
+
+# Bulk scan reports kept external; digests in sources/*/manifest.json are authoritative
+provenancebench/records/sources/cve/grype-report.json
+provenancebench/records/sources/cve/syft-report.json
+provenancebench/records/sources/cve/db/*.tar.zst
+provenancebench/records/__pycache__/

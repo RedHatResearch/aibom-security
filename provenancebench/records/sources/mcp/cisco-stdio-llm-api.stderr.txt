@@ -1,0 +1,4 @@
+╭─────────────────────────── Error scanning server ────────────────────────────╮
+│ Cannot proceed with scan - missing required configuration:                   │
+│   • API analyzer requested but MCP_SCANNER_API_KEY not configured            │
+╰──────────────────────────────────────────────────────────────────────────────╯

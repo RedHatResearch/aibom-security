@@ -1,0 +1,34 @@
+{
+  "id": "3b7b1756d5eaf527",
+  "name": "ray",
+  "version": "2.49.1",
+  "locations": [
+    {
+      "path": "/usr/local/lib/python3.12/dist-packages/ray-2.49.1.dist-info/METADATA",
+      "layerID": "sha256:dc86b892ece2e50222310afe94fdd7910e4866e92e030d82351e21607b2aaa42",
+      "accessPath": "/usr/local/lib/python3.12/dist-packages/ray-2.49.1.dist-info/METADATA",
+      "annotations": {
+        "evidence": "primary",
+        "visible": "true"
+      }
+    },
+    {
+      "path": "/usr/local/lib/python3.12/dist-packages/ray-2.49.1.dist-info/RECORD",
+      "layerID": "sha256:dc86b892ece2e50222310afe94fdd7910e4866e92e030d82351e21607b2aaa42",
+      "accessPath": "/usr/local/lib/python3.12/dist-packages/ray-2.49.1.dist-info/RECORD",
+      "annotations": {
+        "evidence": "supporting",
+        "visible": "true"
+      }
+    },
+    {
+      "path": "/usr/local/lib/python3.12/dist-packages/ray-2.49.1.dist-info/top_level.txt",
+      "layerID": "sha256:dc86b892ece2e50222310afe94fdd7910e4866e92e030d82351e21607b2aaa42",
+      "accessPath": "/usr/local/lib/python3.12/dist-packages/ray-2.49.1.dist-info/top_level.txt",
+      "annotations": {
+        "evidence": "supporting",
+        "visible": "true"
+      }
+    }
+  ]
+}

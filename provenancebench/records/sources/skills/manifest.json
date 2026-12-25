@@ -1,0 +1,492 @@
+{
+  "schema": "aibom.skills-source-evidence/v1",
+  "collected_at": "2026-12-20T18:39:54Z",
+  "collector": "SourceSkills",
+  "subject": {
+    "name": "dynamo-agent-harness",
+    "repository": "https://github.com/NVIDIA/skills",
+    "path": "skills/dynamo-agent-harness",
+    "commit": "9ff0dca919ab638204b82ecafdfb011d075d10e5",
+    "commit_committed_at": "2026-12-18T22:57:18-06:00",
+    "commit_subject": "chore(metadata): regenerate metadata.json, skills.sh.json, benchmarks.json, and versions.json",
+    "resolution": {
+      "method": "git ls-remote https://github.com/NVIDIA/skills.git HEAD refs/heads/main",
+      "resolved_at": "2026-12-20",
+      "head_sha": "9ff0dca919ab638204b82ecafdfb011d075d10e5",
+      "branch": "main",
+      "note": "HEAD and refs/heads/main resolved to the same SHA. Tree extracted with git archive at that commit; all 8 blob IDs were independently re-hashed and matched the commit tree."
+    },
+    "local_bundle_root": "bundle/skills/dynamo-agent-harness"
+  },
+  "bundle_inventory": {
+    "file": "bundle-inventory.json",
+    "file_count": 8,
+    "total_bytes": 57457,
+    "algorithm": "SHA-256 over file bytes; deterministic inventory digest is SHA-256 over UTF-8 lines '<relative POSIX path> NUL <size> NUL <file sha256> LF', sorted lexicographically by relative path",
+    "inventory_sha256": "4cd4375d79caf9b84babb4c89d691edd9fe10a7ca48779b4b015ca9078b3281e",
+    "signed_payload": {
+      "description": "Inventory digest recomputed excluding skill.oms.sig; matches the 7 resources listed in the in-toto predicate.",
+      "file_count": 7,
+      "total_bytes": 52152,
+      "inventory_sha256": "38dbc991bc4dba66c86ac056ccb10a8e56bc1bc9d9f20c6cf3146ece633452da"
+    },
+    "files": [
+      {
+        "path": "BENCHMARK.md",
+        "size": 10716,
+        "sha256": "119be3448506463d1d1358c60867ccdfe9a07dd92d98cd89182eea4a62d2f8c1"
+      },
+      {
+        "path": "SKILL.md",
+        "size": 10195,
+        "sha256": "c73340558e34d7335f7472a9b1c4a2317f642587007a9983ea47374029d7713e"
+      },
+      {
+        "path": "agents/openai.yaml",
+        "size": 537,
+        "sha256": "a159e679656dd37a85e7aa84702fbbd3869735dc26e7b3a481ec81424b88866f"
+      },
+      {
+        "path": "evals/evals.json",
+        "size": 6595,
+        "sha256": "2f9040f3fc72b0fb5bcabec2da13de9a36b119a281bb5e935825391b90ac32ee"
+      },
+      {
+        "path": "evals/files/request-trace.jsonl",
+        "size": 576,
+        "sha256": "666909750c8ef3a5062414f72e3e9511e11907831a9325f1883f591b114b70fe"
+      },
+      {
+        "path": "scripts/drive_harness.py",
+        "size": 16035,
+        "sha256": "ffb640925365aa6afab65b027cb9cf6d15fac92e31302c536979e1659f9aa1ed",
+        "git_mode": "100755"
+      },
+      {
+        "path": "skill-card.md",
+        "size": 7498,
+        "sha256": "2fe2e4e9cf7ae7b97a4151e39bc39a6fda8a63174e915e69f59ea5b267edd822"
+      },
+      {
+        "path": "skill.oms.sig",
+        "size": 5305,
+        "sha256": "b0058bf748b46d6c75784aa638e5522644bff624732cd9674d98c83f7e3654ba"
+      }
+    ]
+  },
+  "oms_signature": {
+    "file": "skill.oms.sig",
+    "source_path": "skills/dynamo-agent-harness/skill.oms.sig",
+    "media_type": "application/vnd.dev.sigstore.bundle.v0.3+json",
+    "sha256": "b0058bf748b46d6c75784aa638e5522644bff624732cd9674d98c83f7e3654ba",
+    "payload_type": "application/vnd.in-toto+json",
+    "predicate_type": "https://model_signing/signature/v1.0",
+    "payload_sha256": "5fb7c518071655c1dec9555aec41a6c32ece4936670056d2b1d494647dde1964",
+    "subject_name": "dynamo-agent-harness",
+    "subject_digest_sha256": "e81f234ddd401f919e0022bab3ee45659cfdb8646891a00cc496e8f512a87904",
+    "serialization": {
+      "method": "files",
+      "hash_type": "sha256",
+      "allow_symlinks": false,
+      "ignore_paths": [
+        ".gitattributes",
+        ".git",
+        ".github",
+        ".gitignore"
+      ]
+    },
+    "trust_anchor": {
+      "file": "nv-agent-root-cert.pem",
+      "source_path": "nv-agent-root-cert.pem",
+      "sha256": "fc15d9749a8933482b896e2b204fa59dc7bd86aac48e508d159a8c6dd14420fc",
+      "subject": "C=US, O=NVIDIA Corporation, CN=NVIDIA Agent Capabilities CA",
+      "issuer": "C=US, O=NVIDIA Corporation, CN=NVIDIA Agent Capabilities CA",
+      "certificate_sha256_fingerprint": "6F:1B:B8:75:B7:7A:EA:3F:C8:78:A7:A3:23:74:97:23:5C:53:65:76:01:37:5C:0E:F4:BD:CD:E6:9E:84:37:82",
+      "not_before": "2026-04-01T00:00:00Z",
+      "not_after": "9999-12-31T23:59:59Z",
+      "embedded_root_matches_anchor": true
+    },
+    "leaf_certificate": {
+      "subject": "C=US, O=NVIDIA Corporation, CN=NVIDIA Agent Skills Signing 001",
+      "issuer": "C=US, O=NVIDIA Corporation, CN=NVIDIA Agent Capabilities ICA 01",
+      "not_before": "2026-04-01T00:00:00Z",
+      "not_after": "2028-04-22T15:33:09Z",
+      "certificate_sha256_fingerprint": "AF:F3:D0:5A:20:60:3E:39:CD:0C:77:A5:AD:58:6A:BB:AA:54:A5:D5:75:01:34:BB:BE:2F:F5:F3:3E:0B:4C:41"
+    },
+    "chain_length": 3,
+    "intermediate_file": "oms-intermediate.pem",
+    "verification_instructions": {
+      "file": "oms-verification-instructions.mdx",
+      "source_path": "docs/signing-agent-skills.mdx",
+      "documented_install": "pip install model-signing pyopenssl certifi",
+      "documented_command": "model_signing verify certificate SKILL_DIR --signature SKILL_DIR/skill.oms.sig --certificate_chain nv-agent-root-cert.pem",
+      "documented_non_strict_option": "--ignore_unsigned_files",
+      "note": "The documentation states model-signing 1.1.1 needs pyopenssl and certifi but does not install them, and that strict verification should fail if unsigned files are added. It also states signing does not prove safety, only that the released artifact is the one that was signed."
+    },
+    "verification": {
+      "exercised": true,
+      "tool": "model-signing 1.1.1",
+      "tool_install": {
+        "method": "uv venv --python 3.12 .venv-oms && uv pip install --python .venv-oms/bin/python model-signing pyopenssl certifi",
+        "python": "3.12.13",
+        "packages": {
+          "model-signing": "1.1.1",
+          "pyopenssl": "26.5.1",
+          "certifi": "2026.11.20"
+        },
+        "install_exit_code": 0,
+        "install_log": "oms-install.log",
+        "note": "Installed into a temporary venv which was removed after verification; oms-install.log and oms-venv.log are preserved."
+      },
+      "command": "model_signing verify certificate bundle/skills/dynamo-agent-harness --signature bundle/skills/dynamo-agent-harness/skill.oms.sig --certificate_chain nv-agent-root-cert.pem",
+      "strict_unsigned_files": true,
+      "exit_code": 0,
+      "stdout_file": "oms-verify.stdout",
+      "stderr_file": "oms-verify.stderr",
+      "stdout": "Verification succeeded",
+      "result": "PASS: signature, certificate chain, and all signed payload digests verified against the extracted directory with no unsigned additions."
+    }
+  },
+  "tools": {
+    "skillspector": {
+      "version": "2.14.0",
+      "install": {
+        "method": "uv tool install skillspector==2.14.0",
+        "exit_code": 0,
+        "executable": "skillspector"
+      },
+      "version_command": "skillspector --version",
+      "version_output": "SkillSpector v2.14.0",
+      "normal_mode": {
+        "requested": true,
+        "command": "skillspector scan bundle/skills/dynamo-agent-harness --format json --output skillspector.json --report sarif=skillspector.sarif",
+        "no_llm_flag": false,
+        "exit_code": 0,
+        "stdout_file": "skillspector.stdout",
+        "stderr_file": "skillspector.stderr",
+        "json_output": "skillspector.json",
+        "sarif_output": "skillspector.sarif",
+        "llm_requested": true,
+        "llm_available": true,
+        "meta_analysis_applied": true,
+        "llm_calls_attempted": 5,
+        "llm_calls_succeeded": 5,
+        "execution_successful": true,
+        "provider": {
+          "configured_adapter": "nv_build",
+          "resolved_adapter": "openai",
+          "effective_adapter": "openai",
+          "model": "gpt-6.1-sol",
+          "model_source": "resolved_configuration",
+          "credentials_present_in_environment": [
+            "OPENAI_API_KEY",
+            "ANTHROPIC_API_KEY"
+          ],
+          "credentials_absent_in_environment": [
+            "NVIDIA_INFERENCE_KEY",
+            "SKILLSPECTOR_PROVIDER",
+            "SKILLSPECTOR_MODEL",
+            "GOOGLE_CLOUD_PROJECT",
+            "AZURE_OPENAI_API_KEY",
+            "AWS_PROFILE",
+            "AWS_REGION"
+          ],
+          "note": "Only environment variable names were recorded; values were neither read into evidence nor disclosed. SkillSpector resolved the provider to its openai adapter and a non-default model, gpt-6.1-sol. No browser login was used."
+        },
+        "inference_usage": {
+          "requests": 32,
+          "prompt_tokens": 116728,
+          "completion_tokens": 8533,
+          "cached_tokens": 0,
+          "cache_write_tokens": 115652,
+          "reasoning_tokens": 277,
+          "total_tokens": 125261,
+          "by_node": [
+            {
+              "node": "mcp_tool_poisoning",
+              "requests": 3,
+              "total_tokens": 5545
+            },
+            {
+              "node": "meta_analyzer",
+              "requests": 5,
+              "total_tokens": 30367
+            },
+            {
+              "node": "semantic_developer_intent",
+              "requests": 8,
+              "total_tokens": 32442
+            },
+            {
+              "node": "semantic_quality_policy",
+              "requests": 8,
+              "total_tokens": 31510
+            },
+            {
+              "node": "semantic_security_discovery",
+              "requests": 8,
+              "total_tokens": 25397
+            }
+          ]
+        },
+        "completeness": {
+          "status": "complete_with_caveats",
+          "is_complete": true,
+          "coverage_percent": 100.0,
+          "total_components": 8,
+          "scanned_components": 8,
+          "fully_inspected_files": 8,
+          "partially_inspected_files": 0,
+          "entirely_uninspected_files": 0,
+          "limitations": [],
+          "scope_exclusions": [],
+          "dependency_inspection": "not_requested",
+          "ledger_exceptions": [
+            {
+              "reason_code": "reference_missing",
+              "count": 4,
+              "paths": [
+                "SKILL.md:32",
+                "SKILL.md:75",
+                "SKILL.md:121",
+                "SKILL.md:132"
+              ],
+              "fatal": false
+            }
+          ]
+        },
+        "findings": {
+          "total": 44,
+          "before_filtering": 44,
+          "after_filtering": 44,
+          "by_rule": [
+            {
+              "id": "EA2",
+              "category": "Excessive Agency",
+              "pattern": "Autonomous Decision Making",
+              "severity": "MEDIUM",
+              "confidence": 0.85,
+              "count": 43,
+              "matched_tokens": {
+                "auto-approve": 16,
+                "--auto-approve": 14,
+                "auto_approve": 11,
+                "AUTO_APPROVE": 2
+              },
+              "surfaces": {
+                "code": 20,
+                "config": 2,
+                "docs": 4,
+                "instructions": 17
+              }
+            },
+            {
+              "id": "LP3",
+              "category": "MCP Least Privilege",
+              "finding": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, network.",
+              "severity": "MEDIUM",
+              "confidence": 0.7,
+              "count": 1,
+              "surfaces": {
+                "instructions": 1
+              }
+            }
+          ],
+          "risk_assessment": {
+            "score": 21,
+            "severity": "MEDIUM",
+            "recommendation": "CAUTION",
+            "max_issue_severity": "MEDIUM"
+          },
+          "llm_review": {
+            "outcome_counts": {
+              "disagreed": 44
+            },
+            "confidence_range": [
+              0.88,
+              0.99
+            ],
+            "tag_added": "llm-unconfirmed"
+          },
+          "sarif_results": 44
+        }
+      },
+      "static_control": {
+        "requested": true,
+        "reason": "Control to separate deterministic static findings from model/API-dependent analysis. Credentials were available, so the normal run was not blocked; this control was run in addition, not as a substitute.",
+        "command": "skillspector scan bundle/skills/dynamo-agent-harness --no-llm --format json --output skillspector-static.json --report sarif=skillspector-static.sarif",
+        "exit_code": 0,
+        "stdout_file": "skillspector-static.stdout",
+        "stderr_file": "skillspector-static.stderr",
+        "json_output": "skillspector-static.json",
+        "sarif_output": "skillspector-static.sarif",
+        "llm_requested": false,
+        "llm_available": false,
+        "meta_analysis_applied": false,
+        "inference_usage": [],
+        "execution_successful": true,
+        "completeness": {
+          "status": "complete_with_caveats",
+          "is_complete": true,
+          "coverage_percent": 100.0,
+          "total_components": 8,
+          "scanned_components": 8,
+          "ledger_exception_reason_codes": {
+            "reference_missing": 4
+          }
+        },
+        "findings": {
+          "total": 44,
+          "by_rule": {
+            "EA2": 43,
+            "LP3": 1
+          },
+          "risk_assessment": {
+            "score": 21,
+            "severity": "MEDIUM",
+            "recommendation": "CAUTION",
+            "max_issue_severity": "MEDIUM"
+          },
+          "sarif_results": 44
+        }
+      },
+      "normal_vs_static_comparison": {
+        "diff_file": "findings-normal-vs-static.diff",
+        "finding_identity": "id, file, start_line, start_column, match_fingerprint, and finding text",
+        "finding_identity_sets_equal": true,
+        "unique_finding_locations": 26,
+        "fields_identical_between_modes": [
+          "id",
+          "category",
+          "pattern",
+          "severity",
+          "confidence",
+          "location",
+          "finding",
+          "explanation",
+          "remediation",
+          "code_snippet",
+          "intent",
+          "match_fingerprint",
+          "occurrences",
+          "surface"
+        ],
+        "fields_changed_by_llm": {
+          "evidence": "empty in static control; normal mode adds llm_review_outcome='disagreed' and llm_review_confidence for all 44 findings",
+          "tags": "normal mode adds 'llm-unconfirmed' to all 44 findings after the LLM disagreed",
+          "finding_id": "all 44 differ; per-run identifiers, not stable across scans"
+        },
+        "analyzer_differences": "Normal mode ran mcp_tool_poisoning (4 work items), semantic_developer_intent (8), semantic_quality_policy (8), semantic_security_discovery (8), and meta_analyzer (5). Static control marked the four semantic/meta analyzers disabled and ran mcp_tool_poisoning with 1 work item. All static pattern, YARA, AST, taint, artifact-integrity, and MCP rule analyzers completed in both modes."
+      }
+    },
+    "skilldoctor": {
+      "package": "@studiomeyer-io/skilldoctor",
+      "version": "0.1.1",
+      "version_command": "npx --yes @studiomeyer-io/skilldoctor@0.1.1 --version",
+      "version_output_file": "skilldoctor-version.stdout",
+      "version_exit_code": 0,
+      "command": "npx --yes @studiomeyer-io/skilldoctor@0.1.1 check bundle/skills/dynamo-agent-harness --json skilldoctor.json --sarif skilldoctor.sarif --fail-on warning --no-color",
+      "exit_code": 0,
+      "stdout_file": "skilldoctor.stdout",
+      "stderr_file": "skilldoctor.stderr",
+      "json_output": "skilldoctor.json",
+      "sarif_output": "skilldoctor.sarif",
+      "result": {
+        "grade": "A",
+        "score": 100,
+        "files_reported": 3,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "findings": 0,
+        "files": [
+          {
+            "path": "BENCHMARK.md",
+            "kind": "unknown"
+          },
+          {
+            "path": "SKILL.md",
+            "kind": "skill"
+          },
+          {
+            "path": "skill-card.md",
+            "kind": "unknown"
+          }
+        ],
+        "note": "skilldoctor reported 3 files of the 8 in the bundle. Its JSON output does not include agents/openai.yaml, evals/evals.json, evals/files/request-trace.jsonl, scripts/drive_harness.py, or skill.oms.sig. No claim is made that those files were inspected."
+      }
+    }
+  },
+  "finding_determinism": {
+    "deterministic_static": {
+      "description": "Findings produced identically with --no-llm and in normal mode from local static analyzers: static regex/pattern rules, YARA, behavioral AST/taint, artifact integrity, and MCP rule checks. In this run the complete set of 44 findings (EA2 x43, LP3 x1), their locations, severities, confidences, explanations, remediations, code snippets, and match fingerprints were identical across both modes; risk score 21/MEDIUM/CAUTION was also identical.",
+      "evidence": "skillspector-static.json vs skillspector.json; compared by id/file/start_line/start_column/match_fingerprint/finding; identity sets equal, 26 unique locations. Only evidence, tags, and per-run finding_id differed.",
+      "stable_across_runs": "match_fingerprint is stable for the same static match. finding_id is a per-run UUID and differed for all 44 findings; do not use it as a stable identifier."
+    },
+    "model_or_api_dependent": {
+      "description": "LLM analyzer output and all fields derived from it: mcp_tool_poisoning semantic review, semantic_developer_intent, semantic_quality_policy, semantic_security_discovery, and meta_analyzer; inference_usage; llm_available; meta_analysis_applied; evidence.llm_review_outcome and evidence.llm_review_confidence; the llm-unconfirmed tag; and any LLM-discovered or LLM-suppressed findings in other runs.",
+      "observed_effect": "All 44 static findings received llm_review_outcome='disagreed' (confidence 0.88-0.99) and were tagged llm-unconfirmed, yet remained in the report. Normal-mode analyzer statuses and token usage have no counterpart in the static control.",
+      "nondeterminism": "SkillSpector's own metadata classifies the run as nondeterministic with control_status='provider_defaults', provider_guarantee=false, no requested seed, and provider-default temperature. Model gpt-6.1-sol is not in its token-limit registry (128000-token default warnings). Results may change with provider, model, sampling defaults, or API availability."
+    },
+    "skilldoctor": "Deterministic local linter in this run; no network/API/LLM use is indicated by its output. It reported zero findings, grade A (100/100), but only over the 3 files it classified."
+  },
+  "static_inspection_limitations": [
+    "Static inspection is not runtime safety. No skill script, entry point, eval, or generated command was executed. scripts/drive_harness.py was only read by the scanners; the skill's documented child-agent CLI spawning, network calls, and act-mode behavior were never exercised.",
+    "The skill spawns external coding-agent CLIs (claude, codex, opencode) and sends prompts/credentials to a user-supplied Dynamo endpoint. Runtime behavior, child-process behavior, network destinations, credential handling, and the effects of --auto-approve/act mode are outside this evidence.",
+    "The OMS signature proves only that the extracted directory matches what NVIDIA signed. It does not establish that the skill is safe, benign, or fit for purpose.",
+    "The vendored signature covers the seven non-signature files and was valid for this exact Git tree. It says nothing about later upstream commits or about files outside this directory.",
+    "SkillSpector coverage is 100% of the 8 components it recognized, but status is complete_with_caveats: four path-like references in SKILL.md (lines 32, 75, 121, 132) were unresolved/partial because they refer to runtime paths or quoted text, not bundled artifacts. Dependency inspection was not requested; no external/transitive references were fetched or scanned.",
+    "SkillSpector's 43 EA2 matches are lexical/static pattern hits on strings such as 'auto-approve' across code, config, docs, and instructions. They are not 43 distinct vulnerabilities. The normal-mode LLM disagreed with every finding and marked them llm-unconfirmed; they remained in the report. Treat severity/confidence as scanner output, not a verified exploit assessment.",
+    "skilldoctor reported only 3 of 8 files (SKILL.md, BENCHMARK.md, skill-card.md) and zero findings. Its clean grade must not be read as coverage of scripts/drive_harness.py, agents/openai.yaml, evals, or the OMS signature.",
+    "Scanners can miss obfuscated, novel, or context-dependent behavior; absence of findings is not evidence of absence of risk. No manual security audit or human review is claimed by this collection.",
+    "Normal-mode SkillSpector results are tied to the provider/model available at collection time and are not reproducible bit-for-bit. The static control is the reproducible baseline; LLM review outcomes are observations, not deterministic facts.",
+    "All timestamps and outputs reflect collection on 2026-12-20 against commit 9ff0dca919ab638204b82ecafdfb011d075d10e5 only."
+  ],
+  "outputs": {
+    "skillspector.json": {
+      "bytes": 115417,
+      "sha256": "3a7848688fdff7018eb085aaa610f813659a37705f634dbabc9c0df1807be8b3"
+    },
+    "skillspector.sarif": {
+      "bytes": 95772,
+      "sha256": "6909c06a87fe27f38c4868be82aaf7f59e73d447f7f0a8142600373a469348c5"
+    },
+    "skillspector-static.json": {
+      "bytes": 96651,
+      "sha256": "3c9d57ed4fc19f3f98152da172dd55d48cfed873d2e25163c1fafdf9409600a5"
+    },
+    "skillspector-static.sarif": {
+      "bytes": 89656,
+      "sha256": "23f805866ff876145f2c781c0d7c1f55c3838414427f2ade263a2868fca6c8bb"
+    },
+    "skilldoctor.json": {
+      "bytes": 945,
+      "sha256": "5e1b5af1d82dc5aab8367fa3a49b414573d60aac303677f40c3872ffa67614be"
+    },
+    "skilldoctor.sarif": {
+      "bytes": 16397,
+      "sha256": "79b02907abecd590b4581336cf9def407e74eba477c4853b2aef57afaf2f31c8"
+    }
+  },
+  "auxiliary_files": {
+    "bundle-inventory.json": "5d8316438dce0fddf1cef841f0323e08c43d279a1e35028764e232a783db93f4",
+    "nv-agent-root-cert.pem": "fc15d9749a8933482b896e2b204fa59dc7bd86aac48e508d159a8c6dd14420fc",
+    "nvidia-skills-readme.md": "7b7de09733d84d38d7aca868a3c7f25c81ddf87362fddf15d9a8e5a1eed9c19e",
+    "oms-verification-instructions.mdx": "706d135162071f1fd1050184648128d42936c41b89e74ae12dfcfcef7dc4846a",
+    "oms-verify.stdout": "10e7c840616a72cd8cabd945d2ba46b50b87ed77b1499c8f78e5c5d43cc4b2f2",
+    "oms-verify.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "oms-install.log": "45f836ffe504cf90eabe10ad3dc6db94778e74dc577058c9766c2a0ae869b3b5",
+    "oms-venv.log": "eeb786c34532600fac678d9166f1353d3fb251e74dd821e61647444433ca123e",
+    "oms-intermediate.pem": "91ffbfb442d25c1b29778ece207d662c0228b6d1de0ca98211c0ef478f1c1639",
+    "skill.oms.sig": "b0058bf748b46d6c75784aa638e5522644bff624732cd9674d98c83f7e3654ba",
+    "skilldoctor.stdout": "aef735c2eb2e2f88d0464dd153605bd377a4ed1fff3aa342fb44828732244387",
+    "skilldoctor.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skilldoctor-version.stdout": "80447316529fc62014fbaa047fb67c51ac30e32830cda370405349d8d66d196c",
+    "skilldoctor-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skillspector.stdout": "960c583bff34692a2b9d78ccad6a5aecb4ad538fcd657367c38494f8edd6c93d",
+    "skillspector.stderr": "91a03976661e8c4aa2732db6f5c9541fb336c2c57b1ccc1699e270e8b73814ce",
+    "skillspector-static.stdout": "cfaf8ff17480472c1bce379fee0c7b3d53a13929125831f4aea5aac3f12dcf67",
+    "skillspector-static.stderr": "6dde73cf08c10cbb11ae54865146191ab1885f0cabc9192d062443261d209b45",
+    "findings-normal-vs-static.diff": "22fc50f86b490764c205f1d4bdde262b23d6e56aa8e49e738bd869cc7d13eb4d"
+  }
+}

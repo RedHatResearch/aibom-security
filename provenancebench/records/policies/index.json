@@ -1,0 +1,106 @@
+{
+  "format": "urn:aibom:policy-index:1",
+  "policies": [
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "49d1e7aa281e967a3571296b8148aea395148408e9fb4a491f52fbe99ce60044"
+      },
+      "file": "policies/crosswalk-2026-12-15.1.json",
+      "id": "urn:aibom:policy:crosswalk",
+      "uri": "https://example.org/aibom/policies/crosswalk-2026-12-15.1.json",
+      "version": "2026-12-15.1"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "8d2248190cb61b82bbb521684fa12fe035e76faa01be7a45928426a492b07a3f"
+      },
+      "file": "policies/identity-policy-1.0.json",
+      "id": "urn:aibom:policy:exact-identity",
+      "uri": null,
+      "version": "1.0"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "2844d66c68c47900cbe804edb9201055de2e59ffd40936320539fb5c9f8b1b91"
+      },
+      "file": "policies/licence-policy-1.0.json",
+      "id": "urn:example:policy:licence-gate:1",
+      "uri": "https://example.org/aibom/policies/licence-policy-1.0.json",
+      "version": "1.0"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "42209fca5e4edc26578d8ec0857903d5597e8a32a10491dc8594a9cf419ad844"
+      },
+      "file": "policies/cve-policy-1.0.json",
+      "id": "urn:example:policy:cve-gate:1",
+      "uri": "https://example.org/aibom/policies/cve-policy-1.0.json",
+      "version": "1.0"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "b77aff5fbc79d0276b0343a452b4d53d08c3a12bc74279e52b3cf22f40df8cd4"
+      },
+      "file": "policies/mcp-ruleset-2026-12-01.json",
+      "id": "urn:example:ruleset:mcp-baseline",
+      "uri": null,
+      "version": "2026-12-01"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "0283e389b3e15baf1be814e46169de19d8e892f581844dddfe88b1dc34a84338"
+      },
+      "file": "policies/licence-consistent-policy-1.0.json",
+      "id": "urn:example:policy:licence-consistent:1",
+      "uri": "https://example.org/aibom/policies/licence-consistent-policy-1.0.json",
+      "version": "1.0"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "7d0780f1743f18e6394ca3817760f4a1b66d403d5b488a0b5859d3c813404036"
+      },
+      "file": "policies/cve-policy-critical-1.0.json",
+      "id": "urn:example:policy:cve-critical-gate:1",
+      "uri": "https://example.org/aibom/policies/cve-policy-critical-1.0.json",
+      "version": "1.0"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "5b51227e32103da70387165b4d66be59d7095303819755ce5e97a343a9dd4a5d"
+      },
+      "file": "policies/mcp-policy-1.0.json",
+      "id": "urn:aibom:policy:mcp-review:1",
+      "uri": "https://example.org/aibom/policies/mcp-policy-1.0.json",
+      "version": "1.0"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "eb1ca824cd2076c5a6fd6e16226baf81ca032ba383cc6643e71fae974609387a"
+      },
+      "file": "policies/skills-policy-1.0.json",
+      "id": "urn:example:policy:skills:1",
+      "uri": "https://example.org/aibom/policies/skills-policy-1.0.json",
+      "version": "1.0"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "636089b3090d7b8a6dea4fdd0c5d37e06a51ab051b83d2c97b14745cbc8dbd29"
+      },
+      "file": "policies/benchmark-policy-1.0.json",
+      "id": "urn:example:policy:mmlu-accuracy-floor",
+      "uri": "https://example.org/aibom/policies/benchmark-policy-1.0.json",
+      "version": "1.0"
+    }
+  ],
+  "version": "1.0"
+}

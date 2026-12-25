@@ -1,0 +1,6 @@
+╭─────────────────────────── Error scanning server ────────────────────────────╮
+│ Cannot proceed with scan - missing required configuration:                   │
+│   • API analyzer requested but MCP_SCANNER_API_KEY not configured            │
+│   • LLM analyzer requested but MCP_SCANNER_LLM_API_KEY not configured (or    │
+│ AWS credentials for Bedrock models)                                          │
+╰──────────────────────────────────────────────────────────────────────────────╯

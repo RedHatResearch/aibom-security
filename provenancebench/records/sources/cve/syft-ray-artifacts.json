@@ -1,0 +1,264 @@
+[
+  {
+    "id": "d8e0496693669101",
+    "name": "libbluray2",
+    "version": "1:1.3.1-1",
+    "type": "deb",
+    "purl": "pkg:deb/ubuntu/libbluray2@1%3A1.3.1-1?arch=amd64&distro=ubuntu-22.04&upstream=libbluray",
+    "cpes": [
+      {
+        "cpe": "cpe:2.3:a:libbluray2:libbluray2:1\\:1.3.1-1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      }
+    ],
+    "locations": [
+      {
+        "path": "/var/lib/dpkg/status",
+        "layerID": "sha256:7e613244400a8e4758e2c6270d2842f2a65adf50028d9b8e659e63219217985c",
+        "accessPath": "/var/lib/dpkg/status",
+        "annotations": {
+          "evidence": "primary",
+          "visible": "true"
+        }
+      },
+      {
+        "path": "/usr/share/doc/libbluray2/copyright",
+        "layerID": "sha256:7e613244400a8e4758e2c6270d2842f2a65adf50028d9b8e659e63219217985c",
+        "accessPath": "/usr/share/doc/libbluray2/copyright",
+        "annotations": {
+          "evidence": "supporting",
+          "visible": "true"
+        }
+      },
+      {
+        "path": "/var/lib/dpkg/info/libbluray2:amd64.md5sums",
+        "layerID": "sha256:7e613244400a8e4758e2c6270d2842f2a65adf50028d9b8e659e63219217985c",
+        "accessPath": "/var/lib/dpkg/info/libbluray2:amd64.md5sums",
+        "annotations": {
+          "evidence": "supporting",
+          "visible": "true"
+        }
+      }
+    ],
+    "foundBy": "dpkg-db-cataloger",
+    "metadataType": "dpkg-db-entry"
+  },
+  {
+    "id": "3b7b1756d5eaf527",
+    "name": "ray",
+    "version": "2.49.1",
+    "type": "python",
+    "purl": "pkg:pypi/ray@2.49.1",
+    "cpes": [
+      {
+        "cpe": "cpe:2.3:a:ray_team_project:python-ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray_team_project:python_ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray_dev_project:python-ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray_dev_project:python_ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray_teamproject:python-ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray_teamproject:python_ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray_devproject:python-ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray_devproject:python_ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:python-ray:python-ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:python-ray:python_ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:python_ray:python-ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:python_ray:python_ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray_team_project:ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray_dev_project:ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray_team:python-ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray_team:python_ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray_teamproject:ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray-dev:python-ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray-dev:python_ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray_dev:python-ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray_dev:python_ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray_devproject:ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:python:python-ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:python:python_ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:python-ray:ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:python_ray:ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray:python-ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray:python_ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray_team:ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray-dev:ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray_dev:ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:python:ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray:ray:2.49.1:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      }
+    ],
+    "locations": [
+      {
+        "path": "/usr/local/lib/python3.12/dist-packages/ray-2.49.1.dist-info/METADATA",
+        "layerID": "sha256:dc86b892ece2e50222310afe94fdd7910e4866e92e030d82351e21607b2aaa42",
+        "accessPath": "/usr/local/lib/python3.12/dist-packages/ray-2.49.1.dist-info/METADATA",
+        "annotations": {
+          "evidence": "primary",
+          "visible": "true"
+        }
+      },
+      {
+        "path": "/usr/local/lib/python3.12/dist-packages/ray-2.49.1.dist-info/RECORD",
+        "layerID": "sha256:dc86b892ece2e50222310afe94fdd7910e4866e92e030d82351e21607b2aaa42",
+        "accessPath": "/usr/local/lib/python3.12/dist-packages/ray-2.49.1.dist-info/RECORD",
+        "annotations": {
+          "evidence": "supporting",
+          "visible": "true"
+        }
+      },
+      {
+        "path": "/usr/local/lib/python3.12/dist-packages/ray-2.49.1.dist-info/top_level.txt",
+        "layerID": "sha256:dc86b892ece2e50222310afe94fdd7910e4866e92e030d82351e21607b2aaa42",
+        "accessPath": "/usr/local/lib/python3.12/dist-packages/ray-2.49.1.dist-info/top_level.txt",
+        "annotations": {
+          "evidence": "supporting",
+          "visible": "true"
+        }
+      }
+    ],
+    "foundBy": "python-installed-package-cataloger",
+    "metadataType": "python-package"
+  },
+  {
+    "id": "8e2476f733095578",
+    "name": "ray_dist",
+    "version": "UNKNOWN",
+    "type": "java-archive",
+    "purl": "pkg:maven/ray_dist/ray_dist",
+    "cpes": [
+      {
+        "cpe": "cpe:2.3:a:ray-dist:ray-dist:*:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray-dist:ray_dist:*:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray_dist:ray-dist:*:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray_dist:ray_dist:*:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray:ray-dist:*:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      },
+      {
+        "cpe": "cpe:2.3:a:ray:ray_dist:*:*:*:*:*:*:*:*",
+        "source": "syft-generated"
+      }
+    ],
+    "locations": [
+      {
+        "path": "/usr/local/lib/python3.12/dist-packages/ray/jars/ray_dist.jar",
+        "layerID": "sha256:dc86b892ece2e50222310afe94fdd7910e4866e92e030d82351e21607b2aaa42",
+        "accessPath": "/usr/local/lib/python3.12/dist-packages/ray/jars/ray_dist.jar",
+        "annotations": {
+          "evidence": "primary",
+          "visible": "true"
+        }
+      }
+    ],
+    "foundBy": "java-archive-cataloger",
+    "metadataType": "java-archive"
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "name": "model",
+      "digest": {
+        "sha256": "513905cddc46c2016ecc863250c5d5d21c6eef46970649f4681e2d63b0b36511"
+      }
+    }
+  ],
+  "predicateType": "https://model_signing/signature/v1.0",
+  "predicate": {
+    "serialization": {
+      "allow_symlinks": false,
+      "hash_type": "sha256",
+      "method": "files",
+      "ignore_paths": [
+        ".git",
+        ".github",
+        ".gitignore",
+        ".gitattributes"
+      ]
+    },
+    "resources": [
+      {
+        "name": "config.json",
+        "digest": "75fc0adcda3ba9b53162e646dbbe1753f21f7df41b45dff5e3c5497d9eb18a49",
+        "algorithm": "sha256"
+      },
+      {
+        "name": "weights.bin",
+        "digest": "bb7e2079326de24044e19a808bb05b5a02338f14a70893c52f5e89f5bdc4c641",
+        "algorithm": "sha256"
+      }
+    ]
+  }
+}

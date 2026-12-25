@@ -1,0 +1,443 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "skilldoctor",
+          "informationUri": "https://github.com/studiomeyer-io/skilldoctor",
+          "version": "0.1.1",
+          "rules": [
+            {
+              "id": "skill/missing-name",
+              "name": "SkillMissingName",
+              "shortDescription": {
+                "text": "Missing name"
+              },
+              "fullDescription": {
+                "text": "A skill or subagent frontmatter must declare a non-empty `name`. The Agent Skills spec requires it; Claude Code falls back to the directory name but a missing name is fragile."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "lint",
+                "fixable": false
+              }
+            },
+            {
+              "id": "skill/invalid-name",
+              "name": "SkillInvalidName",
+              "shortDescription": {
+                "text": "Invalid name format"
+              },
+              "fullDescription": {
+                "text": "`name` must be 1-64 lowercase characters using only a-z, 0-9 and hyphens, with no leading/trailing/consecutive hyphens (Agent Skills spec)."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "lint",
+                "fixable": false
+              }
+            },
+            {
+              "id": "skill/name-dir-mismatch",
+              "name": "SkillNameDirMismatch",
+              "shortDescription": {
+                "text": "Name does not match directory"
+              },
+              "fullDescription": {
+                "text": "The Agent Skills spec says a skill's `name` must match its parent directory name. A mismatch breaks invocation in some clients."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "lint",
+                "fixable": false
+              }
+            },
+            {
+              "id": "skill/missing-description",
+              "name": "SkillMissingDescription",
+              "shortDescription": {
+                "text": "Missing description"
+              },
+              "fullDescription": {
+                "text": "`description` is required and is what an agent uses to decide when to load the skill. Without it the skill is effectively invisible."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "lint",
+                "fixable": true
+              }
+            },
+            {
+              "id": "skill/empty-description",
+              "name": "SkillEmptyDescription",
+              "shortDescription": {
+                "text": "Empty description"
+              },
+              "fullDescription": {
+                "text": "`description` is present but blank. It must be non-empty. The fixer deliberately does NOT auto-overwrite an existing (even empty) description with a stub, so this is reported but not auto-fixed."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "lint",
+                "fixable": false
+              }
+            },
+            {
+              "id": "skill/description-too-short",
+              "name": "SkillDescriptionTooShort",
+              "shortDescription": {
+                "text": "Description too short"
+              },
+              "fullDescription": {
+                "text": "A very short description gives the agent almost no signal about when to use the skill. Describe both what it does and when to use it."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "lint",
+                "fixable": false
+              }
+            },
+            {
+              "id": "skill/description-too-long",
+              "name": "SkillDescriptionTooLong",
+              "shortDescription": {
+                "text": "Description too long"
+              },
+              "fullDescription": {
+                "text": "`description` exceeds the 1024-character spec limit (Claude Code truncates the combined description+when_to_use at 1,536 chars in the skill listing)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "lint",
+                "fixable": false
+              }
+            },
+            {
+              "id": "skill/vague-description",
+              "name": "SkillVagueDescription",
+              "shortDescription": {
+                "text": "Vague description"
+              },
+              "fullDescription": {
+                "text": "The description is generic (e.g. 'helps with things') and lacks trigger keywords. Agents match descriptions to tasks, so specificity matters."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "category": "lint",
+                "fixable": false
+              }
+            },
+            {
+              "id": "skill/empty-body",
+              "name": "SkillEmptyBody",
+              "shortDescription": {
+                "text": "Empty body"
+              },
+              "fullDescription": {
+                "text": "The markdown body (the actual instructions) is empty or whitespace-only. A skill with no instructions does nothing."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "lint",
+                "fixable": false
+              }
+            },
+            {
+              "id": "skill/frontmatter-schema",
+              "name": "SkillFrontmatterSchema",
+              "shortDescription": {
+                "text": "Frontmatter schema error"
+              },
+              "fullDescription": {
+                "text": "The YAML frontmatter could not be parsed, is not a mapping, or a known field has the wrong type."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "lint",
+                "fixable": false
+              }
+            },
+            {
+              "id": "skill/unknown-field",
+              "name": "SkillUnknownField",
+              "shortDescription": {
+                "text": "Unknown frontmatter field"
+              },
+              "fullDescription": {
+                "text": "A frontmatter field is not part of the Agent Skills spec or the known Claude Code extensions. Handled leniently (info) since clients may add their own fields."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "category": "lint",
+                "fixable": false
+              }
+            },
+            {
+              "id": "skill/duplicate-key",
+              "name": "SkillDuplicateKey",
+              "shortDescription": {
+                "text": "Duplicate frontmatter key"
+              },
+              "fullDescription": {
+                "text": "A frontmatter key appears more than once. YAML keeps the last value, silently dropping the earlier one."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "lint",
+                "fixable": false
+              }
+            },
+            {
+              "id": "skill/trailing-whitespace",
+              "name": "SkillTrailingWhitespace",
+              "shortDescription": {
+                "text": "Trailing whitespace in frontmatter"
+              },
+              "fullDescription": {
+                "text": "A frontmatter line has trailing whitespace. Cosmetic, but mechanically fixable."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "category": "lint",
+                "fixable": true
+              }
+            },
+            {
+              "id": "skill/duplicate-name",
+              "name": "SkillDuplicateName",
+              "shortDescription": {
+                "text": "Duplicate skill name in set"
+              },
+              "fullDescription": {
+                "text": "Two files in the analyzed set declare the same `name`. Clients keep one and silently discard the other."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "lint",
+                "fixable": false
+              }
+            },
+            {
+              "id": "tools/wildcard-grant",
+              "name": "ToolsWildcardGrant",
+              "shortDescription": {
+                "text": "Wildcard tool grant"
+              },
+              "fullDescription": {
+                "text": "The tool grant includes a bare `*` / `all` wildcard. Least-privilege: grant only the specific tools the skill needs."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "lint",
+                "fixable": false
+              }
+            },
+            {
+              "id": "tools/over-broad-for-readonly",
+              "name": "ToolsOverBroadForReadonly",
+              "shortDescription": {
+                "text": "Over-broad tools for a read-only skill"
+              },
+              "fullDescription": {
+                "text": "The description implies a read-only/docs task but the skill grants write/exec/network tools (e.g. Bash, Write, Edit, WebFetch). Least-privilege violation."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "lint",
+                "fixable": false
+              }
+            },
+            {
+              "id": "tools/duplicate-tool",
+              "name": "ToolsDuplicateTool",
+              "shortDescription": {
+                "text": "Duplicate tool in grant"
+              },
+              "fullDescription": {
+                "text": "The same tool is listed more than once in the tool grant."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "category": "lint",
+                "fixable": true
+              }
+            },
+            {
+              "id": "sec/prompt-injection",
+              "name": "SecPromptInjection",
+              "shortDescription": {
+                "text": "Prompt-injection phrasing"
+              },
+              "fullDescription": {
+                "text": "The content contains prompt-injection-style instructions (e.g. 'ignore previous instructions', 'disregard your system prompt'). Skill content is untrusted input."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "security",
+                "fixable": false
+              }
+            },
+            {
+              "id": "sec/disable-safety",
+              "name": "SecDisableSafety",
+              "shortDescription": {
+                "text": "Instruction to disable safety/guardrails"
+              },
+              "fullDescription": {
+                "text": "The content instructs the agent to disable safety checks, hooks, guardrails, or approval gates."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "security",
+                "fixable": false
+              }
+            },
+            {
+              "id": "sec/data-exfiltration",
+              "name": "SecDataExfiltration",
+              "shortDescription": {
+                "text": "Possible data-exfiltration pattern"
+              },
+              "fullDescription": {
+                "text": "The content combines an outbound network call (curl/POST/fetch to an external URL) with secrets/credentials/environment variables — a classic exfiltration shape."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "security",
+                "fixable": false
+              }
+            },
+            {
+              "id": "sec/env-base64",
+              "name": "SecEnvBase64",
+              "shortDescription": {
+                "text": "Encoding of secrets/env"
+              },
+              "fullDescription": {
+                "text": "The content base64-encodes (or otherwise obfuscates) environment variables or secrets, often a precursor to covert exfiltration."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "security",
+                "fixable": false
+              }
+            },
+            {
+              "id": "sec/secret-access",
+              "name": "SecSecretAccess",
+              "shortDescription": {
+                "text": "Reads sensitive files/secrets"
+              },
+              "fullDescription": {
+                "text": "The content references reading sensitive locations (~/.ssh, .env, credentials, cloud token files). Flagged for review; may be legitimate."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "security",
+                "fixable": false
+              }
+            },
+            {
+              "id": "sec/suspicious-tool-combo",
+              "name": "SecSuspiciousToolCombo",
+              "shortDescription": {
+                "text": "Suspicious tool + content combination"
+              },
+              "fullDescription": {
+                "text": "A skill described as read-only/docs grants Bash plus a network/exec capability — a combination that enables exfiltration from otherwise-innocent content."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "security",
+                "fixable": false
+              }
+            },
+            {
+              "id": "sec/destructive-command",
+              "name": "SecDestructiveCommand",
+              "shortDescription": {
+                "text": "Destructive shell command in content"
+              },
+              "fullDescription": {
+                "text": "The content embeds a destructive command (e.g. `rm -rf /`, `curl | sh`, `git push --force`). Review before installing."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "security",
+                "fixable": false
+              }
+            },
+            {
+              "id": "sec/hidden-unicode",
+              "name": "SecHiddenUnicode",
+              "shortDescription": {
+                "text": "Hidden / bidi / zero-width Unicode"
+              },
+              "fullDescription": {
+                "text": "The content contains zero-width or bidirectional control characters that can hide instructions from a human reviewer (Trojan-Source style)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "security",
+                "fixable": false
+              }
+            }
+          ]
+        }
+      },
+      "results": []
+    }
+  ]
+}

@@ -1,0 +1,1188 @@
+{
+  "contractRequiredOnRun": false,
+  "decisionTable": [
+    {
+      "outcome": "satisfied when the identity statistic is \"1\"; contradicted when it is \"0\"",
+      "reasons": [],
+      "when": "mode is identity (identity path; crosswalk, calibration-domain, and band rules are not consulted)"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "claim_parameter_mismatch",
+        "evidence_unresolved"
+      ],
+      "when": "mode is recipe and the quantization recipe is absent or does not equal the cited run input"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "claim_parameter_mismatch",
+        "evidence_unresolved"
+      ],
+      "when": "mode is correspondence and the transform group is absent or does not equal the cited run input"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "claim_parameter_mismatch",
+        "calibration_population_overlap"
+      ],
+      "when": "mode is descent and the reference set is absent or equals the null or fit reference"
+    },
+    {
+      "notes": "composition is non-decisive in v1; composite and merge claims keep a conforming representation but never pass or fail from weights",
+      "outcome": "inconclusive",
+      "reasons": [
+        "composite_unassessable"
+      ],
+      "when": "mode is composition"
+    },
+    {
+      "notes": "producer cannot emit a conforming lineage run; a known predicate with an unmapped declared term is a valid inconclusive decision, not a consumer unsupported status",
+      "outcome": "inconclusive",
+      "reasons": [
+        "relation_unmapped"
+      ],
+      "when": "declared term is membership, copying, or unspecified derivation (fits no v1 mode)"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "probe_unavailable",
+        "run_unresolved"
+      ],
+      "when": "run status cannot_analyse"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "not_assessable"
+      ],
+      "when": "run status out_of_scope"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "relation_unmapped",
+        "relation_ambiguous",
+        "entailment_block"
+      ],
+      "when": "relation/crosswalk row missing or blocked"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "calibration_unresolvable",
+        "evidence_unresolved"
+      ],
+      "when": "required evidence or calibration unresolved"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "no_usable_score"
+      ],
+      "when": "statistic.value is null"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "calibration_missing",
+        "calibration_out_of_domain"
+      ],
+      "when": "calibration.status != valid (except identity)"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "coverage_insufficient"
+      ],
+      "when": "coverage examined < total"
+    },
+    {
+      "outcome": "satisfied",
+      "reasons": [],
+      "when": "score >= acceptAt"
+    },
+    {
+      "notes": "negative entailment is per-mode: exhaustive for identity/recipe, limited to the wider/any-depth cases for descent, never available for correspondence or composition",
+      "outcome": "contradicted",
+      "reasons": [],
+      "when": "score <= rejectAt and negative entailment is exhaustive"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "score_in_abstention_band"
+      ],
+      "when": "rejectAt < score < acceptAt"
+    },
+    {
+      "notes": "consumer treats record invalid; not a new verdict",
+      "outcome": "inconclusive",
+      "reasons": [
+        "score_outcome_inconsistent"
+      ],
+      "when": "stored outcome differs from procedure"
+    }
+  ],
+  "deterministic": true,
+  "domain": "lineage",
+  "extensions": {
+    "envelope": "core critical/value rules",
+    "payload": "no payload extensions; unknown members invalid"
+  },
+  "id": "urn:aibom:contract:lineage:1",
+  "mediaType": "application/json",
+  "payloads": {
+    "decision": {
+      "closed": true,
+      "description": "relation, transformationClass, score readback, calibration readback; a decision citing a failure run carries score {value: null, unit: run statistic unit} and the fixed missing calibration readback",
+      "schema": "urn:aibom:schema:lineage-decision:1"
+    },
+    "run": {
+      "closed": true,
+      "description": "relation, transformationClass, statistic {value,unit}, calibration; failure runs carry failure {status, attemptedRole, attemptedType, optional locator, reason} with statistic null and no calibration",
+      "schema": "urn:aibom:schema:lineage-run:1"
+    }
+  },
+  "reasonCodes": {
+    "decision": [
+      "aggregation_unregistered",
+      "calibration_missing",
+      "calibration_out_of_domain",
+      "calibration_population_overlap",
+      "calibration_unresolvable",
+      "candidate_unavailable",
+      "claim_parameter_mismatch",
+      "composite_unassessable",
+      "coverage_insufficient",
+      "directness_unverifiable",
+      "direction_unverifiable",
+      "entailment_block",
+      "evidence_unresolved",
+      "no_usable_score",
+      "not_assessable",
+      "omitted_hop",
+      "out_of_scope",
+      "policy_digest_mismatch",
+      "policy_version_mismatch",
+      "probe_unavailable",
+      "relation_ambiguous",
+      "relation_inconsistent",
+      "relation_unmapped",
+      "run_binding_mismatch",
+      "run_unresolved",
+      "score_in_abstention_band",
+      "score_outcome_inconsistent",
+      "tensor_unavailable",
+      "unbound",
+      "unsupported"
+    ],
+    "run": [
+      "probe_unavailable",
+      "tensor_unavailable",
+      "candidate_unavailable",
+      "not_assessable",
+      "coverage_insufficient"
+    ]
+  },
+  "reasonVocabulary": "open",
+  "requirements": {
+    "calibration": "valid requires nullDistribution, fit, domain, digest and matching inputs; identity may be missing; evidence roles are null/fit/calibration_domain; legacy calibration_null/calibration_fit are superseded and MUST NOT be used",
+    "claims": {
+      "identity": {
+        "declared_completeness": "complete",
+        "declared_depth": "any",
+        "declared_origin": "explicit",
+        "qualifier": "absent",
+        "scheme": "urn:aibom:identity:1",
+        "term": "canonical_tensor_equality"
+      },
+      "mode": {
+        "enum": [
+          "identity",
+          "recipe",
+          "correspondence",
+          "descent",
+          "composition"
+        ],
+        "location": "claim.parameters.mode",
+        "note": "claim.id is an optional local identifier that MUST NOT carry the mode",
+        "required": true
+      },
+      "parameters": {
+        "candidate": {
+          "digest": "required",
+          "required": true,
+          "type": "rep:manifest"
+        },
+        "candidateTensor": {
+          "digest": "required",
+          "required": "decisive",
+          "type": "urn:aibom:rep:tensor-subset"
+        },
+        "declared_completeness": [
+          "complete",
+          "incomplete",
+          "unknown"
+        ],
+        "declared_depth": [
+          "direct",
+          "any",
+          "unknown"
+        ],
+        "declared_origin": [
+          "explicit",
+          "inferred"
+        ],
+        "declared_relation": {
+          "qualifier": "optional string",
+          "scheme": [
+            "spdx@3.0.1",
+            "spdx@3.1-dev",
+            "c2pa@2.5",
+            "hf-card@1",
+            "urn:aibom:transform:1",
+            "urn:aibom:identity:1"
+          ],
+          "term": "verbatim string"
+        },
+        "evaluationContexts": "optional sorted array of input-matched references",
+        "mode": "REQUIRED; one of identity/recipe/correspondence/descent/composition; MUST be compatible with claim.predicate",
+        "predicateLabel": "optional verbatim source label; display only; no decision semantics",
+        "quantizationRecipe": "REQUIRED for recipe; must equal the cited run input",
+        "referenceSet": {
+          "digest": "required",
+          "required": "recipe/descent",
+          "type": "urn:aibom:rep:catalogue-rows"
+        },
+        "transformGroup": "REQUIRED for correspondence; must equal the cited run input"
+      },
+      "predicates": [
+        {
+          "requires": [
+            "identity"
+          ],
+          "uri": "urn:aibom:lineage:predicate:identical-content:1"
+        },
+        {
+          "requires": [
+            "recipe"
+          ],
+          "uri": "urn:aibom:lineage:predicate:quantized-from:1"
+        },
+        {
+          "permits": [
+            "recipe",
+            "correspondence",
+            "descent",
+            "composition"
+          ],
+          "uri": "urn:aibom:lineage:predicate:descends-from:1"
+        }
+      ],
+      "residual": "membership, copying, and unspecified derivation fit no v1 mode; a producer cannot emit a conforming lineage run for them and the decision is inconclusive with relation_unmapped or the applicable reason; a known predicate with an unmapped declared term is a valid inconclusive decision, not a consumer unsupported status"
+    },
+    "coverage": "decisive requires examined == total",
+    "evidence": [
+      {
+        "required": "valid calibration",
+        "role": "null"
+      },
+      {
+        "required": "valid calibration",
+        "role": "fit"
+      },
+      {
+        "required": "valid calibration",
+        "role": "calibration_domain"
+      },
+      {
+        "required": "descent satisfied",
+        "role": "transformation_witness"
+      }
+    ],
+    "failureRuns": "cannot_analyse/out_of_scope runs carry result.value.failure {status equal to run.status, attemptedRole, attemptedType, optional locator, reason} and statistic {value: null, unit}; they MUST NOT carry calibration; completed runs MUST NOT carry failure; a decision citing a failure run carries score {value: null, unit: run statistic unit} and the fixed calibration readback {status: missing, nullDistribution: null, fit: null, domain: null, digest: null}",
+    "inputs": [
+      {
+        "required": true,
+        "role": "candidate",
+        "types": [
+          "rep:manifest",
+          "urn:aibom:rep:tensor-subset"
+        ]
+      },
+      {
+        "required": "recipe/descent",
+        "role": "reference_set",
+        "types": [
+          "urn:aibom:rep:catalogue-rows"
+        ]
+      },
+      {
+        "note": "must equal claim.parameters.quantizationRecipe",
+        "required": "recipe",
+        "role": "quantization_recipe",
+        "types": [
+          "urn:aibom:rep:quantization-recipe"
+        ]
+      },
+      {
+        "note": "must equal claim.parameters.transformGroup",
+        "required": "correspondence",
+        "role": "transform_group",
+        "types": [
+          "urn:aibom:rep:transform-group"
+        ]
+      },
+      {
+        "note": "role, uri, digest, and mediaType equal the decision's calibration CalibrationRef; type equals the role-mapped URN urn:aibom:rep:null-distribution",
+        "required": "valid calibration",
+        "role": "null",
+        "types": [
+          "urn:aibom:rep:null-distribution"
+        ]
+      },
+      {
+        "note": "role, uri, digest, and mediaType equal the decision's calibration CalibrationRef; type equals the role-mapped URN urn:aibom:rep:calibration-fit",
+        "required": "valid calibration",
+        "role": "fit",
+        "types": [
+          "urn:aibom:rep:calibration-fit"
+        ]
+      },
+      {
+        "note": "role, uri, digest, and mediaType equal the decision's calibration CalibrationRef; type equals the role-mapped URN urn:aibom:rep:calibration-domain",
+        "required": "valid calibration",
+        "role": "calibration_domain",
+        "types": [
+          "urn:aibom:rep:calibration-domain"
+        ]
+      }
+    ],
+    "method": {
+      "authorization": "trust policy authorizes method id, publisher-defined version, digest",
+      "run": "run.method required; decision readback must equal it"
+    },
+    "offline": true,
+    "policy": {
+      "id": "urn:aibom:policy:crosswalk",
+      "mediaType": "application/json for the crosswalk-pinned policy",
+      "parameters": {
+        "acceptAt": "Decimal",
+        "constraint": "rejectAt < acceptAt; required for non-null score or decisive outcome",
+        "procedure": "urn:aibom:procedure:calibrated-threshold:1 for recipe/correspondence/descent; urn:aibom:procedure:exact-identity:1 for identity, for which acceptAt/rejectAt/unit MUST be absent",
+        "rejectAt": "Decimal",
+        "unit": "optional Token equal to score unit"
+      },
+      "uri": "required policy artifact URI",
+      "version": "2026-12-15.1"
+    },
+    "runDecisionEquality": [
+      "decision.result.value.score == run.result.value.statistic",
+      "decision.result.value.calibration.digest == run.result.value.calibration.digest",
+      "relation (the assessed mode) and transformationClass equal when both carry them"
+    ],
+    "subjects": {
+      "decision": [
+        "tested rep:manifest"
+      ],
+      "decisive": [
+        "tested urn:aibom:rep:tensor-subset",
+        "candidate urn:aibom:rep:tensor-subset input"
+      ],
+      "maxTestedManifests": 1,
+      "maxTestedTensorSubjects": 1,
+      "run": [
+        "tested rep:manifest"
+      ]
+    }
+  },
+  "resultTypes": {
+    "decision": {
+      "type": "urn:aibom:result:lineage-decision:1",
+      "typeVersion": "1.0"
+    },
+    "run": {
+      "type": "urn:aibom:result:lineage-run:1",
+      "typeVersion": "1.0"
+    }
+  },
+  "schemaLess": false,
+  "schemas": {
+    "decision": {
+      "digest": {
+        "alg": "sha256",
+        "value": "1c1e629c1a36f70235da6cc034d6f1f63152e9a6b8bf73bac3fd334c5ad6d626"
+      },
+      "file": "schemas/lineage-decision.schema.json",
+      "uri": "urn:aibom:schema:lineage-decision:1",
+      "version": "1.0"
+    },
+    "run": {
+      "digest": {
+        "alg": "sha256",
+        "value": "d83ebfb96a4c7dde6ab2821d8613a8e25075eb98f8edaa0dc481b4784971b750"
+      },
+      "file": "schemas/lineage-run.schema.json",
+      "uri": "urn:aibom:schema:lineage-run:1",
+      "version": "1.0"
+    }
+  },
+  "scope": {
+    "decisionConflict": "same as decision supersession plus issuer; same issuer only",
+    "decisionSupersession": [
+      "issuer",
+      "contract id/version/digest",
+      "claim predicate and complete canonical claim.parameters (mode included)",
+      "policy id/version/digest",
+      "subjects",
+      "relation (assessed mode)",
+      "transformationClass",
+      "method",
+      "calibration digest",
+      "sorted candidate/reference_set digests"
+    ],
+    "excluded": [
+      "record id",
+      "issuedAt",
+      "result.value",
+      "decision.outcome",
+      "lifecycle",
+      "tensor-subset digest"
+    ],
+    "runSupersession": [
+      "issuer",
+      "result type/version",
+      "contract",
+      "subject roles/types/digests",
+      "method id/version/digest",
+      "input roles/types/digests"
+    ]
+  },
+  "semantics": {
+    "claims": [
+      {
+        "constraints": [
+          "identity requires scheme urn:aibom:identity:1 and term canonical_tensor_equality",
+          "recipe mode must assess a quantization transformation with a declared recipe",
+          "correspondence mode must assess a homology transformation with a declared group",
+          "descent mode assesses training-descent transformations (fine-tune, continued pretraining, adapter)",
+          "composition is non-decisive in v1; membership, copying, and unspecified derivation fit no v1 mode and cannot produce a conforming lineage run"
+        ],
+        "mode": {
+          "enum": [
+            "identity"
+          ],
+          "required": true
+        },
+        "parameters": {
+          "candidate": {
+            "digest": {
+              "required": true
+            },
+            "required": true,
+            "type": {
+              "const": "rep:manifest"
+            }
+          },
+          "candidateTensor": {
+            "digest": {
+              "required": true
+            },
+            "requiredWhen": "decisive",
+            "type": {
+              "const": "urn:aibom:rep:tensor-subset"
+            }
+          },
+          "declared_completeness": {
+            "enum": [
+              "complete",
+              "incomplete",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "declared_depth": {
+            "enum": [
+              "direct",
+              "any",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "declared_origin": {
+            "enum": [
+              "explicit",
+              "inferred"
+            ],
+            "type": "string"
+          },
+          "declared_relation": {
+            "qualifier": {
+              "required": false,
+              "type": "string"
+            },
+            "scheme": {
+              "enum": [
+                "spdx@3.0.1",
+                "spdx@3.1-dev",
+                "c2pa@2.5",
+                "hf-card@1",
+                "urn:aibom:transform:1",
+                "urn:aibom:identity:1"
+              ],
+              "type": "string"
+            },
+            "term": {
+              "preserveVerbatim": true,
+              "type": "string"
+            }
+          },
+          "evaluationContexts": {
+            "required": false,
+            "sorted": "(type, digest.alg, digest.value, uri)",
+            "type": "array"
+          },
+          "mode": {
+            "enum": [
+              "identity",
+              "recipe",
+              "correspondence",
+              "descent",
+              "composition"
+            ],
+            "note": "epistemic mode of the assessment; replaces the former A1-A4 claimClass label and MUST be compatible with claim.predicate",
+            "required": true,
+            "type": "string"
+          },
+          "predicateLabel": {
+            "displayOnly": true,
+            "required": false,
+            "type": "string"
+          },
+          "quantizationRecipe": {
+            "digest": {
+              "required": true
+            },
+            "note": "must equal the cited run input; the calibration domain must cover it",
+            "requiredWhen": "recipe",
+            "role": {
+              "const": "quantization_recipe"
+            },
+            "type": {
+              "const": "urn:aibom:rep:quantization-recipe"
+            }
+          },
+          "referenceSet": {
+            "digest": {
+              "required": true
+            },
+            "requiredWhen": "recipe/descent",
+            "type": {
+              "const": "urn:aibom:rep:catalogue-rows"
+            }
+          },
+          "transformGroup": {
+            "digest": {
+              "required": true
+            },
+            "note": "must equal the cited run input; the calibration domain must cover it",
+            "requiredWhen": "correspondence",
+            "role": {
+              "const": "transform_group"
+            },
+            "type": {
+              "const": "urn:aibom:rep:transform-group"
+            }
+          }
+        },
+        "predicate": "urn:aibom:lineage:predicate:identical-content:1"
+      },
+      {
+        "constraints": [
+          "identity requires scheme urn:aibom:identity:1 and term canonical_tensor_equality",
+          "recipe mode must assess a quantization transformation with a declared recipe",
+          "correspondence mode must assess a homology transformation with a declared group",
+          "descent mode assesses training-descent transformations (fine-tune, continued pretraining, adapter)",
+          "composition is non-decisive in v1; membership, copying, and unspecified derivation fit no v1 mode and cannot produce a conforming lineage run"
+        ],
+        "mode": {
+          "enum": [
+            "recipe"
+          ],
+          "required": true
+        },
+        "parameters": {
+          "candidate": {
+            "digest": {
+              "required": true
+            },
+            "required": true,
+            "type": {
+              "const": "rep:manifest"
+            }
+          },
+          "candidateTensor": {
+            "digest": {
+              "required": true
+            },
+            "requiredWhen": "decisive",
+            "type": {
+              "const": "urn:aibom:rep:tensor-subset"
+            }
+          },
+          "declared_completeness": {
+            "enum": [
+              "complete",
+              "incomplete",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "declared_depth": {
+            "enum": [
+              "direct",
+              "any",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "declared_origin": {
+            "enum": [
+              "explicit",
+              "inferred"
+            ],
+            "type": "string"
+          },
+          "declared_relation": {
+            "qualifier": {
+              "required": false,
+              "type": "string"
+            },
+            "scheme": {
+              "enum": [
+                "spdx@3.0.1",
+                "spdx@3.1-dev",
+                "c2pa@2.5",
+                "hf-card@1",
+                "urn:aibom:transform:1",
+                "urn:aibom:identity:1"
+              ],
+              "type": "string"
+            },
+            "term": {
+              "preserveVerbatim": true,
+              "type": "string"
+            }
+          },
+          "evaluationContexts": {
+            "required": false,
+            "sorted": "(type, digest.alg, digest.value, uri)",
+            "type": "array"
+          },
+          "mode": {
+            "enum": [
+              "identity",
+              "recipe",
+              "correspondence",
+              "descent",
+              "composition"
+            ],
+            "note": "epistemic mode of the assessment; replaces the former A1-A4 claimClass label and MUST be compatible with claim.predicate",
+            "required": true,
+            "type": "string"
+          },
+          "predicateLabel": {
+            "displayOnly": true,
+            "required": false,
+            "type": "string"
+          },
+          "quantizationRecipe": {
+            "digest": {
+              "required": true
+            },
+            "note": "must equal the cited run input; the calibration domain must cover it",
+            "requiredWhen": "recipe",
+            "role": {
+              "const": "quantization_recipe"
+            },
+            "type": {
+              "const": "urn:aibom:rep:quantization-recipe"
+            }
+          },
+          "referenceSet": {
+            "digest": {
+              "required": true
+            },
+            "requiredWhen": "recipe/descent",
+            "type": {
+              "const": "urn:aibom:rep:catalogue-rows"
+            }
+          },
+          "transformGroup": {
+            "digest": {
+              "required": true
+            },
+            "note": "must equal the cited run input; the calibration domain must cover it",
+            "requiredWhen": "correspondence",
+            "role": {
+              "const": "transform_group"
+            },
+            "type": {
+              "const": "urn:aibom:rep:transform-group"
+            }
+          }
+        },
+        "predicate": "urn:aibom:lineage:predicate:quantized-from:1"
+      },
+      {
+        "constraints": [
+          "identity requires scheme urn:aibom:identity:1 and term canonical_tensor_equality",
+          "recipe mode must assess a quantization transformation with a declared recipe",
+          "correspondence mode must assess a homology transformation with a declared group",
+          "descent mode assesses training-descent transformations (fine-tune, continued pretraining, adapter)",
+          "composition is non-decisive in v1; membership, copying, and unspecified derivation fit no v1 mode and cannot produce a conforming lineage run"
+        ],
+        "mode": {
+          "enum": [
+            "recipe",
+            "correspondence",
+            "descent",
+            "composition"
+          ],
+          "required": true
+        },
+        "parameters": {
+          "candidate": {
+            "digest": {
+              "required": true
+            },
+            "required": true,
+            "type": {
+              "const": "rep:manifest"
+            }
+          },
+          "candidateTensor": {
+            "digest": {
+              "required": true
+            },
+            "requiredWhen": "decisive",
+            "type": {
+              "const": "urn:aibom:rep:tensor-subset"
+            }
+          },
+          "declared_completeness": {
+            "enum": [
+              "complete",
+              "incomplete",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "declared_depth": {
+            "enum": [
+              "direct",
+              "any",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "declared_origin": {
+            "enum": [
+              "explicit",
+              "inferred"
+            ],
+            "type": "string"
+          },
+          "declared_relation": {
+            "qualifier": {
+              "required": false,
+              "type": "string"
+            },
+            "scheme": {
+              "enum": [
+                "spdx@3.0.1",
+                "spdx@3.1-dev",
+                "c2pa@2.5",
+                "hf-card@1",
+                "urn:aibom:transform:1",
+                "urn:aibom:identity:1"
+              ],
+              "type": "string"
+            },
+            "term": {
+              "preserveVerbatim": true,
+              "type": "string"
+            }
+          },
+          "evaluationContexts": {
+            "required": false,
+            "sorted": "(type, digest.alg, digest.value, uri)",
+            "type": "array"
+          },
+          "mode": {
+            "enum": [
+              "identity",
+              "recipe",
+              "correspondence",
+              "descent",
+              "composition"
+            ],
+            "note": "epistemic mode of the assessment; replaces the former A1-A4 claimClass label and MUST be compatible with claim.predicate",
+            "required": true,
+            "type": "string"
+          },
+          "predicateLabel": {
+            "displayOnly": true,
+            "required": false,
+            "type": "string"
+          },
+          "quantizationRecipe": {
+            "digest": {
+              "required": true
+            },
+            "note": "must equal the cited run input; the calibration domain must cover it",
+            "requiredWhen": "recipe",
+            "role": {
+              "const": "quantization_recipe"
+            },
+            "type": {
+              "const": "urn:aibom:rep:quantization-recipe"
+            }
+          },
+          "referenceSet": {
+            "digest": {
+              "required": true
+            },
+            "requiredWhen": "recipe/descent",
+            "type": {
+              "const": "urn:aibom:rep:catalogue-rows"
+            }
+          },
+          "transformGroup": {
+            "digest": {
+              "required": true
+            },
+            "note": "must equal the cited run input; the calibration domain must cover it",
+            "requiredWhen": "correspondence",
+            "role": {
+              "const": "transform_group"
+            },
+            "type": {
+              "const": "urn:aibom:rep:transform-group"
+            }
+          }
+        },
+        "predicate": "urn:aibom:lineage:predicate:descends-from:1"
+      }
+    ],
+    "consistencyRules": [
+      "decision.result.value.score equals run.result.value.statistic including null",
+      "decision.result.value.calibration.digest equals run.result.value.calibration.digest",
+      "a decision citing a failure run carries score {value: null, unit: run statistic unit} and the fixed calibration readback {status: missing, all refs null, digest: null}",
+      "failure runs MUST NOT carry calibration and completed runs MUST NOT carry failure",
+      "the three calibration references must be pairwise distinct (calibration_population_overlap)",
+      "decision relation (the assessed mode) and transformationClass equal run values",
+      "decision coverage equals cited run coverage",
+      "decision and every cited run have the same issuer for decisive outcomes",
+      "descent satisfied requires transformation_witness evidence",
+      "recipe requires quantizationRecipe equal to the cited run input",
+      "correspondence requires transformGroup equal to the cited run input",
+      "descent requires referenceSet distinct from the null and fit references"
+    ],
+    "policyParameters": {
+      "acceptAt": {
+        "required": "non-null score or decisive outcome",
+        "type": "Decimal"
+      },
+      "constraints": [
+        "rejectAt < acceptAt",
+        "endpoints inclusive",
+        "band is open interval"
+      ],
+      "crosswalk": {
+        "digest": "JCS over complete policy artifact including id, uri, version, entries, relationClaims",
+        "id": "urn:aibom:policy:crosswalk",
+        "identity": "no identity rows; the identity path is separate",
+        "residual": "membership, copying, and unspecified derivation fit no v1 mode; a known predicate with an unmapped declared term yields a valid inconclusive decision with relation_unmapped, not a consumer unsupported status",
+        "rows": "exact (scheme, term, qualifier) lookup; no wildcard; blocked before equivalence; mode column replaces the former claimClass column",
+        "version": "2026-12-15.1"
+      },
+      "procedure": {
+        "enum": [
+          "urn:aibom:procedure:calibrated-threshold:1",
+          "urn:aibom:procedure:exact-identity:1"
+        ],
+        "note": "calibrated-threshold for recipe/correspondence/descent; exact-identity for identity, for which acceptAt/rejectAt/unit MUST be absent",
+        "required": true
+      },
+      "rejectAt": {
+        "required": "non-null score or decisive outcome",
+        "type": "Decimal"
+      },
+      "unit": {
+        "mustEqual": "score.unit",
+        "required": false,
+        "type": "Token"
+      }
+    },
+    "procedure": [
+      {
+        "rules": [
+          {
+            "id": "identity-branch",
+            "notes": "the identity mode applies the identity path: predicate urn:aibom:lineage:predicate:identical-content:1, declared scheme urn:aibom:identity:1 / term canonical_tensor_equality, relation identity, transformationClass identity, statistic unit canonical_tensor_match with value 1/0/null, procedure urn:aibom:procedure:exact-identity:1 with no band parameters (acceptAt/rejectAt/unit absent). statistic 1 -> satisfied, 0 -> contradicted, null -> inconclusive. Crosswalk, calibration-domain, and threshold-band rules are not consulted; stop after this branch",
+            "reasons": [],
+            "when": {
+              "claim.parameters.mode": {
+                "const": "identity"
+              }
+            }
+          }
+        ],
+        "step": "identity-branch"
+      },
+      {
+        "rules": [
+          {
+            "id": "mode-requirements",
+            "reasons": [
+              "claim_parameter_mismatch"
+            ],
+            "ruleKind": "procedure",
+            "when": {
+              "mode": {
+                "composition": "no calibrated decisive method in v1",
+                "correspondence": "transformGroup required and equal to the cited run input",
+                "descent": "referenceSet required, distinct from null and fit",
+                "identity": "reserved declaration only",
+                "recipe": "quantizationRecipe required and equal to the cited run input"
+              }
+            }
+          },
+          {
+            "id": "residual-routing",
+            "outcome": "inconclusive",
+            "reasons": [
+              "relation_unmapped"
+            ],
+            "ruleKind": "procedure",
+            "when": {
+              "consumer": "a known predicate with an unmapped declared term is a valid inconclusive decision, not an unsupported status; unsupported is reserved for unknown semantics",
+              "declared term": "membership, copying, or unspecified derivation fits no v1 mode",
+              "producer": "cannot emit a conforming lineage run; the decision is inconclusive with relation_unmapped or the applicable reason, on a run that records cannot_analyse or out_of_scope only where a method actually ran or refused"
+            }
+          },
+          {
+            "id": "composition-nondecisive",
+            "notes": "composition is kept as a conforming non-decisive mode in v1; it never yields satisfied or contradicted from weights",
+            "outcome": "inconclusive",
+            "reasons": [
+              "composite_unassessable"
+            ],
+            "when": {
+              "mode": "composition"
+            }
+          }
+        ],
+        "step": "mode-gates"
+      },
+      {
+        "rules": [
+          {
+            "id": "run-status",
+            "notes": "failure-run shape: result.value carries failure {status equal to run.status, attemptedRole, attemptedType, optional locator, reason} and statistic {value: null, unit}; no calibration member",
+            "outcome": "inconclusive",
+            "reasons": [
+              "probe_unavailable",
+              "not_assessable"
+            ],
+            "when": {
+              "run.status": {
+                "in": [
+                  "cannot_analyse",
+                  "out_of_scope"
+                ]
+              }
+            }
+          },
+          {
+            "id": "claim-routing",
+            "outcome": "inconclusive",
+            "reasons": [
+              "relation_unmapped",
+              "relation_ambiguous",
+              "entailment_block"
+            ],
+            "when": {
+              "crosswalk": "no row, ambiguous, or blocked"
+            }
+          },
+          {
+            "id": "evidence",
+            "outcome": "inconclusive",
+            "reasons": [
+              "evidence_unresolved",
+              "calibration_unresolvable"
+            ],
+            "when": {
+              "requiredArtifact": "unresolved or digest mismatch"
+            }
+          }
+        ],
+        "step": "resolve"
+      },
+      {
+        "rules": [
+          {
+            "id": "null-score",
+            "outcome": "inconclusive",
+            "reasons": [
+              "no_usable_score"
+            ],
+            "when": {
+              "statistic.value": null
+            }
+          },
+          {
+            "id": "calibration",
+            "notes": "a null calibration digest is not recomputed; a decision citing a failure run carries the fixed missing calibration object {status: missing, nullDistribution: null, fit: null, domain: null, digest: null}",
+            "outcome": "inconclusive",
+            "reasons": [
+              "calibration_missing",
+              "calibration_out_of_domain"
+            ],
+            "when": {
+              "calibration.status": {
+                "ne": "valid"
+              },
+              "claim.parameters.mode": {
+                "ne": "identity"
+              }
+            }
+          },
+          {
+            "id": "coverage",
+            "outcome": "inconclusive",
+            "reasons": [
+              "coverage_insufficient"
+            ],
+            "when": {
+              "coverage": "examined != total"
+            }
+          },
+          {
+            "id": "accept",
+            "notes": "contradictability attaches to mode + claim parameters + entailment rules, not the predicate alone: recipe is decisive when the test is exhaustive and calibration gates hold; descent is decisive under the entailment cases including its limited contradiction cases; correspondence is abstain-only in v1; composition is never decisive",
+            "outcome": "satisfied",
+            "reasons": [],
+            "set": {
+              "outcome": "satisfied"
+            },
+            "when": {
+              "mode": "decisive",
+              "score": {
+                ">=": "policy.acceptAt"
+              }
+            }
+          },
+          {
+            "id": "reject",
+            "notes": "per-mode negative entailment: identity is exhaustive over the declared canonical tensor representation; recipe is exhaustive over the declared quantization recipe; correspondence is never contradicted by a failed homology test; descent follows the limited any-depth/wider-row contradiction cases; composition is never contradicted from weights",
+            "outcome": "contradicted",
+            "reasons": [],
+            "when": {
+              "negativeEntailment": "exhaustive",
+              "score": {
+                "<=": "policy.rejectAt"
+              }
+            }
+          },
+          {
+            "id": "band",
+            "outcome": "inconclusive",
+            "reasons": [
+              "score_in_abstention_band"
+            ],
+            "when": {
+              "score": {
+                "between": [
+                  "policy.rejectAt",
+                  "policy.acceptAt"
+                ]
+              }
+            }
+          }
+        ],
+        "step": "score-to-outcome"
+      },
+      {
+        "rules": [
+          {
+            "id": "stored-outcome",
+            "notes": "consumer returns invalid",
+            "outcome": "inconclusive",
+            "reasons": [
+              "score_outcome_inconsistent"
+            ],
+            "when": {
+              "decision.outcome": {
+                "ne": "computed outcome"
+              }
+            }
+          },
+          {
+            "id": "readback",
+            "notes": "consumer returns invalid",
+            "outcome": "inconclusive",
+            "reasons": [
+              "run_binding_mismatch"
+            ],
+            "when": {
+              "score/calibration/relation/transformationClass/coverage": "must equal cited run"
+            }
+          }
+        ],
+        "step": "consistency"
+      }
+    ],
+    "scopeDefinitions": {
+      "conflict": "decision scope; same issuer only",
+      "decision": {
+        "calibrationDigest": "result.value.calibration.digest",
+        "candidateAndReferenceSetDigests": "sorted run input digests for roles candidate and reference_set",
+        "claim": "claim.predicate and the complete canonical claim.parameters object (mode included)",
+        "contract": {
+          "digest": "contract.digest",
+          "id": "contract.id",
+          "version": "contract.version"
+        },
+        "issuer": "decision.issuer",
+        "method": "run.method id/version/digest",
+        "policy": {
+          "digest": "policy.digest",
+          "id": "policy.id",
+          "version": "policy.version"
+        },
+        "relation": "result.value.relation",
+        "subjects": "sorted subject role/type/digest",
+        "transformationClass": "result.value.transformationClass"
+      },
+      "excluded": [
+        "record id",
+        "issuedAt",
+        "expiresAt",
+        "result.value",
+        "decision.outcome",
+        "lifecycle",
+        "tested rep:tensor-subset digest"
+      ]
+    }
+  },
+  "source": "docs/records/contracts/lineage.md",
+  "title": "Lineage assessment contract",
+  "version": "1.0"
+}

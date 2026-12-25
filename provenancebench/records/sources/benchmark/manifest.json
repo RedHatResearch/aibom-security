@@ -1,0 +1,131 @@
+{
+  "source": {
+    "repository": "RedHatAI/gemma-4-31B-it-FP8-block",
+    "immutable_commit": "d48c6bcd3cafc384a45f3449149be2b1bf6fd6ef",
+    "model_sha": "5f5219032b1eff7a928d54a3f89c363ec6d3f57e",
+    "result_urls": [
+      "https://huggingface.co/RedHatAI/gemma-4-31B-it-FP8-block/resolve/d48c6bcd3cafc384a45f3449149be2b1bf6fd6ef/every_eval_ever/ifeval_seed1234_2026-06-15T12-50-16.606562.json",
+      "https://huggingface.co/RedHatAI/gemma-4-31B-it-FP8-block/resolve/d48c6bcd3cafc384a45f3449149be2b1bf6fd6ef/every_eval_ever/ifeval_seed2345_2026-06-15T12-51-27.260274.json",
+      "https://huggingface.co/RedHatAI/gemma-4-31B-it-FP8-block/resolve/d48c6bcd3cafc384a45f3449149be2b1bf6fd6ef/every_eval_ever/ifeval_seed3456_2026-06-15T12-52-38.944591.json"
+    ],
+    "model_card_url": "https://huggingface.co/RedHatAI/gemma-4-31B-it-FP8-block/resolve/d48c6bcd3cafc384a45f3449149be2b1bf6fd6ef/README.md"
+  },
+  "retrieved_at": "2026-12-20T18:36:00Z",
+  "task": "ifeval",
+  "fewshot": 0,
+  "harness_version": "0.4.13.dev0",
+  "model_name": "RedHatAI/gemma-4-31B-it-FP8-block",
+  "model_args": {
+    "model": "RedHatAI/gemma-4-31B-it-FP8-block",
+    "max_length": 69632,
+    "tokenized_requests": false,
+    "timeout": 3600
+  },
+  "evaluation": {
+    "model_source": "local-chat-completions",
+    "dataset_path": "google/IFEval",
+    "test_split": "train",
+    "task_version": 4.0,
+    "thinking_enabled_per_model_card": true,
+    "gen_kwargs": {
+      "do_sample": true,
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 64,
+      "max_gen_toks": 32000
+    }
+  },
+  "files": [
+    {
+      "filename": "ifeval_seed1234_2026-06-15T12-50-16.606562.json",
+      "sha256": "2eabfe75ebf80868b8bcb72d880b5e7c0cd833d6cc46666317d810c07905e6b3",
+      "bytes": 5461,
+      "seed": 1234,
+      "metrics": {
+        "prompt_level_strict_acc,none": 0.9186691312384473,
+        "prompt_level_strict_acc_stderr,none": 0.011762791189613604,
+        "inst_level_strict_acc,none": 0.9436450839328537,
+        "inst_level_strict_acc_stderr,none": "N/A",
+        "prompt_level_loose_acc,none": 0.9390018484288355,
+        "prompt_level_loose_acc_stderr,none": 0.010298991057745859,
+        "inst_level_loose_acc,none": 0.9580335731414868,
+        "inst_level_loose_acc_stderr,none": "N/A"
+      },
+      "n_samples": {
+        "original": 541,
+        "effective": 541
+      }
+    },
+    {
+      "filename": "ifeval_seed2345_2026-06-15T12-51-27.260274.json",
+      "sha256": "4c84493dc9061061b4486cb615655894c263abd06df4e8a6955c207c1b42e6b5",
+      "bytes": 5459,
+      "seed": 2345,
+      "metrics": {
+        "prompt_level_strict_acc,none": 0.911275415896488,
+        "prompt_level_strict_acc_stderr,none": 0.01223629484885413,
+        "inst_level_strict_acc,none": 0.9388489208633094,
+        "inst_level_strict_acc_stderr,none": "N/A",
+        "prompt_level_loose_acc,none": 0.933456561922366,
+        "prompt_level_loose_acc_stderr,none": 0.01072513566576045,
+        "inst_level_loose_acc,none": 0.9544364508393285,
+        "inst_level_loose_acc_stderr,none": "N/A"
+      },
+      "n_samples": {
+        "original": 541,
+        "effective": 541
+      }
+    },
+    {
+      "filename": "ifeval_seed3456_2026-06-15T12-52-38.944591.json",
+      "sha256": "9195ce79e902b8adba0b1a5bf4f7baff493372e1ad7b13cf3e4835a93c5de605",
+      "bytes": 5463,
+      "seed": 3456,
+      "metrics": {
+        "prompt_level_strict_acc,none": 0.9075785582255084,
+        "prompt_level_strict_acc_stderr,none": 0.012463258511767319,
+        "inst_level_strict_acc,none": 0.9376498800959233,
+        "inst_level_strict_acc_stderr,none": "N/A",
+        "prompt_level_loose_acc,none": 0.9260628465804066,
+        "prompt_level_loose_acc_stderr,none": 0.011260423217804722,
+        "inst_level_loose_acc,none": 0.9496402877697842,
+        "inst_level_loose_acc_stderr,none": "N/A"
+      },
+      "n_samples": {
+        "original": 541,
+        "effective": 541
+      }
+    }
+  ],
+  "model_card": {
+    "filename": "README.md",
+    "sha256": "ba9035aaa2588e96bf52d1a379cb732edf8ab352b3b94a9759a44b7a8529c3b1",
+    "bytes": 10106,
+    "reported_ifeval_prompt_level_strict_acc_percent": 91.25,
+    "reported_ifeval_inst_level_strict_acc_percent": 94.00,
+    "reported_protocol": "IFEval (0-shot), three runs with seeds 1234, 2345, 3456, scores averaged, thinking enabled"
+  },
+  "aggregate_check": {
+    "method": "Unweighted arithmetic mean of the three native per-run values; comparison to the model card is a consistency check, not independent reproduction.",
+    "prompt_level_strict_acc_mean": 0.9125077017868145,
+    "inst_level_strict_acc_mean": 0.9400479616306955
+  },
+  "samples": {
+    "jsonl_present": false,
+    "note": "No IFEval samples JSONL exists in every_eval_ever at this commit. The directory listing contains ifeval.json plus the three downloaded aggregate result JSONs only. Verification is aggregate-only."
+  },
+  "offline_verification": {
+    "can_verify": [
+      "The three downloaded files are valid JSON and retain the exact bytes identified by the recorded SHA-256 digests.",
+      "The aggregate metric keys and values, n-samples (541 original / 541 effective), harness version, task, 0-shot setting, model name, model_args, and per-run seeds are internally present and mutually consistent.",
+      "The unweighted means of prompt-level and instruction-level strict accuracy round to the model card's 91.25 and 94.00 percent values.",
+      "The model card declares base_model google/gemma-4-31B-it and describes this artifact as its FP8-block quantization."
+    ],
+    "cannot_verify": [
+      "That the reported metrics were computed correctly from model generations, or that the generations came from the claimed weights. No per-prompt samples, responses, or judgements are available.",
+      "The IFEval dataset contents, prompt rendering, chat template, inference server, hardware, or runtime behavior; these are assertions in the result/model-card files.",
+      "That these are all runs performed, that run selection was unbiased, or that the stated seeds caused the observed variation.",
+      "The model weights or their digest. No weights were downloaded; model_sha and the immutable commit are the externally supplied Hugging Face revision identifiers."
+    ]
+  }
+}

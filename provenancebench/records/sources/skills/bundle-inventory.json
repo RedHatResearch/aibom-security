@@ -1,0 +1,49 @@
+{
+  "algorithm": "sha256(path NUL size NUL file_sha256 LF) over UTF-8 relative POSIX paths sorted lexicographically",
+  "root": "bundle/skills/dynamo-agent-harness",
+  "file_count": 8,
+  "total_bytes": 57457,
+  "inventory_sha256": "4cd4375d79caf9b84babb4c89d691edd9fe10a7ca48779b4b015ca9078b3281e",
+  "files": [
+    {
+      "path": "BENCHMARK.md",
+      "size": 10716,
+      "sha256": "119be3448506463d1d1358c60867ccdfe9a07dd92d98cd89182eea4a62d2f8c1"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 10195,
+      "sha256": "c73340558e34d7335f7472a9b1c4a2317f642587007a9983ea47374029d7713e"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "size": 537,
+      "sha256": "a159e679656dd37a85e7aa84702fbbd3869735dc26e7b3a481ec81424b88866f"
+    },
+    {
+      "path": "evals/evals.json",
+      "size": 6595,
+      "sha256": "2f9040f3fc72b0fb5bcabec2da13de9a36b119a281bb5e935825391b90ac32ee"
+    },
+    {
+      "path": "evals/files/request-trace.jsonl",
+      "size": 576,
+      "sha256": "666909750c8ef3a5062414f72e3e9511e11907831a9325f1883f591b114b70fe"
+    },
+    {
+      "path": "scripts/drive_harness.py",
+      "size": 16035,
+      "sha256": "ffb640925365aa6afab65b027cb9cf6d15fac92e31302c536979e1659f9aa1ed"
+    },
+    {
+      "path": "skill-card.md",
+      "size": 7498,
+      "sha256": "2fe2e4e9cf7ae7b97a4151e39bc39a6fda8a63174e915e69f59ea5b267edd822"
+    },
+    {
+      "path": "skill.oms.sig",
+      "size": 5305,
+      "sha256": "b0058bf748b46d6c75784aa638e5522644bff624732cd9674d98c83f7e3654ba"
+    }
+  ]
+}

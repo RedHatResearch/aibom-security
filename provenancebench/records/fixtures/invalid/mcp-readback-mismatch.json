@@ -1,0 +1,133 @@
+{
+  "claim": {
+    "id": "mcp-claim-1",
+    "parameters": {
+      "severity": "high"
+    },
+    "predicate": "urn:aibom:claim:mcp:no-high-severity-findings:1"
+  },
+  "contract": {
+    "digest": {
+      "alg": "sha256",
+      "value": "1c4adf68afd26433ef5f3cc3e1ee845ca89aac316e12a41f04143c86793dab9d"
+    },
+    "id": "urn:aibom:contract:mcp:1",
+    "mediaType": "application/json",
+    "version": "1.0"
+  },
+  "decision": {
+    "coverage": {
+      "examined": 2,
+      "total": 2,
+      "unit": "tools"
+    },
+    "outcome": "contradicted",
+    "reasons": [
+      "finding_at_or_above_fail_on"
+    ]
+  },
+  "envelope": "urn:aibom:assessment-record:1",
+  "envelopeVersion": "1.0",
+  "id": "sha256:cab7293f87bb85123750cffd881976e1c35b862b4971ec42d755badb11f6e7f4",
+  "issuedAt": "2026-12-20T10:00:00Z",
+  "issuer": "https://example.org/policy-service",
+  "kind": "decision",
+  "lifecycle": {
+    "expiresAt": "2027-12-20T10:00:00Z",
+    "state": "active"
+  },
+  "observations": [
+    {
+      "id": "sha256:680285da64a7e5b0adeb996291e7481187b40af2c95cf6bbaa8c53cea79e16e8",
+      "mediaType": "application/vnd.aibom.assessment-record+json",
+      "uri": "urn:aibom:record:sha256:680285da64a7e5b0adeb996291e7481187b40af2c95cf6bbaa8c53cea79e16e8"
+    }
+  ],
+  "policy": {
+    "digest": {
+      "alg": "sha256",
+      "value": "5b51227e32103da70387165b4d66be59d7095303819755ce5e97a343a9dd4a5d"
+    },
+    "id": "urn:aibom:policy:mcp-review:1",
+    "parameters": {
+      "allowPartialInventory": false,
+      "allowedProtocolVersions": [
+        "2025-06-18"
+      ],
+      "allowedRules": [],
+      "allowedTools": [],
+      "failOn": "high",
+      "maxObservationAgeSeconds": 86400,
+      "minAssessedCoverage": "1",
+      "requireCurrentRun": true,
+      "requireExternalReport": false,
+      "requireNonEmptyInventory": false,
+      "ruleset": {
+        "digest": {
+          "alg": "sha256",
+          "value": "b77aff5fbc79d0276b0343a452b4d53d08c3a12bc74279e52b3cf22f40df8cd4"
+        },
+        "id": "urn:example:ruleset:mcp-baseline",
+        "version": "2026-12-01"
+      }
+    },
+    "uri": "https://example.org/aibom/policies/mcp-policy-1.0.json",
+    "version": "1.0"
+  },
+  "result": {
+    "schema": {
+      "digest": {
+        "alg": "sha256",
+        "value": "6700d76398ac093939e51b6cc4422bf4608f0179b0e49ad1830baa62fa16ee07"
+      },
+      "uri": "urn:aibom:schema:mcp-server-decision:1",
+      "version": "1.0"
+    },
+    "type": "urn:aibom:result:mcp-decision:1",
+    "typeVersion": "1.0",
+    "value": {
+      "coverage": {
+        "examined": 2,
+        "total": 2,
+        "unit": "tools"
+      },
+      "evaluatedTools": 1,
+      "exemptTools": 0,
+      "notAssessedTools": [],
+      "predicate": "no_high_severity_findings",
+      "rulesetDigest": {
+        "alg": "sha256",
+        "value": "b77aff5fbc79d0276b0343a452b4d53d08c3a12bc74279e52b3cf22f40df8cd4"
+      },
+      "score": {
+        "unit": "findings_at_or_above",
+        "value": "1"
+      },
+      "suppressedFindings": 0,
+      "violatingFindings": [
+        {
+          "effect": "restrict",
+          "message": "Filesystem write accepts caller-selected paths.",
+          "rule": "mcp-tool-002",
+          "severity": "high",
+          "tool": "fs_write"
+        }
+      ],
+      "violatingTools": [
+        "fs_write"
+      ]
+    }
+  },
+  "subjects": [
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "6cbdc8bedb34e1e5c19a7be59f0255c56dd33deb93495825706b864a205de4c6"
+      },
+      "locator": "pkg:npm/@example/files@1.4.0",
+      "mediaType": "application/gzip",
+      "role": "tested",
+      "type": "rep:mcp-package"
+    }
+  ]
+}

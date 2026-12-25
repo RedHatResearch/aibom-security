@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aibom - Skills fixtures</title>
+<link rel="stylesheet" href="../rhds/rhds-skin.css">
+</head>
+<body id="root">
+<header class="rh-masthead"><img src="../rhds/rh-logo.svg" alt="Red Hat" width="34" height="34"><span class="rh-title">AI-BOM assessment record</span><span class="rh-sub">Fixture gallery</span><span class="rh-spacer"></span><span class="rh-links"><a href="index.html">Index</a></span></header>
+<div class="rh-layout">
+<nav class="rh-sidebar">
+<h3>Fixture domains</h3>
+<ul>
+<li><a href="index.html">Index</a></li>
+<li><a href="core.html">Core envelope</a></li>
+<li><a href="lineage.html">Lineage</a></li>
+<li><a href="licence.html">Licence</a></li>
+<li><a href="cve.html">CVE</a></li>
+<li><a href="mcp.html">MCP</a></li>
+<li><a class="rh-current" href="skills.html">Skills</a></li>
+<li><a href="benchmark.html">Benchmark</a></li>
+</ul>
+</nav>
+<main class="rh-main">
+<h1>Skills fixtures</h1><p class="intro">2 valid fixtures and 1 invalid fixture. Hover a key for the JSON Schema description of that property path; keys with no matching schema have no tooltip.</p><section class="fixture valid" id="f-skills-decision"><h2>skills-decision <span class="tag valid">valid</span></h2><p class="meta">kind: <code>decision</code> · result: <a href="../reference/skills-decision.schema.html"><code>urn:aibom:result:skills-decision:1</code></a> · id: <code>sha256:6c71038e597c73e4f3fbe09c53375544d3054e1a56ca70a8226163ef52c75df5</code></p><details open class="root"><summary title="Closed envelope for the two record kinds; subject entries carry role, representation type, and digest.">skills-decision (decision)</summary><ul class="tree"><li><details><summary title="The assertion under test; decisions only.">claim</summary><ul class="tree"><li><span class="k" title="Optional local identifier; MUST NOT carry the claim mode.">id</span>: <span class="v t-str">&quot;skills-claim-1&quot;</span></li><li><details><summary title="Claim parameters; shape fixed by the assessment contract.">parameters</summary><ul class="tree"><li><details><summary>denied</summary><ul class="tree"><li><span class="k">[0]</span>: <span class="v t-str">&quot;shell.exec&quot;</span></li></ul></details></li></ul></details></li><li><span class="k" title="URI naming the proposition under test.">predicate</span>: <span class="v t-str">&quot;urn:aibom:skills:predicate:no-denied-permission:1&quot;</span></li></ul></details></li><li><details><summary title="The machine contract that governs this record.">contract</summary><ul class="tree"><li><details><summary title="Digest over the exact contract artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;8177185725e306f74db7377359cc3c7b76a17528971321f4c2a24386e30c5d66&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the assessment contract.">id</span>: <span class="v t-str">&quot;urn:aibom:contract:skills:1&quot;</span></li><li><span class="k" title="Media type of the contract artifact.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Contract version as MAJOR.MINOR.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><details><summary title="The outcome; decisions only.">decision</summary><ul class="tree"><li><details><summary title="Optional coverage readback copied from the cited run.">coverage</summary><ul class="tree"><li><span class="k" title="Number of population units the method examined.">examined</span>: <span class="v t-num">4</span></li><li><span class="k" title="Population size; null only when genuinely unknown.">total</span>: <span class="v t-num">4</span></li><li><span class="k" title="Population unit token, such as tensors.">unit</span>: <span class="v t-str">&quot;files&quot;</span></li></ul></details></li><li><span class="k" title="The core policy judgment about the claim.">outcome</span>: <span class="v t-str">&quot;satisfied&quot;</span></li></ul></details></li><li><span class="k" title="Envelope identifier for this version.">envelope</span>: <span class="v t-str">&quot;urn:aibom:assessment-record:1&quot;</span></li><li><span class="k" title="Envelope version as MAJOR.MINOR.">envelopeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><span class="k" title="sha256 over the RFC 8785 canonical body with id removed.">id</span>: <span class="v t-str">&quot;sha256:6c71038e597c73e4f3fbe09c53375544d3054e1a56ca70a8226163ef52c75df5&quot;</span></li><li><span class="k" title="RFC 3339 issuance timestamp.">issuedAt</span>: <span class="v t-str">&quot;2026-12-20T10:00:00Z&quot;</span></li><li><span class="k" title="URI claiming the record&#x27;s issuer identity.">issuer</span>: <span class="v t-str">&quot;https://example.org/verifier&quot;</span></li><li><span class="k" title="run records an execution; decision records a policy outcome.">kind</span>: <span class="v t-str">&quot;decision&quot;</span></li><li><details><summary title="Lifecycle state and supersession links.">lifecycle</summary><ul class="tree"><li><span class="k" title="Optional RFC 3339 expiry timestamp.">expiresAt</span>: <span class="v t-str">&quot;2027-12-20T10:00:00Z&quot;</span></li><li><span class="k" title="active records are current; withdrawn records retract themselves.">state</span>: <span class="v t-str">&quot;active&quot;</span></li></ul></details></li><li><details><summary title="The runs this decision interprets.">observations</summary><ul class="tree"><li><details><summary title="One cited run reference.">[0]</summary><ul class="tree"><li><span class="k" title="Content-addressed id of the cited record.">id</span>: <span class="v t-str">&quot;sha256:6717001fce9d24de7b1dbc7d986800a440971d667df461f1884e15f1be31f787&quot;</span></li><li><span class="k" title="Media type of an assessment record.">mediaType</span>: <span class="v t-str">&quot;application/vnd.aibom.assessment-record+json&quot;</span></li><li><span class="k" title="Optional retrieval hint for the cited record.">uri</span>: <span class="v t-str">&quot;urn:aibom:record:sha256:6717001fce9d24de7b1dbc7d986800a440971d667df461f1884e15f1be31f787&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="The assessment policy; decisions only.">policy</summary><ul class="tree"><li><details><summary title="Digest over the exact policy artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;eb1ca824cd2076c5a6fd6e16226baf81ca032ba383cc6643e71fae974609387a&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the assessment policy artifact.">id</span>: <span class="v t-str">&quot;urn:example:policy:skills:1&quot;</span></li><li><details><summary title="Effective policy parameters; shape fixed by the contract.">parameters</summary><ul class="tree"><li><details><summary>allowed</summary><ul class="tree"><li><span class="k">[0]</span>: <span class="v t-str">&quot;filesystem.read&quot;</span></li></ul></details></li><li><details><summary>denied</summary><ul class="tree"><li><span class="k">[0]</span>: <span class="v t-str">&quot;shell.exec&quot;</span></li></ul></details></li><li><span class="k">minimumCoverage</span>: <span class="v t-str">&quot;complete&quot;</span></li><li><span class="k">requireDeclaredPermissions</span>: <span class="v t-bool">true</span></li><li><details><summary>requiredReview</summary><ul class="tree"><li><details><summary>acceptedReviewers</summary><ul class="tree"><li><span class="k">[0]</span>: <span class="v t-str">&quot;urn:example:security-review&quot;</span></li></ul></details></li><li><span class="k">allNotAllowed</span>: <span class="v t-bool">true</span></li><li><details><summary>capabilities</summary><ul class="tree"><li><span class="k">[0]</span>: <span class="v t-str">&quot;network.egress&quot;</span></li></ul></details></li><li><span class="k">minimumApprovals</span>: <span class="v t-num">1</span></li><li><span class="k">notBefore</span>: <span class="v t-str">&quot;2026-01-01T00:00:00Z&quot;</span></li></ul></details></li></ul></details></li><li><span class="k" title="Retrieval hint for the policy artifact.">uri</span>: <span class="v t-str">&quot;https://example.org/aibom/policies/skills-policy-1.0.json&quot;</span></li><li><span class="k" title="Publisher-defined policy version.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><details><summary title="The typed result payload.">result</summary><ul class="tree"><li><details><summary title="Optional digest-pinned schema that validates the value.">schema</summary><ul class="tree"><li><details><summary title="Digest over the exact schema artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;35662033a4f73ce3100d07e1ebaab942170543d7e3d64128d74bef5e44b3bf63&quot;</span></li></ul></details></li><li><span class="k" title="$id of the JSON Schema that validates the value.">uri</span>: <span class="v t-str">&quot;urn:aibom:schema:skills-decision:1&quot;</span></li><li><span class="k" title="Schema version, independent of the result type.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><span class="k" title="Result type URI identifying the payload semantics.">type</span>: <span class="v t-str">&quot;urn:aibom:result:skills-decision:1&quot;</span></li><li><span class="k" title="Major.minor version of the result type.">typeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><details><summary title="Typed payload validated by the result schema.">value</summary><ul class="tree"><li><details><summary title="Digest of the reviewed bundle.">bundleDigest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;dd8fc4e1583bc1a0be6297ac4ecccd6fd716d7d74ea0730604f90726172d65c4&quot;</span></li></ul></details></li><li><span class="k" title="Declared permissions denied by policy.">deniedPermissions</span>: <span class="v t-str">[]</span></li><li><details><summary title="Limitations carried from the inspection.">limitations</summary><ul class="tree"><li><span class="k" title="One limitation token.">[0]</span>: <span class="v t-str">&quot;static_inspection_only&quot;</span></li></ul></details></li><li><span class="k" title="Capabilities with accepted reviews.">reviewedCapabilities</span>: <span class="v t-str">[]</span></li><li><span class="k" title="Reviews relied on by the decision.">reviews</span>: <span class="v t-str">[]</span></li><li><details><summary title="Predicate-dependent count score.">score</summary><ul class="tree"><li><span class="k" title="Unit selected by the claim predicate.">unit</span>: <span class="v t-str">&quot;denied_permissions&quot;</span></li><li><span class="k" title="Count; null when uncountable.">value</span>: <span class="v t-num">0</span></li></ul></details></li><li><span class="k" title="Capabilities lacking the required approvals.">unreviewedCapabilities</span>: <span class="v t-str">[]</span></li></ul></details></li></ul></details></li><li><details><summary title="The artifacts this record is about.">subjects</summary><ul class="tree"><li><details><summary title="One digest-bound subject entry.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the subject&#x27;s representation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;dd8fc4e1583bc1a0be6297ac4ecccd6fd716d7d74ea0730604f90726172d65c4&quot;</span></li></ul></details></li><li><span class="k" title="Optional retrieval hint; never a substitute for the digest.">locator</span>: <span class="v t-str">&quot;https://example.org/skills/release-notes/1.4.0&quot;</span></li><li><span class="k" title="Optional IANA media type of the bytes.">mediaType</span>: <span class="v t-str">&quot;application/x-tar&quot;</span></li><li><span class="k" title="The subject&#x27;s function in the assessment, such as tested.">role</span>: <span class="v t-str">&quot;assessed&quot;</span></li><li><span class="k" title="Representation type: what the digest covers, e.g. rep:manifest.">type</span>: <span class="v t-str">&quot;urn:aibom:rep:skill-bundle&quot;</span></li></ul></details></li></ul></details></li></ul></details><details class="raw"><summary>raw JSON</summary><pre>{
+  &quot;claim&quot;: {
+    &quot;id&quot;: &quot;skills-claim-1&quot;,
+    &quot;parameters&quot;: {
+      &quot;denied&quot;: [
+        &quot;shell.exec&quot;
+      ]
+    },
+    &quot;predicate&quot;: &quot;urn:aibom:skills:predicate:no-denied-permission:1&quot;
+  },
+  &quot;contract&quot;: {
+    &quot;digest&quot;: {
+      &quot;alg&quot;: &quot;sha256&quot;,
+      &quot;value&quot;: &quot;8177185725e306f74db7377359cc3c7b76a17528971321f4c2a24386e30c5d66&quot;
+    },
+    &quot;id&quot;: &quot;urn:aibom:contract:skills:1&quot;,
+    &quot;mediaType&quot;: &quot;application/json&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  &quot;decision&quot;: {
+    &quot;coverage&quot;: {
+      &quot;examined&quot;: 4,
+      &quot;total&quot;: 4,
+      &quot;unit&quot;: &quot;files&quot;
+    },
+    &quot;outcome&quot;: &quot;satisfied&quot;
+  },
+  &quot;envelope&quot;: &quot;urn:aibom:assessment-record:1&quot;,
+  &quot;envelopeVersion&quot;: &quot;1.0&quot;,
+  &quot;id&quot;: &quot;sha256:6c71038e597c73e4f3fbe09c53375544d3054e1a56ca70a8226163ef52c75df5&quot;,
+  &quot;issuedAt&quot;: &quot;2026-12-20T10:00:00Z&quot;,
+  &quot;issuer&quot;: &quot;https://example.org/verifier&quot;,
+  &quot;kind&quot;: &quot;decision&quot;,
+  &quot;lifecycle&quot;: {
+    &quot;expiresAt&quot;: &quot;2027-12-20T10:00:00Z&quot;,
+    &quot;state&quot;: &quot;active&quot;
+  },
+  &quot;observations&quot;: [
+    {
+      &quot;id&quot;: &quot;sha256:6717001fce9d24de7b1dbc7d986800a440971d667df461f1884e15f1be31f787&quot;,
+      &quot;mediaType&quot;: &quot;application/vnd.aibom.assessment-record+json&quot;,
+      &quot;uri&quot;: &quot;urn:aibom:record:sha256:6717001fce9d24de7b1dbc7d986800a440971d667df461f1884e15f1be31f787&quot;
+    }
+  ],
+  &quot;policy&quot;: {
+    &quot;digest&quot;: {
+      &quot;alg&quot;: &quot;sha256&quot;,
+      &quot;value&quot;: &quot;eb1ca824cd2076c5a6fd6e16226baf81ca032ba383cc6643e71fae974609387a&quot;
+    },
+    &quot;id&quot;: &quot;urn:example:policy:skills:1&quot;,
+    &quot;parameters&quot;: {
+      &quot;allowed&quot;: [
+        &quot;filesystem.read&quot;
+      ],
+      &quot;denied&quot;: [
+        &quot;shell.exec&quot;
+      ],
+      &quot;minimumCoverage&quot;: &quot;complete&quot;,
+      &quot;requireDeclaredPermissions&quot;: true,
+      &quot;requiredReview&quot;: {
+        &quot;acceptedReviewers&quot;: [
+          &quot;urn:example:security-review&quot;
+        ],
+        &quot;allNotAllowed&quot;: true,
+        &quot;capabilities&quot;: [
+          &quot;network.egress&quot;
+        ],
+        &quot;minimumApprovals&quot;: 1,
+        &quot;notBefore&quot;: &quot;2026-01-01T00:00:00Z&quot;
+      }
+    },
+    &quot;uri&quot;: &quot;https://example.org/aibom/policies/skills-policy-1.0.json&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  &quot;result&quot;: {
+    &quot;schema&quot;: {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;35662033a4f73ce3100d07e1ebaab942170543d7e3d64128d74bef5e44b3bf63&quot;
+      },
+      &quot;uri&quot;: &quot;urn:aibom:schema:skills-decision:1&quot;,
+      &quot;version&quot;: &quot;1.0&quot;
+    },
+    &quot;type&quot;: &quot;urn:aibom:result:skills-decision:1&quot;,
+    &quot;typeVersion&quot;: &quot;1.0&quot;,
+    &quot;value&quot;: {
+      &quot;bundleDigest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;dd8fc4e1583bc1a0be6297ac4ecccd6fd716d7d74ea0730604f90726172d65c4&quot;
+      },
+      &quot;deniedPermissions&quot;: [],
+      &quot;limitations&quot;: [
+        &quot;static_inspection_only&quot;
+      ],
+      &quot;reviewedCapabilities&quot;: [],
+      &quot;reviews&quot;: [],
+      &quot;score&quot;: {
+        &quot;unit&quot;: &quot;denied_permissions&quot;,
+        &quot;value&quot;: 0
+      },
+      &quot;unreviewedCapabilities&quot;: []
+    }
+  },
+  &quot;subjects&quot;: [
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;dd8fc4e1583bc1a0be6297ac4ecccd6fd716d7d74ea0730604f90726172d65c4&quot;
+      },
+      &quot;locator&quot;: &quot;https://example.org/skills/release-notes/1.4.0&quot;,
+      &quot;mediaType&quot;: &quot;application/x-tar&quot;,
+      &quot;role&quot;: &quot;assessed&quot;,
+      &quot;type&quot;: &quot;urn:aibom:rep:skill-bundle&quot;
+    }
+  ]
+}
+</pre></details></section><section class="fixture valid" id="f-skills-run"><h2>skills-run <span class="tag valid">valid</span></h2><p class="meta">kind: <code>run</code> · result: <a href="../reference/skills-run.schema.html"><code>urn:aibom:result:skills-run:1</code></a> · id: <code>sha256:6717001fce9d24de7b1dbc7d986800a440971d667df461f1884e15f1be31f787</code></p><details open class="root"><summary title="Closed envelope for the two record kinds; subject entries carry role, representation type, and digest.">skills-run (run)</summary><ul class="tree"><li><details><summary title="The machine contract that governs this record.">contract</summary><ul class="tree"><li><details><summary title="Digest over the exact contract artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;8177185725e306f74db7377359cc3c7b76a17528971321f4c2a24386e30c5d66&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the assessment contract.">id</span>: <span class="v t-str">&quot;urn:aibom:contract:skills:1&quot;</span></li><li><span class="k" title="Media type of the contract artifact.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Contract version as MAJOR.MINOR.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><span class="k" title="Envelope identifier for this version.">envelope</span>: <span class="v t-str">&quot;urn:aibom:assessment-record:1&quot;</span></li><li><span class="k" title="Envelope version as MAJOR.MINOR.">envelopeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><span class="k" title="sha256 over the RFC 8785 canonical body with id removed.">id</span>: <span class="v t-str">&quot;sha256:6717001fce9d24de7b1dbc7d986800a440971d667df461f1884e15f1be31f787&quot;</span></li><li><span class="k" title="RFC 3339 issuance timestamp.">issuedAt</span>: <span class="v t-str">&quot;2026-12-20T09:00:00Z&quot;</span></li><li><span class="k" title="URI claiming the record&#x27;s issuer identity.">issuer</span>: <span class="v t-str">&quot;https://example.org/verifier&quot;</span></li><li><span class="k" title="run records an execution; decision records a policy outcome.">kind</span>: <span class="v t-str">&quot;run&quot;</span></li><li><details><summary title="Lifecycle state and supersession links.">lifecycle</summary><ul class="tree"><li><span class="k" title="active records are current; withdrawn records retract themselves.">state</span>: <span class="v t-str">&quot;active&quot;</span></li></ul></details></li><li><details><summary title="The typed result payload.">result</summary><ul class="tree"><li><details><summary title="Optional digest-pinned schema that validates the value.">schema</summary><ul class="tree"><li><details><summary title="Digest over the exact schema artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;88355854d0325525bd2914d40be5f69dfb55b2083888763be884b3e30eaa1aa3&quot;</span></li></ul></details></li><li><span class="k" title="$id of the JSON Schema that validates the value.">uri</span>: <span class="v t-str">&quot;urn:aibom:schema:skills-run:1&quot;</span></li><li><span class="k" title="Schema version, independent of the result type.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><span class="k" title="Result type URI identifying the payload semantics.">type</span>: <span class="v t-str">&quot;urn:aibom:result:skills-run:1&quot;</span></li><li><span class="k" title="Major.minor version of the result type.">typeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><details><summary title="Typed payload validated by the result schema.">value</summary><ul class="tree"><li><details><summary title="The bundle binding.">bundle</summary><ul class="tree"><li><span class="k" title="Number of bytes; null when unknown.">bytes</span>: <span class="v t-num">18342</span></li><li><details><summary title="Digest over the bundle bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;dd8fc4e1583bc1a0be6297ac4ecccd6fd716d7d74ea0730604f90726172d65c4&quot;</span></li></ul></details></li><li><span class="k" title="Whether the bundle digest matched the subject.">digestStatus</span>: <span class="v t-str">&quot;verified&quot;</span></li><li><span class="k" title="Number of archive entries; null when unknown.">entries</span>: <span class="v t-num">4</span></li><li><span class="k" title="Number of files; null when unknown.">files</span>: <span class="v t-num">4</span></li><li><span class="k" title="Bundle format, e.g. tar.">format</span>: <span class="v t-str">&quot;tar&quot;</span></li></ul></details></li><li><details><summary title="Capabilities attributed to the bundle.">capabilities</summary><ul class="tree"><li><details><summary title="One capability.">[0]</summary><ul class="tree"><li><span class="k" title="What the capability was derived from.">basis</span>: <span class="v t-str">&quot;permission&quot;</span></li><li><details><summary title="Paths the capability was derived from.">evidencePaths</summary><ul class="tree"><li><span class="k" title="One evidence path.">[0]</span>: <span class="v t-str">&quot;skill.json&quot;</span></li></ul></details></li><li><span class="k" title="Capability identifier.">id</span>: <span class="v t-str">&quot;filesystem.read&quot;</span></li></ul></details></li><li><details><summary title="One capability.">[1]</summary><ul class="tree"><li><span class="k" title="What the capability was derived from.">basis</span>: <span class="v t-str">&quot;script&quot;</span></li><li><details><summary title="Paths the capability was derived from.">evidencePaths</summary><ul class="tree"><li><span class="k" title="One evidence path.">[0]</span>: <span class="v t-str">&quot;scripts/fetch_notes.py&quot;</span></li></ul></details></li><li><span class="k" title="Capability identifier.">id</span>: <span class="v t-str">&quot;network.egress&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="Detailed coverage.">coverage</summary><ul class="tree"><li><details><summary title="Coverage counts for one unit.">bytes</summary><ul class="tree"><li><span class="k" title="Units examined.">examined</span>: <span class="v t-num">18342</span></li><li><span class="k" title="Total units; null only when genuinely unknown.">total</span>: <span class="v t-num">18342</span></li><li><span class="k" title="Unit token for this count.">unit</span>: <span class="v t-str">&quot;bytes&quot;</span></li></ul></details></li><li><span class="k" title="True when static inspection covered the whole bundle.">complete</span>: <span class="v t-bool">true</span></li><li><details><summary title="Coverage counts for one unit.">entryPoints</summary><ul class="tree"><li><span class="k" title="Units examined.">examined</span>: <span class="v t-num">1</span></li><li><span class="k" title="Total units; null only when genuinely unknown.">total</span>: <span class="v t-num">1</span></li><li><span class="k" title="Unit token for this count.">unit</span>: <span class="v t-str">&quot;entry_points&quot;</span></li></ul></details></li><li><details><summary title="Coverage counts for one unit.">files</summary><ul class="tree"><li><span class="k" title="Units examined.">examined</span>: <span class="v t-num">4</span></li><li><span class="k" title="Total units; null only when genuinely unknown.">total</span>: <span class="v t-num">4</span></li><li><span class="k" title="Unit token for this count.">unit</span>: <span class="v t-str">&quot;files&quot;</span></li></ul></details></li><li><span class="k" title="Omitted paths and why.">omissions</span>: <span class="v t-str">[]</span></li><li><details><summary title="Coverage counts for one unit.">permissionSources</summary><ul class="tree"><li><span class="k" title="Units examined.">examined</span>: <span class="v t-num">1</span></li><li><span class="k" title="Total units; null only when genuinely unknown.">total</span>: <span class="v t-num">1</span></li><li><span class="k" title="Unit token for this count.">unit</span>: <span class="v t-str">&quot;permission_sources&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="Entry points found in the bundle.">entryPoints</summary><ul class="tree"><li><details><summary title="One entry point.">[0]</summary><ul class="tree"><li><details><summary title="Capabilities attributed to the entry point.">capabilities</summary><ul class="tree"><li><span class="k" title="One capability token.">[0]</span>: <span class="v t-str">&quot;network.egress&quot;</span></li></ul></details></li><li><span class="k" title="Command line that invokes the entry point.">command</span>: <span class="v t-str">&quot;python scripts/fetch_notes.py&quot;</span></li><li><details><summary title="Digest over the entry point bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;b0a1377e15c758aa80904ee8930153e167c5d5b2b9160457cb2784e1294768bc&quot;</span></li></ul></details></li><li><span class="k" title="True when the entry point content was inspected.">inspected</span>: <span class="v t-bool">true</span></li><li><span class="k" title="Kind of entry point.">kind</span>: <span class="v t-str">&quot;script&quot;</span></li><li><span class="k" title="Path of the entry point within the bundle.">path</span>: <span class="v t-str">&quot;scripts/fetch_notes.py&quot;</span></li><li><span class="k" title="Not-inspected reason; null after inspection.">reason</span>: <span class="v t-null">null</span></li></ul></details></li></ul></details></li><li><details><summary title="Static-analysis findings.">findings</summary><ul class="tree"><li><details><summary title="One finding.">[0]</summary><ul class="tree"><li><span class="k" title="Capability the finding concerns.">capability</span>: <span class="v t-str">&quot;network.egress&quot;</span></li><li><span class="k" title="Column number of the finding.">column</span>: <span class="v t-num">9</span></li><li><span class="k" title="Stable fingerprint of the finding.">fingerprint</span>: <span class="v t-str">&quot;fetch-notes-https-client&quot;</span></li><li><span class="k" title="Line number of the finding.">line</span>: <span class="v t-num">18</span></li><li><span class="k" title="Human-readable finding message.">message</span>: <span class="v t-str">&quot;The entry point opens HTTPS connections.&quot;</span></li><li><span class="k" title="Path the finding is about.">path</span>: <span class="v t-str">&quot;scripts/fetch_notes.py&quot;</span></li><li><span class="k" title="Rule id that produced the finding.">ruleId</span>: <span class="v t-str">&quot;SK-NET-001&quot;</span></li><li><span class="k" title="Severity of the finding.">severity</span>: <span class="v t-str">&quot;medium&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="Static-inspection flags.">flags</summary><ul class="tree"><li><details><summary title="One flag.">[0]</summary><ul class="tree"><li><span class="k" title="Capability the flag contributes to.">capability</span>: <span class="v t-str">&quot;network.egress&quot;</span></li><li><span class="k" title="Static-inspection flag code.">code</span>: <span class="v t-str">&quot;network_client&quot;</span></li><li><span class="k" title="Human-readable flag message.">message</span>: <span class="v t-str">&quot;The entry point constructs an HTTPS client.&quot;</span></li><li><span class="k" title="Path the flag was found at.">path</span>: <span class="v t-str">&quot;scripts/fetch_notes.py&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="Limitations of the static inspection.">limitations</summary><ul class="tree"><li><span class="k" title="One limitation token.">[0]</span>: <span class="v t-str">&quot;declarations_not_runtime_permissions&quot;</span></li><li><span class="k" title="One limitation token.">[1]</span>: <span class="v t-str">&quot;runtime_behavior_not_observed&quot;</span></li><li><span class="k" title="One limitation token.">[2]</span>: <span class="v t-str">&quot;static_inspection_only&quot;</span></li></ul></details></li><li><details><summary title="The permission declaration.">permissions</summary><ul class="tree"><li><details><summary title="Declared permissions, sorted and unique.">declared</summary><ul class="tree"><li><span class="k" title="One declared permission token.">[0]</span>: <span class="v t-str">&quot;filesystem.read&quot;</span></li><li><span class="k" title="One declared permission token.">[1]</span>: <span class="v t-str">&quot;network.egress&quot;</span></li></ul></details></li><li><details><summary title="Sources the declaration was read from.">sources</summary><ul class="tree"><li><details><summary title="One permission source.">[0]</summary><ul class="tree"><li><span class="k" title="JSON Pointer to the permission declaration.">declarationPath</span>: <span class="v t-str">&quot;/permissions&quot;</span></li><li><details><summary title="Digest over the source bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;2be9a1f41c094158f0732079c8507b52841050efa164c0fe5cc03d2a7a931cfc&quot;</span></li></ul></details></li><li><span class="k" title="Whether the source digest was verified.">digestStatus</span>: <span class="v t-str">&quot;verified&quot;</span></li><li><span class="k" title="Kind of permission source.">kind</span>: <span class="v t-str">&quot;bundle_manifest&quot;</span></li><li><span class="k" title="Media type of the source.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Path of the source within the bundle.">path</span>: <span class="v t-str">&quot;skill.json&quot;</span></li><li><span class="k" title="Parse status of the source.">status</span>: <span class="v t-str">&quot;parsed&quot;</span></li></ul></details></li></ul></details></li><li><span class="k" title="State of the permission declaration.">state</span>: <span class="v t-str">&quot;declared&quot;</span></li></ul></details></li><li><details><summary title="Static-findings count score.">score</summary><ul class="tree"><li><span class="k" title="Unit fixed to static_findings.">unit</span>: <span class="v t-str">&quot;static_findings&quot;</span></li><li><span class="k" title="Number of static findings; null when uncountable.">value</span>: <span class="v t-num">1</span></li></ul></details></li><li><details><summary title="Scripts found in the bundle.">scripts</summary><ul class="tree"><li><details><summary title="One inspected script.">[0]</summary><ul class="tree"><li><details><summary title="Capabilities the static inspection attributed to the script.">capabilities</summary><ul class="tree"><li><span class="k" title="One capability token.">[0]</span>: <span class="v t-str">&quot;network.egress&quot;</span></li></ul></details></li><li><details><summary title="Digest over the script bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;b0a1377e15c758aa80904ee8930153e167c5d5b2b9160457cb2784e1294768bc&quot;</span></li></ul></details></li><li><span class="k" title="True when this script is a bundle entry point.">entryPoint</span>: <span class="v t-bool">true</span></li><li><span class="k" title="True when the script content was statically inspected.">inspected</span>: <span class="v t-bool">true</span></li><li><span class="k" title="Detected language of the script.">language</span>: <span class="v t-str">&quot;python&quot;</span></li><li><span class="k" title="Path of the script within the bundle.">path</span>: <span class="v t-str">&quot;scripts/fetch_notes.py&quot;</span></li><li><span class="k" title="Not-inspected reason; null after inspection.">reason</span>: <span class="v t-null">null</span></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li><li><details><summary title="Execution member; present on runs only.">run</summary><ul class="tree"><li><details><summary title="Population coverage of the execution.">coverage</summary><ul class="tree"><li><span class="k" title="Number of population units the method examined.">examined</span>: <span class="v t-num">4</span></li><li><span class="k" title="Population size; null only when genuinely unknown.">total</span>: <span class="v t-num">4</span></li><li><span class="k" title="Population unit token, such as tensors.">unit</span>: <span class="v t-str">&quot;files&quot;</span></li></ul></details></li><li><span class="k" title="RFC 3339 end of the execution.">endedAt</span>: <span class="v t-str">&quot;2026-12-20T08:59:10Z&quot;</span></li><li><details><summary title="Digest-pinned artifacts the method consumed.">inputs</summary><ul class="tree"><li><details><summary title="One digest-pinned input artifact.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the input artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;dd8fc4e1583bc1a0be6297ac4ecccd6fd716d7d74ea0730604f90726172d65c4&quot;</span></li></ul></details></li><li><span class="k" title="Optional IANA media type of the input bytes.">mediaType</span>: <span class="v t-str">&quot;application/x-tar&quot;</span></li><li><span class="k" title="Input role fixed by the contract, such as candidate.">role</span>: <span class="v t-str">&quot;bundle&quot;</span></li><li><span class="k" title="Representation type of the input artifact.">type</span>: <span class="v t-str">&quot;urn:aibom:rep:skill-bundle&quot;</span></li><li><span class="k" title="Optional retrieval hint; the digest is the identity.">uri</span>: <span class="v t-str">&quot;https://example.org/skills/release-notes/1.4.0&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="The method that produced this run.">method</summary><ul class="tree"><li><details><summary title="Digest over the method implementation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;89b2d323434d4faa25dc02fe13dd41683c8fc2b4028172671f1a5192f9ebb6b8&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the method implementation.">id</span>: <span class="v t-str">&quot;urn:example:tool:skill-static&quot;</span></li><li><span class="k" title="Publisher-defined method version.">version</span>: <span class="v t-str">&quot;0.4.2&quot;</span></li></ul></details></li><li><span class="k" title="RFC 3339 start of the execution.">startedAt</span>: <span class="v t-str">&quot;2026-12-20T08:59:00Z&quot;</span></li><li><span class="k" title="completed means the method ran; the other tokens record refusals.">status</span>: <span class="v t-str">&quot;completed&quot;</span></li></ul></details></li><li><details><summary title="The artifacts this record is about.">subjects</summary><ul class="tree"><li><details><summary title="One digest-bound subject entry.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the subject&#x27;s representation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;dd8fc4e1583bc1a0be6297ac4ecccd6fd716d7d74ea0730604f90726172d65c4&quot;</span></li></ul></details></li><li><span class="k" title="Optional retrieval hint; never a substitute for the digest.">locator</span>: <span class="v t-str">&quot;https://example.org/skills/release-notes/1.4.0&quot;</span></li><li><span class="k" title="Optional IANA media type of the bytes.">mediaType</span>: <span class="v t-str">&quot;application/x-tar&quot;</span></li><li><span class="k" title="The subject&#x27;s function in the assessment, such as tested.">role</span>: <span class="v t-str">&quot;assessed&quot;</span></li><li><span class="k" title="Representation type: what the digest covers, e.g. rep:manifest.">type</span>: <span class="v t-str">&quot;urn:aibom:rep:skill-bundle&quot;</span></li></ul></details></li></ul></details></li></ul></details><details class="raw"><summary>raw JSON</summary><pre>{
+  &quot;contract&quot;: {
+    &quot;digest&quot;: {
+      &quot;alg&quot;: &quot;sha256&quot;,
+      &quot;value&quot;: &quot;8177185725e306f74db7377359cc3c7b76a17528971321f4c2a24386e30c5d66&quot;
+    },
+    &quot;id&quot;: &quot;urn:aibom:contract:skills:1&quot;,
+    &quot;mediaType&quot;: &quot;application/json&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  &quot;envelope&quot;: &quot;urn:aibom:assessment-record:1&quot;,
+  &quot;envelopeVersion&quot;: &quot;1.0&quot;,
+  &quot;id&quot;: &quot;sha256:6717001fce9d24de7b1dbc7d986800a440971d667df461f1884e15f1be31f787&quot;,
+  &quot;issuedAt&quot;: &quot;2026-12-20T09:00:00Z&quot;,
+  &quot;issuer&quot;: &quot;https://example.org/verifier&quot;,
+  &quot;kind&quot;: &quot;run&quot;,
+  &quot;lifecycle&quot;: {
+    &quot;state&quot;: &quot;active&quot;
+  },
+  &quot;result&quot;: {
+    &quot;schema&quot;: {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;88355854d0325525bd2914d40be5f69dfb55b2083888763be884b3e30eaa1aa3&quot;
+      },
+      &quot;uri&quot;: &quot;urn:aibom:schema:skills-run:1&quot;,
+      &quot;version&quot;: &quot;1.0&quot;
+    },
+    &quot;type&quot;: &quot;urn:aibom:result:skills-run:1&quot;,
+    &quot;typeVersion&quot;: &quot;1.0&quot;,
+    &quot;value&quot;: {
+      &quot;bundle&quot;: {
+        &quot;bytes&quot;: 18342,
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;dd8fc4e1583bc1a0be6297ac4ecccd6fd716d7d74ea0730604f90726172d65c4&quot;
+        },
+        &quot;digestStatus&quot;: &quot;verified&quot;,
+        &quot;entries&quot;: 4,
+        &quot;files&quot;: 4,
+        &quot;format&quot;: &quot;tar&quot;
+      },
+      &quot;capabilities&quot;: [
+        {
+          &quot;basis&quot;: &quot;permission&quot;,
+          &quot;evidencePaths&quot;: [
+            &quot;skill.json&quot;
+          ],
+          &quot;id&quot;: &quot;filesystem.read&quot;
+        },
+        {
+          &quot;basis&quot;: &quot;script&quot;,
+          &quot;evidencePaths&quot;: [
+            &quot;scripts/fetch_notes.py&quot;
+          ],
+          &quot;id&quot;: &quot;network.egress&quot;
+        }
+      ],
+      &quot;coverage&quot;: {
+        &quot;bytes&quot;: {
+          &quot;examined&quot;: 18342,
+          &quot;total&quot;: 18342,
+          &quot;unit&quot;: &quot;bytes&quot;
+        },
+        &quot;complete&quot;: true,
+        &quot;entryPoints&quot;: {
+          &quot;examined&quot;: 1,
+          &quot;total&quot;: 1,
+          &quot;unit&quot;: &quot;entry_points&quot;
+        },
+        &quot;files&quot;: {
+          &quot;examined&quot;: 4,
+          &quot;total&quot;: 4,
+          &quot;unit&quot;: &quot;files&quot;
+        },
+        &quot;omissions&quot;: [],
+        &quot;permissionSources&quot;: {
+          &quot;examined&quot;: 1,
+          &quot;total&quot;: 1,
+          &quot;unit&quot;: &quot;permission_sources&quot;
+        }
+      },
+      &quot;entryPoints&quot;: [
+        {
+          &quot;capabilities&quot;: [
+            &quot;network.egress&quot;
+          ],
+          &quot;command&quot;: &quot;python scripts/fetch_notes.py&quot;,
+          &quot;digest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;b0a1377e15c758aa80904ee8930153e167c5d5b2b9160457cb2784e1294768bc&quot;
+          },
+          &quot;inspected&quot;: true,
+          &quot;kind&quot;: &quot;script&quot;,
+          &quot;path&quot;: &quot;scripts/fetch_notes.py&quot;,
+          &quot;reason&quot;: null
+        }
+      ],
+      &quot;findings&quot;: [
+        {
+          &quot;capability&quot;: &quot;network.egress&quot;,
+          &quot;column&quot;: 9,
+          &quot;fingerprint&quot;: &quot;fetch-notes-https-client&quot;,
+          &quot;line&quot;: 18,
+          &quot;message&quot;: &quot;The entry point opens HTTPS connections.&quot;,
+          &quot;path&quot;: &quot;scripts/fetch_notes.py&quot;,
+          &quot;ruleId&quot;: &quot;SK-NET-001&quot;,
+          &quot;severity&quot;: &quot;medium&quot;
+        }
+      ],
+      &quot;flags&quot;: [
+        {
+          &quot;capability&quot;: &quot;network.egress&quot;,
+          &quot;code&quot;: &quot;network_client&quot;,
+          &quot;message&quot;: &quot;The entry point constructs an HTTPS client.&quot;,
+          &quot;path&quot;: &quot;scripts/fetch_notes.py&quot;
+        }
+      ],
+      &quot;limitations&quot;: [
+        &quot;declarations_not_runtime_permissions&quot;,
+        &quot;runtime_behavior_not_observed&quot;,
+        &quot;static_inspection_only&quot;
+      ],
+      &quot;permissions&quot;: {
+        &quot;declared&quot;: [
+          &quot;filesystem.read&quot;,
+          &quot;network.egress&quot;
+        ],
+        &quot;sources&quot;: [
+          {
+            &quot;declarationPath&quot;: &quot;/permissions&quot;,
+            &quot;digest&quot;: {
+              &quot;alg&quot;: &quot;sha256&quot;,
+              &quot;value&quot;: &quot;2be9a1f41c094158f0732079c8507b52841050efa164c0fe5cc03d2a7a931cfc&quot;
+            },
+            &quot;digestStatus&quot;: &quot;verified&quot;,
+            &quot;kind&quot;: &quot;bundle_manifest&quot;,
+            &quot;mediaType&quot;: &quot;application/json&quot;,
+            &quot;path&quot;: &quot;skill.json&quot;,
+            &quot;status&quot;: &quot;parsed&quot;
+          }
+        ],
+        &quot;state&quot;: &quot;declared&quot;
+      },
+      &quot;score&quot;: {
+        &quot;unit&quot;: &quot;static_findings&quot;,
+        &quot;value&quot;: 1
+      },
+      &quot;scripts&quot;: [
+        {
+          &quot;capabilities&quot;: [
+            &quot;network.egress&quot;
+          ],
+          &quot;digest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;b0a1377e15c758aa80904ee8930153e167c5d5b2b9160457cb2784e1294768bc&quot;
+          },
+          &quot;entryPoint&quot;: true,
+          &quot;inspected&quot;: true,
+          &quot;language&quot;: &quot;python&quot;,
+          &quot;path&quot;: &quot;scripts/fetch_notes.py&quot;,
+          &quot;reason&quot;: null
+        }
+      ]
+    }
+  },
+  &quot;run&quot;: {
+    &quot;coverage&quot;: {
+      &quot;examined&quot;: 4,
+      &quot;total&quot;: 4,
+      &quot;unit&quot;: &quot;files&quot;
+    },
+    &quot;endedAt&quot;: &quot;2026-12-20T08:59:10Z&quot;,
+    &quot;inputs&quot;: [
+      {
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;dd8fc4e1583bc1a0be6297ac4ecccd6fd716d7d74ea0730604f90726172d65c4&quot;
+        },
+        &quot;mediaType&quot;: &quot;application/x-tar&quot;,
+        &quot;role&quot;: &quot;bundle&quot;,
+        &quot;type&quot;: &quot;urn:aibom:rep:skill-bundle&quot;,
+        &quot;uri&quot;: &quot;https://example.org/skills/release-notes/1.4.0&quot;
+      }
+    ],
+    &quot;method&quot;: {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;89b2d323434d4faa25dc02fe13dd41683c8fc2b4028172671f1a5192f9ebb6b8&quot;
+      },
+      &quot;id&quot;: &quot;urn:example:tool:skill-static&quot;,
+      &quot;version&quot;: &quot;0.4.2&quot;
+    },
+    &quot;startedAt&quot;: &quot;2026-12-20T08:59:00Z&quot;,
+    &quot;status&quot;: &quot;completed&quot;
+  },
+  &quot;subjects&quot;: [
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;dd8fc4e1583bc1a0be6297ac4ecccd6fd716d7d74ea0730604f90726172d65c4&quot;
+      },
+      &quot;locator&quot;: &quot;https://example.org/skills/release-notes/1.4.0&quot;,
+      &quot;mediaType&quot;: &quot;application/x-tar&quot;,
+      &quot;role&quot;: &quot;assessed&quot;,
+      &quot;type&quot;: &quot;urn:aibom:rep:skill-bundle&quot;
+    }
+  ]
+}
+</pre></details></section><section class="fixture invalid" id="f-skills-bundle-digest-mismatch"><h2>skills-bundle-digest-mismatch <span class="tag invalid">invalid</span></h2><p class="meta">kind: <code>decision</code> · result: <a href="../reference/skills-decision.schema.html"><code>urn:aibom:result:skills-decision:1</code></a> · id: <code>sha256:5d17a49c956553da70f7fb6de44c139a59ee82b538890111662187593f4de872</code></p><div class="banner"><strong>Invalid fixture — must fail verification.</strong> Layer: <code>contract</code> · reason: <code>bundle_digest_mismatch</code>. Mutation: changes decision bundleDigest away from the subject and run.</div><details open class="root"><summary title="Closed envelope for the two record kinds; subject entries carry role, representation type, and digest.">skills-bundle-digest-mismatch (decision)</summary><ul class="tree"><li><details><summary title="The assertion under test; decisions only.">claim</summary><ul class="tree"><li><span class="k" title="Optional local identifier; MUST NOT carry the claim mode.">id</span>: <span class="v t-str">&quot;skills-claim-1&quot;</span></li><li><details><summary title="Claim parameters; shape fixed by the assessment contract.">parameters</summary><ul class="tree"><li><details><summary>denied</summary><ul class="tree"><li><span class="k">[0]</span>: <span class="v t-str">&quot;shell.exec&quot;</span></li></ul></details></li></ul></details></li><li><span class="k" title="URI naming the proposition under test.">predicate</span>: <span class="v t-str">&quot;urn:aibom:skills:predicate:no-denied-permission:1&quot;</span></li></ul></details></li><li><details><summary title="The machine contract that governs this record.">contract</summary><ul class="tree"><li><details><summary title="Digest over the exact contract artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;8177185725e306f74db7377359cc3c7b76a17528971321f4c2a24386e30c5d66&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the assessment contract.">id</span>: <span class="v t-str">&quot;urn:aibom:contract:skills:1&quot;</span></li><li><span class="k" title="Media type of the contract artifact.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Contract version as MAJOR.MINOR.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><details><summary title="The outcome; decisions only.">decision</summary><ul class="tree"><li><details><summary title="Optional coverage readback copied from the cited run.">coverage</summary><ul class="tree"><li><span class="k" title="Number of population units the method examined.">examined</span>: <span class="v t-num">4</span></li><li><span class="k" title="Population size; null only when genuinely unknown.">total</span>: <span class="v t-num">4</span></li><li><span class="k" title="Population unit token, such as tensors.">unit</span>: <span class="v t-str">&quot;files&quot;</span></li></ul></details></li><li><span class="k" title="The core policy judgment about the claim.">outcome</span>: <span class="v t-str">&quot;satisfied&quot;</span></li></ul></details></li><li><span class="k" title="Envelope identifier for this version.">envelope</span>: <span class="v t-str">&quot;urn:aibom:assessment-record:1&quot;</span></li><li><span class="k" title="Envelope version as MAJOR.MINOR.">envelopeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><span class="k" title="sha256 over the RFC 8785 canonical body with id removed.">id</span>: <span class="v t-str">&quot;sha256:5d17a49c956553da70f7fb6de44c139a59ee82b538890111662187593f4de872&quot;</span></li><li><span class="k" title="RFC 3339 issuance timestamp.">issuedAt</span>: <span class="v t-str">&quot;2026-12-20T10:00:00Z&quot;</span></li><li><span class="k" title="URI claiming the record&#x27;s issuer identity.">issuer</span>: <span class="v t-str">&quot;https://example.org/verifier&quot;</span></li><li><span class="k" title="run records an execution; decision records a policy outcome.">kind</span>: <span class="v t-str">&quot;decision&quot;</span></li><li><details><summary title="Lifecycle state and supersession links.">lifecycle</summary><ul class="tree"><li><span class="k" title="Optional RFC 3339 expiry timestamp.">expiresAt</span>: <span class="v t-str">&quot;2027-12-20T10:00:00Z&quot;</span></li><li><span class="k" title="active records are current; withdrawn records retract themselves.">state</span>: <span class="v t-str">&quot;active&quot;</span></li></ul></details></li><li><details><summary title="The runs this decision interprets.">observations</summary><ul class="tree"><li><details><summary title="One cited run reference.">[0]</summary><ul class="tree"><li><span class="k" title="Content-addressed id of the cited record.">id</span>: <span class="v t-str">&quot;sha256:6717001fce9d24de7b1dbc7d986800a440971d667df461f1884e15f1be31f787&quot;</span></li><li><span class="k" title="Media type of an assessment record.">mediaType</span>: <span class="v t-str">&quot;application/vnd.aibom.assessment-record+json&quot;</span></li><li><span class="k" title="Optional retrieval hint for the cited record.">uri</span>: <span class="v t-str">&quot;urn:aibom:record:sha256:6717001fce9d24de7b1dbc7d986800a440971d667df461f1884e15f1be31f787&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="The assessment policy; decisions only.">policy</summary><ul class="tree"><li><details><summary title="Digest over the exact policy artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;eb1ca824cd2076c5a6fd6e16226baf81ca032ba383cc6643e71fae974609387a&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the assessment policy artifact.">id</span>: <span class="v t-str">&quot;urn:example:policy:skills:1&quot;</span></li><li><details><summary title="Effective policy parameters; shape fixed by the contract.">parameters</summary><ul class="tree"><li><details><summary>allowed</summary><ul class="tree"><li><span class="k">[0]</span>: <span class="v t-str">&quot;filesystem.read&quot;</span></li></ul></details></li><li><details><summary>denied</summary><ul class="tree"><li><span class="k">[0]</span>: <span class="v t-str">&quot;shell.exec&quot;</span></li></ul></details></li><li><span class="k">minimumCoverage</span>: <span class="v t-str">&quot;complete&quot;</span></li><li><span class="k">requireDeclaredPermissions</span>: <span class="v t-bool">true</span></li><li><details><summary>requiredReview</summary><ul class="tree"><li><details><summary>acceptedReviewers</summary><ul class="tree"><li><span class="k">[0]</span>: <span class="v t-str">&quot;urn:example:security-review&quot;</span></li></ul></details></li><li><span class="k">allNotAllowed</span>: <span class="v t-bool">true</span></li><li><details><summary>capabilities</summary><ul class="tree"><li><span class="k">[0]</span>: <span class="v t-str">&quot;network.egress&quot;</span></li></ul></details></li><li><span class="k">minimumApprovals</span>: <span class="v t-num">1</span></li><li><span class="k">notBefore</span>: <span class="v t-str">&quot;2026-01-01T00:00:00Z&quot;</span></li></ul></details></li></ul></details></li><li><span class="k" title="Retrieval hint for the policy artifact.">uri</span>: <span class="v t-str">&quot;https://example.org/aibom/policies/skills-policy-1.0.json&quot;</span></li><li><span class="k" title="Publisher-defined policy version.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><details><summary title="The typed result payload.">result</summary><ul class="tree"><li><details><summary title="Optional digest-pinned schema that validates the value.">schema</summary><ul class="tree"><li><details><summary title="Digest over the exact schema artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;35662033a4f73ce3100d07e1ebaab942170543d7e3d64128d74bef5e44b3bf63&quot;</span></li></ul></details></li><li><span class="k" title="$id of the JSON Schema that validates the value.">uri</span>: <span class="v t-str">&quot;urn:aibom:schema:skills-decision:1&quot;</span></li><li><span class="k" title="Schema version, independent of the result type.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><span class="k" title="Result type URI identifying the payload semantics.">type</span>: <span class="v t-str">&quot;urn:aibom:result:skills-decision:1&quot;</span></li><li><span class="k" title="Major.minor version of the result type.">typeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><details><summary title="Typed payload validated by the result schema.">value</summary><ul class="tree"><li><details><summary title="Digest of the reviewed bundle.">bundleDigest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;f3e2899bfd58f3ce8fd9930e7364cf969c8d0033b1a9791f68c4ff215f47497e&quot;</span></li></ul></details></li><li><span class="k" title="Declared permissions denied by policy.">deniedPermissions</span>: <span class="v t-str">[]</span></li><li><details><summary title="Limitations carried from the inspection.">limitations</summary><ul class="tree"><li><span class="k" title="One limitation token.">[0]</span>: <span class="v t-str">&quot;static_inspection_only&quot;</span></li></ul></details></li><li><span class="k" title="Capabilities with accepted reviews.">reviewedCapabilities</span>: <span class="v t-str">[]</span></li><li><span class="k" title="Reviews relied on by the decision.">reviews</span>: <span class="v t-str">[]</span></li><li><details><summary title="Predicate-dependent count score.">score</summary><ul class="tree"><li><span class="k" title="Unit selected by the claim predicate.">unit</span>: <span class="v t-str">&quot;denied_permissions&quot;</span></li><li><span class="k" title="Count; null when uncountable.">value</span>: <span class="v t-num">0</span></li></ul></details></li><li><span class="k" title="Capabilities lacking the required approvals.">unreviewedCapabilities</span>: <span class="v t-str">[]</span></li></ul></details></li></ul></details></li><li><details><summary title="The artifacts this record is about.">subjects</summary><ul class="tree"><li><details><summary title="One digest-bound subject entry.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the subject&#x27;s representation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;dd8fc4e1583bc1a0be6297ac4ecccd6fd716d7d74ea0730604f90726172d65c4&quot;</span></li></ul></details></li><li><span class="k" title="Optional retrieval hint; never a substitute for the digest.">locator</span>: <span class="v t-str">&quot;https://example.org/skills/release-notes/1.4.0&quot;</span></li><li><span class="k" title="Optional IANA media type of the bytes.">mediaType</span>: <span class="v t-str">&quot;application/x-tar&quot;</span></li><li><span class="k" title="The subject&#x27;s function in the assessment, such as tested.">role</span>: <span class="v t-str">&quot;assessed&quot;</span></li><li><span class="k" title="Representation type: what the digest covers, e.g. rep:manifest.">type</span>: <span class="v t-str">&quot;urn:aibom:rep:skill-bundle&quot;</span></li></ul></details></li></ul></details></li></ul></details><details class="raw"><summary>raw JSON</summary><pre>{
+  &quot;claim&quot;: {
+    &quot;id&quot;: &quot;skills-claim-1&quot;,
+    &quot;parameters&quot;: {
+      &quot;denied&quot;: [
+        &quot;shell.exec&quot;
+      ]
+    },
+    &quot;predicate&quot;: &quot;urn:aibom:skills:predicate:no-denied-permission:1&quot;
+  },
+  &quot;contract&quot;: {
+    &quot;digest&quot;: {
+      &quot;alg&quot;: &quot;sha256&quot;,
+      &quot;value&quot;: &quot;8177185725e306f74db7377359cc3c7b76a17528971321f4c2a24386e30c5d66&quot;
+    },
+    &quot;id&quot;: &quot;urn:aibom:contract:skills:1&quot;,
+    &quot;mediaType&quot;: &quot;application/json&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  &quot;decision&quot;: {
+    &quot;coverage&quot;: {
+      &quot;examined&quot;: 4,
+      &quot;total&quot;: 4,
+      &quot;unit&quot;: &quot;files&quot;
+    },
+    &quot;outcome&quot;: &quot;satisfied&quot;
+  },
+  &quot;envelope&quot;: &quot;urn:aibom:assessment-record:1&quot;,
+  &quot;envelopeVersion&quot;: &quot;1.0&quot;,
+  &quot;id&quot;: &quot;sha256:5d17a49c956553da70f7fb6de44c139a59ee82b538890111662187593f4de872&quot;,
+  &quot;issuedAt&quot;: &quot;2026-12-20T10:00:00Z&quot;,
+  &quot;issuer&quot;: &quot;https://example.org/verifier&quot;,
+  &quot;kind&quot;: &quot;decision&quot;,
+  &quot;lifecycle&quot;: {
+    &quot;expiresAt&quot;: &quot;2027-12-20T10:00:00Z&quot;,
+    &quot;state&quot;: &quot;active&quot;
+  },
+  &quot;observations&quot;: [
+    {
+      &quot;id&quot;: &quot;sha256:6717001fce9d24de7b1dbc7d986800a440971d667df461f1884e15f1be31f787&quot;,
+      &quot;mediaType&quot;: &quot;application/vnd.aibom.assessment-record+json&quot;,
+      &quot;uri&quot;: &quot;urn:aibom:record:sha256:6717001fce9d24de7b1dbc7d986800a440971d667df461f1884e15f1be31f787&quot;
+    }
+  ],
+  &quot;policy&quot;: {
+    &quot;digest&quot;: {
+      &quot;alg&quot;: &quot;sha256&quot;,
+      &quot;value&quot;: &quot;eb1ca824cd2076c5a6fd6e16226baf81ca032ba383cc6643e71fae974609387a&quot;
+    },
+    &quot;id&quot;: &quot;urn:example:policy:skills:1&quot;,
+    &quot;parameters&quot;: {
+      &quot;allowed&quot;: [
+        &quot;filesystem.read&quot;
+      ],
+      &quot;denied&quot;: [
+        &quot;shell.exec&quot;
+      ],
+      &quot;minimumCoverage&quot;: &quot;complete&quot;,
+      &quot;requireDeclaredPermissions&quot;: true,
+      &quot;requiredReview&quot;: {
+        &quot;acceptedReviewers&quot;: [
+          &quot;urn:example:security-review&quot;
+        ],
+        &quot;allNotAllowed&quot;: true,
+        &quot;capabilities&quot;: [
+          &quot;network.egress&quot;
+        ],
+        &quot;minimumApprovals&quot;: 1,
+        &quot;notBefore&quot;: &quot;2026-01-01T00:00:00Z&quot;
+      }
+    },
+    &quot;uri&quot;: &quot;https://example.org/aibom/policies/skills-policy-1.0.json&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  &quot;result&quot;: {
+    &quot;schema&quot;: {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;35662033a4f73ce3100d07e1ebaab942170543d7e3d64128d74bef5e44b3bf63&quot;
+      },
+      &quot;uri&quot;: &quot;urn:aibom:schema:skills-decision:1&quot;,
+      &quot;version&quot;: &quot;1.0&quot;
+    },
+    &quot;type&quot;: &quot;urn:aibom:result:skills-decision:1&quot;,
+    &quot;typeVersion&quot;: &quot;1.0&quot;,
+    &quot;value&quot;: {
+      &quot;bundleDigest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;f3e2899bfd58f3ce8fd9930e7364cf969c8d0033b1a9791f68c4ff215f47497e&quot;
+      },
+      &quot;deniedPermissions&quot;: [],
+      &quot;limitations&quot;: [
+        &quot;static_inspection_only&quot;
+      ],
+      &quot;reviewedCapabilities&quot;: [],
+      &quot;reviews&quot;: [],
+      &quot;score&quot;: {
+        &quot;unit&quot;: &quot;denied_permissions&quot;,
+        &quot;value&quot;: 0
+      },
+      &quot;unreviewedCapabilities&quot;: []
+    }
+  },
+  &quot;subjects&quot;: [
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;dd8fc4e1583bc1a0be6297ac4ecccd6fd716d7d74ea0730604f90726172d65c4&quot;
+      },
+      &quot;locator&quot;: &quot;https://example.org/skills/release-notes/1.4.0&quot;,
+      &quot;mediaType&quot;: &quot;application/x-tar&quot;,
+      &quot;role&quot;: &quot;assessed&quot;,
+      &quot;type&quot;: &quot;urn:aibom:rep:skill-bundle&quot;
+    }
+  ]
+}
+</pre></details></section>
+</main>
+</div>
+</body>
+</html>

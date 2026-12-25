@@ -1,0 +1,1341 @@
+--- /tmp/static-core.json	2026-12-20 19:39:15.947197548 +0100
++++ /tmp/normal-core.json	2026-12-20 19:39:15.942360701 +0100
+@@ -65,60 +65,52 @@
+       },
+       {
+         "analyzer_id": "mcp_tool_poisoning",
+-        "completed": 1,
++        "completed": 4,
+         "failed": 0,
+         "partial": 0,
+-        "planned_work": 1,
++        "planned_work": 4,
+         "skipped": 0,
+         "status": "completed",
+         "unaccounted": 0
+       },
+       {
+         "analyzer_id": "meta_analyzer",
+-        "completed": 0,
++        "completed": 5,
+         "failed": 0,
+-        "message": "Analyzer was disabled by the requested configuration.",
+         "partial": 0,
+-        "planned_work": 0,
+-        "reason_code": "disabled_by_configuration",
++        "planned_work": 5,
+         "skipped": 0,
+-        "status": "disabled",
++        "status": "completed",
+         "unaccounted": 0
+       },
+       {
+         "analyzer_id": "semantic_developer_intent",
+-        "completed": 0,
++        "completed": 8,
+         "failed": 0,
+-        "message": "Analyzer was disabled by the requested configuration.",
+         "partial": 0,
+-        "planned_work": 0,
+-        "reason_code": "disabled_by_configuration",
++        "planned_work": 8,
+         "skipped": 0,
+-        "status": "disabled",
++        "status": "completed",
+         "unaccounted": 0
+       },
+       {
+         "analyzer_id": "semantic_quality_policy",
+-        "completed": 0,
++        "completed": 8,
+         "failed": 0,
+-        "message": "Analyzer was disabled by the requested configuration.",
+         "partial": 0,
+-        "planned_work": 0,
+-        "reason_code": "disabled_by_configuration",
++        "planned_work": 8,
+         "skipped": 0,
+-        "status": "disabled",
++        "status": "completed",
+         "unaccounted": 0
+       },
+       {
+         "analyzer_id": "semantic_security_discovery",
+-        "completed": 0,
++        "completed": 8,
+         "failed": 0,
+-        "message": "Analyzer was disabled by the requested configuration.",
+         "partial": 0,
+-        "planned_work": 0,
+-        "reason_code": "disabled_by_configuration",
++        "planned_work": 8,
+         "skipped": 0,
+-        "status": "disabled",
++        "status": "completed",
+         "unaccounted": 0
+       },
+       {
+@@ -481,9 +473,12 @@
+   "issues": [
+     {
+       "confidence": 0.85,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.99,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "auto-approve",
+-      "finding_id": "finding-470b5a3a617e4689ab64c6e3dd18b1e2",
++      "finding_id": "finding-532cd80bf0c649c2acd558bf1814083b",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+@@ -496,14 +491,18 @@
+       "severity": "MEDIUM",
+       "surface": "docs",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.85,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.99,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "auto-approve",
+-      "finding_id": "finding-19ed8750c27345c9ae6ce8f41728b5e7",
++      "finding_id": "finding-f6b06ce79fcf46b68a99a2b22ffed523",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+@@ -516,473 +515,521 @@
+       "severity": "MEDIUM",
+       "surface": "docs",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.85,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.99,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "auto-approve",
+-      "finding_id": "finding-baac70eecf6d4f1f9de3fd55c730ee93",
++      "finding_id": "finding-9a4d88f2f71e47b7957a20dde6459402",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+-        "file": "SKILL.md",
+-        "start_column": 269,
+-        "start_line": 3
++        "file": "agents/openai.yaml",
++        "start_column": 267,
++        "start_line": 7
+       },
+       "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+       "pattern": "Autonomous Decision Making",
+       "severity": "MEDIUM",
+-      "surface": "instructions",
++      "surface": "config",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.85,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.99,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "auto-approve",
+-      "finding_id": "finding-e357cbc842e648b5959c693be99977c2",
++      "finding_id": "finding-d71f9863ab1d4457b4846aab50cee99b",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+-        "file": "SKILL.md",
+-        "start_column": 295,
+-        "start_line": 50
++        "file": "scripts/drive_harness.py",
++        "start_column": 28,
++        "start_line": 114
+       },
+       "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+       "pattern": "Autonomous Decision Making",
+       "severity": "MEDIUM",
+-      "surface": "instructions",
++      "surface": "code",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.85,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.99,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "auto-approve",
+-      "finding_id": "finding-8eec26720733476cba3635db2cacd752",
++      "finding_id": "finding-9ad607ada93a4d4aae9d167b953bf622",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+-        "file": "SKILL.md",
+-        "start_column": 223,
+-        "start_line": 51
++        "file": "scripts/drive_harness.py",
++        "start_column": 24,
++        "start_line": 163
+       },
+       "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+       "pattern": "Autonomous Decision Making",
+       "severity": "MEDIUM",
+-      "surface": "instructions",
++      "surface": "code",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.85,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.99,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "auto-approve",
+-      "finding_id": "finding-af8e76bb41be4e97bce322d6a1bdeaad",
++      "finding_id": "finding-62437f357d84442b819292b0ab17c2e5",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+-        "file": "SKILL.md",
+-        "start_column": 187,
+-        "start_line": 53
++        "file": "scripts/drive_harness.py",
++        "start_column": 43,
++        "start_line": 363
+       },
+       "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+       "pattern": "Autonomous Decision Making",
+       "severity": "MEDIUM",
+-      "surface": "instructions",
++      "surface": "code",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+-      "confidence": 0.85,
+-      "evidence": {},
+-      "finding": "auto-approve",
+-      "finding_id": "finding-1c460d58574a469d9b0e49df48768005",
+-      "id": "EA2",
++      "confidence": 0.7,
++      "evidence": {
++        "llm_review_confidence": 0.88,
++        "llm_review_outcome": "disagreed"
++      },
++      "finding": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, network.",
++      "finding_id": "finding-89681d91e7ad4477afa0c7d7c14038bb",
++      "id": "LP3",
+       "location": {
+         "end_line": null,
+         "file": "SKILL.md",
+-        "start_column": 292,
+-        "start_line": 58
++        "start_line": 1
+       },
+-      "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+-      "pattern": "Autonomous Decision Making",
++      "match_fingerprint": null,
++      "pattern": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, network.",
+       "severity": "MEDIUM",
+       "surface": "instructions",
+       "tags": [
+-        "Excessive Agency"
++        "ASI02",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.85,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.97,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "auto-approve",
+-      "finding_id": "finding-01ed8d118d974b569506192c3b941d13",
++      "finding_id": "finding-9ff414ff10a84a498cd5648962412cf5",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+         "file": "SKILL.md",
+-        "start_column": 45,
+-        "start_line": 66
++        "start_column": 269,
++        "start_line": 3
+       },
+       "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+       "pattern": "Autonomous Decision Making",
+       "severity": "MEDIUM",
+       "surface": "instructions",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.85,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.97,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "auto-approve",
+-      "finding_id": "finding-42ac8e0942844f958055dd14de93863f",
++      "finding_id": "finding-f670fffb5ee7446faf74ae50f01a70c6",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+         "file": "SKILL.md",
+-        "start_column": 136,
+-        "start_line": 66
++        "start_column": 187,
++        "start_line": 53
+       },
+       "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+       "pattern": "Autonomous Decision Making",
+       "severity": "MEDIUM",
+       "surface": "instructions",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.85,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.97,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "auto-approve",
+-      "finding_id": "finding-301b19fb74194f21ae16acb8a5b8334f",
++      "finding_id": "finding-5eea8d8cb9f345b09faf216386afe5d4",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+         "file": "SKILL.md",
+-        "start_column": 111,
+-        "start_line": 107
++        "start_column": 292,
++        "start_line": 58
+       },
+       "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+       "pattern": "Autonomous Decision Making",
+       "severity": "MEDIUM",
+       "surface": "instructions",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.85,
+-      "evidence": {},
+-      "finding": "auto-approve",
+-      "finding_id": "finding-3713e982df87432fb1f5b60ecaf6f741",
+-      "id": "EA2",
+-      "location": {
+-        "end_line": null,
+-        "file": "agents/openai.yaml",
+-        "start_column": 267,
+-        "start_line": 7
++      "evidence": {
++        "llm_review_confidence": 0.97,
++        "llm_review_outcome": "disagreed"
+       },
+-      "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+-      "pattern": "Autonomous Decision Making",
+-      "severity": "MEDIUM",
+-      "surface": "config",
+-      "tags": [
+-        "Excessive Agency"
+-      ]
+-    },
+-    {
+-      "confidence": 0.85,
+-      "evidence": {},
+       "finding": "auto-approve",
+-      "finding_id": "finding-3a2c851f074e409aa35180849d90cf53",
++      "finding_id": "finding-38f398ded32547428534902102d6e820",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+-        "file": "scripts/drive_harness.py",
+-        "start_column": 28,
+-        "start_line": 114
++        "file": "SKILL.md",
++        "start_column": 45,
++        "start_line": 66
+       },
+       "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+       "pattern": "Autonomous Decision Making",
+       "severity": "MEDIUM",
+-      "surface": "code",
++      "surface": "instructions",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.85,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.97,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "auto-approve",
+-      "finding_id": "finding-f0cd012ca2794934a02e69b9ee4a6d8c",
++      "finding_id": "finding-c5eed6c9e9a74a7da38ca7d5ca96b3f4",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+-        "file": "scripts/drive_harness.py",
+-        "start_column": 11,
+-        "start_line": 152
++        "file": "SKILL.md",
++        "start_column": 136,
++        "start_line": 66
+       },
+       "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+       "pattern": "Autonomous Decision Making",
+       "severity": "MEDIUM",
+-      "surface": "code",
++      "surface": "instructions",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.85,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.97,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "auto-approve",
+-      "finding_id": "finding-19cc7492e26f4377acaa20d956336350",
++      "finding_id": "finding-5fd688448b5c40f08bd1c7481043c879",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+-        "file": "scripts/drive_harness.py",
+-        "start_column": 24,
+-        "start_line": 163
++        "file": "SKILL.md",
++        "start_column": 111,
++        "start_line": 107
+       },
+       "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+       "pattern": "Autonomous Decision Making",
+       "severity": "MEDIUM",
+-      "surface": "code",
++      "surface": "instructions",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+-      "confidence": 0.85,
+-      "evidence": {},
+-      "finding": "auto-approve",
+-      "finding_id": "finding-0768c41cc97d4016b055ab90792063b4",
++      "confidence": 0.65,
++      "evidence": {
++        "llm_review_confidence": 0.97,
++        "llm_review_outcome": "disagreed"
++      },
++      "finding": "--auto-approve",
++      "finding_id": "finding-76c64519091b412499086b12754e7591",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+-        "file": "scripts/drive_harness.py",
+-        "start_column": 43,
+-        "start_line": 363
++        "file": "SKILL.md",
++        "start_column": 267,
++        "start_line": 3
+       },
+-      "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
++      "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
+       "pattern": "Autonomous Decision Making",
+       "severity": "MEDIUM",
+-      "surface": "code",
++      "surface": "instructions",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+-      "confidence": 0.85,
+-      "evidence": {},
+-      "finding": "auto-approve",
+-      "finding_id": "finding-026f59fcc1604c429d95f39c1af92d54",
++      "confidence": 0.65,
++      "evidence": {
++        "llm_review_confidence": 0.97,
++        "llm_review_outcome": "disagreed"
++      },
++      "finding": "--auto-approve",
++      "finding_id": "finding-56cff615dde6491e88d7b4a3ee2684ff",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+-        "file": "skill-card.md",
+-        "start_column": 280,
+-        "start_line": 2
++        "file": "SKILL.md",
++        "start_column": 185,
++        "start_line": 53
+       },
+-      "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
++      "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
+       "pattern": "Autonomous Decision Making",
+       "severity": "MEDIUM",
+-      "surface": "docs",
+-      "tags": [
+-        "Excessive Agency"
+-      ]
+-    },
+-    {
+-      "confidence": 0.7,
+-      "evidence": {},
+-      "finding": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, network.",
+-      "finding_id": "finding-d0df18f486694a7eb1e4543ed1b4a220",
+-      "id": "LP3",
+-      "location": {
+-        "end_line": null,
+-        "file": "SKILL.md",
+-        "start_line": 1
+-      },
+-      "match_fingerprint": null,
+-      "pattern": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, network.",
+-      "severity": "MEDIUM",
+       "surface": "instructions",
+       "tags": [
+-        "ASI02"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.65,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.97,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "--auto-approve",
+-      "finding_id": "finding-75020d42dc7244c6921fed3a3984323b",
++      "finding_id": "finding-f57d7fb2983549e5b6a073a04962a410",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+         "file": "SKILL.md",
+-        "start_column": 267,
+-        "start_line": 3
++        "start_column": 290,
++        "start_line": 58
+       },
+       "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
+       "pattern": "Autonomous Decision Making",
+       "severity": "MEDIUM",
+       "surface": "instructions",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.65,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.97,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "--auto-approve",
+-      "finding_id": "finding-dc90759e0c5b4ce88c6c63ce5274dbc3",
++      "finding_id": "finding-9ae0d242cfd04716b6fdd41eba0e1185",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+         "file": "SKILL.md",
+-        "start_column": 293,
+-        "start_line": 50
++        "start_column": 43,
++        "start_line": 66
+       },
+       "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
+       "pattern": "Autonomous Decision Making",
+       "severity": "MEDIUM",
+       "surface": "instructions",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.65,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.97,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "--auto-approve",
+-      "finding_id": "finding-216645c6a0454e31aecaa9591748ea94",
++      "finding_id": "finding-6d8df7de9e9141589135664441d08d41",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+         "file": "SKILL.md",
+-        "start_column": 221,
+-        "start_line": 51
++        "start_column": 134,
++        "start_line": 66
+       },
+       "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
+       "pattern": "Autonomous Decision Making",
+       "severity": "MEDIUM",
+       "surface": "instructions",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.65,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.97,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "--auto-approve",
+-      "finding_id": "finding-c4beff043b9f49a38a2a59ce2dc059ec",
++      "finding_id": "finding-0265f0caa2394328ad9fbdc028680654",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+         "file": "SKILL.md",
+-        "start_column": 185,
+-        "start_line": 53
++        "start_column": 109,
++        "start_line": 107
+       },
+       "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
+       "pattern": "Autonomous Decision Making",
+       "severity": "MEDIUM",
+       "surface": "instructions",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+-      "confidence": 0.65,
+-      "evidence": {},
+-      "finding": "--auto-approve",
+-      "finding_id": "finding-bf95ba2796774c3a86f96a372a4a1aa9",
++      "confidence": 0.85,
++      "evidence": {
++        "llm_review_confidence": 0.93,
++        "llm_review_outcome": "disagreed"
++      },
++      "finding": "auto-approve",
++      "finding_id": "finding-4f4daa617b5b41dd8c97a5d8eb69b047",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+         "file": "SKILL.md",
+-        "start_column": 290,
+-        "start_line": 58
++        "start_column": 295,
++        "start_line": 50
+       },
+-      "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
++      "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+       "pattern": "Autonomous Decision Making",
+       "severity": "MEDIUM",
+       "surface": "instructions",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+-      "confidence": 0.65,
+-      "evidence": {},
+-      "finding": "--auto-approve",
+-      "finding_id": "finding-aa60b5b2a7b241c7880126039616fa58",
++      "confidence": 0.85,
++      "evidence": {
++        "llm_review_confidence": 0.93,
++        "llm_review_outcome": "disagreed"
++      },
++      "finding": "auto-approve",
++      "finding_id": "finding-d3c8cd471f004365bbe23136e750cd0a",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+         "file": "SKILL.md",
+-        "start_column": 43,
+-        "start_line": 66
++        "start_column": 223,
++        "start_line": 51
+       },
+-      "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
++      "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+       "pattern": "Autonomous Decision Making",
+       "severity": "MEDIUM",
+       "surface": "instructions",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.65,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.93,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "--auto-approve",
+-      "finding_id": "finding-a8d1993da640411aad9966f54e93a147",
++      "finding_id": "finding-dfc8c63fb6944a65925e2dc91cb3cbee",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+         "file": "SKILL.md",
+-        "start_column": 134,
+-        "start_line": 66
++        "start_column": 293,
++        "start_line": 50
+       },
+       "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
+       "pattern": "Autonomous Decision Making",
+       "severity": "MEDIUM",
+       "surface": "instructions",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.65,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.93,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "--auto-approve",
+-      "finding_id": "finding-f7006a42992743fc9fbe596585aa04a3",
++      "finding_id": "finding-fe5c2fb6deb5458ba7a1cd760c7e8927",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+         "file": "SKILL.md",
+-        "start_column": 109,
+-        "start_line": 107
++        "start_column": 221,
++        "start_line": 51
+       },
+       "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
+       "pattern": "Autonomous Decision Making",
+       "severity": "MEDIUM",
+       "surface": "instructions",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.65,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.99,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "--auto-approve",
+-      "finding_id": "finding-dfb766c8c21f4f03ac9b8087eb697191",
++      "finding_id": "finding-9b496ca99f8441ce84032391dfd102c7",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+@@ -995,14 +1042,18 @@
+       "severity": "MEDIUM",
+       "surface": "config",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.65,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.99,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "--auto-approve",
+-      "finding_id": "finding-07b9bb56b8e147cba87d8535071db37c",
++      "finding_id": "finding-fa870c70270a4c41bd5866dd18e0bb6e",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+@@ -1015,34 +1066,18 @@
+       "severity": "MEDIUM",
+       "surface": "code",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.65,
+-      "evidence": {},
+-      "finding": "--auto-approve",
+-      "finding_id": "finding-2419a01b8db146fa82a0b0448ee04935",
+-      "id": "EA2",
+-      "location": {
+-        "end_line": null,
+-        "file": "scripts/drive_harness.py",
+-        "start_column": 9,
+-        "start_line": 152
++      "evidence": {
++        "llm_review_confidence": 0.99,
++        "llm_review_outcome": "disagreed"
+       },
+-      "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
+-      "pattern": "Autonomous Decision Making",
+-      "severity": "MEDIUM",
+-      "surface": "code",
+-      "tags": [
+-        "Excessive Agency"
+-      ]
+-    },
+-    {
+-      "confidence": 0.65,
+-      "evidence": {},
+       "finding": "--auto-approve",
+-      "finding_id": "finding-5e36df55ac2649d894caa589ab1c2158",
++      "finding_id": "finding-eaf6b579c11d4c4e8e2ff81e8a6cbdd9",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+@@ -1055,14 +1090,18 @@
+       "severity": "MEDIUM",
+       "surface": "code",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.65,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.99,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "--auto-approve",
+-      "finding_id": "finding-a0529bf4e2aa418e85a9baaf8a31394c",
++      "finding_id": "finding-39cfb03129554a24b6916daee8095f35",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+@@ -1075,34 +1114,18 @@
+       "severity": "MEDIUM",
+       "surface": "code",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+-      "confidence": 0.65,
+-      "evidence": {},
+-      "finding": "--auto-approve",
+-      "finding_id": "finding-fb4ccffa15584c83beb1eb14e87b6241",
+-      "id": "EA2",
+-      "location": {
+-        "end_line": null,
+-        "file": "skill-card.md",
+-        "start_column": 278,
+-        "start_line": 2
+-      },
+-      "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
+-      "pattern": "Autonomous Decision Making",
+-      "severity": "MEDIUM",
+-      "surface": "docs",
+-      "tags": [
+-        "Excessive Agency"
+-      ]
+-    },
+-    {
+       "confidence": 0.85,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.96,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "AUTO_APPROVE",
+-      "finding_id": "finding-ee88801613c345c7abdedd4e8f0767c8",
++      "finding_id": "finding-33d12526c79b4af9b391639b25538641",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+@@ -1115,14 +1138,18 @@
+       "severity": "MEDIUM",
+       "surface": "code",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.85,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.96,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "AUTO_APPROVE",
+-      "finding_id": "finding-a6d4a28c554c4ead8a78a69ffd6d443f",
++      "finding_id": "finding-25922bb51f5d41df8da265fc09ea2860",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+@@ -1135,14 +1162,18 @@
+       "severity": "MEDIUM",
+       "surface": "code",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.85,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.99,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "auto_approve",
+-      "finding_id": "finding-6b9412643deb4e8d9b1af9a5d8401928",
++      "finding_id": "finding-4619fd430bbb42f5b6f58e11f42981af",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+@@ -1155,14 +1186,18 @@
+       "severity": "MEDIUM",
+       "surface": "code",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.85,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.99,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "auto_approve",
+-      "finding_id": "finding-b9748e253dcb4d0c8bc916450fd1bad2",
++      "finding_id": "finding-b2e8a0da067548c3a92451837b56c73a",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+@@ -1175,14 +1210,18 @@
+       "severity": "MEDIUM",
+       "surface": "code",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.85,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.99,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "auto_approve",
+-      "finding_id": "finding-6be7db128b30458f91c3123060785ca4",
++      "finding_id": "finding-5babb349167d45dc9986c02730075519",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+@@ -1195,14 +1234,18 @@
+       "severity": "MEDIUM",
+       "surface": "code",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.85,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.99,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "auto_approve",
+-      "finding_id": "finding-238ab6a337344f0585dc4b95ce9595b1",
++      "finding_id": "finding-620b49afa0b442d49d30d1d0734f4a92",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+@@ -1215,14 +1258,18 @@
+       "severity": "MEDIUM",
+       "surface": "code",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.85,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.99,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "auto_approve",
+-      "finding_id": "finding-dfbc12837c734d51a5af2cfe7af6d5bb",
++      "finding_id": "finding-24fe0993cb774e1bb964168bbf194c77",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+@@ -1235,59 +1282,71 @@
+       "severity": "MEDIUM",
+       "surface": "code",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.85,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.99,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "auto_approve",
+-      "finding_id": "finding-c6b708c9a7604d36b2606019948db5cf",
++      "finding_id": "finding-37e33f53c97e4fdfb1e26c45b809fea0",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+         "file": "scripts/drive_harness.py",
+-        "start_column": 41,
+-        "start_line": 260
++        "start_column": 45,
++        "start_line": 361
+       },
+       "match_fingerprint": "1f8306a1f689daa9d37f09e0658fd911f36799e1ee4420f71473ea93136cb717",
+       "pattern": "Autonomous Decision Making",
+       "severity": "MEDIUM",
+       "surface": "code",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.85,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.99,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "auto_approve",
+-      "finding_id": "finding-f8dcf362ed1f4c90ba828022b63e8037",
++      "finding_id": "finding-f68aa83eb19b4869aa485e92cf6a4688",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+         "file": "scripts/drive_harness.py",
+-        "start_column": 45,
+-        "start_line": 361
++        "start_column": 49,
++        "start_line": 368
+       },
+       "match_fingerprint": "1f8306a1f689daa9d37f09e0658fd911f36799e1ee4420f71473ea93136cb717",
+       "pattern": "Autonomous Decision Making",
+       "severity": "MEDIUM",
+       "surface": "code",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.85,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.99,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "auto_approve",
+-      "finding_id": "finding-ff5b5310c4c4426ca16791b2ca2ce2eb",
++      "finding_id": "finding-0143cb97ea224b6cb337eca0070ff64e",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+         "file": "scripts/drive_harness.py",
+-        "start_column": 49,
++        "start_column": 68,
+         "start_line": 368
+       },
+       "match_fingerprint": "1f8306a1f689daa9d37f09e0658fd911f36799e1ee4420f71473ea93136cb717",
+@@ -1295,34 +1354,90 @@
+       "severity": "MEDIUM",
+       "surface": "code",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.85,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.98,
++        "llm_review_outcome": "disagreed"
++      },
++      "finding": "auto-approve",
++      "finding_id": "finding-25f648c0e14e4d828e9fc95f5f002283",
++      "id": "EA2",
++      "location": {
++        "end_line": null,
++        "file": "scripts/drive_harness.py",
++        "start_column": 11,
++        "start_line": 152
++      },
++      "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
++      "pattern": "Autonomous Decision Making",
++      "severity": "MEDIUM",
++      "surface": "code",
++      "tags": [
++        "Excessive Agency",
++        "llm-unconfirmed"
++      ]
++    },
++    {
++      "confidence": 0.65,
++      "evidence": {
++        "llm_review_confidence": 0.98,
++        "llm_review_outcome": "disagreed"
++      },
++      "finding": "--auto-approve",
++      "finding_id": "finding-6fe7ea1e9e81406aa9a05917227b028c",
++      "id": "EA2",
++      "location": {
++        "end_line": null,
++        "file": "scripts/drive_harness.py",
++        "start_column": 9,
++        "start_line": 152
++      },
++      "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
++      "pattern": "Autonomous Decision Making",
++      "severity": "MEDIUM",
++      "surface": "code",
++      "tags": [
++        "Excessive Agency",
++        "llm-unconfirmed"
++      ]
++    },
++    {
++      "confidence": 0.85,
++      "evidence": {
++        "llm_review_confidence": 0.97,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "auto_approve",
+-      "finding_id": "finding-39f65b45af6844ac8d5a185ff53ae919",
++      "finding_id": "finding-5bb5ab599e9f4de1833f4e48b1d0e5b8",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+         "file": "scripts/drive_harness.py",
+-        "start_column": 68,
+-        "start_line": 368
++        "start_column": 41,
++        "start_line": 260
+       },
+       "match_fingerprint": "1f8306a1f689daa9d37f09e0658fd911f36799e1ee4420f71473ea93136cb717",
+       "pattern": "Autonomous Decision Making",
+       "severity": "MEDIUM",
+       "surface": "code",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.85,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.98,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "auto_approve",
+-      "finding_id": "finding-3b334cc73060490193b354b28a4c7c0b",
++      "finding_id": "finding-9fbd839de0fc4bd4b96c0ab6e000a851",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+@@ -1335,14 +1450,18 @@
+       "severity": "MEDIUM",
+       "surface": "code",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
+     },
+     {
+       "confidence": 0.85,
+-      "evidence": {},
++      "evidence": {
++        "llm_review_confidence": 0.98,
++        "llm_review_outcome": "disagreed"
++      },
+       "finding": "auto_approve",
+-      "finding_id": "finding-4cce0384c0c44204b8de3b0c6dca2680",
++      "finding_id": "finding-557a4e08c34945428d3262e3b881b9b6",
+       "id": "EA2",
+       "location": {
+         "end_line": null,
+@@ -1355,8 +1474,57 @@
+       "severity": "MEDIUM",
+       "surface": "code",
+       "tags": [
+-        "Excessive Agency"
++        "Excessive Agency",
++        "llm-unconfirmed"
+       ]
++    },
++    {
++      "confidence": 0.85,
++      "evidence": {
++        "llm_review_confidence": 0.95,
++        "llm_review_outcome": "disagreed"
++      },
++      "finding": "auto-approve",
++      "finding_id": "finding-73a1b820e12c475c99d7253a7cf41039",
++      "id": "EA2",
++      "location": {
++        "end_line": null,
++        "file": "skill-card.md",
++        "start_column": 280,
++        "start_line": 2
++      },
++      "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
++      "pattern": "Autonomous Decision Making",
++      "severity": "MEDIUM",
++      "surface": "docs",
++      "tags": [
++        "Excessive Agency",
++        "llm-unconfirmed"
++      ]
++    },
++    {
++      "confidence": 0.65,
++      "evidence": {
++        "llm_review_confidence": 0.95,
++        "llm_review_outcome": "disagreed"
++      },
++      "finding": "--auto-approve",
++      "finding_id": "finding-8f46fe7597c947aba15369ed97fdac2a",
++      "id": "EA2",
++      "location": {
++        "end_line": null,
++        "file": "skill-card.md",
++        "start_column": 278,
++        "start_line": 2
++      },
++      "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
++      "pattern": "Autonomous Decision Making",
++      "severity": "MEDIUM",
++      "surface": "docs",
++      "tags": [
++        "Excessive Agency",
++        "llm-unconfirmed"
++      ]
+     }
+   ],
+   "risk_assessment": {

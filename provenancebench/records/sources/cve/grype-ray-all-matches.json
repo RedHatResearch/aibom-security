@@ -1,0 +1,194 @@
+[
+  {
+    "cve": "CVE-2025-62593",
+    "severity": "Critical",
+    "namespace": "github:language:python",
+    "fix": {
+      "versions": [
+        "2.52.0"
+      ],
+      "state": "fixed",
+      "available": [
+        {
+          "version": "2.52.0",
+          "date": "2025-11-27",
+          "kind": "first-observed"
+        }
+      ]
+    },
+    "artifact": "ray",
+    "version": "2.49.1",
+    "matchDetails": [
+      {
+        "type": "exact-direct-match",
+        "matcher": "python-matcher",
+        "found": {
+          "vulnerabilityID": "GHSA-q279-jhrf-cc6v",
+          "versionConstraint": "<2.52.0 (python)"
+        }
+      }
+    ]
+  },
+  {
+    "cve": "CVE-2023-48022",
+    "severity": "Critical",
+    "namespace": "github:language:python",
+    "fix": {
+      "versions": [],
+      "state": "not-fixed"
+    },
+    "artifact": "ray",
+    "version": "2.49.1",
+    "matchDetails": [
+      {
+        "type": "exact-direct-match",
+        "matcher": "python-matcher",
+        "found": {
+          "vulnerabilityID": "GHSA-6wgj-66m2-xxp2",
+          "versionConstraint": "<=2.49.2 (python)"
+        }
+      }
+    ]
+  },
+  {
+    "cve": "CVE-2026-126195",
+    "severity": "High",
+    "namespace": "github:language:python",
+    "fix": {
+      "versions": [
+        "2.57.0"
+      ],
+      "state": "fixed",
+      "available": [
+        {
+          "version": "2.57.0",
+          "date": "2026-12-10",
+          "kind": "first-observed"
+        }
+      ]
+    },
+    "artifact": "ray",
+    "version": "2.49.1",
+    "matchDetails": [
+      {
+        "type": "exact-direct-match",
+        "matcher": "python-matcher",
+        "found": {
+          "vulnerabilityID": "GHSA-3pfc-79r8-p8r7",
+          "versionConstraint": "<2.57.0 (python)"
+        }
+      }
+    ]
+  },
+  {
+    "cve": "CVE-2026-57516",
+    "severity": "High",
+    "namespace": "github:language:python",
+    "fix": {
+      "versions": [
+        "2.56.0"
+      ],
+      "state": "fixed",
+      "available": [
+        {
+          "version": "2.56.0",
+          "date": "2026-07-24",
+          "kind": "first-observed"
+        }
+      ]
+    },
+    "artifact": "ray",
+    "version": "2.49.1",
+    "matchDetails": [
+      {
+        "type": "exact-direct-match",
+        "matcher": "python-matcher",
+        "found": {
+          "vulnerabilityID": "GHSA-hhrp-gw25-jr43",
+          "versionConstraint": "<2.56.0 (python)"
+        }
+      }
+    ]
+  },
+  {
+    "cve": "CVE-2026-41486",
+    "severity": "High",
+    "namespace": "github:language:python",
+    "fix": {
+      "versions": [
+        "2.55.0"
+      ],
+      "state": "fixed",
+      "available": [
+        {
+          "version": "2.55.0",
+          "date": "2026-04-24",
+          "kind": "first-observed"
+        }
+      ]
+    },
+    "artifact": "ray",
+    "version": "2.49.1",
+    "matchDetails": [
+      {
+        "type": "exact-direct-match",
+        "matcher": "python-matcher",
+        "found": {
+          "vulnerabilityID": "GHSA-mw35-8rx3-xf9r",
+          "versionConstraint": ">=2.49.0,<2.55.0 (python)"
+        }
+      }
+    ]
+  },
+  {
+    "cve": "CVE-2026-27482",
+    "severity": "Medium",
+    "namespace": "github:language:python",
+    "fix": {
+      "versions": [
+        "2.54.0"
+      ],
+      "state": "fixed",
+      "available": [
+        {
+          "version": "2.54.0",
+          "date": "2026-03-04",
+          "kind": "first-observed"
+        }
+      ]
+    },
+    "artifact": "ray",
+    "version": "2.49.1",
+    "matchDetails": [
+      {
+        "type": "exact-direct-match",
+        "matcher": "python-matcher",
+        "found": {
+          "vulnerabilityID": "GHSA-q5fh-2hc8-f6rq",
+          "versionConstraint": "<2.54.0 (python)"
+        }
+      }
+    ]
+  },
+  {
+    "cve": "CVE-2025-34351",
+    "severity": "Critical",
+    "namespace": "github:language:python",
+    "fix": {
+      "versions": [],
+      "state": "not-fixed"
+    },
+    "artifact": "ray",
+    "version": "2.49.1",
+    "matchDetails": [
+      {
+        "type": "exact-direct-match",
+        "matcher": "python-matcher",
+        "found": {
+          "vulnerabilityID": "GHSA-gx77-xgc2-4888",
+          "versionConstraint": "<=2.52.0 (python)"
+        }
+      }
+    ]
+  }
+]

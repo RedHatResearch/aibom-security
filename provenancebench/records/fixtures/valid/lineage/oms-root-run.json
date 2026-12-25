@@ -1,0 +1,98 @@
+{
+  "contract": {
+    "digest": {
+      "alg": "sha256",
+      "value": "fb4b83d5491fe49d33b6cefec8b6da77a98fc36ee26ff9cbe87133a50c4a6f84"
+    },
+    "id": "urn:aibom:contract:lineage:1",
+    "mediaType": "application/json",
+    "version": "1.0"
+  },
+  "envelope": "urn:aibom:assessment-record:1",
+  "envelopeVersion": "1.0",
+  "evidence": [
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "35b6a6abd284a156f6392a2e755ebb58677817c556d61a1557ce74e1c1312d3c"
+      },
+      "mediaType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+      "role": "oms_bundle",
+      "uri": "urn:aibom:blob:sha256:35b6a6abd284a156f6392a2e755ebb58677817c556d61a1557ce74e1c1312d3c"
+    }
+  ],
+  "id": "sha256:fa9f66dfab077c01ae9fdb21a61c0592bbb1c3435868f2660b6c36bfe5148efa",
+  "issuedAt": "2026-12-20T09:00:00Z",
+  "issuer": "https://example.org/verifier",
+  "kind": "run",
+  "lifecycle": {
+    "state": "active"
+  },
+  "result": {
+    "schema": {
+      "digest": {
+        "alg": "sha256",
+        "value": "d83ebfb96a4c7dde6ab2821d8613a8e25075eb98f8edaa0dc481b4784971b750"
+      },
+      "uri": "urn:aibom:schema:lineage-run:1",
+      "version": "1.0"
+    },
+    "type": "urn:aibom:result:lineage-run:1",
+    "typeVersion": "1.0",
+    "value": {
+      "failure": {
+        "attemptedRole": "candidate",
+        "attemptedType": "rep:manifest",
+        "reason": "candidate_unavailable",
+        "status": "cannot_analyse"
+      },
+      "referenceSet": {
+        "digest": {
+          "alg": "sha256",
+          "value": "2ce9653c0f3e7eae9deb8278b73e8506aef3058c3025d445c4e3deb693820440"
+        },
+        "type": "urn:aibom:rep:catalogue-rows"
+      },
+      "relation": "descent",
+      "statistic": {
+        "unit": "log10_lr",
+        "value": null
+      },
+      "transformationClass": "training_descent"
+    }
+  },
+  "run": {
+    "endedAt": "2026-12-20T08:59:30Z",
+    "method": {
+      "digest": {
+        "alg": "sha256",
+        "value": "eb7367719faff133bf97d6fc2ab4a44ee346ee933c901589ed4db172443f99dd"
+      },
+      "id": "urn:aibom:method:compare",
+      "version": "2.0"
+    },
+    "reasons": [
+      "candidate_unavailable"
+    ],
+    "startedAt": "2026-12-20T08:59:00Z",
+    "status": "cannot_analyse"
+  },
+  "subjects": [
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "4037707702e80002e9000adc2fc1c0754fd99a445fd8eb6de71794575de42174"
+      },
+      "role": "tested",
+      "type": "rep:manifest"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "513905cddc46c2016ecc863250c5d5d21c6eef46970649f4681e2d63b0b36511"
+      },
+      "role": "tested",
+      "type": "rep:oms-root"
+    }
+  ]
+}
