@@ -1,0 +1,89 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "claim",
+    "verdict",
+    "supersedes",
+    "evidence",
+    "reviewer",
+    "at",
+    "note",
+    "from_proposal",
+    "schema_version"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^a-[0-9a-f]{12}$"
+    },
+    "claim": {
+      "type": "string",
+      "pattern": "^c-[0-9a-f]{12}$"
+    },
+    "verdict": {
+      "enum": [
+        "supported",
+        "contradicted",
+        "inconclusive"
+      ]
+    },
+    "supersedes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^a-[0-9a-f]{12}$"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source",
+          "pin"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "reviewer": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9-]+$"
+    },
+    "at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1
+    },
+    "from_proposal": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^p-[0-9a-f]{12}$"
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    }
+  },
+  "additionalProperties": false
+}

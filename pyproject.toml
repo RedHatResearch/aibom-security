@@ -10,6 +10,7 @@ members = [
     "cli",
     "server",
     "provenancebench",
+    "brain",
 ]
 
 [dependency-groups]
@@ -42,21 +43,21 @@ smokes = [
 aibom-verifier = { workspace = true }
 
 [tool.pytest.ini_options]
-testpaths = ["verifier/tests", "cli/tests", "server/tests", "provenancebench/tests", "scripts/tests"]
-pythonpath = ["verifier/tests"]
+testpaths = ["verifier/tests", "cli/tests", "server/tests", "provenancebench/tests", "scripts/tests", "brain/tests"]
+pythonpath = ["verifier/tests", "brain/tests"]
 addopts = "--import-mode=importlib"
 markers = ["network: tests that require Hugging Face Hub network access"]
 
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-src = ["verifier/src", "cli/src", "server/src", "provenancebench/src"]
+src = ["verifier/src", "cli/src", "server/src", "provenancebench/src", "brain/src"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
 
 [tool.ty.environment]
-root = ["./verifier/src", "./cli/src", "./provenancebench/src", "./verifier/tests", "./server/src"]
+root = ["./verifier/src", "./cli/src", "./provenancebench/src", "./verifier/tests", "./server/src", "./brain/src", "./brain/tests"]
 
 [tool.ty.src]
-include = ["verifier/src", "cli/src", "provenancebench/src", "verifier/tests", "server/src", "scripts"]
+include = ["verifier/src", "cli/src", "provenancebench/src", "verifier/tests", "server/src", "scripts", "brain/src", "brain/tests"]

@@ -10,6 +10,7 @@ resolution-markers = [
 [manifest]
 members = [
     "aibom",
+    "aibom-brain",
     "aibom-security",
     "aibom-server",
     "aibom-verifier",
@@ -26,6 +27,11 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [{ name = "aibom-verifier", editable = "verifier" }]
+
+[[package]]
+name = "aibom-brain"
+version = "0.1.0"
+source = { editable = "brain" }
 
 [[package]]
 name = "aibom-security"

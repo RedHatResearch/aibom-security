@@ -1,0 +1,43 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "proposed_by",
+    "proposed_at",
+    "schema_version"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^p-[0-9a-f]{12}$"
+    },
+    "kind": {
+      "enum": [
+        "claim",
+        "assessment"
+      ]
+    },
+    "proposed_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "proposed_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "statement": {},
+    "scope": {},
+    "evidence": {},
+    "assessment": {},
+    "claim": {},
+    "verdict": {},
+    "supersedes": {},
+    "note": {}
+  },
+  "additionalProperties": false
+}
