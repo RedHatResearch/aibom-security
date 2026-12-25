@@ -1,45 +1,43 @@
 ---
 name: research-brain
-description: Use when recording or checking a falsifiable provenance research claim in the shared research brain ledger — proposing a new claim or an assessment with pinned evidence, checking what the team already believes about a paper or detector result before re-reading it, finding claims by arXiv id or source, or reviewing a proposal's status. Triggers: "record this claim", "what do we believe about X", "check the ledger", "propose a verdict", "has this paper been assessed", "brain ledger", "research claim".
+description: Use when the user says "record this claim", "check the ledger", "propose a verdict", "what do we believe about X", "brain ledger", or "research claim". Check what the team already believes about a paper or detector result by arXiv id or source, or propose a falsifiable provenance claim or assessment with pinned evidence. Do not use for filing issues or recording findings in the aibom-security repo.
 license: Apache-2.0
 ---
 
 # Research brain
 
-A private ledger of falsifiable provenance research claims. One claim card
-carries one statement with pinned evidence. Verdicts are events: the human
-appends accepted assessments, and a claim's standing is computed from that
-history at read time. Agents propose. The human ratifies.
+This private ledger tracks falsifiable provenance research claims, one
+statement with pinned evidence per card. Verdicts are events: the human
+appends accepted assessments, and the CLI computes standing from that history
+at read time. You submit proposals, and the human ratifies them.
 
-The ledger root comes from the `BRAIN_LEDGER_ROOT` environment variable, set
-by your harness or sandbox. Pass `--root DIR` only when a human gave you an
-explicit path. If a root-requiring verb exits 2 with "ledger root not set",
-report the configuration problem and stop. Never search the filesystem for a
-ledger.
+The ledger root comes from `BRAIN_LEDGER_ROOT`, set by your harness or
+sandbox. Pass `--root DIR` only when a human gives you an explicit path. If a
+command exits 2 with `"ledger root not set"`, report the configuration problem
+and stop. Never search the filesystem for a ledger. If `BRAIN_LEDGER_ROOT` or
+`--root` points somewhere without a ledger, the command exits 4.
 
-## What you can do
+## Commands
 
-Read everything. Write only proposals.
+You can run any read command. Your only write command is `brain propose`.
 
-- `brain list --source <substr>` — claims with derived standing, filtered by
-  any evidence source substring. Agents know arXiv ids, not claim ids; use
-  this before recording anything to avoid duplicates.
-- `brain show <id-or-prefix>` — one claim, its assessment chain, and its
+- `brain list --source <substr>` lists claims with derived standing, filtered
+  by an evidence source substring. Run it before proposing to find existing
+  claim ids from an arXiv id or URL.
+- `brain show <id-or-prefix>` prints one claim, its assessment chain, and its
   proposals with derived status.
-- `brain export --format ndjson` — bulk snapshot for `jq` or `duckdb`.
-  Prefer `list` and `show`; `export` is for whole-ledger processing.
-- `brain propose --file -` — your only write verb.
+- `brain export --format ndjson` exports the whole ledger for `jq` or
+  `duckdb`. Prefer `list` and `show`.
+- `brain propose --file -` submits a proposal from stdin.
 
 You never write to `claims/`, `assessments/`, or `dispositions/`. The human
-runs `brain accept` and `brain return`. A proposal sits in `proposals/`
-forever; its status (`pending`, `accepted`, `returned`) is derived at read
-time from what the human did.
+runs `brain accept` and `brain return`. Proposals stay in `proposals/`
+forever, and reads derive their status (`pending`, `accepted`, or `returned`).
 
 ## Record a claim
 
-Check first, then propose. Two agents recording the same claim converge on
-one id; a replay returns `"created": false` with exit 0, which is success,
-not a failure.
+Check existing claims before you propose a new one. Two agents that propose
+the same claim converge on one id.
 
 ```
 brain list --source arXiv:2601.00001
@@ -57,17 +55,18 @@ brain propose --file - <<'EOF'
 EOF
 ```
 
-Omit `id` and `proposed_at`; the CLI stamps both. Write a file and pass its
-path when the heredoc is awkward. An optional `assessment` object
-(`verdict`, `evidence`) on a claim proposal lets the human accept the claim
-and its first verdict in one step.
+Omit `id` and `proposed_at`. The CLI stamps both. If a heredoc is awkward,
+write a file and pass its path to `--file`. To let the human accept a claim
+and its first verdict together, add an optional `assessment` object with
+`verdict` and `evidence`.
 
 ## Propose a verdict
 
-Use `kind: "assessment"` with `claim`, `verdict`, `supersedes`, `evidence`,
-and `note`. The verdict enum is `supported`, `contradicted`, or
-`inconclusive`; a processing state is never a verdict. `supersedes` names
-the assessment this one replaces, or `null` for the first one.
+Use `kind` `"assessment"` with required fields `claim`, `verdict`,
+`supersedes`, and `evidence`, plus optional `note`. Valid verdicts are
+`supported`, `contradicted`, and `inconclusive`. Never put a processing state
+in `verdict`. Set `supersedes` to the replaced assessment id, or to `null` for
+the first assessment.
 
 ```
 brain propose --file - <<'EOF'
@@ -88,9 +87,9 @@ EOF
 
 ## Evidence pins
 
-Every evidence entry carries `source` and `pin`; `location` is optional.
-`source` is a stable identifier or URL without the pin. `pin` freezes what
-was read.
+Every evidence entry needs `source` and `pin`. `location` is optional. Put a
+stable identifier or URL without the pin in `source`, and freeze what you read
+in `pin`.
 
 | Source type | `source` | `pin` |
 |---|---|---|
@@ -100,28 +99,29 @@ was read.
 | Hugging Face | `huggingface:org/repo` | commit sha |
 | Any URL | the URL itself | access date |
 
-An arXiv id and its `abs` URL are the same source. A paper read on
-alphaXiv still cites the arXiv id or URL.
+An arXiv id and its `abs` URL are the same source. If you read a paper on
+alphaXiv, still cite its arXiv id or URL.
 
 ## Gotchas
 
-- Stdout parses on exit 3 and only exit 3 among nonzero codes. Exit 3 means
-  validation findings: `{"ok": false, "count": N, "findings": [...]}` with
-  a rule id per finding. Every other nonzero exit leaves stdout empty;
-  read stderr.
-- Ids are typed: `c-` claims, `a-` assessments, `p-` proposals, 12 hex
-  chars after the prefix. `brain show` accepts a unique prefix that keeps
-  its type letter; an ambiguous prefix fails closed with exit 4.
-- `"created": false` on a replayed proposal is success (exit 0).
-- Claims are immutable. A changed statement, scope, or evidence set is a
-  new claim id, not an edit.
-- The CLI is offline and stdlib-only. It never fetches a source; the pin is
+- Among nonzero exits, only exit 3 prints JSON to stdout:
+  `{"ok": false, "count": N, "findings": [...]}` with one rule id per finding.
+  `brain propose` validates on write, so read those findings on exit 3. Other
+  nonzero exits leave stdout empty. Read stderr.
+- Ids start with `c-` (claims), `a-` (assessments), or `p-` (proposals),
+  followed by 12 hex chars. `brain show` accepts a unique prefix that keeps
+  the type letter. If a prefix is ambiguous, `brain show` fails closed with
+  exit 4.
+- A replayed proposal exits 0 with `"created": false`. Treat that as success.
+- Claims are immutable. Changing a statement, scope, or evidence set creates a
+  new claim id.
+- The CLI is offline and stdlib-only. It never fetches a source, so the pin is
   your assertion about what you read.
-- The ledger is a private git repo. Its contents never enter the
-  aibom-security repo. Read `brain schema cli` for the live command
-  contract and `brain schema <kind>` for a record schema instead of
-  trusting memory.
-- `reviewer` is the human's GitHub handle, filled only at acceptance. You
-  are `proposed_by`, free text like `omp/19.8.14/glm-5-3`.
-- A fork in the assessment chain makes standing uncomputable; read verbs
-  refuse with exit 3 until the human resolves it.
+- The ledger is a private git repo. Never copy its contents into the
+  `aibom-security` repo.
+- `reviewer` is the human's GitHub handle, filled only at acceptance. Put your
+  free-text agent label in `proposed_by`, like `omp/19.8.14/glm-5-3`.
+- If an assessment chain forks, the CLI cannot compute standing and read
+  commands exit 3 until the human resolves the fork.
+- Run `brain schema cli` for the live command contract, and run
+  `brain schema <kind>` for a record schema.
