@@ -1,0 +1,63 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "statement",
+    "scope",
+    "evidence",
+    "schema_version"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^c-[0-9a-f]{12}$"
+    },
+    "from_proposal": {
+      "type": ["string", "null"],
+      "pattern": "^p-[0-9a-f]{12}$"
+    },
+    "supersedes": {
+      "type": ["string", "null"],
+      "pattern": "^c-[0-9a-f]{12}$"
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "array",
+      "minLength": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "source",
+          "pin"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    }
+  },
+  "additionalProperties": false
+}

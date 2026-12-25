@@ -1,0 +1,97 @@
+{
+  "type": "object",
+  "required": [
+    "statement",
+    "scope",
+    "evidence"
+  ],
+  "properties": {
+    "id": {},
+    "kind": {
+      "enum": [
+        "claim"
+      ]
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "array",
+      "minLength": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "source",
+          "pin"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "required": [
+        "verdict",
+        "evidence"
+      ],
+      "properties": {
+        "verdict": {
+          "enum": [
+            "supported",
+            "contradicted",
+            "inconclusive"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "minLength": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "source",
+              "pin"
+            ],
+            "properties": {
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pin": {
+                "type": "string",
+                "minLength": 1
+              },
+              "location": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "proposed_by": {},
+    "proposed_at": {},
+    "schema_version": {}
+  },
+  "additionalProperties": false
+}
