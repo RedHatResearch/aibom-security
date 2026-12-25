@@ -31,8 +31,10 @@ against the ledger before writing anything. Any failure aborts the whole
 import with every failing row reported (exit 3), so a batch is never
 partially ratified. Records pass the same validation and lint as
 propose+accept. Ids are content-addressed, so re-importing a manifest is a
-per-record no-op (`"created": false`), and a mid-write crash is recovered by
-simply re-running.
+per-record no-op (`"created": false`) — a replayed assessment keeps its
+original `reviewer` and `at` (both excluded from the id and the compare),
+and a mid-write crash is recovered by simply re-running. An existing record
+file that fails to load conflicts and is never overwritten.
 
 Ledgers that carry their own `schemas/` directory must copy
 `import-input.schema.json` into it, or `brain lint` will flag L-SCHEMA-02.

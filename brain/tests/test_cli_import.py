@@ -8,7 +8,16 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from helpers import FROZEN, SCHEMA_VERSION, assert_skill_rule, git, git_init, out_json, write
+from helpers import (
+    FROZEN,
+    SCHEMA_VERSION,
+    FakeStdin,
+    assert_skill_rule,
+    git,
+    git_init,
+    out_json,
+    write,
+)
 
 from aibom_brain.cli import main
 from aibom_brain.ids import claim_id, import_assessment_id
@@ -23,21 +32,6 @@ def freeze_time(monkeypatch: pytest.MonkeyPatch) -> None:
 @pytest.fixture(autouse=True)
 def no_env_reviewer(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("BRAIN_REVIEWER", raising=False)
-
-
-def fake_stdin(is_tty: bool) -> object:
-    """Minimal stdin stand-in; only isatty matters to the gate."""
-    return type("FakeStdin", (), {"isatty": lambda self: is_tty})()
-
-
-@pytest.fixture()
-def no_tty(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(sys, "stdin", fake_stdin(False))
-
-
-@pytest.fixture()
-def tty(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(sys, "stdin", fake_stdin(True))
 
 
 def row(statement: str = "model X descends from Y", **extra: Any) -> dict[str, Any]:
@@ -387,18 +381,18 @@ def test_tty_gate(
 ) -> None:
     f = manifest(root, [row()])
 
-    monkeypatch.setattr(sys, "stdin", fake_stdin(False))
+    monkeypatch.setattr(sys, "stdin", FakeStdin(False))
     rc = run_import(root, f)
     assert rc == 2
     captured = capsys.readouterr()
     assert captured.out == ""
     assert "TTY" in captured.err or "--yes" in captured.err
 
-    monkeypatch.setattr(sys, "stdin", fake_stdin(False))
+    monkeypatch.setattr(sys, "stdin", FakeStdin(False))
     assert run_import(root, f, "--yes") == 0
     out_json(capsys)
 
-    monkeypatch.setattr(sys, "stdin", fake_stdin(True))
+    monkeypatch.setattr(sys, "stdin", FakeStdin(True))
     assert run_import(root, f) == 0
     out = out_json(capsys)
     assert out["created"] == 0  # replay of what --yes already imported
@@ -419,3 +413,118 @@ def test_empty_manifest_noop_exit_0(root: Path, capsys: pytest.CaptureFixture[st
     path.write_text("\n\n", encoding="utf-8")
     assert run_import(root, str(path), "--reviewer", "alice", "--yes") == 0
     assert out_json(capsys) == {"count": 0, "created": 0, "skipped": 0, "records": []}
+
+
+def ndjson(rows: list[dict[str, Any]]) -> str:
+    """Manifest text as `brain import` writes it on stdin."""
+    return "\n".join(json.dumps(r) for r in rows) + "\n"
+
+
+def test_stdin_manifest_happy_path(
+    root: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    text = ndjson([row(), row("model B descends from Q", assessment=initial_assessment())])
+    monkeypatch.setattr(sys, "stdin", FakeStdin(False, text))
+    rc = main(["import", "--root", str(root), "--file", "-", "--reviewer", "alice", "--yes"])
+    assert rc == 0
+    out = out_json(capsys)
+    assert out["count"] == 2
+    assert out["created"] == 2
+    rec0, rec1 = out["records"]
+    claim0 = stored_json(root / "claims" / f"{rec0['claim']['id']}.json")
+    assert claim0["statement"] == "model X descends from Y"
+    assessment = stored_json(root / "assessments" / f"{rec1['assessment']['id']}.json")
+    assert assessment["claim"] == rec1["claim"]["id"]
+    assert assessment["reviewer"] == "alice"
+    assert validate(claim0, "claim") == []
+    assert validate(assessment, "assessment") == []
+
+
+def test_stdin_tty_gate_fires_before_stdin_consumed(
+    root: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    stdin = FakeStdin(False, ndjson([row()]))
+    monkeypatch.setattr(sys, "stdin", stdin)
+    rc = main(["import", "--root", str(root), "--file", "-", "--reviewer", "alice"])
+    assert rc == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert "TTY" in captured.err or "--yes" in captured.err
+    assert stdin.read() == ndjson([row()])  # gate fired before the manifest was consumed
+    assert not any((root / "claims").glob("*.json"))
+
+
+def test_cross_reviewer_replay_noop(root: Path, capsys: pytest.CaptureFixture[str], no_tty) -> None:
+    rows = [row(assessment=initial_assessment())]
+    f = manifest(root, rows)
+    assert run_import(root, f, "--reviewer", "alice", "--yes") == 0
+    first = out_json(capsys)
+    before = {p: p.read_bytes() for p in sorted(root.rglob("*.json"))}
+
+    assert run_import(root, f, "--reviewer", "bob", "--yes") == 0
+    second = out_json(capsys)
+    assert second["count"] == 1
+    assert second["created"] == 0
+    assert second["skipped"] == 1
+    assert second["records"][0]["assessment"]["id"] == first["records"][0]["assessment"]["id"]
+    assert second["records"][0]["assessment"]["created"] is False
+    # reviewer/at are excluded from the id and the compare: bytes stay alice's
+    assert {p: p.read_bytes() for p in sorted(root.rglob("*.json"))} == before
+    assert stored_json(next((root / "assessments").glob("*.json")))["reviewer"] == "alice"
+
+
+def test_corrupt_claim_file_collision_exit_5(
+    root: Path, capsys: pytest.CaptureFixture[str], no_tty
+) -> None:
+    row0 = row()  # its claim id path will hold garbage
+    row1 = row("model B descends from Q", assessment=initial_assessment())
+    f = manifest(root, [row0, row1])
+
+    cid = claim_id(row0)
+    claims = root / "claims"
+    claims.mkdir(exist_ok=True)
+    (claims / f"{cid}.json").write_text("{not json", encoding="utf-8")
+    before = {p: p.read_bytes() for p in sorted(root.rglob("*.json"))}
+
+    rc = run_import(root, f, "--reviewer", "alice", "--yes")
+    assert rc == 5
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert cid in captured.err
+    # preflight aborts before any write: the fresh row landed nothing
+    assert {p: p.read_bytes() for p in sorted(root.rglob("*.json"))} == before
+    assert not (claims / f"{claim_id(row1)}.json").exists()
+    assert not (root / "assessments").exists()
+
+
+def test_claim_only_invalid_reviewer_flag_exit_2(
+    root: Path, capsys: pytest.CaptureFixture[str], no_tty
+) -> None:
+    f = manifest(root, [row()])
+    rc = run_import(root, f, "--reviewer", "not a handle!", "--yes")
+    assert rc == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert "reviewer" in captured.err
+    assert not any((root / "claims").glob("*.json"))
+
+
+def test_mixed_envelope_schema_and_duplicate_findings(
+    root: Path, capsys: pytest.CaptureFixture[str], no_tty
+) -> None:
+    missing_scope = {
+        "statement": "model Z descends from W",
+        "evidence": [{"source": "hf", "pin": "abc123"}],
+        "schema_version": SCHEMA_VERSION,
+    }
+    f = manifest(root, [row(), missing_scope, row()])  # line 2 schema-invalid, line 3 duplicate
+    rc = run_import(root, f, "--reviewer", "alice", "--yes")
+    assert rc == 3
+    out = json.loads(assert_skill_rule(rc, capsys))
+    assert out["ok"] is False
+    assert out["count"] == 2
+    assert [x["record_id"] for x in out["findings"]] == ["line 2", "line 3"]
+    assert all(x["rule"] == "L-SCHEMA-01" for x in out["findings"])
+    assert "missing required property" in out["findings"][0]["detail"]
+    assert "duplicate claim in manifest" in out["findings"][1]["detail"]
+    assert not any((root / "claims").glob("*.json"))

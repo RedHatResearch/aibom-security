@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 
 import pytest
@@ -36,16 +35,6 @@ def freeze_time_and_ids(monkeypatch: pytest.MonkeyPatch) -> None:
 @pytest.fixture(autouse=True)
 def no_env_reviewer(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("BRAIN_REVIEWER", raising=False)
-
-
-@pytest.fixture()
-def no_tty(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(sys, "stdin", type("FakeStdin", (), {"isatty": lambda self: False})())
-
-
-@pytest.fixture()
-def tty(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(sys, "stdin", type("FakeStdin", (), {"isatty": lambda self: True})())
 
 
 def propose(root: Path, doc: dict) -> str:

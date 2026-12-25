@@ -13,15 +13,18 @@ excluded). Reviewer precedence per row: manifest row ``reviewer`` >
 the ledger root.
 
 Atomicity: two-phase preflight-then-write. Phase 1 performs every check with
-NO writes — decode all lines, validate all rows against import-input, compose
-all records, reject within-manifest duplicate claims, resolve the reviewer
-once, load the ledger, and compare existing claim/assessment files — and
-collects every failing row: any failure aborts the whole import before
+NO writes — decode all lines, validate all rows against import-input, reject
+within-manifest duplicate claims, compose all records, resolve the reviewer
+once, load the ledger, and check every target id against the on-disk ledger
+(an existing file that failed to load conflicts, and is never overwritten) —
+and collects every failing row: any failure aborts the whole import before
 anything is written, with all failing rows reported in one findings envelope.
 Phase 2 writes claim then assessment per row. A mid-phase-2 disk crash can
 leave a partial ledger, but re-running is safe: every id is content-addressed
 and deterministic, so replay converges to ``created: false`` for whatever
-landed — re-running the same manifest is a no-op.
+landed — re-running the same manifest is a no-op (a replayed assessment keeps
+its original ``reviewer`` and ``at``; both are excluded from the id and the
+existing-body compare, so a differently resolved reviewer still converges).
 """
 
 from __future__ import annotations
@@ -40,9 +43,9 @@ from aibom_brain.errors import (
 )
 from aibom_brain.ids import claim_id, import_assessment_id
 from aibom_brain.jsonio import strict_loads
-from aibom_brain.records import append_record, read_ledger
+from aibom_brain.records import RECORD_DIRS, append_record, read_ledger
 from aibom_brain.validate import validate, validate_import_input
-from aibom_brain.verbs import REVIEWER_PATTERN, now_utc, resolve_reviewer, tty_gate
+from aibom_brain.verbs import now_utc, resolve_reviewer, tty_gate
 
 
 def run(root: Path, file: str, reviewer: str | None = None, yes: bool = False) -> dict[str, Any]:
@@ -58,40 +61,55 @@ def run(root: Path, file: str, reviewer: str | None = None, yes: bool = False) -
     # Phase 1 — preflight, NO writes. Every failing row lands in one envelope.
     decode_findings: list[Finding] = []
     rows = list(_iter_rows(text, decode_findings))
-    findings = [
-        *decode_findings,
-        *(
-            Finding(
-                "L-SCHEMA-01",
-                f"line {lineno}",
-                f.path,
-                f"{f.path}: {f.message}",
-                "fix the manifest row",
+    findings = list(decode_findings)
+    valid: list[tuple[int, dict[str, Any]]] = []
+    for lineno, row in rows:
+        row_findings = validate_import_input(row)
+        if row_findings:
+            findings.extend(
+                Finding(
+                    "L-SCHEMA-01",
+                    f"line {lineno}",
+                    f.path,
+                    f"{f.path}: {f.message}",
+                    "fix the manifest row",
+                )
+                for f in row_findings
             )
-            for lineno, row in rows
-            for f in validate_import_input(row)
-        ),
-    ]
+        else:
+            valid.append((lineno, row))
+    findings.extend(_dup_findings(valid))
     if findings:
         raise RefusalError(f"manifest failed preflight with {len(findings)} finding(s)", findings)
-    composed = _compose(rows, reviewer, root)
+    composed = _compose(valid, reviewer, root)
     _stamped_check(composed)
     ledger = read_ledger(root)
     plan: list[tuple[dict[str, Any], dict[str, Any] | None, bool, bool]] = []
+    conflicts: list[str] = []
     for claim, assessment in composed:
-        claim_created = claim["id"] not in ledger.claims
+        cpath = root / RECORD_DIRS["claim"] / f"{claim['id']}.json"
+        claim_created = not cpath.exists()
+        if not claim_created and claim["id"] not in ledger.claims:
+            conflicts.append(f"claim {claim['id']} exists at {cpath} but failed to load")
         assessment_created = assessment is not None
         if assessment is not None:
             existing = ledger.assessments.get(assessment["id"])
             if existing is not None:
-                body = {k: v for k, v in assessment.items() if k != "at"}
-                existing_body = {k: v for k, v in existing.items() if k != "at"}
+                body = {k: v for k, v in assessment.items() if k not in ("at", "reviewer")}
+                existing_body = {k: v for k, v in existing.items() if k not in ("at", "reviewer")}
                 if body != existing_body:
-                    raise ConflictError(
-                        f"assessment {assessment['id']} exists with different content"
+                    conflicts.append(f"assessment {assessment['id']} exists with different content")
+                else:
+                    assessment_created = False
+            else:
+                apath = root / RECORD_DIRS["assessment"] / f"{assessment['id']}.json"
+                if apath.exists():
+                    conflicts.append(
+                        f"assessment {assessment['id']} exists at {apath} but failed to load"
                     )
-                assessment_created = False
         plan.append((claim, assessment, claim_created, assessment_created))
+    if conflicts:
+        raise ConflictError("; ".join(conflicts))
     # Phase 2 — write claim then assessment per row; ids are deterministic.
     records: list[dict[str, Any]] = []
     created_rows = 0
@@ -153,17 +171,14 @@ def _iter_rows(text: str, findings: list[Finding]) -> Iterator[tuple[int, dict[s
         yield lineno, obj
 
 
-def _compose(
-    rows: list[tuple[int, dict[str, Any]]], flag: str | None, root: Path
-) -> list[tuple[dict[str, Any], dict[str, Any] | None]]:
-    """Mint stored claim/assessment pairs; duplicate claims refuse (exit 3)."""
-    composed_rows: list[tuple[int, dict[str, Any], dict[str, Any]]] = []
+def _dup_findings(rows: list[tuple[int, dict[str, Any]]]) -> list[Finding]:
+    """One finding per row whose claim id repeats an earlier row's."""
+    findings: list[Finding] = []
     seen: dict[str, int] = {}
-    dup_findings: list[Finding] = []
     for lineno, row in rows:
         cid = claim_id(row)
         if cid in seen:
-            dup_findings.append(
+            findings.append(
                 Finding(
                     "L-SCHEMA-01",
                     f"line {lineno}",
@@ -172,38 +187,34 @@ def _compose(
                     "keep one row per claim",
                 )
             )
-            continue
-        seen[cid] = lineno
-        composed_rows.append(
-            (
-                lineno,
-                row,
-                {
-                    "id": cid,
-                    "statement": row["statement"],
-                    "scope": row["scope"],
-                    "evidence": row["evidence"],
-                    "from_proposal": None,
-                    "schema_version": row["schema_version"],
-                },
-            )
-        )
-    if dup_findings:
-        raise RefusalError(
-            f"manifest failed preflight with {len(dup_findings)} finding(s)", dup_findings
-        )
-    needs_fallback = any(
-        "assessment" in row and "reviewer" not in row for _, row, _ in composed_rows
-    )
-    fallback = resolve_reviewer(flag, root) if needs_fallback else None
+        else:
+            seen[cid] = lineno
+    return findings
+
+
+def _compose(
+    rows: list[tuple[int, dict[str, Any]]], flag: str | None, root: Path
+) -> list[tuple[dict[str, Any], dict[str, Any] | None]]:
+    """Mint stored claim/assessment pairs for validated, duplicate-free rows."""
+    fallback = None
+    if flag is not None:
+        fallback = resolve_reviewer(flag, root)  # validates the flag even when unused
+    elif any("assessment" in row and "reviewer" not in row for _, row in rows):
+        fallback = resolve_reviewer(None, root)
     at = now_utc()  # one timestamp for the whole run
     composed: list[tuple[dict[str, Any], dict[str, Any] | None]] = []
-    for lineno, row, claim in composed_rows:
+    for _, row in rows:
+        claim = {
+            "id": claim_id(row),
+            "statement": row["statement"],
+            "scope": row["scope"],
+            "evidence": row["evidence"],
+            "from_proposal": None,
+            "schema_version": row["schema_version"],
+        }
         initial = row.get("assessment")
         assessment = (
-            None
-            if initial is None
-            else _assessment(row, initial, claim["id"], fallback, at, lineno)
+            None if initial is None else _assessment(row, initial, claim["id"], fallback, at)
         )
         composed.append((claim, assessment))
     return composed
@@ -215,26 +226,11 @@ def _assessment(
     cid: str,
     fallback: str | None,
     at: str,
-    lineno: int,
 ) -> dict[str, Any]:
     """One assessment record minted from a manifest row's ``assessment`` object."""
-    resolved = row.get("reviewer")
-    if resolved is None:
-        resolved = fallback  # resolved once in _compose for exactly this case
-    elif not REVIEWER_PATTERN.fullmatch(resolved):
-        # Unreachable: import-input pins the same pattern; kept as a safety net.
-        raise RefusalError(
-            f"line {lineno}: invalid reviewer",
-            [
-                Finding(
-                    "L-SCHEMA-01",
-                    f"line {lineno}",
-                    f"line {lineno}",
-                    f"line {lineno}: reviewer {resolved!r} must match ^[A-Za-z0-9-]+$",
-                    "slug the reviewer handle",
-                )
-            ],
-        )
+    # Row reviewer is schema-validated (import-input pins REVIEWER_PATTERN);
+    # absent reviewers take the fallback resolved once in _compose.
+    resolved = row.get("reviewer", fallback)
     note = initial.get("note")
     if note is None:
         note = f"imported with claim {cid}"
