@@ -53,6 +53,27 @@ def assessment_id(rng: Any = None, taken: Iterable[str] = ()) -> str:
     raise RuntimeError(f"assessment id minting exhausted {_ASSESSMENT_RETRIES} attempts")
 
 
+def import_assessment_id(fields: Mapping[str, Any]) -> str:
+    """Content-addressed import assessment id, excluding ``at`` and ``reviewer``.
+
+    Hashes claim/verdict/supersedes/evidence/note/schema_version so the same
+    ratification decision converges to the same id on replay (idempotency).
+    """
+    digest = hashlib.sha256(
+        canonical_json(
+            {
+                "claim": fields["claim"],
+                "verdict": fields["verdict"],
+                "supersedes": fields["supersedes"],
+                "evidence": fields["evidence"],
+                "note": fields["note"],
+                "schema_version": fields["schema_version"],
+            }
+        )
+    ).hexdigest()
+    return f"a-{digest[:12]}"
+
+
 _PREFIX_RE = re.compile(r"^([cap])-")
 
 

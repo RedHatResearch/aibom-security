@@ -6,6 +6,7 @@ helpers as ``from helpers import ...`` (same mechanism as ``test_records``).
 
 from __future__ import annotations
 
+import io
 import json
 import subprocess
 from pathlib import Path
@@ -42,6 +43,17 @@ def git_init(root: Path) -> None:
     git(root, "init", "-q")
     git(root, "add", "-A")
     git(root, "commit", "-q", "-m", "init")
+
+
+class FakeStdin(io.StringIO):
+    """Minimal stdin stand-in: ``isatty()`` drives the TTY gate, ``read()`` feeds ``--file -``."""
+
+    def __init__(self, is_tty: bool, text: str = "") -> None:
+        super().__init__(text)
+        self._is_tty = is_tty
+
+    def isatty(self) -> bool:
+        return self._is_tty
 
 
 def out_json(capsys: CaptureFixture[str]) -> dict[str, Any]:
