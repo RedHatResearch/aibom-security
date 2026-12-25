@@ -7,8 +7,7 @@ from typing import Any
 
 from aibom_brain.errors import ConflictError, NotFoundError
 from aibom_brain.ids import assessment_id, claim_id
-from aibom_brain.jsonio import dumps_record
-from aibom_brain.records import RECORD_DIRS, Ledger, read_ledger
+from aibom_brain.records import Ledger, append_record, read_ledger
 from aibom_brain.verbs import SCHEMA_VERSION, now_utc, resolve_record, resolve_reviewer, tty_gate
 
 
@@ -53,7 +52,7 @@ def _write_accepted(
             pid,
             supersedes=proposal["supersedes"],
         )
-        written.append(_append(root, "assessment", record))
+        written.append(("assessment", record["id"], append_record(root, "assessment", record)))
     else:
         cid = claim_id(proposal)
         existing = ledger.claims.get(cid)
@@ -70,7 +69,7 @@ def _write_accepted(
             "from_proposal": pid,
             "schema_version": SCHEMA_VERSION,
         }
-        written.append(_append(root, "claim", claim))
+        written.append(("claim", claim["id"], append_record(root, "claim", claim)))
         initial = proposal.get("assessment")
         if initial is not None:
             assessment = _assessment_record(
@@ -83,7 +82,9 @@ def _write_accepted(
                 f"accepted with claim {cid}",
                 pid,
             )
-            written.append(_append(root, "assessment", assessment))
+            written.append(
+                ("assessment", assessment["id"], append_record(root, "assessment", assessment))
+            )
     return written
 
 
@@ -111,15 +112,3 @@ def _assessment_record(
         "from_proposal": pid,
         "schema_version": SCHEMA_VERSION,
     }
-
-
-def _append(root: Path, kind: str, record: dict[str, Any]) -> tuple[str, str, Path]:
-    """Write one record file named by its id; an existing different record conflicts."""
-    dirname = RECORD_DIRS[kind]
-    directory = root / dirname
-    directory.mkdir(parents=True, exist_ok=True)
-    path = directory / f"{record['id']}.json"
-    if path.exists():
-        raise ConflictError(f"{kind} {record['id']} already exists: {path}")
-    path.write_text(dumps_record(record), encoding="utf-8")
-    return kind, record["id"], path
