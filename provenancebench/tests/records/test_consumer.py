@@ -319,21 +319,16 @@ def test_generated_valid_records_accepted_and_cases_gate():
             _expected(record),
             CLOCK,
         )
-        if record["id"] in superseded:
-            assert result.status == "stale", (
-                record["id"],
-                result.status,
-                result.reasons,
-            )
+        expected_status = "stale" if record["id"] in superseded else "accepted"
+        assert result.status == expected_status, (
+            record["id"],
+            result.status,
+            result.reasons,
+        )
+        if expected_status == "stale":
             assert result.reasons == ("superseded",), (record["id"], result.reasons)
             assert result.outcome is None
             assert result.gate == "hold"
-        else:
-            assert result.status == "accepted", (
-                record["id"],
-                result.status,
-                result.reasons,
-            )
         outcomes[record["id"]] = (result.outcome, result.gate)
 
     index = json.loads((RECORDS_ROOT / "fixtures" / "index.json").read_text())
