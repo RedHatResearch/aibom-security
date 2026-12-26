@@ -493,6 +493,7 @@ def test_packaged_schemas_use_only_pinned_keywords() -> None:
         "proposal-input",
         "proposal-claim",
         "proposal-assessment",
+        "import-input",
         "disposition",
     ):
         load_schema(name)  # raises UnsupportedSchemaError on any drift
@@ -518,8 +519,9 @@ def test_evidence_items_blocks_identical() -> None:
     """The evidence-items object must be identical everywhere it appears.
 
     The pinned subset forbids $ref, so the {source, pin, location} block is
-    duplicated by hand across the record schemas. This converts a partial
-    edit during a future schema_version bump into a test failure.
+    duplicated by hand across the record schemas (import-input carries it
+    twice: row evidence and initial-assessment evidence). This converts a
+    partial edit during a future schema_version bump into a test failure.
     """
 
     def evidence_items(schema: dict[str, Any]) -> list[dict[str, Any]]:
@@ -541,7 +543,13 @@ def test_evidence_items_blocks_identical() -> None:
         return found
 
     blocks: list[dict[str, Any]] = []
-    for name in ("claim", "assessment", "proposal-claim", "proposal-assessment"):
+    for name in (
+        "claim",
+        "assessment",
+        "proposal-claim",
+        "proposal-assessment",
+        "import-input",
+    ):
         blocks.extend(evidence_items(load_schema(name)))
-    assert len(blocks) == 5
+    assert len(blocks) == 7
     assert all(block == blocks[0] for block in blocks[1:])

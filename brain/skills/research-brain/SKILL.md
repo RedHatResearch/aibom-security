@@ -30,9 +30,13 @@ You can run any read command. Your only write command is `brain propose`.
   `duckdb`. Prefer `list` and `show`.
 - `brain propose --file -` submits a proposal from stdin.
 
+`brain import` exists, but it is human-only bulk ratification of pre-decided
+records; agents never run it.
+
 You never write to `claims/`, `assessments/`, or `dispositions/`. The human
-runs `brain accept` and `brain return`. Proposals stay in `proposals/`
-forever, and reads derive their status (`pending`, `accepted`, or `returned`).
+runs `brain accept`, `brain return`, and `brain import`. Proposals stay in
+`proposals/` forever, and reads derive their status (`pending`, `accepted`, or
+`returned`).
 
 ## Record a claim
 

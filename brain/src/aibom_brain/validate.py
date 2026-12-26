@@ -23,6 +23,7 @@ __all__ = [
     "UnsupportedSchemaError",
     "load_schema",
     "validate",
+    "validate_import_input",
     "validate_proposal",
     "validate_proposal_input",
     "walk",
@@ -197,6 +198,11 @@ def validate_proposal(doc: dict[str, Any]) -> list[SchemaFinding]:
 def validate_proposal_input(doc: dict[str, Any]) -> list[SchemaFinding]:
     """Validate a proposal BEFORE stamping: id/proposed_at optional (CLI owns both)."""
     return _validate_proposal(doc, "proposal-input")
+
+
+def validate_import_input(doc: dict[str, Any]) -> list[SchemaFinding]:
+    """Validate one ``brain import`` manifest row against import-input."""
+    return validate(doc, "import-input")
 
 
 def _validate_proposal(doc: dict[str, Any], base_name: str) -> list[SchemaFinding]:

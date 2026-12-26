@@ -18,6 +18,7 @@ __all__ = [
     "Ledger",
     "LoadError",
     "analyze_chain",
+    "append_record",
     "chain_rule",
     "git_available",
     "read_ledger",
@@ -233,6 +234,18 @@ def read_ledger(root: Path) -> Ledger:
     if not (root / "claims").is_dir():
         raise NotFoundError(f"no claims directory under root: {root}")
     return Ledger.load(root)
+
+
+def append_record(root: Path, kind: str, record: dict[str, Any]) -> Path:
+    """Write one record file named by its id; an existing different record conflicts."""
+    dirname = RECORD_DIRS[kind]
+    directory = root / dirname
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / f"{record['id']}.json"
+    if path.exists():
+        raise ConflictError(f"{kind} {record['id']} already exists: {path}")
+    path.write_text(dumps_record(record), encoding="utf-8")
+    return path
 
 
 def run_git(root: Path, *args: str) -> subprocess.CompletedProcess[str]:

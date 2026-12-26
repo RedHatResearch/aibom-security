@@ -33,6 +33,7 @@ def cli_contract() -> dict[str, Any]:
             "list": _list_cmd(),
             "show": _show_cmd(),
             "export": _export_cmd(),
+            "import": _import_cmd(),
             "lint": _lint_cmd(),
             "schema": _schema_cmd(),
             "accept": _accept_cmd(),
@@ -171,6 +172,28 @@ def _accept_cmd() -> dict[str, Any]:
             "--yes": {"arg": None, "note": "required when stdin is not a TTY"},
         },
         "stdout": {"accepted": "id list", "written": "written record list"},
+    }
+
+
+def _import_cmd() -> dict[str, Any]:
+    return {
+        "args": [],
+        "flags": {
+            "--root": _ROOT_FLAG,
+            "--file": {
+                "arg": "string",
+                "required": True,
+                "note": "- reads NDJSON rows from stdin",
+            },
+            "--reviewer": {"arg": "string"},
+            "--yes": {"arg": None, "note": "required when stdin is not a TTY"},
+        },
+        "stdout": {
+            "count": "int",
+            "created": "int",
+            "skipped": "int",
+            "records": "per-row created flags",
+        },
     }
 
 

@@ -20,6 +20,7 @@ from aibom_brain.jsonio import emit_json
 from aibom_brain.verbs import UsageError
 from aibom_brain.verbs import accept as accept_verb
 from aibom_brain.verbs import export as export_verb
+from aibom_brain.verbs import import_ as import_verb
 from aibom_brain.verbs import lint as lint_verb
 from aibom_brain.verbs import list as list_verb
 from aibom_brain.verbs import propose as propose_verb
@@ -48,6 +49,10 @@ _SHOW_EPILOG = """examples (BRAIN_LEDGER_ROOT set):
 _EXPORT_EPILOG = """examples (BRAIN_LEDGER_ROOT set):
   brain export
   brain export --root ~/ledger --format ndjson --kind claims"""
+
+_IMPORT_EPILOG = """examples (BRAIN_LEDGER_ROOT set):
+  brain import --file manifest.ndjson
+  brain import --root ~/ledger --file manifest.ndjson --reviewer alice --yes"""
 
 _LINT_EPILOG = """examples (BRAIN_LEDGER_ROOT set):
   brain lint
@@ -95,6 +100,13 @@ def build_parser() -> argparse.ArgumentParser:
         "export ledger records as JSON or NDJSON",
         _EXPORT_EPILOG,
         _export_args,
+    )
+    _add(
+        sub,
+        "import",
+        "bulk-ratify pre-decided records into the ledger (human-only)",
+        _IMPORT_EPILOG,
+        _import_args,
     )
     _add(sub, "lint", "run every lint rule over the ledger", _LINT_EPILOG, _lint_args)
     _add(
@@ -169,6 +181,13 @@ def _export_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--kind", choices=EXPORT_KINDS, default=None)
 
 
+def _import_args(parser: argparse.ArgumentParser) -> None:
+    _root_arg(parser)
+    parser.add_argument("--file", required=True, help="NDJSON manifest file path, or - for stdin")
+    parser.add_argument("--reviewer", help="override ratifier resolution")
+    parser.add_argument("--yes", action="store_true", help="confirm without a TTY check")
+
+
 def _lint_args(parser: argparse.ArgumentParser) -> None:
     _root_arg(parser)
 
@@ -236,6 +255,8 @@ def dispatch(args: argparse.Namespace) -> Any:
             return show_verb.run(root, args.ref)
         case "export":
             return export_verb.run(root, fmt=args.format, kind=args.kind)
+        case "import":
+            return import_verb.run(root, args.file, reviewer=args.reviewer, yes=args.yes)
         case "lint":
             return lint_verb.run(root)
         case "accept":

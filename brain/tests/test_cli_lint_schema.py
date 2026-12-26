@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from helpers import assert_skill_rule, git_init, make_claim, out_json, write
 
-from aibom_brain.cli import main
+from aibom_brain.cli import build_parser, main
 from aibom_brain.errors import OperationalError
 
 
@@ -79,6 +79,7 @@ class TestSchemaVerb:
             "list",
             "show",
             "export",
+            "import",
             "lint",
             "schema",
             "accept",
@@ -93,9 +94,39 @@ class TestSchemaVerb:
         assert main(["schema", "cli"]) == 0
         flags = out_json(capsys)["commands"]
         expected = {"arg": "path", "required": False, "note": "default: $BRAIN_LEDGER_ROOT"}
-        for name in ("propose", "list", "show", "export", "lint", "accept", "return"):
+        for name in ("propose", "list", "show", "export", "import", "lint", "accept", "return"):
             assert flags[name]["flags"]["--root"] == expected, name
         assert "--root" not in flags["schema"]["flags"]
+
+    def test_cli_import_command_shape(self, capsys: pytest.CaptureFixture[str]) -> None:
+        assert main(["schema", "cli"]) == 0
+        command = out_json(capsys)["commands"]["import"]
+        assert command["args"] == []
+        assert set(command["flags"]) == {"--root", "--file", "--reviewer", "--yes"}
+        assert command["flags"]["--file"]["required"] is True
+        assert command["flags"]["--root"]["required"] is False
+        assert command["flags"]["--reviewer"] == {"arg": "string"}
+        assert command["flags"]["--file"]["note"] == "- reads NDJSON rows from stdin"
+
+        # the published contract must match what the real parser accepts
+        parser = build_parser()
+        args = parser.parse_args(["import", "--file", "m.ndjson"])
+        assert args.command == "import"
+        assert args.file == "m.ndjson"
+        assert args.root is None
+        assert args.reviewer is None
+        assert args.yes is False
+        with pytest.raises(SystemExit) as excinfo:  # --file is required
+            parser.parse_args(["import"])
+        assert excinfo.value.code == 2
+        # representative full argv: --file - reads the manifest from stdin
+        parsed = parser.parse_args(
+            ["import", "--root", "led", "--file", "-", "--reviewer", "alice", "--yes"]
+        )
+        assert parsed.root == Path("led")  # "arg": "path"
+        assert parsed.file == "-"
+        assert parsed.reviewer == "alice"  # "arg": "string"
+        assert parsed.yes is True  # "arg": None (store_true)
 
     def test_cli_exact_compact_stdout(self, capsys: pytest.CaptureFixture[str]) -> None:
         assert main(["schema", "cli"]) == 0

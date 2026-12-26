@@ -53,6 +53,34 @@ def assessment_id(rng: Any = None, taken: Iterable[str] = ()) -> str:
     raise RuntimeError(f"assessment id minting exhausted {_ASSESSMENT_RETRIES} attempts")
 
 
+#: fields excluded from the import assessment id: the id is stable across
+# replay time (at) and reviewer, so re-importing a manifest converges.
+IMPORT_ID_EXCLUDED = ("at", "reviewer")
+
+#: fields hashed into the import assessment id; kept in sync with the stored
+# assessment schema minus IMPORT_ID_EXCLUDED.
+IMPORT_ID_FIELDS = (
+    "claim",
+    "verdict",
+    "supersedes",
+    "evidence",
+    "note",
+    "schema_version",
+)
+
+
+def import_assessment_id(fields: Mapping[str, Any]) -> str:
+    """Content-addressed import assessment id, excluding ``at`` and ``reviewer``.
+
+    Hashes IMPORT_ID_FIELDS so the same ratification decision converges to the
+    same id on replay (idempotency).
+    """
+    digest = hashlib.sha256(
+        canonical_json({name: fields[name] for name in IMPORT_ID_FIELDS})
+    ).hexdigest()
+    return f"a-{digest[:12]}"
+
+
 _PREFIX_RE = re.compile(r"^([cap])-")
 
 
