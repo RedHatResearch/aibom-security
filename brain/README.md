@@ -27,11 +27,12 @@ row `reviewer` > `--reviewer` > `BRAIN_REVIEWER` > `git config github.user`.
 Put free-text authority (the decision's provenance) in `assessment.note`.
 
 Import is two-phase: it decodes, validates, composes, and checks every row
-against the ledger before writing anything. Any failure aborts the whole
-import with every failing row reported (exit 3), so a batch is never
-partially ratified. Records pass the same validation and lint as
-propose+accept. Ids are content-addressed, so re-importing a manifest is a
-per-record no-op (`"created": false`) — a replayed assessment keeps its
+against the ledger before writing anything, including that each assessment's
+`supersedes` target exists and leaves the claim's chain well-formed. Any
+failure aborts the whole import with every failing row reported (exit 3), so
+a batch is never partially ratified. Records pass the same validation and
+lint as propose+accept. Ids are content-addressed, so re-importing a manifest
+is a per-record no-op (`"created": false`) — a replayed assessment keeps its
 original `reviewer` and `at` (both excluded from the id and the compare),
 and a mid-write crash is recovered by simply re-running. An existing record
 file that fails to load conflicts and is never overwritten.

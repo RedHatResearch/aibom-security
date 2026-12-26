@@ -53,10 +53,15 @@ def initial_assessment(**extra: Any) -> dict[str, Any]:
     return doc
 
 
+def ndjson(rows: list[dict[str, Any]]) -> str:
+    """Manifest text, one JSON object per line."""
+    return "\n".join(json.dumps(r) for r in rows) + "\n"
+
+
 def manifest(root: Path, rows: list[dict[str, Any]], name: str = "manifest.ndjson") -> str:
     """Write an NDJSON manifest into the ledger root; returns the ``--file`` value."""
     path = root / name
-    path.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+    path.write_text(ndjson(rows), encoding="utf-8")
     return str(path)
 
 
@@ -105,20 +110,36 @@ def test_happy_path_explicit_note_and_supersedes(
     root: Path, capsys: pytest.CaptureFixture[str], no_tty
 ) -> None:
     rows = [
-        row(
-            "model B descends from Q",
-            assessment=initial_assessment(note="sota catalog verdict", supersedes=None),
-        ),
+        row("model B descends from Q", assessment=initial_assessment(note="sota catalog verdict")),
         row("model C descends from R", assessment=initial_assessment(supersedes="a-000000000001")),
     ]
     f = manifest(root, rows)
-    assert run_import(root, f, "--reviewer", "alice", "--yes") == 0
+    # the supersedes target does not exist anywhere: preflight refuses
+    assert run_import(root, f, "--reviewer", "alice", "--yes") == 5
+    assert not any((root / "assessments").glob("*.json"))
+
+
+def test_supersedes_across_runs_builds_a_chain(
+    root: Path, capsys: pytest.CaptureFixture[str], no_tty
+) -> None:
+    # A manifest cannot carry two assessments for one claim (duplicate-claim
+    # refusal), so supersedes targets an assessment minted by an earlier run.
+    first = manifest(root, [row(assessment=initial_assessment(note="root verdict"))])
+    assert run_import(root, first, "--reviewer", "alice", "--yes") == 0
+    root_id = out_json(capsys)["records"][0]["assessment"]["id"]
+
+    second = manifest(
+        root,
+        [row(assessment=initial_assessment(note="supersedes the root", supersedes=root_id))],
+        name="manifest2.ndjson",
+    )
+    assert run_import(root, second, "--reviewer", "alice", "--yes") == 0
     out = out_json(capsys)
-    path0 = root / "assessments" / f"{out['records'][0]['assessment']['id']}.json"
-    path1 = root / "assessments" / f"{out['records'][1]['assessment']['id']}.json"
-    assert stored_json(path0)["note"] == "sota catalog verdict"
-    assert stored_json(path0)["supersedes"] is None
-    assert stored_json(path1)["supersedes"] == "a-000000000001"
+    assert out["records"][0]["claim"]["created"] is False  # claim replays
+    path = root / "assessments" / f"{out['records'][0]['assessment']['id']}.json"
+    stored = stored_json(path)
+    assert stored["supersedes"] == root_id
+    assert stored["claim"] == stored_json(root / "claims" / f"{stored['claim']}.json")["id"]
 
 
 def test_claim_only_row_writes_no_assessment(
@@ -413,11 +434,6 @@ def test_empty_manifest_noop_exit_0(root: Path, capsys: pytest.CaptureFixture[st
     path.write_text("\n\n", encoding="utf-8")
     assert run_import(root, str(path), "--reviewer", "alice", "--yes") == 0
     assert out_json(capsys) == {"count": 0, "created": 0, "skipped": 0, "records": []}
-
-
-def ndjson(rows: list[dict[str, Any]]) -> str:
-    """Manifest text as `brain import` writes it on stdin."""
-    return "\n".join(json.dumps(r) for r in rows) + "\n"
 
 
 def test_stdin_manifest_happy_path(
