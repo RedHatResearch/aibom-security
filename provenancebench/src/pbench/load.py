@@ -15,7 +15,12 @@ VALID_EXPECTED = frozenset({"related", "unrelated", "unsupported"})
 VALID_STACK = frozenset({"dense", "moe"})
 VALID_CONFIDENCE = frozenset({"verified", "inferred", "disputed"})
 VALID_CHALLENGE_TYPES = frozenset(
-    {"unrelated_reference", "misattributed_parent", "non_comparable_input"}
+    {
+        "unrelated_reference",
+        "misattributed_parent",
+        "non_comparable_input",
+        "same_arch_unrelated",
+    }
 )
 VALID_LINEAGE_SCOPE = frozenset({"direct", "transitive"})
 REQUIRED_CASE_FIELDS = frozenset(

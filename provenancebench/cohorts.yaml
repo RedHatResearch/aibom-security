@@ -46,6 +46,8 @@ cohorts:
     - pb-core-pds-bsl-470m
     - pb-core-stranger-pythia410m-seeds
     - pb-core-stranger-pds-bsl-1b
+    - pb-bilge-qwen3-cross
+    - pb-eleuther-qwen3-8b-sft
   all:
     ids:
     - pb-smoke-qwen25-awq
@@ -90,3 +92,5 @@ cohorts:
     - pb-core-pds-bsl-470m
     - pb-core-stranger-pythia410m-seeds
     - pb-core-stranger-pds-bsl-1b
+    - pb-bilge-qwen3-cross
+    - pb-eleuther-qwen3-8b-sft
