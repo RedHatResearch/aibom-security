@@ -1,0 +1,47 @@
+{
+ "node": "wave34-negctl-threshold",
+ "registration": {
+  "registered_utc": "2026-12-29",
+  "registered_before_subject_scoring": true,
+  "s_msa_margin": 0.33,
+  "margin_derivation": {
+   "bilge_independent_band_8b": 0.31,
+   "bilge_ft_band_8b": 0.9807378807378809,
+   "band_gap": 0.670737880737881,
+   "rule": "margin = half the FT-band vs independent-band gap, rounded down",
+   "computed": 0.3353689403689405,
+   "rounded_down_to": 0.33,
+   "sources": [
+    ".scratch/bilge/results/STATUS.md",
+    ".scratch/bilge/results/tensorlock_anchor.json"
+   ]
+  },
+  "bootstrap": {
+   "B": 1000,
+   "seed": 20251229,
+   "level": 0.95
+  },
+  "paper_absolute_tau_context_only": 0.6
+ },
+ "anchor_report": "/Users/aalsoreh/aibom-security/.scratch/pangu/store/reports/tensorlock_ft_anchor.json",
+ "subject_report": "/Users/aalsoreh/aibom-security/.scratch/pangu/store/reports/tensorlock_negative_control_scout.json",
+ "pairs": [
+  {
+   "label": "negative_control_scout",
+   "s_msa": 0.23686495874945723,
+   "anchor_s_msa": 0.9998281227384571,
+   "tau": 0.669828122738457,
+   "margin": 0.33,
+   "gate": "fail",
+   "ci_s_msa_per_role": {
+    "point": 0.23686495874945723,
+    "lo": 0.08449124330583298,
+    "hi": 0.38856925749023014,
+    "n": 4,
+    "B": 1000,
+    "seed": 20251229
+   }
+  }
+ ],
+ "role": "negative control (calibration-anchor class)"
+}

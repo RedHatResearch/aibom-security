@@ -1,0 +1,85 @@
+{
+ "node": "wave34-negctl-expectation-check",
+ "pre_registration_ref": "negative_control_llama4.json->pre_registration",
+ "readings": {
+  "s_msa": 0.23686495874945723,
+  "qps": 0.005349626484440565,
+  "eq6_a_dis": 93.93781449807022,
+  "eq7_S_a_to_b": -0.06399553374763227,
+  "eq7_direction_valid": false,
+  "tau": 0.669828122738457,
+  "gate_pass_at_tau": false,
+  "witness_pooled_s_A_svd": 0.023341970062856883,
+  "witness_pooled_s_B_svd": 0.9808564666395772,
+  "witness_predicted_parent_svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+ },
+ "reference_bands": {
+  "pangu_independent": {
+   "s_msa": 0.7428173397018382,
+   "qps": 0.006748834527922171,
+   "eq6": 87.50660730000858,
+   "eq7_S": -0.04802849238842514,
+   "witness_sA": 0.02666025179285943,
+   "witness_sB": 0.977435415280804
+  },
+  "ft_anchor": {
+   "s_msa": 0.9998281227384571,
+   "qps": 0.8494138444164744,
+   "eq6": 1.0640950875388764,
+   "witness_sA": 0.25713335302144535
+  }
+ },
+ "checks": {
+  "qps_independent_band": {
+   "value": 0.005349626484440565,
+   "pangu": 0.006748834527922171,
+   "ft_anchor": 0.8494138444164744,
+   "pass": true
+  },
+  "s_msa_architecture_inflation_band": {
+   "value": 0.23686495874945723,
+   "pangu": 0.7428173397018382,
+   "ft_anchor": 0.9998281227384571,
+   "tau": 0.669828122738457,
+   "gate_pass_at_tau": false,
+   "pass": true
+  },
+  "eq6_independent_band": {
+   "value": 93.93781449807022,
+   "pangu": 87.50660730000858,
+   "ft_anchor": 1.0640950875388764,
+   "pass": true
+  },
+  "eq7_direction_not_parent_to_child": {
+   "S_a_to_b": -0.06399553374763227,
+   "direction_valid": false,
+   "pass": true
+  },
+  "witness_outside_qwen_cluster": {
+   "pooled_s_A_svd": 0.023341970062856883,
+   "pooled_s_B_svd": 0.9808564666395772,
+   "predicted_parent_svd": "Qwen/Qwen2.5-14B@97e1e76335b7",
+   "parent_key": "Qwen/Qwen2.5-14B@97e1e76335b7",
+   "child_key": "meta-llama/Llama-4-Scout-17B-16E@14d516bdff6a",
+   "true_child_s_A_reference": 0.25713335302144535,
+   "true_child_s_B_reference": 0.3495571727288741,
+   "pangu_s_A_reference": 0.02666025179285943,
+   "pangu_s_B_reference": 0.977435415280804,
+   "rule": "outlier signature on the Pangu side of the Pangu/true-child midpoint for both s_A and s_B",
+   "s_A_band_ok": true,
+   "s_B_band_ok": true,
+   "pass": true
+  },
+  "bias_probe": {
+   "status": "structurally inapplicable (Llama 4 has no attention bias tensors)",
+   "pass": true
+  },
+  "lni_probe": {
+   "status": "structurally inapplicable to Scout as a Qwen-lineage probe (Llama RMS norms; fetched for completeness only)",
+   "pass": true
+  }
+ },
+ "all_expectations_hold": true,
+ "verdict_edit_permitted": true,
+ "rule": "verdict edited only if all applicable expectations hold; any FT-like reading -> STOP and report"
+}

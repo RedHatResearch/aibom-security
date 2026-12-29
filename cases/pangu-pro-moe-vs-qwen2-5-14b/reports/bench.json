@@ -1,0 +1,426 @@
+{
+  "node": "wave0-4",
+  "kind": "bench",
+  "utc_started": "2026-12-29T01:04:00.379992+00:00",
+  "inputs": [
+    {
+      "repo": "IntervitensInc/pangu-pro-moe-model",
+      "revision": "de0cda650ed01675fbe689f9a525b6a8767981d5",
+      "file": "model-00001-of-00029.safetensors",
+      "size": 4989027928
+    },
+    {
+      "repo": "Qwen/Qwen2.5-14B",
+      "revision": "main",
+      "file": "model-00001-of-00008.safetensors",
+      "size": 3885134104
+    }
+  ],
+  "tool_versions": {
+    "python-requests": "2.34.2"
+  },
+  "script_path": "/Users/aalsoreh/aibom-security/.scratch/pangu/wave0/wave0-4_range_bench.py",
+  "probe": {
+    "pangu": {
+      "status": 206,
+      "content_range": "bytes 0-0/4989027928",
+      "accept_ranges": "bytes",
+      "content_length": "1",
+      "etag": "\"469b6b53fc7d1b610e913ae4bd95299c7a10aed1aa9dfcae678cf3aa551db051\"",
+      "x_linked_size": null,
+      "x_linked_etag": null,
+      "final_url_host": "us.aws.cdn.hf.co",
+      "body_len": 1,
+      "total_size_from_content_range": 4989027928,
+      "size_matches_listing": true,
+      "elapsed_s": 1.1478,
+      "verified": true
+    },
+    "qwen": {
+      "status": 206,
+      "content_range": "bytes 0-0/3885134104",
+      "accept_ranges": "bytes",
+      "content_length": "1",
+      "etag": "\"6f8ecbeaa9495c633c37ecce6671f7a08a834257456029635240b482d23972c1\"",
+      "x_linked_size": null,
+      "x_linked_etag": null,
+      "final_url_host": "us.aws.cdn.hf.co",
+      "body_len": 1,
+      "total_size_from_content_range": 3885134104,
+      "size_matches_listing": true,
+      "elapsed_s": 0.3886,
+      "verified": true
+    }
+  },
+  "throughput": {
+    "grid_cells": [
+      {
+        "range_mib": 1,
+        "concurrency": 1,
+        "reps": 3,
+        "bytes_transferred": 3145728,
+        "runs": [
+          {
+            "bytes": 1048576,
+            "elapsed_s": 1.4757,
+            "bps": 710575.4905494617
+          },
+          {
+            "bytes": 1048576,
+            "elapsed_s": 0.703,
+            "bps": 1491472.1301410284
+          },
+          {
+            "bytes": 1048576,
+            "elapsed_s": 0.7493,
+            "bps": 1399459.5853748377
+          }
+        ],
+        "wall_elapsed_s": 2.931,
+        "aggregate_bps": 1073435.6819298756,
+        "median_stream_bps": 1399459.5853748377,
+        "min_stream_bps": 710575.4905494617,
+        "max_stream_bps": 1491472.1301410284,
+        "spread_pct": 55.8,
+        "all_206": true
+      },
+      {
+        "range_mib": 1,
+        "concurrency": 4,
+        "reps": 3,
+        "bytes_transferred": 12582912,
+        "runs": [
+          {
+            "bytes": 1048576,
+            "elapsed_s": 0.9424,
+            "bps": 1112688.4592206979
+          },
+          {
+            "bytes": 1048576,
+            "elapsed_s": 0.9528,
+            "bps": 1100530.292996517
+          },
+          {
+            "bytes": 1048576,
+            "elapsed_s": 0.8944,
+            "bps": 1172352.541723223
+          },
+          {
+            "bytes": 1048576,
+            "elapsed_s": 1.4673,
+            "bps": 714608.8324082174
+          },
+          {
+            "bytes": 1048576,
+            "elapsed_s": 0.8553,
+            "bps": 1226033.7608516896
+          },
+          {
+            "bytes": 1048576,
+            "elapsed_s": 0.8173,
+            "bps": 1282936.0803343826
+          },
+          {
+            "bytes": 1048576,
+            "elapsed_s": 1.4339,
+            "bps": 731286.8896902408
+          },
+          {
+            "bytes": 1048576,
+            "elapsed_s": 0.9178,
+            "bps": 1142492.864163785
+          },
+          {
+            "bytes": 1048576,
+            "elapsed_s": 0.8623,
+            "bps": 1215954.5798285003
+          },
+          {
+            "bytes": 1048576,
+            "elapsed_s": 1.5199,
+            "bps": 689907.7978778674
+          },
+          {
+            "bytes": 1048576,
+            "elapsed_s": 1.0817,
+            "bps": 969347.5123149519
+          },
+          {
+            "bytes": 1048576,
+            "elapsed_s": 1.113,
+            "bps": 942154.5765095126
+          }
+        ],
+        "wall_elapsed_s": 3.509,
+        "aggregate_bps": 3585590.033234352,
+        "median_stream_bps": 1106609.3761086073,
+        "min_stream_bps": 689907.7978778674,
+        "max_stream_bps": 1282936.0803343826,
+        "spread_pct": 53.6,
+        "all_206": true
+      },
+      {
+        "range_mib": 8,
+        "concurrency": 1,
+        "reps": 3,
+        "bytes_transferred": 25165824,
+        "runs": [
+          {
+            "bytes": 8388608,
+            "elapsed_s": 1.8905,
+            "bps": 4437177.730762576
+          },
+          {
+            "bytes": 8388608,
+            "elapsed_s": 2.0525,
+            "bps": 4086928.551212155
+          },
+          {
+            "bytes": 8388608,
+            "elapsed_s": 1.6598,
+            "bps": 5053948.276834945
+          }
+        ],
+        "wall_elapsed_s": 5.606,
+        "aggregate_bps": 4488970.964547748,
+        "median_stream_bps": 4437177.730762576,
+        "min_stream_bps": 4086928.551212155,
+        "max_stream_bps": 5053948.276834945,
+        "spread_pct": 21.8,
+        "all_206": true
+      },
+      {
+        "range_mib": 8,
+        "concurrency": 4,
+        "reps": 3,
+        "bytes_transferred": 100663296,
+        "runs": [
+          {
+            "bytes": 8388608,
+            "elapsed_s": 5.236,
+            "bps": 1602110.9356552681
+          },
+          {
+            "bytes": 8388608,
+            "elapsed_s": 4.547,
+            "bps": 1844881.6190548833
+          },
+          {
+            "bytes": 8388608,
+            "elapsed_s": 6.4275,
+            "bps": 1305105.649614333
+          },
+          {
+            "bytes": 8388608,
+            "elapsed_s": 13.1966,
+            "bps": 635662.023666664
+          },
+          {
+            "bytes": 8388608,
+            "elapsed_s": 2.2413,
+            "bps": 3742791.629945348
+          },
+          {
+            "bytes": 8388608,
+            "elapsed_s": 6.14,
+            "bps": 1366212.3711409254
+          },
+          {
+            "bytes": 8388608,
+            "elapsed_s": 7.1111,
+            "bps": 1179642.2123811184
+          },
+          {
+            "bytes": 8388608,
+            "elapsed_s": 4.7985,
+            "bps": 1748176.0065766806
+          },
+          {
+            "bytes": 8388608,
+            "elapsed_s": 1.5227,
+            "bps": 5509091.344924984
+          },
+          {
+            "bytes": 8388608,
+            "elapsed_s": 2.1511,
+            "bps": 3899613.68766501
+          },
+          {
+            "bytes": 8388608,
+            "elapsed_s": 2.1223,
+            "bps": 3952583.5867298506
+          },
+          {
+            "bytes": 8388608,
+            "elapsed_s": 3.004,
+            "bps": 2792495.473480144
+          }
+        ],
+        "wall_elapsed_s": 16.203,
+        "aggregate_bps": 6212572.8433428975,
+        "median_stream_bps": 1796528.812815782,
+        "min_stream_bps": 635662.023666664,
+        "max_stream_bps": 5509091.344924984,
+        "spread_pct": 271.3,
+        "all_206": true
+      },
+      {
+        "range_mib": 64,
+        "concurrency": 1,
+        "reps": 3,
+        "bytes_transferred": 201326592,
+        "runs": [
+          {
+            "bytes": 67108864,
+            "elapsed_s": 8.0879,
+            "bps": 8297436.929850773
+          },
+          {
+            "bytes": 67108864,
+            "elapsed_s": 6.7339,
+            "bps": 9965813.472028244
+          },
+          {
+            "bytes": 67108864,
+            "elapsed_s": 6.5981,
+            "bps": 10170953.816723533
+          }
+        ],
+        "wall_elapsed_s": 21.43,
+        "aggregate_bps": 9394572.165480653,
+        "median_stream_bps": 9965813.472028244,
+        "min_stream_bps": 8297436.929850773,
+        "max_stream_bps": 10170953.816723533,
+        "spread_pct": 18.8,
+        "all_206": true
+      },
+      {
+        "range_mib": 64,
+        "concurrency": 4,
+        "reps": 1,
+        "bytes_transferred": 268435456,
+        "runs": [
+          {
+            "bytes": 67108864,
+            "elapsed_s": 8.5672,
+            "bps": 7833216.013025573
+          },
+          {
+            "bytes": 67108864,
+            "elapsed_s": 21.8167,
+            "bps": 3076035.507240939
+          },
+          {
+            "bytes": 67108864,
+            "elapsed_s": 21.02,
+            "bps": 3192614.0248492565
+          },
+          {
+            "bytes": 67108864,
+            "elapsed_s": 25.819,
+            "bps": 2599200.5858252705
+          }
+        ],
+        "wall_elapsed_s": 25.823,
+        "aggregate_bps": 10395230.65321139,
+        "median_stream_bps": 3134324.7660450977,
+        "min_stream_bps": 2599200.5858252705,
+        "max_stream_bps": 7833216.013025573,
+        "spread_pct": 167.0,
+        "all_206": true
+      }
+    ]
+  },
+  "seek_penalty": {
+    "sequential": [
+      {
+        "offsets": [
+          3019898880,
+          3028287488,
+          3036676096,
+          3045064704
+        ],
+        "bytes": 33554432,
+        "elapsed_s": 7.18,
+        "bps": 4673165.155954848
+      },
+      {
+        "offsets": [
+          4898947072,
+          4907335680,
+          4915724288,
+          4924112896
+        ],
+        "bytes": 33554432,
+        "elapsed_s": 5.767,
+        "bps": 5818197.4139702255
+      },
+      {
+        "offsets": [
+          3355443200,
+          3363831808,
+          3372220416,
+          3380609024
+        ],
+        "bytes": 33554432,
+        "elapsed_s": 6.445,
+        "bps": 5206546.777151321
+      }
+    ],
+    "random": [
+      {
+        "offsets": [
+          536870912,
+          3623878656,
+          4697620480,
+          3892314112
+        ],
+        "bytes": 33554432,
+        "elapsed_s": 8.852,
+        "bps": 3790737.4690767615
+      },
+      {
+        "offsets": [
+          2818572288,
+          2147483648,
+          4294967296,
+          3221225472
+        ],
+        "bytes": 33554432,
+        "elapsed_s": 6.926,
+        "bps": 4844379.686694174
+      },
+      {
+        "offsets": [
+          268435456,
+          3489660928,
+          134217728,
+          805306368
+        ],
+        "bytes": 33554432,
+        "elapsed_s": 10.027,
+        "bps": 3346296.461024702
+      }
+    ],
+    "median_sequential_bps": 5206546.777151321,
+    "median_random_bps": 3790737.4690767615,
+    "seek_penalty_ratio": 1.373,
+    "interpretation": "sequential faster (CDN/origin penalizes seeks)"
+  },
+  "total_bytes_transferred": 812646400,
+  "total_mib_transferred": 775.0,
+  "measurement_wall_s": 122.2,
+  "verdict": {
+    "can_range_get_substitute_for_full_download": false,
+    "rationale": "Best observed aggregate throughput 9.9 MiB/s; full repo (29 shards, ~142 GiB) would take 232+ min at best-case measured speed, and ranges re-download everything a full download would. Bilge lesson stands: cloud 'snap' must download what it needs; Range-GET cannot substitute for a full artifact.",
+    "good_for": [
+      "header/token-level reads (safetensors header + specific tensor byte ranges) without downloading shards",
+      "spot digests / partial-hash verification of arbitrary byte windows",
+      "random-access sampling of weights for spot-check lineage"
+    ],
+    "cache_first": true
+  },
+  "utc_finished": "2026-12-29T01:06:02.622636+00:00",
+  "budget_note": "Planned ~600 MiB; actual 775 MiB (29% over): the budget guard covered the throughput grid (64 MiB x4 trimmed from 3 reps to 1, grid total 565 MiB) but not the 192 MiB seek benchmark.",
+  "grid_bytes_transferred": 592445440
+}

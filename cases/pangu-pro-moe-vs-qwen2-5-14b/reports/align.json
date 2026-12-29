@@ -1,0 +1,164 @@
+{
+ "schema": "pangu-align-index-1",
+ "node": "wave2-align (H1p permutation-alignment branch)",
+ "generated_utc": "2026-12-29T05:50:54+00:00",
+ "code": ".scratch/pangu/wave2/align/align.py (pangu-align-1)",
+ "artifacts": {
+  "selftest": {
+   "path": "align_selftest.json",
+   "sha256": "bb5c8f93f5558115445f3b263f076dcdf7af4c542c987d12769071f696ee14b3",
+   "passed": true
+  },
+  "anchor_calibration": {
+   "path": "align_anchor.json",
+   "sha256": "9f1b4ab8004840d00c9d77ae2dd7b33f8f210c347780227bacff4ab547bf8387"
+  },
+  "null_calibration": {
+   "path": "align_null.json",
+   "sha256": "dfd3f22caab1293e098c66808d7b320e401dc591b3ae59d68914d3f53874cea9"
+  },
+  "subject": {
+   "path": "align_subject.json",
+   "sha256": "0ff805e2568ad25c2558e5d9cbebfa10173588663205c02492f678e53b77ca1a"
+  },
+  "subject_perms": {
+   "path": "align_subject_perms.json",
+   "sha256": "368e94c342f165b46d5f0284ff6b1bd3d7c7ea40eba58e11a9f3c6d3c45a0ffa"
+  }
+ },
+ "subject_inputs": {
+  "subject": {
+   "repo": "IntervitensInc/pangu-pro-moe-model",
+   "revision": "de0cda650ed01675fbe689f9a525b6a8767981d5"
+  },
+  "reference": {
+   "repo": "Qwen/Qwen2.5-14B",
+   "revision": "97e1e76335b7017d8f67c08a19d103c0504298c9"
+  },
+  "shift": 0
+ },
+ "preregistration": {
+  "train_layers": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23
+  ],
+  "eval_layers": [
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47
+  ],
+  "note": "Split {0..23} train / {24..47} eval pre-registered in the wave2 align assignment before any subject attention byte was read (subject ranged shards still downloading at partial-run time). Consensus permutation fitted on train layers only (Hungarian on per-layer vote matrices), transferred to held-out layers; eval layers also get an independent refit as a per-layer-permutation diagnostic.",
+  "candidate_routes": [
+   "identity",
+   "direct",
+   "gram_qap",
+   "procrustes"
+  ],
+  "orders": [
+   "col_then_within",
+   "within_then_col"
+  ],
+  "selection": "max final aligned trace correlation (fp64)",
+  "thresholds": {
+   "anchor_slack": 0.1,
+   "null_margin": 0.05
+  },
+  "verdict_defs": {
+   "converged_identity": "rho_before >= anchor bar (element-aligned stats valid)",
+   "converged": "rho_after >= anchor bar and >= null bar",
+   "weakly_converged": "rho_after >= null bar only",
+   "not_converged": "below null bar"
+  }
+ },
+ "coverage": "complete",
+ "verdict_counts": {
+  "weakly_converged": 76,
+  "not_converged": 116
+ },
+ "alignment_converged": false,
+ "convergence": {
+  "test": "held-out transfer (pre-registered)",
+  "transfer_rho_median": {
+   "q": 0.23038324744419725,
+   "k": 0.2565666522079688,
+   "v": 0.1313329799630938,
+   "o": 0.12934515526749144
+  },
+  "null_rho_after_max": {
+   "q": 0.2671877770103163,
+   "k": 0.3248505855548161,
+   "v": 0.2943667819483274,
+   "o": 0.2544007171644556
+  },
+  "anchor_rho_after_median": {
+   "q": 0.9999090960596542,
+   "k": 0.9999350907730208,
+   "v": 0.9999212435615124,
+   "o": 0.9999141485348714
+  },
+  "perm_consistency": {
+   "q": {
+    "sig_consistency": 0.18958333333333333,
+    "pi_consistency": 0.9701741536458334
+   },
+   "k": {
+    "sig_consistency": 0.22395833333333334,
+    "pi_consistency": 0.9521728515625
+   },
+   "v": {
+    "sig_consistency": 0.25,
+    "pi_consistency": 0.05254720052083333
+   },
+   "o": {
+    "sig_consistency": 0.178125,
+    "pi_consistency": 0.044425455729166674
+   }
+  },
+  "alignment_converges": false,
+  "note": "A real hidden-channel/head permutation is layer-independent and must survive the consensus transfer to held-out layers. Per-layer refits can overfit the free permutation+rotation DOF, so refit-only lifts above the null do not establish convergence (GOAL SS10.6: if alignment fails to converge, the permutation-invariant branch proceeds and element-aligned statistics are reclassified)."
+ },
+ "consequence_for_downstream": "Alignment does not converge: per GOAL SS10.6 the permutation-invariant branch proceeds and element-aligned statistics are reclassified (rho_before ~ 0.000 on every layer/role)."
+}

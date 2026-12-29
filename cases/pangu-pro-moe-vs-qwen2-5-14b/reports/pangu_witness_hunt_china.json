@@ -1,0 +1,180 @@
+{
+  "node": "china-modelhub-hunt",
+  "case": "Pangu-Pro-MoE 72B-A16B descendant search on Chinese model platforms",
+  "date_utc": "2026-12-29",
+  "target_definition": "Any checkpoint derived from Pangu Pro MoE 72B (A16B): full finetunes, LoRA adapters, merged models, quantized rehosts, continuation-trained checkpoints, official Pro-MoE-line variants. Excluded: openPangu-Ultra-MoE-718B sibling, openPangu-Embedded-1B/7B, PanGu-α/β, Pangu-Weather, HuatuoGPT (Embedded-7B line).",
+  "verdict": "FOUND",
+  "verdict_detail": "Two weights-backed Pangu-Pro-MoE-derived rehosts exist on ModelScope: (1) lxt1994/pangu-72B-MOE — third-party safetensors rehost of the official model (arch PanguProMoEForCausalLM, 29 shards, ~71.99B params, file sizes byte-identical to IntervitensInc/pangu-pro-moe-model, README is the official Chinese model card verbatim); (2) judd2024/chatllm_quantized_pangu — a QUANTIZED DERIVATIVE (pangu-pro-moe-a16b-q4_0.bin, 40.5 GB, GGUF-style chatllm q4_0 quantization, sha256 711d5171bef278dd31274f730fbef6083d350b42c24a71af5d25d17c974772f1, rev 1f45b265b65250c513159dbdfa497337af84b2b0), produced from the Pangu-Pro-MoE weights for chatLLM inference. No finetune/LoRA/continuation-trained Pro-MoE descendant exists on any checked platform. Also relevant but sibling (NOT counted): openPangu-R-72B-2512 (74B-A15B, PanguProMoEV2ForCausalLM) is a NEW train on Ascend per its README, with Int8 and QuantTaskForce mxfp4 variants — a different weight line from Pro-MoE.",
+  "candidates": [
+    {
+      "repo": "lxt1994/pangu-72B-MOE",
+      "platform": "ModelScope",
+      "url": "https://www.modelscope.cn/models/lxt1994/pangu-72B-MOE",
+      "format": "safetensors, 29 shards, ~72B (Transformers/PyTorch)",
+      "architecture": "PanguProMoEForCausalLM",
+      "declared_base": "official Pangu Pro MoE README copied verbatim (盘古 Pro MoE 昇腾原生分组混合专家模型)",
+      "last_commit_epoch": 1751454376,
+      "relationship": "quantized: false; rehost of official weights (shard sizes match IntervitensInc mirror exactly)",
+      "counts_as_witness": true,
+      "witness_class": "rehost",
+      "fetch_path": "modelscope download --model lxt1994/pangu-72B-MOE ; or https://www.modelscope.cn/api/v1/models/lxt1994/pangu-72B-MOE/repo?FilePath=model-00001-of-00029.safetensors"
+    },
+    {
+      "repo": "IntervitensInc/pangu-pro-moe-model",
+      "platform": "ModelScope",
+      "url": "https://www.modelscope.cn/models/IntervitensInc/pangu-pro-moe-model",
+      "format": "safetensors, 29 shards",
+      "architecture": "PanguProMoEForCausalLM",
+      "declared_base": "official Pangu Pro MoE (also mirrored on HF, already known to the case)",
+      "last_commit_epoch": 1752101710,
+      "relationship": "rehost (same weights as lxt1994)",
+      "counts_as_witness": true,
+      "witness_class": "rehost"
+    },
+    {
+      "repo": "judd2024/chatllm_quantized_pangu",
+      "platform": "ModelScope",
+      "url": "https://www.modelscope.cn/models/judd2024/chatllm_quantized_pangu",
+      "format": "pangu-pro-moe-a16b-q4_0.bin, 40500401920 bytes, LFS",
+      "architecture": "chatllm q4_0 quantization of PanguProMoEForCausalLM",
+      "declared_base": "Pangu Pro MoE A16B (filename explicit)",
+      "last_commit_epoch": 1751698172,
+      "relationship": "quantized derivative (post-training W4 quantization of Pro-MoE weights for chatllm.cpp inference; chatllm upstream pins Pro-MoE at gitcode.com/ascend-tribe/pangu-pro-moe-model@15e45a9)",
+      "counts_as_witness": true,
+      "witness_class": "quantized-rehost",
+      "fetch_path": "modelscope download --model judd2024/chatllm_quantized_pangu pangu-pro-moe-a16b-q4_0.bin"
+    },
+    {
+      "repo": "QuantTaskForce/openPangu-R-72B-2512-mxfp4",
+      "platform": "ModelScope",
+      "url": "https://www.modelscope.cn/models/QuantTaskForce/openPangu-R-72B-2512-mxfp4",
+      "architecture": "PanguProMoEV2ForCausalLM",
+      "relationship": "EXCLUDED — openPangu-R-72B-2512 is a from-scratch Ascend train (74B-A15B, 24T tokens), a sibling of the same brand, not a Pro-MoE descendant",
+      "counts_as_witness": false
+    },
+    {
+      "repo": "openpangu/openPangu-R-72B-2512 (+Int8)",
+      "platform": "ModelScope / GitCode AI / Modelers",
+      "architecture": "PanguProMoEV2ForCausalLM",
+      "relationship": "EXCLUDED — new train, V2 architecture, not derived from Pro-MoE weights",
+      "counts_as_witness": false
+    }
+  ],
+  "per_platform_log": [
+    {
+      "platform": "ModelScope (modelscope.cn)",
+      "access": "OK — public REST API works anonymously (api/v1/models, repo files)",
+      "queries": [
+        "search: pangu (69 models, summarized in store/ms_pangu_summary.tsv + longtail/ms_models_summary.txt)",
+        "search: pangu-pro, pangu-moe, 盘古, PanguProMoEForCausalLM (longtail/ms_more_queries.txt)",
+        "direct fetch: lxt1994/pangu-72B-MOE meta + files; IntervitensInc/pangu-pro-moe-model files; judd2024 chatllm_quantized_pangu (cand_judd2024_chatllm_quantized_pangu.json, longtail/chatllm_pangu_pro_file.json)"
+      ],
+      "result": "3 Pro-MoE-derivative repos (2 plain rehosts + 1 q4_0 quantization). Everything else pangu-named on ModelScope is Embedded-1B/7B, Ultra-MoE-718B, openPangu-2.0/2.1, PanGu-α, Pangu-Weather, or unrelated. No finetune/LoRA/continuation checkpoint found.",
+      "status": "swept"
+    },
+    {
+      "platform": "Modelers.cn (魔乐社区, openMind-compatible) + GitCode AI community",
+      "access": "OK — prior node crawled modelers.cn index (longtail/modelers_pangu_summary.txt, modelers_variants.txt)",
+      "queries": ["pangu", "Pangu", "Pangu-Pro-MoE", "pangu-pro-moe", "盘古", "PanguProMoE"],
+      "result": "Only official repos: MindSpore-Lab/Pangu-Pro-MoE (盘古Pro MoE, official) and toolsmanhehe/pangu-pro-moe-72B (盘古 Pro MoE 72B-A16B — an official/mirror MindSpore rehost). Plus Embedded/Ultra/2.0 lines and gpt_pangu-350M toys. Zero third-party derivatives. GitCode AI (ai.gitcode.com) likewise hosts only ascend-tribe/openharmony-models/hf_mirrors official orgs (ascend-tribe/pangu-pro-moe-model is the official MindIR/ckpt repo, referenced by chatllm and vllm-mindspore docs).",
+      "status": "swept"
+    },
+    {
+      "platform": "GitCode (gitcode.com) / Gitee",
+      "access": "gitcode.com search HTML fetched (200); Gitee repo search API returned empty result set",
+      "queries": ["pangu-pro-moe repo search", "pangu (gitee api)"],
+      "result": "No derivative repos with released checkpoints. gitcode.com/openpangu/pangu-pro-moe-model is the official repo.",
+      "status": "swept"
+    },
+    {
+      "platform": "OpenXLab (openxlab.org.cn)",
+      "access": "PARTIAL — search API returns 401 login-required anonymously; web search shows no pangu model listings",
+      "queries": ["datasets?keywords=pangu (401)", "models?keywords=pangu-pro (302 to login)", "site:openxlab.org.cn pangu (web)"],
+      "result": "No evidence of any Pangu-Pro-MoE weights on OpenXLab; API unverifiable without login.",
+      "status": "unverifiable (login wall)"
+    },
+    {
+      "platform": "openMind Hub (openmind.cn)",
+      "access": "BLOCKED — DNS does not resolve from this network (openmind.cn / www.openmind.cn NXDOMAIN); openmind-hub client points at modelers.cn-equivalent endpoints which 404 anonymously",
+      "result": "Cannot confirm or deny. Note openmind.cn and modelers.cn are the same community backend (魔乐社区 docs cross-reference openMind); the modelers.cn sweep above covers the openMind model pool. No Pangu-Pro-MoE derivatives there.",
+      "status": "unverifiable from this network (DNS); equivalent backend swept via modelers.cn"
+    },
+    {
+      "platform": "OpenI / 启智 (openi.pcl.ac.cn)",
+      "access": "BLOCKED — connection timeouts from this network on all endpoints (HTTP 000 after 60s)",
+      "queries_via_web": ["site:openi.pcl.ac.cn pangu-pro OR 盘古Pro"],
+      "result": "Web-indexed OpenI content shows only PanGu-α (2021), mPanGu-α-53, PanGu-Dialog, Pangu-Weather, pcl_pangu SDK and a 2.6B CPU mirror — no Pangu-Pro-MoE or derivatives.",
+      "status": "PARTIAL — direct API unreachable, web index swept"
+    },
+    {
+      "platform": "WiseModel (wisemodel.cn)",
+      "access": "PARTIAL — SPA-only site; API endpoints 404/405 anonymously",
+      "queries": ["models?search=pangu (SPA shell)", "api/v1/models?keyword=pangu (404)", "site:wisemodel.cn pangu (web)"],
+      "result": "Web index shows no Pangu model card on WiseModel (only a blog mentioning 盘古大模型 historically).",
+      "status": "unverifiable (SPA, no anon API); web index shows nothing"
+    },
+    {
+      "platform": "Baidu AI Studio / PaddleNLP zoo",
+      "access": "PARTIAL — no anonymous model-zoo search API; aistudio project pages require login",
+      "queries": ["site:aistudio.baidu.com 盘古/pangu (web)"],
+      "result": "No Pangu-Pro-MoE hosting evidence; PaddleNLP has no Pangu integration.",
+      "status": "unverifiable; web index shows nothing"
+    },
+    {
+      "platform": "Tianyi Granwa / 息壤, Volcengine Ark, iFlytek Spark",
+      "access": "MaaS consoles require login; these are inference marketplaces, not open-weight hubs",
+      "queries": ["天翼/火山/Granwa 模型广场 盘古 (web)"],
+      "result": "List only Huawei's official openPangu-2.x MaaS endpoints; no open-weight Pro-MoE derivatives.",
+      "status": "not-applicable-as-weight-hub; web index shows nothing"
+    },
+    {
+      "platform": "Ascend community (昇腾) model zoos",
+      "access": "OK via prior artifacts (longtail/*.html — vllm-mindspore docs for Pangu-Pro-MoE)",
+      "result": "Deployment docs (魔乐社区 + GitCode) reference ONLY the official MindSpore Pangu-Pro-MoE weights. EAQuant (Huawei-collab quantization paper) contributed to the OFFICIAL Pangu-Pro-MoE-INT8 release on HF/gitcode — an official-variant pointer, not a third-party descendant.",
+      "status": "swept"
+    },
+    {
+      "platform": "Academic dataverse (Zenodo/Figshare) — bonus",
+      "access": "OK (longtail/academic_search.txt)",
+      "result": "Zero Pangu Pro MoE checkpoints.",
+      "status": "swept"
+    }
+  ],
+  "naming_collisions_checked": [
+    "openPangu-Embedded-1B/7B (+V1.1, GGUF, DeepDiver, HuatuoGPT) — different family, excluded",
+    "openPangu-Ultra-MoE-718B (+V1.1, Int8, W8A8) — 718B sibling, excluded",
+    "openPangu-2.0-Flash/Pro (OpenPanguV2), openPangu-R-7B-2512 — later lines, excluded",
+    "PanGu-α 2.6B / gpt_pangu-350M / cubeai pangu2b6 — 2021-era, excluded",
+    "Pangu-Weather / Pangu-ICON — weather models, excluded",
+    "Jiayin-Pangu-Text2Sql — Qwen2-based, name collision only",
+    "whn09/pangu-pytorch — Pangu-Weather replication, excluded",
+    "I-OSUM-Pangu / OSUM-Pangu — ASLP-lab speech models, name collision"
+  ],
+  "access_barriers_honest_record": [
+    "openi.pcl.ac.cn: direct connection times out from this host (mainland-only reachability); web-index evidence used instead",
+    "openmind.cn: DNS does not resolve from this network; equivalent backend swept via modelers.cn",
+    "openxlab.org.cn: search API login-walled; SPA shell only anonymously",
+    "wisemodel.cn: SPA + no anonymous API",
+    "gitcode.com web search: returns JS-rendered page; parsed for links, found no derivative repos; ai.gitcode.com model search API 404s anonymously"
+  ],
+  "artifacts": {
+    "search_dir": ".scratch/pangu/store/china/",
+    "prior_sweeps": [
+      ".scratch/pangu/store/ms_pangu_summary.tsv",
+      ".scratch/pangu/store/longtail/ms_models_summary.txt",
+      ".scratch/pangu/store/longtail/ms_more_queries.txt",
+      ".scratch/pangu/store/longtail/modelers_pangu_summary.txt",
+      ".scratch/pangu/store/longtail/modelers_variants.txt",
+      ".scratch/pangu/store/longtail/chatllm_pangu_pro_file.json",
+      ".scratch/pangu/store/longtail/academic_search.txt"
+    ],
+    "key_new_fetches": [
+      ".scratch/pangu/store/china/ms_model_lxt1994.json",
+      ".scratch/pangu/store/china/ms_files_lxt1994.json",
+      ".scratch/pangu/store/china/ms_files_intervitens.json",
+      ".scratch/pangu/store/china/gitcode_search_ppm.html",
+      ".scratch/pangu/store/china/gitcode_ai_search_pangu.html"
+    ]
+  },
+  "bottom_line": "Chinese-platform Pangu-side witness class: FOUND. Usable witnesses on ModelScope (anonymous download, no login wall): (a) lxt1994/pangu-72B-MOE and IntervitensInc/pangu-pro-moe-model — full-weight safetensors rehosts of Pangu-Pro-MoE 72B-A16B; (b) judd2024/chatllm_quantized_pangu — a genuine derived artifact: q4_0 quantized 40.5GB single-file conversion of Pro-MoE (declared base in filename, sha256 recorded). No finetune/LoRA/continuation checkpoint of Pro-MoE exists on any reachable platform; openPangu-R-72B-2512 (V2 arch) is the sibling line, not a descendant. Unverifiable-due-to-access platforms: OpenI (network-blocked), openmind.cn (DNS-blocked), OpenXLab/WiseModel (login/SPA) — all show no evidence via web index."
+}

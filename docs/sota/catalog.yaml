@@ -227,6 +227,8 @@ entries:
     access: "white"
     status: "new"
     source: "https://huggingface.co/Qwen/Qwen2.5-32B"
+    findings:
+      - "../../cases/pangu-pro-moe-vs-qwen2-5-14b/README.md"
     confidence: "verified"
     priority: "none"
     first_seen: "2026-10-30"

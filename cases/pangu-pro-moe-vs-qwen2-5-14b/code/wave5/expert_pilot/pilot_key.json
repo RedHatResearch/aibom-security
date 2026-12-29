@@ -1,0 +1,37 @@
+{
+ "F0": {
+  "family": "split_energy",
+  "n_copied": 13824,
+  "tag": "F0"
+ },
+ "F1": {
+  "family": "split_repeat",
+  "n_copied": 13824,
+  "tag": "F1"
+ },
+ "F2": {
+  "family": "exact_copy",
+  "n_copied": 13824,
+  "tag": "F2"
+ },
+ "F3": {
+  "family": "sparse_reuse",
+  "n_copied": 13824,
+  "tag": "F3"
+ },
+ "F4": {
+  "family": "independent",
+  "n_copied": 13824,
+  "tag": "F4"
+ },
+ "F5": {
+  "family": "drifted_30",
+  "n_copied": 13824,
+  "tag": "F5"
+ },
+ "F6": {
+  "family": "drifted_10",
+  "n_copied": 13824,
+  "tag": "F6"
+ }
+}

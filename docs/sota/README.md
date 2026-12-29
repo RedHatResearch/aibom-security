@@ -22,7 +22,7 @@
 | [MoTHer](https://github.com/eliahuhorwitz/MoTHer) | evaluated | — | 1 | [`smokes/mother-distance/`](../../smokes/mother-distance/) |
 | [MPS](https://arxiv.org/abs/2602.00772) | new | — | 0 | — |
 | [Neural Phylogeny](https://proceedings.iclr.cc/paper_files/paper/2025/file/631bb9434d718ea309af82566347d607-Paper-Conference.pdf) | new | — | 0 | — |
-| [Pangu Pro MoE vs Qwen2.5 dispute](https://huggingface.co/Qwen/Qwen2.5-32B) | new | — | 0 | — |
+| [Pangu Pro MoE vs Qwen2.5 dispute](https://huggingface.co/Qwen/Qwen2.5-32B) | new | — | 1 | — |
 | [Rio-3.5-Open-397B vs Nex-N2-Pro/Qwen3.5](https://news.ycombinator.com/item?id=48528371) | new | — | 0 | — |
 | [SELF](https://arxiv.org/abs/2512.03620) | evaluated | — | 1 | — |
 | [ShadowGenes](https://arxiv.org/abs/2501.11830) | evaluated | — | 1 | — |

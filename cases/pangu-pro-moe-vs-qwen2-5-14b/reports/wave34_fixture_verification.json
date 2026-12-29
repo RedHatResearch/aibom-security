@@ -1,0 +1,50 @@
+{
+  "protocol": "FastAnalysis 1e-16 / subspace-overlap-1.0 (dag_parallelism.md \u00a73)",
+  "seed": 20251229,
+  "shape": [
+    5120,
+    5120
+  ],
+  "A_trace_pair_algebra": {
+    "port_vs_bilge_formula_dev": 0.0,
+    "trace_vs_smoke": {
+      "max_abs_cos_dev": 1.6467675747339205e-15,
+      "max_rel_cos_dev": 2.407513495200299e-11,
+      "cos_ulps": 7.4163818359375,
+      "rho_abs_dev": 4.102561728378841e-16,
+      "rho_ulps": 1.8476295471191406,
+      "eta_abs_dev": 2.6711965972481266e-13,
+      "eta_rel_dev": 1.6025405637597126e-13
+    },
+    "note": "port-vs-Bilge is exact (identical formula/dtype). trace-vs-smoke deviation is the fp64 summation-order rounding floor inherent to the Bilge-accepted trace decomposition, measured at 5120 shape; reported in ulps. No NEW rearrangement was introduced by wave34.",
+    "shape": [
+      5120,
+      5120
+    ],
+    "n_tensors": 4
+  },
+  "B_delta_basis_eigsh_vs_eigh": {
+    "subspace_overlap_vs_eigh": 1.0000000000000007,
+    "determinism_max_abs_dev": 0.0
+  },
+  "C_feature_fidelity": {
+    "stats_exact": {
+      "std": true,
+      "skew": true,
+      "kurtosis": true
+    },
+    "entropy_roundtrip_exact": true,
+    "entropy_recomputed_from_stored_svdvals": 8.324119358861786,
+    "gesvd_vs_gesdd": {
+      "max_abs_sv_dev": 5.078315734863281e-05,
+      "max_rel_sv_dev": 0.0008810399891315675,
+      "entropy_abs_dev": 9.417041368919854e-09,
+      "note": "Bilge-banked swap (gesvd for gesdd at fp32 input), measured at 5120 shape; Eq.7 uses one convention on both sides, so this is a common-mode offset on H_sigma, and S (mean H-diff) inherits only the differential of this offset across the pair \u2014 bounded by the reported entropy delta."
+    }
+  },
+  "D_sigma_curve": {
+    "stored_std": 0.010001037269830704,
+    "smoke_std": 0.010001037269830704,
+    "equal": true
+  }
+}

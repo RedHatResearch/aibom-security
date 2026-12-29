@@ -1,0 +1,292 @@
+{
+ "evidence_class": "exploratory_corroboration_context",
+ "never_a_gate": true,
+ "layers": [
+  0,
+  1,
+  23,
+  24,
+  46,
+  47
+ ],
+ "child_pool": "64x1344 routed + 5376 shared = 91392 slots",
+ "parent": "Qwen2.5-14B dense MLP 13824 neurons",
+ "per_layer": {
+  "0": {
+   "layer": 0,
+   "d": 256,
+   "topk": 100,
+   "gate": {
+    "n_parent": 13824,
+    "gate_cos_ge_999": 0,
+    "gate_cos_ge_9999": 0,
+    "gate_cos_ge_1m4": 0,
+    "gate_cos_ge_1m6": 0,
+    "gate_cos_median": 0.04275461718435587,
+    "gate_cos_p99": 0.06081480121665273,
+    "gate_cos_p999": 0.06916798820661124,
+    "gate_cos_p9999": 0.0766892298005042,
+    "gate_cos_max": 0.07908347612075196,
+    "triplet_all_ge_999": 0,
+    "triplet_all_ge_9999": 0,
+    "triplet_median_min3": -0.007580515664082522,
+    "up_cos_at_slot_median": 0.0001863563048033858,
+    "down_cos_at_slot_median": 0.00014964201838164187
+   },
+   "assignment": {
+    "n_parent_above_thresh": 0,
+    "n_distinct_child_slots_hit": 0,
+    "max_parents_per_slot": 0,
+    "mean_parents_per_hit_slot": 0.0,
+    "child_slot_coverage": 0.0
+   },
+   "up_at_slot_median": 0.0001863563048033858,
+   "down_at_slot_median": 0.00014964201838164187,
+   "up_independent_median": 0.043014976275884735,
+   "up_independent_ge_999": 0,
+   "wall_s": 45.6
+  },
+  "1": {
+   "layer": 1,
+   "d": 256,
+   "topk": 100,
+   "gate": {
+    "n_parent": 13824,
+    "gate_cos_ge_999": 0,
+    "gate_cos_ge_9999": 0,
+    "gate_cos_ge_1m4": 0,
+    "gate_cos_ge_1m6": 0,
+    "gate_cos_median": 0.049438014029693944,
+    "gate_cos_p99": 0.06899346947674942,
+    "gate_cos_p999": 0.07373235743730382,
+    "gate_cos_p9999": 0.07733762943860491,
+    "gate_cos_max": 0.0792156079798191,
+    "triplet_all_ge_999": 0,
+    "triplet_all_ge_9999": 0,
+    "triplet_median_min3": -0.008336195620407957,
+    "up_cos_at_slot_median": -2.382571556812157e-05,
+    "down_cos_at_slot_median": 0.00010109419719494541
+   },
+   "assignment": {
+    "n_parent_above_thresh": 0,
+    "n_distinct_child_slots_hit": 0,
+    "max_parents_per_slot": 0,
+    "mean_parents_per_hit_slot": 0.0,
+    "child_slot_coverage": 0.0
+   },
+   "up_at_slot_median": -2.382571556812157e-05,
+   "down_at_slot_median": 0.00010109419719494541,
+   "up_independent_median": 0.03860521251937703,
+   "up_independent_ge_999": 0,
+   "wall_s": 43.6
+  },
+  "23": {
+   "layer": 23,
+   "d": 256,
+   "topk": 100,
+   "gate": {
+    "n_parent": 13824,
+    "gate_cos_ge_999": 0,
+    "gate_cos_ge_9999": 0,
+    "gate_cos_ge_1m4": 0,
+    "gate_cos_ge_1m6": 0,
+    "gate_cos_median": 0.04326594685078376,
+    "gate_cos_p99": 0.060842884666207984,
+    "gate_cos_p999": 0.06705094561915155,
+    "gate_cos_p9999": 0.07316481530992686,
+    "gate_cos_max": 0.07740884024671273,
+    "triplet_all_ge_999": 0,
+    "triplet_all_ge_9999": 0,
+    "triplet_median_min3": -0.007168012346955306,
+    "up_cos_at_slot_median": -0.00013489173188343628,
+    "down_cos_at_slot_median": -9.193322482683986e-05
+   },
+   "assignment": {
+    "n_parent_above_thresh": 0,
+    "n_distinct_child_slots_hit": 0,
+    "max_parents_per_slot": 0,
+    "mean_parents_per_hit_slot": 0.0,
+    "child_slot_coverage": 0.0
+   },
+   "up_at_slot_median": -0.00013489173188343628,
+   "down_at_slot_median": -9.193322482683986e-05,
+   "up_independent_median": 0.04340021942874603,
+   "up_independent_ge_999": 0,
+   "wall_s": 50.5
+  },
+  "24": {
+   "layer": 24,
+   "d": 256,
+   "topk": 100,
+   "gate": {
+    "n_parent": 13824,
+    "gate_cos_ge_999": 0,
+    "gate_cos_ge_9999": 0,
+    "gate_cos_ge_1m4": 0,
+    "gate_cos_ge_1m6": 0,
+    "gate_cos_median": 0.043384891845177076,
+    "gate_cos_p99": 0.060785764425424556,
+    "gate_cos_p999": 0.06846026647320304,
+    "gate_cos_p9999": 0.0788803359327767,
+    "gate_cos_max": 0.08348586849170901,
+    "triplet_all_ge_999": 0,
+    "triplet_all_ge_9999": 0,
+    "triplet_median_min3": -0.007273366369950933,
+    "up_cos_at_slot_median": -0.00015342343149727863,
+    "down_cos_at_slot_median": 4.4131822854897814e-05
+   },
+   "assignment": {
+    "n_parent_above_thresh": 0,
+    "n_distinct_child_slots_hit": 0,
+    "max_parents_per_slot": 0,
+    "mean_parents_per_hit_slot": 0.0,
+    "child_slot_coverage": 0.0
+   },
+   "up_at_slot_median": -0.00015342343149727863,
+   "down_at_slot_median": 4.4131822854897814e-05,
+   "up_independent_median": 0.04340512660846169,
+   "up_independent_ge_999": 0,
+   "wall_s": 49.8
+  },
+  "46": {
+   "layer": 46,
+   "d": 256,
+   "topk": 100,
+   "gate": {
+    "n_parent": 13824,
+    "gate_cos_ge_999": 0,
+    "gate_cos_ge_9999": 0,
+    "gate_cos_ge_1m4": 0,
+    "gate_cos_ge_1m6": 0,
+    "gate_cos_median": 0.04333031711303709,
+    "gate_cos_p99": 0.06091359210455115,
+    "gate_cos_p999": 0.06933858365315554,
+    "gate_cos_p9999": 0.07271812649392599,
+    "gate_cos_max": 0.07589235641160431,
+    "triplet_all_ge_999": 0,
+    "triplet_all_ge_9999": 0,
+    "triplet_median_min3": -0.007465424248063346,
+    "up_cos_at_slot_median": 0.00017442669775360813,
+    "down_cos_at_slot_median": -9.320691045473057e-05
+   },
+   "assignment": {
+    "n_parent_above_thresh": 0,
+    "n_distinct_child_slots_hit": 0,
+    "max_parents_per_slot": 0,
+    "mean_parents_per_hit_slot": 0.0,
+    "child_slot_coverage": 0.0
+   },
+   "up_at_slot_median": 0.00017442669775360813,
+   "down_at_slot_median": -9.320691045473057e-05,
+   "up_independent_median": 0.04345356216972361,
+   "up_independent_ge_999": 0,
+   "wall_s": 51.0
+  },
+  "47": {
+   "layer": 47,
+   "d": 256,
+   "topk": 100,
+   "gate": {
+    "n_parent": 13824,
+    "gate_cos_ge_999": 0,
+    "gate_cos_ge_9999": 0,
+    "gate_cos_ge_1m4": 0,
+    "gate_cos_ge_1m6": 0,
+    "gate_cos_median": 0.043368732744372585,
+    "gate_cos_p99": 0.0608046142694085,
+    "gate_cos_p999": 0.06815800045332282,
+    "gate_cos_p9999": 0.07211979814853323,
+    "gate_cos_max": 0.07365104112476883,
+    "triplet_all_ge_999": 0,
+    "triplet_all_ge_9999": 0,
+    "triplet_median_min3": -0.007623190176780952,
+    "up_cos_at_slot_median": -4.504782746705873e-05,
+    "down_cos_at_slot_median": 4.8672965808601535e-05
+   },
+   "assignment": {
+    "n_parent_above_thresh": 0,
+    "n_distinct_child_slots_hit": 0,
+    "max_parents_per_slot": 0,
+    "mean_parents_per_hit_slot": 0.0,
+    "child_slot_coverage": 0.0
+   },
+   "up_at_slot_median": -4.504782746705873e-05,
+   "down_at_slot_median": 4.8672965808601535e-05,
+   "up_independent_median": 0.04337269404515074,
+   "up_independent_ge_999": 0,
+   "wall_s": 51.6
+  }
+ },
+ "router_context": {
+  "evidence_class": "corroboration_context",
+  "note": "Router-Gram vs dense is structurally inapplicable: the dense reference has no router. Reported as descriptive stats only; never a comparison score.",
+  "per_layer": {
+   "0": {
+    "router_row_norm_min": 0.5192686071966359,
+    "router_row_norm_median": 0.6169160221154191,
+    "router_row_norm_max": 0.9940049536225358,
+    "router_row_max_w_median": 0.062744140625,
+    "router_row_min_w_median": -0.051513671875,
+    "router_scale_min": 11.125,
+    "router_scale_median": 13.59375,
+    "router_scale_max": 14.6875,
+    "router_scale_n_nonzero": 64
+   },
+   "1": {
+    "router_row_norm_min": 0.4595873458758691,
+    "router_row_norm_median": 0.5233964503553801,
+    "router_row_norm_max": 0.6654042415618476,
+    "router_row_max_w_median": 0.04345703125,
+    "router_row_min_w_median": -0.0565185546875,
+    "router_scale_min": 5.625,
+    "router_scale_median": 8.0625,
+    "router_scale_max": 9.75,
+    "router_scale_n_nonzero": 64
+   },
+   "23": {
+    "router_row_norm_min": 0.42654817143442325,
+    "router_row_norm_median": 0.5153091468696293,
+    "router_row_norm_max": 0.5841531673157205,
+    "router_row_max_w_median": 0.062255859375,
+    "router_row_min_w_median": -0.06201171875,
+    "router_scale_min": 15.125,
+    "router_scale_median": 15.6875,
+    "router_scale_max": 16.25,
+    "router_scale_n_nonzero": 64
+   },
+   "24": {
+    "router_row_norm_min": 0.4526995163308929,
+    "router_row_norm_median": 0.5548028195852377,
+    "router_row_norm_max": 0.6248558381958974,
+    "router_row_max_w_median": 0.070556640625,
+    "router_row_min_w_median": -0.06689453125,
+    "router_scale_min": 15.6875,
+    "router_scale_median": 16.25,
+    "router_scale_max": 16.75,
+    "router_scale_n_nonzero": 64
+   },
+   "46": {
+    "router_row_norm_min": 0.19854202003937022,
+    "router_row_norm_median": 0.2318955104986743,
+    "router_row_norm_max": 0.29649425383320105,
+    "router_row_max_w_median": 0.0267333984375,
+    "router_row_min_w_median": -0.02252197265625,
+    "router_scale_min": 14.0,
+    "router_scale_median": 14.9375,
+    "router_scale_max": 16.375,
+    "router_scale_n_nonzero": 64
+   },
+   "47": {
+    "router_row_norm_min": 0.2955619005713371,
+    "router_row_norm_median": 0.38181702069949763,
+    "router_row_norm_max": 0.42716655566622164,
+    "router_row_max_w_median": 0.02783203125,
+    "router_row_min_w_median": -0.02362060546875,
+    "router_scale_min": 12.375,
+    "router_scale_median": 12.9375,
+    "router_scale_max": 15.0625,
+    "router_scale_n_nonzero": 64
+   }
+  }
+ }
+}
