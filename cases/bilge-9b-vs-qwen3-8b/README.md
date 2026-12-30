@@ -41,4 +41,4 @@ The critical-pair witness run dropped 108 MLP tensors by shape (Bilge intermedia
 
 ## Teardown status
 
-The owner approved deletion of the embedding binaries and local snapshot copies after the reports are durably preserved. They no longer gate review of the preserved evidence and can be rebuilt or re-fetched for replay. Nothing was deleted during packaging; see [EXTERNAL.md](EXTERNAL.md) for recovery and teardown details.
+Deleted 2026-12-30 with owner approval, after re-verifying the committed case package against SHA256SUMS on merged main. The embedding binaries (qwen_embed.bin, bilge_embed.bin), the three local snapshot directories, and the cache were deleted outright rather than archived; they are re-derivable from the pinned revisions in the pair table. See [EXTERNAL.md](EXTERNAL.md) for recovery details.
