@@ -1,0 +1,471 @@
+{
+ "node": "wave1-adapter",
+ "task": "element-comparability matrix (GOAL SS5)",
+ "generated_utc": "2026-12-29T01:41:26Z",
+ "code_version": "pangu-adapter-1",
+ "subject": {
+  "repo": "IntervitensInc/pangu-pro-moe-model",
+  "revision": "de0cda650ed01675fbe689f9a525b6a8767981d5",
+  "index_tensors": 9939,
+  "index_total_bytes": 143977562112
+ },
+ "reference": {
+  "repo": "Qwen/Qwen2.5-14B",
+  "revision": "97e1e76335b7017d8f67c08a19d103c0504298c9",
+  "index_tensors": 579,
+  "index_total_bytes": 29540067328
+ },
+ "inputs": {
+  "sweep_report": ".scratch/pangu/store/reports/sweep.json",
+  "pangu_index": ".scratch/pangu/wave0/pangu_index.json",
+  "qwen_index": ".scratch/pangu/wave0/qwen_index.json",
+  "rehost_code": [
+   "modeling_pangu_moe.py",
+   "configuration_pangu_moe.py"
+  ]
+ },
+ "comparability_classes": {
+  "comparable": [
+   "attn_q_weight",
+   "attn_k_weight",
+   "attn_v_weight",
+   "attn_o_weight",
+   "attn_q_bias",
+   "attn_k_bias",
+   "attn_v_bias",
+   "input_layernorm",
+   "post_attention_layernorm",
+   "final_norm"
+  ],
+  "pangu_only": [
+   "attn_o_bias"
+  ],
+  "not_comparable": [
+   "embed_tokens",
+   "lm_head"
+  ],
+  "structural": [
+   "moe_expert_gate",
+   "moe_expert_up",
+   "moe_expert_down",
+   "shared_expert_gate",
+   "shared_expert_up",
+   "shared_expert_down",
+   "moe_router_gate",
+   "moe_router_scale"
+  ]
+ },
+ "attention_geometry": {
+  "q_proj": {
+   "heads": 40,
+   "head_dim": 128,
+   "rows": 5120,
+   "cols": 5120,
+   "bias": [
+    5120
+   ],
+   "pangu": true,
+   "qwen": true,
+   "comparable": true
+  },
+  "k_proj": {
+   "heads": 8,
+   "head_dim": 128,
+   "rows": 1024,
+   "cols": 5120,
+   "bias": [
+    1024
+   ],
+   "pangu": true,
+   "qwen": true,
+   "comparable": true
+  },
+  "v_proj": {
+   "heads": 8,
+   "head_dim": 128,
+   "rows": 1024,
+   "cols": 5120,
+   "bias": [
+    1024
+   ],
+   "pangu": true,
+   "qwen": true,
+   "comparable": true
+  },
+  "o_proj": {
+   "heads": 40,
+   "head_dim": 128,
+   "rows": 5120,
+   "cols": 5120,
+   "bias_pangu": [
+    5120
+   ],
+   "bias_qwen": null,
+   "pangu": true,
+   "qwen": true,
+   "comparable_weight": true,
+   "comparable_bias": false,
+   "bias_note": "o_proj.bias exists on the Pangu side only; usable as head-matching evidence, not a delta"
+  }
+ },
+ "role_matrix": [
+  {
+   "role": "attn_k_bias",
+   "pattern": "model.layers.N.self_attn.k_proj.bias",
+   "shape": [
+    1024
+   ],
+   "dtype": "BF16",
+   "census_count": 48,
+   "pangu_index_count": 48,
+   "count_ok": true,
+   "comparability": "comparable",
+   "qwen_counterpart": "model.layers.45.self_attn.k_proj.bias",
+   "qwen_counterpart_exists": true,
+   "qwen_side_count": 48
+  },
+  {
+   "role": "attn_k_weight",
+   "pattern": "model.layers.N.self_attn.k_proj.weight",
+   "shape": [
+    1024,
+    5120
+   ],
+   "dtype": "BF16",
+   "census_count": 48,
+   "pangu_index_count": 48,
+   "count_ok": true,
+   "comparability": "comparable",
+   "qwen_counterpart": "model.layers.32.self_attn.k_proj.weight",
+   "qwen_counterpart_exists": true,
+   "qwen_side_count": 48
+  },
+  {
+   "role": "attn_o_bias",
+   "pattern": "model.layers.N.self_attn.o_proj.bias",
+   "shape": [
+    5120
+   ],
+   "dtype": "BF16",
+   "census_count": 48,
+   "pangu_index_count": 48,
+   "count_ok": true,
+   "comparability": "pangu_only",
+   "qwen_counterpart": null,
+   "qwen_counterpart_exists": false
+  },
+  {
+   "role": "attn_o_weight",
+   "pattern": "model.layers.N.self_attn.o_proj.weight",
+   "shape": [
+    5120,
+    5120
+   ],
+   "dtype": "BF16",
+   "census_count": 48,
+   "pangu_index_count": 48,
+   "count_ok": true,
+   "comparability": "comparable",
+   "qwen_counterpart": "model.layers.19.self_attn.o_proj.weight",
+   "qwen_counterpart_exists": true,
+   "qwen_side_count": 48
+  },
+  {
+   "role": "attn_q_bias",
+   "pattern": "model.layers.N.self_attn.q_proj.bias",
+   "shape": [
+    5120
+   ],
+   "dtype": "BF16",
+   "census_count": 48,
+   "pangu_index_count": 48,
+   "count_ok": true,
+   "comparability": "comparable",
+   "qwen_counterpart": "model.layers.20.self_attn.q_proj.bias",
+   "qwen_counterpart_exists": true,
+   "qwen_side_count": 48
+  },
+  {
+   "role": "attn_q_weight",
+   "pattern": "model.layers.N.self_attn.q_proj.weight",
+   "shape": [
+    5120,
+    5120
+   ],
+   "dtype": "BF16",
+   "census_count": 48,
+   "pangu_index_count": 48,
+   "count_ok": true,
+   "comparability": "comparable",
+   "qwen_counterpart": "model.layers.26.self_attn.q_proj.weight",
+   "qwen_counterpart_exists": true,
+   "qwen_side_count": 48
+  },
+  {
+   "role": "attn_v_bias",
+   "pattern": "model.layers.N.self_attn.v_proj.bias",
+   "shape": [
+    1024
+   ],
+   "dtype": "BF16",
+   "census_count": 48,
+   "pangu_index_count": 48,
+   "count_ok": true,
+   "comparability": "comparable",
+   "qwen_counterpart": "model.layers.9.self_attn.v_proj.bias",
+   "qwen_counterpart_exists": true,
+   "qwen_side_count": 48
+  },
+  {
+   "role": "attn_v_weight",
+   "pattern": "model.layers.N.self_attn.v_proj.weight",
+   "shape": [
+    1024,
+    5120
+   ],
+   "dtype": "BF16",
+   "census_count": 48,
+   "pangu_index_count": 48,
+   "count_ok": true,
+   "comparability": "comparable",
+   "qwen_counterpart": "model.layers.23.self_attn.v_proj.weight",
+   "qwen_counterpart_exists": true,
+   "qwen_side_count": 48
+  },
+  {
+   "role": "embed_tokens",
+   "pattern": "model.embed_tokens.weight",
+   "shape": [
+    153376,
+    5120
+   ],
+   "dtype": "BF16",
+   "census_count": 1,
+   "pangu_index_count": 1,
+   "count_ok": true,
+   "comparability": "not_comparable",
+   "qwen_counterpart": "model.embed_tokens.weight",
+   "qwen_counterpart_exists": true,
+   "qwen_side_count": 1
+  },
+  {
+   "role": "final_norm",
+   "pattern": "model.norm.weight",
+   "shape": [
+    5120
+   ],
+   "dtype": "BF16",
+   "census_count": 1,
+   "pangu_index_count": 1,
+   "count_ok": true,
+   "comparability": "comparable",
+   "qwen_counterpart": "model.norm.weight",
+   "qwen_counterpart_exists": true,
+   "qwen_side_count": 1
+  },
+  {
+   "role": "input_layernorm",
+   "pattern": "model.layers.N.input_layernorm.weight",
+   "shape": [
+    5120
+   ],
+   "dtype": "BF16",
+   "census_count": 48,
+   "pangu_index_count": 48,
+   "count_ok": true,
+   "comparability": "comparable",
+   "qwen_counterpart": "model.layers.47.input_layernorm.weight",
+   "qwen_counterpart_exists": true,
+   "qwen_side_count": 48
+  },
+  {
+   "role": "lm_head",
+   "pattern": "lm_head.weight",
+   "shape": [
+    153376,
+    5120
+   ],
+   "dtype": "BF16",
+   "census_count": 1,
+   "pangu_index_count": 1,
+   "count_ok": true,
+   "comparability": "not_comparable",
+   "qwen_counterpart": "lm_head.weight",
+   "qwen_counterpart_exists": true,
+   "qwen_side_count": 1
+  },
+  {
+   "role": "moe_expert_down",
+   "pattern": "model.layers.N.mlp.experts.E.down_proj.weight",
+   "shape": [
+    5120,
+    1344
+   ],
+   "dtype": "BF16",
+   "census_count": 3072,
+   "pangu_index_count": 3072,
+   "count_ok": true,
+   "comparability": "structural",
+   "qwen_counterpart": "model.layers.13.mlp.down_proj.weight",
+   "qwen_counterpart_exists": true,
+   "qwen_side_count": 48
+  },
+  {
+   "role": "moe_expert_gate",
+   "pattern": "model.layers.N.mlp.experts.E.gate_proj.weight",
+   "shape": [
+    1344,
+    5120
+   ],
+   "dtype": "BF16",
+   "census_count": 3072,
+   "pangu_index_count": 3072,
+   "count_ok": true,
+   "comparability": "structural",
+   "qwen_counterpart": "model.layers.31.mlp.gate_proj.weight",
+   "qwen_counterpart_exists": true,
+   "qwen_side_count": 48
+  },
+  {
+   "role": "moe_expert_up",
+   "pattern": "model.layers.N.mlp.experts.E.up_proj.weight",
+   "shape": [
+    1344,
+    5120
+   ],
+   "dtype": "BF16",
+   "census_count": 3072,
+   "pangu_index_count": 3072,
+   "count_ok": true,
+   "comparability": "structural",
+   "qwen_counterpart": "model.layers.46.mlp.up_proj.weight",
+   "qwen_counterpart_exists": true,
+   "qwen_side_count": 48
+  },
+  {
+   "role": "moe_router_gate",
+   "pattern": "model.layers.N.mlp.gate.weight",
+   "shape": [
+    64,
+    5120
+   ],
+   "dtype": "BF16",
+   "census_count": 48,
+   "pangu_index_count": 48,
+   "count_ok": true,
+   "comparability": "structural",
+   "qwen_counterpart": null,
+   "qwen_counterpart_exists": false
+  },
+  {
+   "role": "moe_router_scale",
+   "pattern": "model.layers.N.mlp.router_scale",
+   "shape": [
+    1,
+    64
+   ],
+   "dtype": "BF16",
+   "census_count": 48,
+   "pangu_index_count": 48,
+   "count_ok": true,
+   "comparability": "structural",
+   "qwen_counterpart": null,
+   "qwen_counterpart_exists": false
+  },
+  {
+   "role": "post_attention_layernorm",
+   "pattern": "model.layers.N.post_attention_layernorm.weight",
+   "shape": [
+    5120
+   ],
+   "dtype": "BF16",
+   "census_count": 48,
+   "pangu_index_count": 48,
+   "count_ok": true,
+   "comparability": "comparable",
+   "qwen_counterpart": "model.layers.29.post_attention_layernorm.weight",
+   "qwen_counterpart_exists": true,
+   "qwen_side_count": 48
+  },
+  {
+   "role": "shared_expert_down",
+   "pattern": "model.layers.N.mlp.shared_expert.down_proj.weight",
+   "shape": [
+    5120,
+    5376
+   ],
+   "dtype": "BF16",
+   "census_count": 48,
+   "pangu_index_count": 48,
+   "count_ok": true,
+   "comparability": "structural",
+   "qwen_counterpart": "model.layers.7.mlp.down_proj.weight",
+   "qwen_counterpart_exists": true,
+   "qwen_side_count": 48
+  },
+  {
+   "role": "shared_expert_gate",
+   "pattern": "model.layers.N.mlp.shared_expert.gate_proj.weight",
+   "shape": [
+    5376,
+    5120
+   ],
+   "dtype": "BF16",
+   "census_count": 48,
+   "pangu_index_count": 48,
+   "count_ok": true,
+   "comparability": "structural",
+   "qwen_counterpart": "model.layers.39.mlp.gate_proj.weight",
+   "qwen_counterpart_exists": true,
+   "qwen_side_count": 48
+  },
+  {
+   "role": "shared_expert_up",
+   "pattern": "model.layers.N.mlp.shared_expert.up_proj.weight",
+   "shape": [
+    5376,
+    5120
+   ],
+   "dtype": "BF16",
+   "census_count": 48,
+   "pangu_index_count": 48,
+   "count_ok": true,
+   "comparability": "structural",
+   "qwen_counterpart": "model.layers.38.mlp.up_proj.weight",
+   "qwen_counterpart_exists": true,
+   "qwen_side_count": 48
+  }
+ ],
+ "bias_count_check": {
+  "subject_attention_biases": {
+   "q": 48,
+   "k": 48,
+   "v": 48,
+   "o": 48,
+   "total": 192
+  },
+  "reference_attention_biases": {
+   "q": 48,
+   "k": 48,
+   "v": 48,
+   "o": 0,
+   "total": 144
+  },
+  "expected": "subject 192 (incl. o_proj.bias) vs reference 144"
+ },
+ "rules": {
+  "comparable": "element-wise identity map, per-tensor comparison valid",
+  "pangu_only": "no reference counterpart; evidence-only (no delta score)",
+  "not_comparable": "vocab mismatch (153376 vs 152064); token-string alignment only, never element-wise ID alignment",
+  "structural": "MoE machinery with no dense counterpart; expert analysis is exploratory many-to-one (13824/1344 not integer; 86,016 slots vs 13,824 neurons)"
+ },
+ "rope_note": "rotate_half convention identical on both sides; rope_theta 16e6 (Pangu) vs 1e6 (Qwen) and max_pos 131072 vs 32768 differ, so behavioral probes are invalid; weight comparability unaffected (no stored RoPE tensor).",
+ "fused_qkv": "subject uses separate q/k/v/o projections (no fused QKV)",
+ "validation": {
+  "pangu_index_names_covered_by_map": 9939,
+  "uncovered": 0,
+  "map_entries_not_in_index": 0,
+  "role_count_mismatches": 0,
+  "total_pangu_tensors": 9939
+ }
+}

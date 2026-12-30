@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "tool": {
+    "name": "skilldoctor",
+    "version": "0.1.1"
+  },
+  "summary": {
+    "grade": "A",
+    "score": 100,
+    "fileCount": 3,
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0
+  },
+  "files": [
+    {
+      "filePath": "/Users/aalsoreh/aibom-security/provenancebench/records/sources/skills/bundle/skills/dynamo-agent-harness/BENCHMARK.md",
+      "kind": "unknown",
+      "findings": [],
+      "score": 100,
+      "grade": "A"
+    },
+    {
+      "filePath": "/Users/aalsoreh/aibom-security/provenancebench/records/sources/skills/bundle/skills/dynamo-agent-harness/SKILL.md",
+      "kind": "skill",
+      "findings": [],
+      "score": 100,
+      "grade": "A"
+    },
+    {
+      "filePath": "/Users/aalsoreh/aibom-security/provenancebench/records/sources/skills/bundle/skills/dynamo-agent-harness/skill-card.md",
+      "kind": "unknown",
+      "findings": [],
+      "score": 100,
+      "grade": "A"
+    }
+  ]
+}

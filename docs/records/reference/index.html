@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aibom - AI-BOM assessment record - schema reference</title>
+<link rel="stylesheet" href="../rhds/rhds-skin.css">
+</head>
+<body id="root">
+<header class="rh-masthead"><img src="../rhds/rh-logo.svg" alt="Red Hat" width="34" height="34"><span class="rh-title">AI-BOM assessment record</span><span class="rh-sub">Schema reference</span><span class="rh-spacer"></span><span class="rh-links"><a href="index.html">Index</a></span></header>
+<div class="rh-layout">
+<nav class="rh-sidebar">
+<h3>Schemas</h3>
+<ul>
+<li><a class="rh-current" href="index.html">Index</a></li>
+<li><a href="envelope.schema.html">envelope</a></li>
+<li><a href="registry.schema.html">registry</a></li>
+<li><a href="contract.schema.html">contract</a></li>
+<li><a href="lineage-run.schema.html">lineage-run</a></li>
+<li><a href="lineage-decision.schema.html">lineage-decision</a></li>
+<li><a href="licence-run.schema.html">licence-run</a></li>
+<li><a href="licence-decision.schema.html">licence-decision</a></li>
+<li><a href="cve-run.schema.html">cve-run</a></li>
+<li><a href="cve-decision.schema.html">cve-decision</a></li>
+<li><a href="mcp-run.schema.html">mcp-run</a></li>
+<li><a href="mcp-decision.schema.html">mcp-decision</a></li>
+<li><a href="skills-run.schema.html">skills-run</a></li>
+<li><a href="skills-decision.schema.html">skills-decision</a></li>
+<li><a href="benchmark-run.schema.html">benchmark-run</a></li>
+<li><a href="benchmark-decision.schema.html">benchmark-decision</a></li>
+</ul>
+</nav>
+<main class="rh-main">
+  <h1>AI-BOM assessment record &mdash; schema reference</h1>
+  <table>
+    <thead>
+      <tr><th>Schema</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><a href="envelope.schema.html">envelope</a></td><td>Closed envelope for the two record kinds; subject entries carry role, representation type, and digest.</td></tr>
+      <tr><td><a href="registry.schema.html">registry</a></td><td>Discovery index mapping result types to schemas and contracts.</td></tr>
+      <tr><td><a href="contract.schema.html">contract</a></td><td>Artifact carrying the identifiers and rules needed to check records offline.</td></tr>
+      <tr><td><a href="lineage-run.schema.html">lineage-run</a></td><td>Lineage run observation: assessed mode, transformation, statistic.</td></tr>
+      <tr><td><a href="lineage-decision.schema.html">lineage-decision</a></td><td>Lineage decision readback: assessed mode, transformation, score, and calibration.</td></tr>
+      <tr><td><a href="licence-run.schema.html">licence-run</a></td><td>Licence run observation: tool, readbacks, and licence observations.</td></tr>
+      <tr><td><a href="licence-decision.schema.html">licence-decision</a></td><td>Licence decision: violation count, failed rules, derivation.</td></tr>
+      <tr><td><a href="cve-run.schema.html">cve-run</a></td><td>CVE run observation: scanner, findings, exclusions, statements.</td></tr>
+      <tr><td><a href="cve-decision.schema.html">cve-decision</a></td><td>CVE decision: procedure, violation count, and coverage completeness.</td></tr>
+      <tr><td><a href="mcp-run.schema.html">mcp-run</a></td><td>MCP run observation: server, tools, findings, summary.</td></tr>
+      <tr><td><a href="mcp-decision.schema.html">mcp-decision</a></td><td>MCP decision: predicate evaluation over the cited run.</td></tr>
+      <tr><td><a href="skills-run.schema.html">skills-run</a></td><td>Skills run observation: bundle, permissions, scripts, findings.</td></tr>
+      <tr><td><a href="skills-decision.schema.html">skills-decision</a></td><td>Skills decision: permission and review evaluation readbacks.</td></tr>
+      <tr><td><a href="benchmark-run.schema.html">benchmark-run</a></td><td>Benchmark run observation: bindings, metrics, sample counts.</td></tr>
+      <tr><td><a href="benchmark-decision.schema.html">benchmark-decision</a></td><td>Benchmark decision: state, binding, selected metric, score.</td></tr>
+    </tbody>
+  </table>
+</main>
+</div>
+</body>
+</html>

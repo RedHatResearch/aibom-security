@@ -1,0 +1,641 @@
+{
+  "schema": "pangu-interim-verdict-1",
+  "node": "wave34-final-score (interim attention verdict)",
+  "generated_utc": "2026-12-29T08:13:13Z",
+  "case": {
+    "subject": "IntervitensInc/pangu-pro-moe-model@de0cda650ed01675fbe689f9a525b6a8767981d5",
+    "reference": "Qwen/Qwen2.5-14B@97e1e76335b7017d8f67c08a19d103c0504298c9",
+    "anchor": "Qwen/Qwen2.5-14B-Instruct@cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8 (official FT of the reference)",
+    "hypotheses": {
+      "H0": "independent pretraining (Huawei denial 2025-07-05)",
+      "H1": "attention copied from Qwen2.5-14B base, continued-trained (withdrawn arXiv:2507.03014v1)",
+      "H1p": "copied with hidden-channel or head permutation"
+    }
+  },
+  "preregistration": {
+    "decision_contract": ".scratch/pangu/preflight.md (frozen 2026-12-29, before any weight byte read)",
+    "discordance_policy": {
+      "primary": "attention identity (bias byte-identity) + alignment outcome",
+      "secondary": "witness orientation",
+      "diagnostic": "LN/norm byte-identity, embeddings, tensorlock s_MSA/QPS/Eq6/Eq7",
+      "sigma_curve": "NEVER enters the verdict (demonstration-only)"
+    },
+    "thresholds": {
+      "registered_utc": "2026-12-29",
+      "registered_before_subject_scoring": true,
+      "s_msa_margin": 0.33,
+      "margin_derivation": {
+        "bilge_independent_band_8b": 0.31,
+        "bilge_ft_band_8b": 0.9807378807378809,
+        "band_gap": 0.670737880737881,
+        "rule": "margin = half the FT-band vs independent-band gap, rounded down",
+        "computed": 0.3353689403689405,
+        "rounded_down_to": 0.33,
+        "sources": [
+          ".scratch/bilge/results/STATUS.md",
+          ".scratch/bilge/results/tensorlock_anchor.json"
+        ]
+      },
+      "bootstrap": {
+        "B": 1000,
+        "seed": 20251229,
+        "level": 0.95
+      },
+      "paper_absolute_tau_context_only": 0.6
+    },
+    "multiplicity": "gates: tensorlock s_MSA (attention identity, element-aligned) + alignment branch (primary); orientation (secondary); bias/lni byte-identity (corroboration/diagnostic)"
+  },
+  "coverage": {
+    "subject_features": "483/483 tensors extracted (192 attn weights, 243 attn biases incl. 48 Pangu-only o_proj.bias, 97 norms, embed_tokens, lm_head)",
+    "subject_shards": "29/29 ranged shards, per-window sha256 verified",
+    "witness_pool": "4/4 frozen witnesses extracted and scored (deepcogito, OpenMath-Nemotron, legml fp32, Virtuoso-Small-v2); LOO pooling re-run complete",
+    "probes": "bias 192/192 subject + 144/144 reference; norm 97/97 + 97/97; embeddings 33,308 token-string-aligned pairs; sweep cross-check mismatches 0 in every probe"
+  },
+  "fidelity_scope": {
+    "status": "CONFIRMED",
+    "lfs_sha256_match": "30/30",
+    "small_files_sha256_match": "10/10",
+    "shard_samples_match": "4/4",
+    "note": "unofficial rehost; conclusions scoped to mirror revision de0cda650ed01675fbe689f9a525b6a8767981d5"
+  },
+  "gates": {
+    "tensorlock_s_msa": {
+      "evidence_class": "gate (element-aligned); reclassified diagnostic-strength because the alignment branch did not converge (GOAL \u00a710.6)",
+      "subject_s_msa": 0.7428173397018382,
+      "anchor_s_msa": 0.9998281227384571,
+      "tau": 0.669828122738457,
+      "margin": 0.33,
+      "gate": "pass",
+      "ci_95": {
+        "point": 0.7428173397018382,
+        "lo": 0.6346432189897235,
+        "hi": 0.8678173397018382,
+        "n": 4,
+        "B": 1000,
+        "seed": 20251229
+      },
+      "subject_per_role": {
+        "q": 0.5981690548559849,
+        "k": 0.7079172094369662,
+        "v": 0.7440657113909394,
+        "o": 0.9211173831234621
+      },
+      "anchor_per_role": {
+        "q": 0.9998914459400782,
+        "k": 0.9998552612534376,
+        "v": 0.9996381531335938,
+        "o": 0.9999276306267187
+      },
+      "subject_qps_element_aligned": 0.006748834527922171,
+      "anchor_qps_element_aligned": 0.8494138444164744,
+      "subject_qps_ci": {
+        "point": 0.006748834527922171,
+        "lo": 0.005829784684490771,
+        "hi": 0.008046152036757345,
+        "n": 48,
+        "B": 1000,
+        "seed": 20251229
+      },
+      "anchor_qps_ci": {
+        "point": 0.8494138444164744,
+        "lo": 0.8445790154673848,
+        "hi": 0.8547882549226218,
+        "n": 48,
+        "B": 1000,
+        "seed": 20251229
+      },
+      "subject_eq6_a_dis": 87.50660730000858,
+      "anchor_eq6_a_dis": 1.0640950875388764,
+      "subject_eq7_S_a_to_b": -0.04802849238842514,
+      "anchor_eq7_S_a_to_b": 2.4632679234063797e-05,
+      "subject_eq7_direction_valid": false,
+      "anchor_eq7_direction_valid": true,
+      "note": "s_MSA passes the pre-registered anchor-relative gate (0.7428 >= tau 0.6698) but is NOT CI-robust (95% CI lower bound 0.635 < tau; per-role q = 0.598 is below tau; only the 4-role mean passes). s_MSA is a layer-statistic shape correlation (per-layer std/skew/kurtosis Spearman) - the same statistical family as the quarantined sigma-curve, and the documented architecture-inflation mode. Every correspondence-sensitive companion statistic collapses: element-aligned QPS 0.0067 vs anchor 0.8494 (127x), Eq.6 a_dis 87.5 vs anchor 1.06 (82x), Eq.7 direction INVALID for base->subject while valid for base->anchor, rho_before ~ 0.000 on every layer/role."
+    },
+    "alignment_h1p": {
+      "evidence_class": "gate (primary)",
+      "alignment_converged": false,
+      "verdict_counts": {
+        "weakly_converged": 76,
+        "not_converged": 116
+      },
+      "transfer_rho_median": {
+        "q": 0.23038324744419725,
+        "k": 0.2565666522079688,
+        "v": 0.1313329799630938,
+        "o": 0.12934515526749144
+      },
+      "null_rho_after_max": {
+        "q": 0.2671877770103163,
+        "k": 0.3248505855548161,
+        "v": 0.2943667819483274,
+        "o": 0.2544007171644556
+      },
+      "anchor_rho_after_median": {
+        "q": 0.9999090960596542,
+        "k": 0.9999350907730208,
+        "v": 0.9999212435615124,
+        "o": 0.9999141485348714
+      },
+      "perm_consistency": {
+        "q": {
+          "sig_consistency": 0.18958333333333333,
+          "pi_consistency": 0.9701741536458334
+        },
+        "k": {
+          "sig_consistency": 0.22395833333333334,
+          "pi_consistency": 0.9521728515625
+        },
+        "v": {
+          "sig_consistency": 0.25,
+          "pi_consistency": 0.05254720052083333
+        },
+        "o": {
+          "sig_consistency": 0.178125,
+          "pi_consistency": 0.044425455729166674
+        }
+      },
+      "consequence": "Alignment does not converge: per GOAL SS10.6 the permutation-invariant branch proceeds and element-aligned statistics are reclassified (rho_before ~ 0.000 on every layer/role).",
+      "note": "H1p REJECTED: the consensus permutation fails the pre-registered held-out transfer (median rho 0.13-0.26, at/below the null band max 0.25-0.32); v/o permutation consistency is 0.044-0.053 (chance level); a real hidden-channel/head permutation is layer-independent and must survive transfer. Per-layer refits overfit the free permutation+rotation DOF. Element-aligned statistics are reclassified; the permutation-invariant branch proceeds."
+    }
+  },
+  "probes": {
+    "bias_byte_identity": {
+      "evidence_class": "diagnostic (corroboration)",
+      "subject_tensors_ok": 192,
+      "reference_tensors_ok": 144,
+      "pairs_compared": 144,
+      "exact_match": 0,
+      "near_match_cos_gt_0.99": 0,
+      "different": 144,
+      "pangu_only_o_proj_bias": 48,
+      "sweep_gate_hash_mismatches": 0,
+      "note": "0 exact matches here does NOT reject derivation: per-channel bias cosines are tiny under continued training (Pangu q-bias std 0.004 vs Qwen 0.74; sweep stats). Cross-check against the calibration anchors before weighing."
+    },
+    "lni_norm_byte_identity": {
+      "evidence_class": "diagnostic (corroboration)",
+      "subject_tensors_ok": 97,
+      "reference_tensors_ok": 97,
+      "pairs_compared": 97,
+      "exact_match": 0,
+      "near_match_cos_gt_0.99": 0,
+      "different": 97,
+      "sweep_gate_hash_mismatches": 0
+    },
+    "embeddings_token_string_aligned": {
+      "evidence_class": "diagnostic",
+      "aligned_tokens": 33308,
+      "cosine_summary": {
+        "n": 33308,
+        "min": -0.05725873008513634,
+        "p1": -0.032400933648532845,
+        "median": 9.370540648759312e-05,
+        "p99": 0.03268795311665454,
+        "max": 0.059428301763146237,
+        "mean": 4.330351037498481e-05,
+        "n_gt_0.99": 0,
+        "n_gt_0.9": 0,
+        "n_gt_0.5": 0
+      }
+    }
+  },
+  "orientation": {
+    "evidence_class": "secondary",
+    "instrument_check": {
+      "pooled_predicted_parent": {
+        "cos": "Qwen/Qwen2.5-14B@97e1e76335b7",
+        "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+      },
+      "inverted": false,
+      "status": "ok",
+      "rule": "pooled cos must predict the BASE on the true-child triple; inversion invalidates the subject orientation"
+    },
+    "calibration_true_child_triple": {
+      "n_witnesses": 4,
+      "per_witness": [
+        {
+          "repo": "deepcogito/cogito-v1-preview-qwen-14B",
+          "rho": null,
+          "eta": null,
+          "failure_tag": "neither",
+          "predicted_parent": {
+            "cos": "Qwen/Qwen2.5-14B@97e1e76335b7",
+            "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+          },
+          "s_A": {
+            "cos": -12.022656973084413,
+            "svd": 0.13339763624182346
+          },
+          "s_B": {
+            "cos": 2.987408832418757,
+            "svd": 0.143257377101469
+          }
+        },
+        {
+          "repo": "nvidia/OpenMath-Nemotron-14B-Kaggle",
+          "rho": -0.7362420242934655,
+          "eta": 16.68474220075656,
+          "failure_tag": "neither",
+          "predicted_parent": {
+            "cos": "Qwen/Qwen2.5-14B@97e1e76335b7",
+            "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+          },
+          "s_A": {
+            "cos": -0.8738812664010986,
+            "svd": 0.03513245106929358
+          },
+          "s_B": {
+            "cos": 0.8759371367463965,
+            "svd": 0.03535918532851022
+          }
+        },
+        {
+          "repo": "legmlai/legml-v0.1",
+          "rho": null,
+          "eta": null,
+          "failure_tag": "neither",
+          "predicted_parent": {
+            "cos": null,
+            "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+          },
+          "s_A": {
+            "cos": null,
+            "svd": 0.20454506134093337
+          },
+          "s_B": {
+            "cos": 3.728905044135333,
+            "svd": 0.7410356267404203
+          }
+        },
+        {
+          "repo": "arcee-ai/Virtuoso-Small-v2",
+          "rho": null,
+          "eta": null,
+          "failure_tag": "neither",
+          "predicted_parent": {
+            "cos": "Qwen/Qwen2.5-14B@97e1e76335b7",
+            "svd": "Qwen/Qwen2.5-14B-Instruct@cf98f3b3bbb4"
+          },
+          "s_A": {
+            "cos": -4.220688952232997,
+            "svd": 0.6554582634337309
+          },
+          "s_B": {
+            "cos": 3.623893441053629,
+            "svd": 0.4785765017450969
+          }
+        }
+      ],
+      "pooled": {
+        "n_witnesses": 4,
+        "s_A": {
+          "cos": -5.705742397239503,
+          "svd": 0.25713335302144535
+        },
+        "s_B": {
+          "cos": 2.804036113588529,
+          "svd": 0.3495571727288741
+        },
+        "predicted_parent": {
+          "cos": "Qwen/Qwen2.5-14B@97e1e76335b7",
+          "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+        }
+      },
+      "leave_one_out": [
+        {
+          "dropped": "deepcogito/cogito-v1-preview-qwen-14B",
+          "n_witnesses": 3,
+          "s_A": {
+            "cos": -2.547285109317048,
+            "svd": 0.29837859194798594
+          },
+          "s_B": {
+            "cos": 2.742911873978453,
+            "svd": 0.4183237712713425
+          },
+          "predicted_parent": {
+            "cos": "Qwen/Qwen2.5-14B@97e1e76335b7",
+            "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+          }
+        },
+        {
+          "dropped": "nvidia/OpenMath-Nemotron-14B-Kaggle",
+          "n_witnesses": 3,
+          "s_A": {
+            "cos": -8.121672962658705,
+            "svd": 0.3311336536721626
+          },
+          "s_B": {
+            "cos": 3.446735772535906,
+            "svd": 0.45428983519566213
+          },
+          "predicted_parent": {
+            "cos": "Qwen/Qwen2.5-14B@97e1e76335b7",
+            "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+          }
+        },
+        {
+          "dropped": "legmlai/legml-v0.1",
+          "n_witnesses": 3,
+          "s_A": {
+            "cos": -5.705742397239503,
+            "svd": 0.274662783581616
+          },
+          "s_B": {
+            "cos": 2.4957464700729273,
+            "svd": 0.21906435472502536
+          },
+          "predicted_parent": {
+            "cos": "Qwen/Qwen2.5-14B@97e1e76335b7",
+            "svd": "Qwen/Qwen2.5-14B-Instruct@cf98f3b3bbb4"
+          }
+        },
+        {
+          "dropped": "arcee-ai/Virtuoso-Small-v2",
+          "n_witnesses": 3,
+          "s_A": {
+            "cos": -6.448269119742756,
+            "svd": 0.1243583828840168
+          },
+          "s_B": {
+            "cos": 2.5307503377668286,
+            "svd": 0.3065507297234665
+          },
+          "predicted_parent": {
+            "cos": "Qwen/Qwen2.5-14B@97e1e76335b7",
+            "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+          }
+        }
+      ],
+      "bootstrap_ci": {
+        "pooled_cos_A": {
+          "point": -5.705742397239503,
+          "lo": -12.022656973084414,
+          "hi": -0.8738812664010988,
+          "n": 3,
+          "B": 1000,
+          "seed": 20251229
+        },
+        "pooled_cos_B": {
+          "point": 2.804036113588529,
+          "lo": 1.5629262128232049,
+          "hi": 3.676399242594481,
+          "n": 4,
+          "B": 1000,
+          "seed": 20251229
+        },
+        "pooled_svd_A": {
+          "point": 0.25713335302144535,
+          "lo": 0.08409555765509966,
+          "hi": 0.524943106635754,
+          "n": 4,
+          "B": 1000,
+          "seed": 20251229
+        },
+        "pooled_svd_B": {
+          "point": 0.3495571727288741,
+          "lo": 0.0893082812149896,
+          "hi": 0.6098060642427586,
+          "n": 4,
+          "B": 1000,
+          "seed": 20251229
+        }
+      }
+    },
+    "subject_triple": {
+      "n_witnesses": 4,
+      "per_witness": [
+        {
+          "repo": "deepcogito/cogito-v1-preview-qwen-14B",
+          "rho": null,
+          "eta": null,
+          "failure_tag": "neither",
+          "predicted_parent": {
+            "cos": null,
+            "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+          },
+          "s_A": {
+            "cos": null,
+            "svd": 0.025870931332277747
+          },
+          "s_B": {
+            "cos": 1.3074228054995234,
+            "svd": 0.9973682801893884
+          }
+        },
+        {
+          "repo": "nvidia/OpenMath-Nemotron-14B-Kaggle",
+          "rho": null,
+          "eta": null,
+          "failure_tag": "neither",
+          "predicted_parent": {
+            "cos": null,
+            "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+          },
+          "s_A": {
+            "cos": null,
+            "svd": 0.03960414657626388
+          },
+          "s_B": {
+            "cos": 1.2920140597473102,
+            "svd": 0.9128039206556072
+          }
+        },
+        {
+          "repo": "legmlai/legml-v0.1",
+          "rho": null,
+          "eta": null,
+          "failure_tag": "neither",
+          "predicted_parent": {
+            "cos": null,
+            "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+          },
+          "s_A": {
+            "cos": null,
+            "svd": 0.019840071166841264
+          },
+          "s_B": {
+            "cos": 1.3078732524677432,
+            "svd": 0.9999023581705919
+          }
+        },
+        {
+          "repo": "arcee-ai/Virtuoso-Small-v2",
+          "rho": null,
+          "eta": null,
+          "failure_tag": "neither",
+          "predicted_parent": {
+            "cos": null,
+            "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+          },
+          "s_A": {
+            "cos": null,
+            "svd": 0.021325858096054834
+          },
+          "s_B": {
+            "cos": 1.3078210176808227,
+            "svd": 0.9996671021076285
+          }
+        }
+      ],
+      "pooled": {
+        "n_witnesses": 4,
+        "s_A": {
+          "cos": null,
+          "svd": 0.02666025179285943
+        },
+        "s_B": {
+          "cos": 1.3037827838488498,
+          "svd": 0.977435415280804
+        },
+        "predicted_parent": {
+          "cos": null,
+          "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+        }
+      },
+      "leave_one_out": [
+        {
+          "dropped": "deepcogito/cogito-v1-preview-qwen-14B",
+          "n_witnesses": 3,
+          "s_A": {
+            "cos": null,
+            "svd": 0.026923358613053325
+          },
+          "s_B": {
+            "cos": 1.3025694432986255,
+            "svd": 0.9707911269779426
+          },
+          "predicted_parent": {
+            "cos": null,
+            "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+          }
+        },
+        {
+          "dropped": "nvidia/OpenMath-Nemotron-14B-Kaggle",
+          "n_witnesses": 3,
+          "s_A": {
+            "cos": null,
+            "svd": 0.022345620198391283
+          },
+          "s_B": {
+            "cos": 1.3077056918826964,
+            "svd": 0.9989792468225364
+          },
+          "predicted_parent": {
+            "cos": null,
+            "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+          }
+        },
+        {
+          "dropped": "legmlai/legml-v0.1",
+          "n_witnesses": 3,
+          "s_A": {
+            "cos": null,
+            "svd": 0.028933645334865487
+          },
+          "s_B": {
+            "cos": 1.3024192943092188,
+            "svd": 0.9699464343175414
+          },
+          "predicted_parent": {
+            "cos": null,
+            "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+          }
+        },
+        {
+          "dropped": "arcee-ai/Virtuoso-Small-v2",
+          "n_witnesses": 3,
+          "s_A": {
+            "cos": null,
+            "svd": 0.02843838302512763
+          },
+          "s_B": {
+            "cos": 1.302436705904859,
+            "svd": 0.9700248530051958
+          },
+          "predicted_parent": {
+            "cos": null,
+            "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+          }
+        }
+      ],
+      "bootstrap_ci": {
+        "pooled_cos_B": {
+          "point": 1.3037827838488498,
+          "lo": 1.2959657992306883,
+          "hi": 1.307847135074283,
+          "n": 4,
+          "B": 1000,
+          "seed": 20251229
+        },
+        "pooled_svd_A": {
+          "point": 0.02666025179285943,
+          "lo": 0.02058296463144805,
+          "hi": 0.035034574456211616,
+          "n": 4,
+          "B": 1000,
+          "seed": 20251229
+        },
+        "pooled_svd_B": {
+          "point": 0.977435415280804,
+          "lo": 0.9345197160186126,
+          "hi": 0.9997847301391103,
+          "n": 4,
+          "B": 1000,
+          "seed": 20251229
+        }
+      }
+    },
+    "pangu_side_witness_class": "EMPTY - no Pangu-family witness discoverable",
+    "degenerate_orientation_rule": "not triggered: aligned Pangu attention is NOT nearly identical to Qwen (rho_before ~ 0.000, QPS 0.0067), so orientation is not degenerate (GOAL \u00a77)",
+    "reading": "Pooled SVD subspace overlap (ordering-invariant variant): subject s_A = 0.0267 [CI 0.021-0.035] vs s_B = 0.9774 [CI 0.935-1.000]; true-child calibration s_A = 0.257 vs s_B = 0.350. The base->subject delta shares almost NO top-16 subspace with any base->witness delta (10x below the true child's 0.257), while from the subject endpoint the base and every witness lie in the SAME subspace (saturation 0.977 vs the true child's 0.350). This is the outlier signature: Pangu sits far outside the Qwen-family cluster rather than between the base and its finetunes; its attention delta does not live in the family's finetuning-delta subspace. Every leave-one-out pool (n=3) reproduces this (s_A 0.022-0.032, s_B 0.956-0.999). Per-witness rho/eta are null under the <=0 guards in both triples (failure_tag 'neither') and are reported as measured.",
+    "note_on_cos_variant": "The cos trace-term variant is affected by checkpoint-key ordering in the pair cache (parent vs child endpoint); the SVD subspace variant is invariant (V(-D) = V(D)) and is the variant the orientation reading rests on. The instrument_check (non-inversion on the true-child triple) passed on the same pipeline."
+  },
+  "sigma_curve_quarantine": {
+    "evidence_class": "demonstration-only",
+    "never_enters_verdict": true,
+    "subject_overall_r": 0.927057645113764,
+    "subject_per_role": {
+      "q": 0.8670549469695062,
+      "k": 0.928530132767471,
+      "v": 0.9383876048290342,
+      "o": 0.9742578958890442
+    },
+    "anchor_overall_r": 0.9999999809202994,
+    "anchor_ci": {
+      "point": 0.9999999809202994,
+      "lo": 0.9999999723665921,
+      "hi": 0.9999999884970154,
+      "n": 4,
+      "B": 1000,
+      "seed": 20251229
+    },
+    "rationale": "documented false-positive mode (Bilge r=0.515 independent vs 0.990 FT); reproduced for the record",
+    "note": "Reproduces the withdrawn arXiv:2507.03014v1 figure exactly (0.9271 vs the alleged 0.927) on the subject pair. The same instrument reads 0.99999998 on the true FT anchor and 0.515 on a proven-independent same-architecture pair in the Bilge run (0.85-0.95 saturation band for unrelated pairs). Quarantined: this number measures shared architecture geometry, not lineage."
+  },
+  "pending_out_of_scope_for_interim": [
+    "Wave-5 expert-lineage pilot (exploratory, never a gate; GOAL \u00a78)",
+    "deferred weight-backed upcycle KAT (wave1/adapter/kat.py; fixture blobs now on disk per Main)"
+  ],
+  "verdict": {
+    "outcome": "consistent-with-independence",
+    "vocab": "consistent-with-derivation / consistent-with-independence / inconclusive",
+    "discordance_resolution": "Primary (identity + alignment): zero byte-identity anywhere; H1p permutation branch rejected on the pre-registered held-out transfer; element-aligned statistics reclassified per GOAL \u00a710.6 and they read zero (rho_before ~ 0.000, QPS 0.0067 vs anchor 0.849). The tensorlock s_MSA gate number passes (0.7428 >= tau 0.6698) but is not CI-robust (CI lo 0.635 < tau; per-role q 0.598 < tau) and, being a layer-statistic shape correlation, sits in the same architecture-inflation family as the quarantined sigma-curve - the anchor shows the instrument reads 0.9998 on true derivation, so the 0.74 band is the same-architecture unrelated regime, consistent with the Bilge independent-pair band (0.31 at 8B cross-width). Secondary (orientation): instrument valid (no inversion on the true child); subject reads the outlier signature (s_A 0.027 vs anchor 0.257; s_B 0.977 saturation). Discordance resolves toward independence on every correspondence-sensitive probe.",
+    "basis": [
+      "No anchor or inversion failure masked a positive signal: the FT anchor passed every instrument (s_MSA 0.9998, QPS 0.8494, align rho 0.9999, sigma 0.99999998, Eq.7 direction valid, witness instrument ok, no inversion), so the pipeline demonstrably detects derivation and did not.",
+      "Zero byte-identity in every comparable class: 144/144 name-matched bias pairs different, 97/97 norm pairs different, 33,308 token-string-aligned embedding pairs with max cosine 0.059 (none > 0.5; mean 4.3e-5).",
+      "H1p rejected: permutation alignment does not converge; consensus transfer rho 0.13-0.26 at/below the null band; v/o permutation consistency 0.04-0.05 (chance).",
+      "Element-aligned statistics read zero: rho_before ~ 0.000 on every layer/role; QPS 0.0067 vs anchor 0.8494; Eq.6 a_dis 87.5 vs anchor 1.06; Eq.7 marks base->subject an INVALID parent->child direction (S = -0.048) while base->anchor is valid.",
+      "Witness orientation (secondary): Pangu's attention delta shares 10x less subspace with Qwen-base finetuning deltas than the true child does (s_A 0.027 vs 0.257), and saturates the from-subject overlap (s_B 0.977 vs 0.350) - the outlier signature, stable under every leave-one-out pool."
+    ],
+    "accusation_strongest_form_restated": {
+      "sigma_curve_0.927": "reproduced exactly (0.9271) and quarantined: the instrument reads 0.99999998 on the true FT anchor and 0.85-0.95 for unrelated same-architecture pairs (Bilge: 0.515 proven-independent vs 0.990 true-FT at 8B); it measures architecture geometry, not lineage",
+      "matching_dimensions": "real (48 layers, hidden 5120, 40 Q / 8 KV heads) but dimension matching is a prerequisite for comparison, not evidence of copying; the s_MSA 0.743 layer-statistic similarity is that shared geometry, while every correspondence-sensitive statistic reads zero",
+      "transformers_code_reuse": "conceded by Huawei; code reuse is NOT weight evidence - stated explicitly so no reader conflates the two",
+      "why_weight_evidence_does_not_support_derivation": "every identity- and correspondence-sensitive probe (byte-identity, element-aligned QPS / trace correlation, permutation transfer, witness delta-overlap, Eq.6/Eq.7 direction) reads zero or invalid, and the only high readings (sigma-curve 0.927, s_MSA 0.743) come from the two documented architecture-inflation statistics"
+    },
+    "missing_witness_class": "no Pangu-family witness discoverable - the Pangu-side witness class is empty. This constrains only derivation-consistent publications (frozen contract); it does not affect an independence-consistent reading.",
+    "sigma_curve_excluded": "demonstration-only; never entered this verdict.",
+    "scope": "conclusions scoped to the mirror revision (fidelity CONFIRMED vs official: 30/30 LFS sha256, 10/10 small files, 4/4 shard samples); no claims of legal fault; 'consistent-with-independence under the named probes plus anchors' wording per GOAL \u00a71."
+  }
+}

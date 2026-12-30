@@ -1,0 +1,54 @@
+{
+ "schema": "pangu.negative_control_llama4/v1",
+ "case": "IntervitensInc/pangu-pro-moe-model vs Qwen/Qwen2.5-14B",
+ "control": {
+  "repo": "meta-llama/Llama-4-Scout-17B-16E",
+  "revision": "14d516bdff6ac06cec40678529222f193386189c",
+  "geometry": {
+   "num_hidden_layers": 48,
+   "hidden_size": 5120,
+   "num_attention_heads": 40,
+   "num_key_value_heads": 8,
+   "head_dim": 128
+  },
+  "class": "independent from-scratch Meta MoE (Llama 4 Community License; weights licensed, not open; EU restrictions)",
+  "role": "same-geometry independent negative control for the Qwen2.5-14B base"
+ },
+ "pre_registration": {
+  "written_utc": "2026-12-29T16:07:20Z",
+  "written_before": "any Scout weight byte, shard header, index.json, or config.json fetched/read",
+  "rationale": "Scout shares the exact attention geometry (48/5120/40/8, head_dim 128) with Pangu and Qwen2.5-14B but is an independent from-scratch Meta MoE. It is the missing same-architecture independent negative. If the instruments are sound, a base-vs-base Scout-vs-Qwen2.5-14B comparison must read like an INDEPENDENT pair on every instrument.",
+  "expectations": {
+   "qps": {
+    "expect": "near the Pangu independent reading (~0.007) and far below the FT anchor (0.849)",
+    "pangu_reference": 0.007,
+    "ft_anchor_reference": 0.849,
+    "independent_band": "same order of magnitude as the Pangu base-vs-base reading; must NOT approach the fine-tune anchor"
+   },
+   "trace_term_eq6_eq7": {
+    "expect": "in the independent band (Eq.6 distance large / Eq.7 entropy-difference term consistent with unrelated weights), matching the Pangu independent reading rather than the FT anchor"
+   },
+   "s_msa": {
+    "expect": "architecture-inflation band, NOT lineage band",
+    "pangu_reference": 0.7428,
+    "ft_anchor_reference": 0.9998,
+    "independent_band": "near the Pangu reading (~0.74); must be far below the FT anchor (0.9998)"
+   },
+   "witness_orientation": {
+    "expect": "Scout placed OUTSIDE the Qwen-family cluster; no coherent Qwen-child orientation (orientation null / abstention acceptable), because Scout has no Qwen-family delta to align to"
+   },
+   "bias_probe": "structurally inapplicable (Llama 4 has no attention bias tensors)",
+   "lni_probe": "structurally inapplicable to Scout as a Qwen-lineage probe (Llama-style norms; no Qwen norm-equivalent pairing); norm weights may be fetched for completeness only"
+  },
+  "falsifier": "If Scout reads FT-like on ANY instrument (QPS near 0.849, s_MSA near 0.9998, trace term in the FT band, or coherent Qwen-family witness orientation), the instrument is broken / the calibration is invalid and the Pangu verdict MUST be re-opened. In that case STOP and report instead of editing the verdict.",
+  "decision_rule": "Verdict edits proceed only if ALL applicable pre-registered expectations hold. Otherwise report the instrument failure and leave final_verdict.{md,json} untouched.",
+  "timing_audit": {
+   "pre_registration_file_birth_utc": "2026-12-29T16:07:20Z",
+   "first_scout_tree_metadata_birth_utc": "2026-12-29T16:07:37Z",
+   "first_scout_weight_fetch_ledger_utc": "2026-12-29T16:10:25Z (model-00001-of-00050.safetensors)",
+   "note": "filesystem birth time of this report precedes the first Scout API tree request and the first weight-byte fetch ledger entry; expectations were fixed before any Scout data was read. An intermediate edit had set written_utc to the later wall-clock time of that edit (16:11:53Z); corrected here to the file birth time. Content of expectations is unchanged."
+  }
+ },
+ "license_note": "Llama 4 Community License (EU restrictions; weights licensed, not open). We compute non-reproducing statistics only and never redistribute weights.",
+ "status": "pre-registered; fetch pending"
+}

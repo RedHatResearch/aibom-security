@@ -1,0 +1,683 @@
+{
+  "contractRequiredOnRun": true,
+  "decisionTable": [
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "run_cannot_analyse"
+      ],
+      "when": "run cannot_analyse"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "subject_out_of_scope"
+      ],
+      "when": "run out_of_scope"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "coverage_unknown"
+      ],
+      "when": "coverage unit differs from policy"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "scanner_db_stale"
+      ],
+      "when": "database older than maxDatabaseAgeSeconds"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "severity_unknown"
+      ],
+      "when": "effective severity unknown"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "finding_unbound"
+      ],
+      "when": "finding not bound to subject or inventory"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "reachability_unknown",
+        "reachability_evidence_missing"
+      ],
+      "when": "reachableOnly and reachability unknown/missing evidence"
+    },
+    {
+      "outcome": "contradicted",
+      "reasons": [
+        "policy_violations_present"
+      ],
+      "when": "violation count >= 1"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "severity_unknown",
+        "reachability_unknown",
+        "reachability_evidence_missing",
+        "finding_unbound"
+      ],
+      "when": "no violations and indeterminateFindings nonempty"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "coverage_incomplete",
+        "coverage_unknown"
+      ],
+      "when": "no violations and coverage incomplete"
+    },
+    {
+      "outcome": "satisfied",
+      "reasons": [
+        "no_policy_violations",
+        "accepted_risk_present",
+        "ignored_by_policy"
+      ],
+      "when": "no violations and coverage complete"
+    }
+  ],
+  "deterministic": true,
+  "domain": "cve",
+  "extensions": {
+    "envelope": "core critical/value rules",
+    "payload": "no payload extensions; unknown members invalid"
+  },
+  "id": "urn:aibom:contract:cve:1",
+  "mediaType": "application/json",
+  "payloads": {
+    "decision": {
+      "closed": true,
+      "description": "procedure, score, evaluated/policy-relevant counts, indeterminate/excepted findings, coverageComplete",
+      "schema": "urn:aibom:schema:cve-decision:1"
+    },
+    "run": {
+      "closed": true,
+      "description": "scanner, findings, score, exclusions, supplierStatements",
+      "schema": "urn:aibom:schema:cve-run:1"
+    }
+  },
+  "reasonCodes": {
+    "decision": [
+      "run_cannot_analyse",
+      "subject_out_of_scope",
+      "scanner_db_stale",
+      "coverage_incomplete",
+      "coverage_unknown",
+      "severity_unknown",
+      "reachability_unknown",
+      "reachability_evidence_missing",
+      "finding_unbound",
+      "policy_violations_present",
+      "no_policy_violations",
+      "accepted_risk_present",
+      "ignored_by_policy"
+    ],
+    "run": [
+      "target_unreadable",
+      "inventory_unavailable",
+      "inventory_unbound",
+      "scanner_db_unavailable",
+      "scanner_db_unbound",
+      "scanner_identity_unknown",
+      "scanner_error",
+      "scan_timeout",
+      "unsupported_ecosystem",
+      "not_software_artifact",
+      "parser_limit",
+      "reachability_not_evaluated",
+      "partial_coverage",
+      "coverage_unknown"
+    ]
+  },
+  "reasonVocabulary": "open",
+  "requirements": {
+    "claims": {
+      "parameters": {
+        "coverageUnit": [
+          "components",
+          "packages",
+          "files",
+          "bytes",
+          "artifacts"
+        ],
+        "reachableOnly": "boolean",
+        "severityThreshold": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ]
+      },
+      "predicates": [
+        "urn:aibom:predicate:no-known-critical:1",
+        "urn:aibom:predicate:no-reachable-high-severity:1",
+        "urn:aibom:predicate:no-vulnerabilities-at-or-above:1"
+      ]
+    },
+    "coverage": "coverageComplete = completed and total == examined and unit == policy coverageUnit",
+    "deduplication": "(id, affected.locator, affected.version, source)",
+    "evidence": [
+      {
+        "required": "snapshot",
+        "role": "scanner_db"
+      },
+      {
+        "required": "composite subjects",
+        "role": "inventory"
+      },
+      {
+        "required": "decisive reachability",
+        "role": "reachability_evidence"
+      },
+      {
+        "required": "supplier statements",
+        "role": "supplier_vex"
+      },
+      {
+        "required": "severity/fix/applicability relies on exact advisory",
+        "role": "advisory"
+      },
+      {
+        "required": "optional",
+        "role": "external_report"
+      },
+      {
+        "required": "ignoredIds",
+        "role": "policy_exception"
+      }
+    ],
+    "inputs": [
+      {
+        "required": "completed",
+        "role": "scanner_db",
+        "types": [
+          "scanner-defined"
+        ]
+      },
+      {
+        "required": "composite satisfied",
+        "role": "inventory",
+        "types": [
+          "SBOM/package inventory/manifest"
+        ]
+      },
+      {
+        "required": "configurationDigest present",
+        "role": "scanner_config",
+        "types": [
+          "scanner-defined"
+        ]
+      }
+    ],
+    "method": {
+      "authorization": "scanner implementation digest and database digest authorized by trust policy",
+      "run": "scanner method; result.value.scanner.id/version must equal run.method"
+    },
+    "offline": true,
+    "policy": {
+      "parameters": {
+        "allowedIds": "[{id,justification,evidence?}]",
+        "coverageUnit": "same as claim",
+        "ignoredIds": "[{id,justification,evidence}]",
+        "maxDatabaseAgeSeconds": "uint | null",
+        "reachableOnly": "same as claim",
+        "severityThreshold": "same as claim",
+        "supplierVex": {
+          "mode": "ignore"
+        }
+      }
+    },
+    "severity": "effective = highest(scanner severity, CVSS-derived); unknown has no rank",
+    "subjects": {
+      "decision": [
+        "exactly the run subjects array"
+      ],
+      "representations": [
+        "rep:raw-bytes",
+        "rep:manifest",
+        "rep:oci-image-manifest",
+        "rep:oci-image-index",
+        "rep:sbom"
+      ],
+      "run": [
+        "at least one tested subject"
+      ]
+    }
+  },
+  "resultTypes": {
+    "decision": {
+      "type": "urn:aibom:result:cve-decision:1",
+      "typeVersion": "1.0"
+    },
+    "run": {
+      "type": "urn:aibom:result:cve-run:1",
+      "typeVersion": "1.0"
+    }
+  },
+  "schemaLess": true,
+  "schemas": {
+    "decision": {
+      "digest": {
+        "alg": "sha256",
+        "value": "7bdc2e44145c51362f3d65c9a45012a7fdade48eb2969b27b091e1f7a391a991"
+      },
+      "file": "schemas/cve-decision.schema.json",
+      "uri": "urn:aibom:schema:cve-decision:1",
+      "version": "1.0"
+    },
+    "run": {
+      "digest": {
+        "alg": "sha256",
+        "value": "2aedab9681ddf0cbcccec2778dde206225f7d167471aa57e9c4e393d4e6d127d"
+      },
+      "file": "schemas/cve-run.schema.json",
+      "uri": "urn:aibom:schema:cve-run:1",
+      "version": "1.0"
+    }
+  },
+  "scope": {
+    "decisionConflict": [
+      "issuer",
+      "contract",
+      "claim",
+      "policy",
+      "sorted subjects",
+      "scanner id/version/digest",
+      "database id/snapshot/digest",
+      "reachability methods/evidence",
+      "literal cve-decision-conflict"
+    ],
+    "decisionSupersession": [
+      "issuer",
+      "contract id/digest",
+      "claim predicate/parameters",
+      "policy id/version/digest/parameters",
+      "sorted subjects",
+      "literal cve-decision-supersession"
+    ],
+    "excluded": [
+      "record id",
+      "run id",
+      "issuedAt",
+      "outcome",
+      "score",
+      "lifecycle"
+    ],
+    "runSupersession": [
+      "issuer",
+      "result type/version",
+      "contract id/digest",
+      "sorted subjects",
+      "method id/version/digest",
+      "sorted inputs"
+    ]
+  },
+  "semantics": {
+    "claims": [
+      {
+        "parameters": {
+          "coverageUnit": {
+            "enum": [
+              "components",
+              "packages",
+              "files",
+              "bytes",
+              "artifacts"
+            ]
+          },
+          "reachableOnly": {
+            "const": false
+          },
+          "severityThreshold": {
+            "const": "critical"
+          }
+        },
+        "predicate": "urn:aibom:predicate:no-known-critical:1"
+      },
+      {
+        "parameters": {
+          "coverageUnit": {
+            "enum": [
+              "components",
+              "packages",
+              "files",
+              "bytes",
+              "artifacts"
+            ]
+          },
+          "reachableOnly": {
+            "const": true
+          },
+          "severityThreshold": {
+            "const": "high"
+          }
+        },
+        "predicate": "urn:aibom:predicate:no-reachable-high-severity:1"
+      },
+      {
+        "parameters": {
+          "coverageUnit": {
+            "enum": [
+              "components",
+              "packages",
+              "files",
+              "bytes",
+              "artifacts"
+            ]
+          },
+          "reachableOnly": {
+            "type": "boolean"
+          },
+          "severityThreshold": {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          }
+        },
+        "predicate": "urn:aibom:predicate:no-vulnerabilities-at-or-above:1"
+      }
+    ],
+    "consistencyRules": [
+      "result.value.scanner id/version equal run.method id/version",
+      "scanner database digest equals scanner_db input digest",
+      "decision subjects equal run subjects",
+      "decision.coverage equals run.coverage",
+      "score is null for non-completed runs",
+      "positive score requires contradicted; zero score does not by itself require satisfied"
+    ],
+    "policyParameters": {
+      "allowedIds": {
+        "items": {
+          "evidence": "optional EvidenceRef[]",
+          "id": "string",
+          "justification": "nonempty string"
+        },
+        "type": "array"
+      },
+      "constraints": [
+        "id MUST NOT occur in both allowedIds and ignoredIds",
+        "ignoredIds require resolvable policy_exception evidence",
+        "exceptions match exact case-sensitive id without alias expansion"
+      ],
+      "coverageUnit": {
+        "mustEqual": "claim",
+        "type": "Token"
+      },
+      "ignoredIds": {
+        "items": {
+          "evidence": "required EvidenceRef[]",
+          "id": "string",
+          "justification": "nonempty string"
+        },
+        "type": "array"
+      },
+      "maxDatabaseAgeSeconds": {
+        "type": [
+          "uint",
+          "null"
+        ]
+      },
+      "reachableOnly": {
+        "mustEqual": "claim",
+        "type": "boolean"
+      },
+      "severityThreshold": {
+        "enum": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ],
+        "mustEqual": "claim"
+      },
+      "supplierVex": {
+        "mode": {
+          "const": "ignore"
+        }
+      }
+    },
+    "procedure": [
+      {
+        "rules": [
+          {
+            "id": "run-status",
+            "outcome": "inconclusive",
+            "reasons": [
+              "run_cannot_analyse"
+            ],
+            "set": {
+              "counts": 0,
+              "coverageComplete": false,
+              "score": null
+            },
+            "when": {
+              "run.status": "cannot_analyse"
+            }
+          },
+          {
+            "id": "out-of-scope",
+            "outcome": "inconclusive",
+            "reasons": [
+              "subject_out_of_scope"
+            ],
+            "when": {
+              "run.status": "out_of_scope"
+            }
+          },
+          {
+            "id": "coverage-unit",
+            "outcome": "inconclusive",
+            "reasons": [
+              "coverage_unknown"
+            ],
+            "when": {
+              "run.coverage.unit": {
+                "ne": "policy.coverageUnit"
+              }
+            }
+          },
+          {
+            "id": "db-age",
+            "outcome": "inconclusive",
+            "reasons": [
+              "scanner_db_stale"
+            ],
+            "when": {
+              "database.age": {
+                ">": "policy.maxDatabaseAgeSeconds"
+              }
+            }
+          },
+          {
+            "id": "deduplicate",
+            "reasons": [],
+            "ruleKind": "procedure",
+            "when": {
+              "key": [
+                "id",
+                "affected.locator",
+                "affected.version",
+                "source"
+              ]
+            }
+          },
+          {
+            "id": "exceptions",
+            "reasons": [],
+            "ruleKind": "procedure",
+            "when": {
+              "order": [
+                "ignoredIds",
+                "allowedIds"
+              ]
+            }
+          }
+        ],
+        "step": "normalize"
+      },
+      {
+        "rules": [
+          {
+            "id": "severity-unknown",
+            "outcome": "inconclusive",
+            "reasons": [
+              "severity_unknown"
+            ],
+            "when": {
+              "effectiveSeverity": "unknown"
+            }
+          },
+          {
+            "id": "below-threshold",
+            "outcome": "inconclusive",
+            "reasons": [],
+            "when": {
+              "effectiveSeverity": {
+                "<": "policy.severityThreshold"
+              }
+            }
+          },
+          {
+            "id": "unbound",
+            "outcome": "inconclusive",
+            "reasons": [
+              "finding_unbound"
+            ],
+            "when": {
+              "binding": "not subject and not digest-bound inventory"
+            }
+          },
+          {
+            "id": "reachable-only-unknown",
+            "outcome": "inconclusive",
+            "reasons": [
+              "reachability_unknown",
+              "reachability_evidence_missing"
+            ],
+            "when": {
+              "reachability": "unknown or missing evidence",
+              "reachableOnly": true
+            }
+          },
+          {
+            "id": "violation",
+            "outcome": "contradicted",
+            "reasons": [
+              "policy_violations_present"
+            ],
+            "when": {
+              "bound": true,
+              "reachableOnly": "false or reachable",
+              "severity": {
+                ">=": "threshold"
+              }
+            }
+          }
+        ],
+        "step": "classify"
+      },
+      {
+        "rules": [
+          {
+            "id": "any-violation",
+            "outcome": "contradicted",
+            "reasons": [
+              "policy_violations_present"
+            ],
+            "when": {
+              "violationCount": {
+                ">=": 1
+              }
+            }
+          },
+          {
+            "id": "indeterminate",
+            "outcome": "inconclusive",
+            "reasons": [
+              "severity_unknown",
+              "reachability_unknown",
+              "reachability_evidence_missing",
+              "finding_unbound"
+            ],
+            "when": {
+              "indeterminateFindings": "nonempty",
+              "violationCount": 0
+            }
+          },
+          {
+            "id": "incomplete",
+            "outcome": "inconclusive",
+            "reasons": [
+              "coverage_incomplete",
+              "coverage_unknown"
+            ],
+            "when": {
+              "coverageComplete": false,
+              "violationCount": 0
+            }
+          },
+          {
+            "id": "clean",
+            "outcome": "satisfied",
+            "reasons": [
+              "no_policy_violations",
+              "accepted_risk_present",
+              "ignored_by_policy"
+            ],
+            "when": {
+              "coverageComplete": true,
+              "indeterminateFindings": [],
+              "violationCount": 0
+            }
+          }
+        ],
+        "step": "outcome"
+      }
+    ],
+    "scopeDefinitions": {
+      "conflict": {
+        "claim": "predicate/parameters",
+        "contract": "id/digest",
+        "database": "id/snapshot/digest",
+        "issuer": "decision.issuer",
+        "policy": "id/version/digest",
+        "reachability": "sorted method id/version/digest and evidence digests",
+        "scanner": "id/version/digest",
+        "scopeType": "cve-decision-conflict",
+        "subjects": "sorted role/type/digest"
+      },
+      "decision": {
+        "claim": "predicate/parameters",
+        "contract": "id/digest",
+        "issuer": "decision.issuer",
+        "policy": "id/version/digest/parameters",
+        "scopeType": "cve-decision-supersession",
+        "subjects": "sorted role/type/digest"
+      },
+      "run": {
+        "contract": "id/digest",
+        "inputs": "sorted role/type/digest",
+        "issuer": "run.issuer",
+        "method": "run.method id/version/digest",
+        "resultType": "type/typeVersion",
+        "subjects": "sorted role/type/digest"
+      }
+    }
+  },
+  "source": "docs/records/contracts/cve.md",
+  "title": "CVE / Vulnerability Assessment Contract",
+  "version": "1.0"
+}

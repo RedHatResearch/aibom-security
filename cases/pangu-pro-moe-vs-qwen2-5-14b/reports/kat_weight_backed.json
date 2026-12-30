@@ -1,0 +1,120 @@
+{
+  "node": "wave1-adapter (deferred weight-backed upcycle KAT)",
+  "task": "pb-smoke-qwen3-upcycle weight-backed KAT (GOAL SS5 adapter-gate completion)",
+  "generated_utc": "2026-12-29T08:22:53.359892+00:00",
+  "code": ".scratch/pangu/wave1/adapter/kat_weight_backed.py",
+  "adapter_code_version": "pangu-adapter-1",
+  "fixtures": {
+    "child": {
+      "repo": "AlexWortega/moe-600m-qwen3-upcycle",
+      "revision": "46d01a41fee2dd87c8b6dad8e8e71185312c6c5e",
+      "file": "step_304999/model.safetensors",
+      "tokens_seen": "9994240000"
+    },
+    "donor": {
+      "repo": "Qwen/Qwen3-0.6B-Base",
+      "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "file": "model.safetensors"
+    }
+  },
+  "expectation_band_note": "Partition upcycle (3072 = 768 shared + 6x384 routed) followed by ~10B tokens of CPT; exact-copy matching is proven by synthetic KAT5; here the drift-aware contract is: same-layer pairing must clear the shifted-layer negative by the pre-set margin.",
+  "layers_sample": [
+    1,
+    7,
+    14,
+    21,
+    27
+  ],
+  "negative_margin": 0.15,
+  "triplet_shortlist_cos": 0.9999,
+  "per_layer": [
+    {
+      "layer": 1,
+      "routed_matched_at_shortlist": 0,
+      "routed_match_fraction": 0.0,
+      "best_cos_routed_median": 0.5264255398633316,
+      "best_cos_routed_max": 0.8095517761427982,
+      "best_cos_shared_median": 0.1727463605497765,
+      "best_cos_all_median": 0.6021042361882016,
+      "max_gate_cos_dev": 0.9065161964859076
+    },
+    {
+      "layer": 7,
+      "routed_matched_at_shortlist": 0,
+      "routed_match_fraction": 0.0,
+      "best_cos_routed_median": 0.5270594051064621,
+      "best_cos_routed_max": 0.7789387312450413,
+      "best_cos_shared_median": 0.16828400998004805,
+      "best_cos_all_median": 0.5824201327239544,
+      "max_gate_cos_dev": 0.9666211533926576
+    },
+    {
+      "layer": 14,
+      "routed_matched_at_shortlist": 0,
+      "routed_match_fraction": 0.0,
+      "best_cos_routed_median": 0.49087561377708566,
+      "best_cos_routed_max": 0.8098792394626685,
+      "best_cos_shared_median": 0.19162534095525335,
+      "best_cos_all_median": 0.572389749767849,
+      "max_gate_cos_dev": 0.9652367151294895
+    },
+    {
+      "layer": 21,
+      "routed_matched_at_shortlist": 0,
+      "routed_match_fraction": 0.0,
+      "best_cos_routed_median": 0.4388552146789278,
+      "best_cos_routed_max": 0.7575494912640508,
+      "best_cos_shared_median": 0.16873240349233354,
+      "best_cos_all_median": 0.5095099784578989,
+      "max_gate_cos_dev": 0.9491470876383561
+    },
+    {
+      "layer": 27,
+      "routed_matched_at_shortlist": 0,
+      "routed_match_fraction": 0.0,
+      "best_cos_routed_median": 0.37052061134460595,
+      "best_cos_routed_max": 0.8678169091712253,
+      "best_cos_shared_median": 0.15368345881981862,
+      "best_cos_all_median": 0.49519180999374185,
+      "max_gate_cos_dev": 0.9160900282700467
+    }
+  ],
+  "negative_control_per_layer_median": [
+    0.13530736655635867,
+    0.15223240356685994,
+    0.17149312169135467,
+    0.14623627700293207,
+    0.1424335316919187
+  ],
+  "pos_overall_median_of_medians": 0.4707472769540826,
+  "neg_overall_median_of_medians": 0.14954054010188483,
+  "results": [
+    {
+      "name": "w1_layout_and_name_map",
+      "pass": true,
+      "detail": "routed=27/27 shared=27/27 dense=1/1 counterpart=model.layers.5.mlp.gate_proj.weight expert-role=moe_expert_up"
+    },
+    {
+      "name": "w2_shape_gate",
+      "pass": true,
+      "detail": "donor==child GQA shapes at L0/14/27; wrong-shape rejection enforced"
+    },
+    {
+      "name": "w3_neuron_triplet_drifted_positive",
+      "pass": true,
+      "detail": "routed best-cos median mean 0.4707 (per-layer L1=0.5264, L7=0.5271, L14=0.4909, L21=0.4389, L27=0.3705); exact-copy contract already proven by synthetic KAT5"
+    },
+    {
+      "name": "w4_negative_control_shifted_layer",
+      "pass": true,
+      "detail": "shifted-layer best-cos median mean 0.1495 (margin 0.15); per-layer 0.1353, 0.1522, 0.1715, 0.1462, 0.1424"
+    }
+  ],
+  "n_pass": 4,
+  "n_total": 4,
+  "verdict": "PASS",
+  "tool_versions": {
+    "python": "3.12.13",
+    "numpy": "2.5.2"
+  }
+}

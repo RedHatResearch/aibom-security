@@ -1,0 +1,9 @@
+75:Requires-Dist: ray[cgraph]>=2.48.0
+80:Provides-Extra: bench
+83:Provides-Extra: tensorizer
+85:Provides-Extra: fastsafetensors
+87:Provides-Extra: runai
+93:Provides-Extra: audio
+97:Provides-Extra: video
+98:Provides-Extra: flashinfer
+100:Provides-Extra: petit-kernel

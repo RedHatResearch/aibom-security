@@ -1,0 +1,131 @@
+{
+  "report": "pangu_witness_hunt_longtail",
+  "node": "open-weights + discourse hunt (non-HF hosts, Chinese hubs, discourse record)",
+  "date": "2026-12-29",
+  "target_definition": "Any weights-backed descendant of Pangu Pro MoE 72B (A16B, MoGE arch): finetunes, LoRA/QLoRA adapters, merges, quantizations, continuation checkpoints. EXCLUDED by mandate: openPangu-Ultra-MoE-718B (sibling line), openPangu-Embedded-1B/7B, PanGu-alpha/beta (PCL), and Huawei's later redesigned lines (openPangu-R-72B-2512, openPangu-2.0-Flash/Pro) unless descended from Pro MoE.",
+  "search_log": [
+    {
+      "query": "site:modelscope.cn Pangu-Pro-MoE",
+      "engine": "web_search (Parallel-backed; Exa credits exhausted)",
+      "hits_reviewed": 10,
+      "findings": "Two candidate repos surfaced: lxt1994/pangu-72B-MOE and IntervitensInc/pangu-pro-moe-model; plus openPangu-Ultra-MoE-718B (excluded line) and openPangu-R-72B-2512 (excluded line)."
+    },
+    {
+      "query": "\"pangu\" \"gguf\" ollama quantized \"Pangu-Pro-MoE\"",
+      "engine": "web_search",
+      "findings": "No GGUF/AWQ/GPTQ/exl2 rehost of Pangu-Pro-MoE anywhere. llama.cpp repo has conversion/pangu.py but it registers only PanguEmbeddedForCausalLM (openPangu-Embedded line), NOT PanguProMoEForCausalLM — structural explanation for the empty GGUF trail. mrexodia/openPangu-2.0-Flash-GGUF covers the 2.0-Flash line, not Pro MoE. MindSpore golden-stick news article promises quantized Pro MoE weights '即将推出' but no community quantization ever surfaced."
+    },
+    {
+      "query": "\"PanguProMoEForCausalLM\" (code fingerprint)",
+      "engine": "web_search + grep.app (blocked by Vercel checkpoint) + GitHub code API (requires auth)",
+      "findings": "Only code-repo consumers of the class name: (1) IntervitensInc/pangu-pro-moe-model HF/GitCode/ModelScope/AtomGit mirrors — the base model's own remote code; (2) darren-fzq1/EAQuant — a quantization *research codebase* (paper 'EAQuant: Enhancing Post-Training Quantization for MoE Models via Expert-Aware Optimization') that supports loading PanguProMoE; it publishes NO quantized checkpoints; (3) vllm-ascend (Ascend inference plugin, code only); (4) MindSpore vllm-mindspore deployment docs (code only). No training/merge script declaring a pangu-pro-moe base with released weights was found."
+    },
+    {
+      "query": "盘古 Pro MoE 72B 微调 开源 权重 (Chinese finetune discourse)",
+      "engine": "web_search",
+      "findings": "All hands-on articles are deployment/inference guides: MindSpore one-click deployment tutorial (mindspore.cn/news/zh/3782), Ascend MindIE-vLLM inference guide (hiascend.com), Zhihu paper-reading posts (zhuanlan.zhihu.com/p/1924095881101153509, /p/1911394563882464311 — MoGE architecture analysis, no finetune), CSDN gitblog_00026/00985/01149/02872 (model-download and perf-tuning AI-generated repo summaries). The only QLoRA tutorial (CSDN 163422994, weixin_29092579) targets openPangu-2.0-Pro 505B, NOT Pro MoE. CSDN 139957689 '华为盘古大模型微调实践' is about older Pangu NLP API + generic LoRA theory. Zero finetune writeups of Pro MoE pointing to released weights."
+    },
+    {
+      "query": "site:openxlab.org.cn pangu / site:gitcode.com pangu-pro-moe fork",
+      "engine": "web_search",
+      "findings": "GitCode hosts: ascend-tribe/pangu-pro-moe-model (official base), hf_mirrors/IntervitensInc/pangu-pro-moe-model and hf_mirrors/MindSpore-Lab/Pangu-Pro-MoE (HF mirrors), ai-ascend-models/Pangu-Pro-MoE (no description, 0 stars — a mirror/empty repo, no checkpoints). Ascend-SACT/openPangu-2.0-Flash-Pretrain is a checkpoint-conversion tool for the 2.0-Flash line. No derivative-with-weights repo. OpenXLab returned nothing Pangu-Pro specific."
+    },
+    {
+      "query": "site:openi.pcl.ac.cn 盘古 / site:gitcode.com ascend-tribe fork",
+      "engine": "web_search",
+      "findings": "OpenI (openi.pcl.ac.cn) hosts only PCL-Platform.Intelligence PanGu-Alpha / PanGu-Alpha-GPU / pcl_pangu forks — the 2021 PanGu-alpha line, unrelated. No MindSpore-Lab/Pangu-Pro-MoE fork with checkpoints on OpenI."
+    },
+    {
+      "query": "direct HTTP probes: ollama.com/library/pangu-pro-moe, ollama.com/search?q=pangu, replicate.com/huawei/pangu-pro-moe, openrouter.ai/api/v1/models (grep pangu)",
+      "engine": "curl",
+      "findings": "Ollama library: 404 for pangu-pro-moe; search shows only unrelated 'pangulli007/Sample_PK_Model'. Replicate: 404. OpenRouter: zero models matching 'pangu' in the full 800+ model API. LM Studio directory surfaced nothing in web search."
+    },
+    {
+      "query": "\"pangu\" zenodo OR figshare OR kaggle \"72B\" moe weights",
+      "engine": "web_search",
+      "findings": "No academic deposits (Zenodo/figshare) or Kaggle models of Pangu Pro MoE or any derivative. Search results dominated by Huawei press releases and ModelScope mirrors."
+    }
+  ],
+  "candidate_table": [
+    {
+      "repo": "lxt1994/pangu-72B-MOE",
+      "host": "ModelScope (www.modelscope.cn/models/lxt1994/pangu-72B-MOE)",
+      "format": "BF16 safetensors, 71.99B params, arch PanguProMoEForCausalLM",
+      "declared_lineage": "None. README is the verbatim official Pangu Pro MoE card (MoGE, 4 shared + 64 routed experts in 8 groups top-1, vocab 153376, 15T tokens) with official gitcode.com/ascend-tribe links",
+      "verdict_class": "REHOST_OF_BASE",
+      "skeptical_filter": "Identical parameter count (71.99B), same BF16 tensor type, same README, updated 2025-07-02 (2 days after release). This is a base-weights reupload, not a derivative. No finetune/adapter/merge declaration."
+    },
+    {
+      "repo": "IntervitensInc/pangu-pro-moe-model",
+      "host": "ModelScope (www.modelscope.cn/models/IntervitensInc/pangu-pro-moe-model), mirrored on GitCode/AtomGit (ai.gitcode.com/hf_mirrors/IntervitensInc/...)",
+      "format": "BF16 safetensors, 72.0B, arch PanguProMoEForCausalLM",
+      "declared_lineage": "'Reuploaded from https://gitcode.com/ascend-tribe/pangu-pro-moe-model' — self-declared verbatim rehost",
+      "verdict_class": "REHOST_OF_BASE",
+      "skeptical_filter": "8,436 downloads, 0 stars, updated 2025-07-09. Explicit reupload statement, unmodified config (72.0B, MoGE 4/64/8-group). Not a derivative."
+    },
+    {
+      "repo": "openPangu-R-72B-2512 / openPangu-R-72B-2512-Int8",
+      "host": "ModelScope + HF (FreedomIntelligence / openpangu)",
+      "format": "BF16 / Int8 safetensors, 74B total / 15B active, arch tagged PanguProMoE",
+      "declared_lineage": "Redesigned model底座: 80-expert select-8 (vs Pro MoE 64/8-group top-1), 24T tokens, 128k context",
+      "verdict_class": "EXCLUDED_LINE",
+      "skeptical_filter": "Different total/active params (74B/15B vs 72B/16B), different expert config, independently pretrained per Huawei's Sina/HF announcements ('重新设计了模型底座架构'). A sibling successor line, not a Pro MoE descendant. Out of target scope."
+    },
+    {
+      "repo": "openPangu-Ultra-MoE-718B / -V1.1",
+      "host": "ModelScope",
+      "format": "Safetensors, 733.9B",
+      "declared_lineage": "Independent 718B line (arXiv 2505.04519)",
+      "verdict_class": "EXCLUDED_LINE",
+      "skeptical_filter": "The 718B sibling explicitly excluded by mandate."
+    },
+    {
+      "repo": "darren-fzq1/EAQuant",
+      "host": "GitHub (github.com/darren-fzq1/EAQuant)",
+      "format": "Code only (quantization research framework, models/pangu_moe/modeling_*.py)",
+      "declared_lineage": "Supports loading PanguProMoE (IntervitensInc rehost) for expert-aware PTQ experiments",
+      "verdict_class": "CODE_NO_WEIGHTS",
+      "skeptical_filter": "Quantization *pipeline* touching PanguProMoE — the closest thing to a derivative trail — but the repo releases no quantized checkpoint, no adapter, no merged output. Research code only."
+    },
+    {
+      "repo": "ascend-tribe/pangu-pro-moe-model, MindSpore-Lab/Pangu-Pro-MoE, ai-ascend-models/Pangu-Pro-MoE",
+      "host": "GitCode / AtomGit",
+      "format": "BF16 safetensors / empty mirror",
+      "declared_lineage": "Official base and its mirrors",
+      "verdict_class": "REHOST_OF_BASE",
+      "skeptical_filter": "ai-ascend-models/Pangu-Pro-MoE has 0 stars, no description, no README content and no checkpoint files beyond mirroring; no fork with derivative weights found on GitCode or AtomGit."
+    },
+    {
+      "repo": "PanGu-Alpha / PanGu-Alpha-GPU / pcl_pangu forks",
+      "host": "OpenI (openi.pcl.ac.cn)",
+      "format": "MindSpore checkpoints, 2.6B/13B/200B",
+      "declared_lineage": "PCL 2021 PanGu-alpha line",
+      "verdict_class": "EXCLUDED_LINE",
+      "skeptical_filter": "2021 PanGu-α, explicitly excluded by mandate; OpenI hosts no Pangu Pro MoE artifacts at all."
+    }
+  ],
+  "gguf_quantization_trail": {
+    "ollama_library": "empty (404 on /library/pangu-pro-moe; search returns only unrelated pangulli007)",
+    "llama_cpp": "conversion/pangu.py exists but registers only PanguEmbeddedForCausalLM (openPangu-Embedded line), NOT PanguProMoEForCausalLM — no GGUF conversion path ever merged for Pro MoE",
+    "awq_gptq_exl2": "none found anywhere (HF was covered by sibling and is empty; no rehosts on ModelScope/GitCode either)",
+    "mrexodia/openPangu-2.0-Flash-GGUF": "covers 2.0-Flash line only, not Pro MoE",
+    "official_quantized_weights": "promised in base README ('量化权重将于近期推出') and in MindSpore golden-stick news — never materialized as a public Pro MoE quantization"
+  },
+  "discourse_record": {
+    "zhihu": "Two paper-reading/architecture-analysis posts (zhuanlan.zhihu.com/p/1924095881101153509, /p/1911394563882464311); no finetune writeups, no community weights",
+    "csdn": "Multiple gitblog_* AI-generated repo summary posts (download guide 136833045, perf tuning 150968652, deployment 151459417, config parsing 144613041); QbitAI repost 149085340; the only QLoRA tutorial (163422994) targets openPangu-2.0-Pro, not Pro MoE; generic LoRA theory post 139957689 predates/ignores Pro MoE",
+    "weixin_gzh": "QbitAI 2025-07-03 article (via BAAI hub.baai.ac.cn/view/47008) — release coverage only",
+    "bilibili": "not directly searchable via available tools; nothing surfaced in web search",
+    "press": "Huawei official, InfoQ, 新华网, 观察者网, 智东西, GIGAZINE — all release coverage (2025-06-30 open-sourcing announcement); none mention community derivatives",
+    "conclusion": "The Chinese discourse record is exclusively release-coverage and inference-deployment content. There is no hands-on finetune culture around Pangu Pro MoE and no writeup pointing to released derivative weights."
+  },
+  "unverifiable_or_inaccessible": [
+    "GitHub authenticated code search API (401 without token) — worked around via web_search, DeepWiki, and grep.app (grep.app itself blocked by Vercel security checkpoint)",
+    "Bilibili direct search — no tool access; nothing surfaced via web search",
+    "WeChat 公众号 articles behind weixin.qq.com login — only QbitAI reposts via aggregators were visible",
+    "Kaggle models API not directly queried — web search surfaced nothing",
+    "LM Studio directory has no public search API; web search surfaced nothing"
+  ],
+  "verdict": "CONFIRMED-EMPTY",
+  "verdict_text": "No weights-backed descendant of Pangu Pro MoE 72B (A16B) exists on any non-HF host or in the Chinese ecosystem as of 2026-12-29. ModelScope hosts exactly two Pangu Pro MoE artifacts, both verbatim BF16 rehosts of the base model (lxt1994/pangu-72B-MOE, IntervitensInc/pangu-pro-moe-model — the latter a self-declared reupload of gitcode.com/ascend-tribe/pangu-pro-moe-model, itself also mirrored on GitCode/AtomGit). The GGUF trail is structurally empty: llama.cpp's pangu.py converter never gained a PanguProMoEForCausalLM registration (only PanguEmbeddedForCausalLM), Ollama's library has no pangu entry, and no AWQ/GPTQ/exl2 quantization exists anywhere despite the official README promising quantized weights. The code fingerprint PanguProMoEForCausalLM appears only in the base model's own remote code, its mirrors, vllm-Ascend/vllm-mindspore inference plumbing, and one quantization research framework (darren-fzq1/EAQuant) that publishes no checkpoints. The Chinese discourse (Zhihu/CSDN/WeChat/press) is purely release coverage and Ascend deployment guides; no finetune writeup of Pro MoE exists. Successor models openPangu-R-72B-2512 and openPangu-2.0-Flash/Pro are redesigned independent lines, not descendants. Combined with the sibling's empty HF sweep, the case verdict holds: Pangu Pro MoE has zero weights-backed descendants anywhere."
+}

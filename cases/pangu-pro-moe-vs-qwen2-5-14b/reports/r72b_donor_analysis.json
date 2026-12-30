@@ -1,0 +1,212 @@
+{
+  "meta": {
+    "report": "r72b_donor_analysis",
+    "date": "2026-12-29",
+    "analyst": "R-72B donor-candidate analyst (Pangu case follow-up)",
+    "subject": "openPangu/openPangu-R-72B-2512 (official, gated; config+index+README+configuration code read via HF metadata endpoints)",
+    "question": "If openPangu-R-72B-2512 were NOT trained from scratch, which existing open model could it plausibly be derived from? Candidate identification + feasibility ranking for a weight-level test.",
+    "weights_downloaded": false,
+    "weights_bytes_read": 0,
+    "methodological_standard": "Same as .scratch/pangu/store/reports/final_verdict.md: geometry must match for element-aligned probes; witnesses/anchors calibrate; card claims are not evidence; design/code inheritance is NOT weight evidence.",
+    "evidence_class_of_this_report": "analysis/prioritization only — no probes were run, no verdict on weights is implied",
+    "provenance": {
+      "configs_fetched_to": ".scratch/pangu/store/donor_configs/ (35+ config.json + index + README + configuration_pangu_moe.py, fetched 2026-12-29 with ~/.hf_token via https://huggingface.co/<repo>/resolve/main/config.json)",
+      "subject_config_sha_note": "official repo config differs from mirrors — see subject_geometry.config_discrepancy"
+    }
+  },
+
+  "subject_geometry": {
+    "source": "openPangu/openPangu-R-72B-2512 config.json + model.safetensors.index.json + README.md, all fetched this session",
+    "architectures": ["PanguProMoEV2ForCausalLM"],
+    "num_hidden_layers": 50,
+    "dense_layers": 4,
+    "hidden_size": 4608,
+    "num_attention_heads": 64,
+    "num_key_value_heads": 4,
+    "gqa_ratio": "16:1",
+    "head_dim_qk": 192,
+    "head_dim_v": 128,
+    "qk_nope_dim": 128,
+    "qk_rope_dim": 64,
+    "v_channels": 128,
+    "partial_rope_fraction": "64/192 = 1/3 (matches README claim exactly)",
+    "q_total_dim": 12288,
+    "q_expansion_ratio_vs_hidden": 2.667,
+    "o_proj_input_dim": 8192,
+    "qkv_proj_shape": [13568, 4608],
+    "o_proj_shape": [4608, 8192],
+    "param_sink": {"number": 128, "with_value": true, "tensors": ["self_attn.param_sink_key", "self_attn.param_sink_value"], "mechanism": "learned per-KV-head 128-dim K/V vectors (NOT gpt-oss-style per-head scalar sinks)"},
+    "k_norm": "self_attn.k_layernorm.weight (key-only RMS norm)",
+    "norms_per_layer": ["input_layernorm", "post_attention_layernorm", "pre_mlp_layernorm", "post_mlp_layernorm"],
+    "sandwich_norm": true,
+    "moe": {
+      "routed_experts": 80,
+      "expert_width": 1280,
+      "top_k": 8,
+      "shared_experts": 2,
+      "shared_width": 2560,
+      "routing": "aux-free (router_enable_expert_bias=true, mlp.e_score_correction_bias tensors, norm_topk_prob=true)",
+      "routed_scaling_factor": 2.5
+    },
+    "mtp": {"num_layers": 1, "tensor_names": ["model.layers.50.eh_proj.weight", "model.layers.50.shared_head.head.weight", "model.layers.50.shared_head.norm.weight", "model.layers.50.enorm.weight", "model.layers.50.hnorm.weight", "model.layers.50.embed_tokens.weight"]},
+    "vocab_size": 153600,
+    "rope_theta": 25600000,
+    "max_position_embeddings": 131072,
+    "total_size_bytes": 153551464928,
+    "claimed_total_params": "74B / 15B active / ~24T tokens / Ascend",
+    "attention_params_estimate": "50 layers x (62.5M qkv + 37.7M o + small) ~= 5.0B params ~= 10.0 GB bf16 (index-driven ranged fetch feasible; the task brief's ~6 GB/side figure underestimates the subject's wide-Q attention)",
+    "config_discrepancy": {
+      "finding": "Official openPango config: rope_theta=25600000, max_position_embeddings=131072, PanguProMoEV2ForCausalLM, first_k_dense absent but mlp_only_layers=[0,1,2,3], num_experts=80. QuantTaskForce and FreedomIntelligence mirrors: rope_theta=10000, max_position_embeddings=4096, PanguProMoEForCausalLM, n_routed_experts/n_shared_experts naming. Mirrors appear to carry an older/divergent config revision.",
+      "implication": "Any future weight work must pin the official revision and run a Pro-MoE-style fidelity check; config field naming also tracks the DeepSeek-style schema (n_routed_experts) in mirrors vs Qwen-style (num_experts) in the official one — both schemas present across revisions."
+    },
+    "tokenizer": {
+      "tokenizer_model_etag_all_pangu_family": "1a8877ca129f0074cf7b7a36f29043eb945aede0ac46ad7382a179d2fea6b0c0",
+      "identical_across": ["openPangu-R-72B-2512", "openPangu-Ultra-MoE-718B-V1.1", "openPangu-Embedded-7B-V1.1", "pangu-pro-moe (IntervitensInc rehost)"],
+      "note": "byte-identical SentencePiece model across the entire openPangu line; vocab 153600 exact match with Ultra-MoE-718B, extended from Pro MoE's 153376"
+    },
+    "config_code_lineage": "configuration_pangu_moe.py header: 'Copyright (c) Huawei Technologies Co., Ltd. 2025' AND 'Copyright 2024 The Qwen team, Alibaba Group and the HuggingFace Inc. team.' — same conceded-code-reuse class as Pro MoE. Code inheritance is NOT weight evidence (per final_verdict.md)."
+  },
+
+  "candidate_table": [
+    {"repo": "openPangu/openPangu-Ultra-MoE-718B-V1.1", "model_type": "pangu_ultra_moe", "layers": 61, "hidden": 7680, "q_heads": 128, "kv_heads": 128, "attn": "MLA (kv_lora 512, q_lora 1536, qk 128 + rope 64, v 128)", "experts": "256 x 2048, top-8, 1 shared", "vocab": 153600, "rope_theta": 25600000, "mtp": 1, "sandwich_norm": true, "routed_scaling_factor": 2.5, "shared_with_subject": ["vocab 153600 EXACT", "rope_theta 25.6e6 EXACT", "tokenizer bytes EXACT", "sandwich norm", "aux-free routing constants", "MTP", "head-dim trio 128/64/128"], "geometry_match": "0 of 4 core dims", "class": "in-family"},
+    {"repo": "IntervitensInc/pangu-pro-moe-model (Pangu Pro MoE 72B)", "model_type": "PanguProMoE", "layers": 48, "hidden": 5120, "q_heads": 40, "kv_heads": 8, "head_dim": 128, "experts": "64 x 1344, top-8, 1 shared 5376", "vocab": 153376, "rope_theta": 16000000, "shared_with_subject": ["tokenizer bytes EXACT", "aux-free routing", "Qwen-derived config code"], "geometry_match": "0 of 4", "class": "in-family"},
+    {"repo": "Qwen/Qwen3-235B-A22B", "model_type": "qwen3_moe", "layers": 94, "hidden": 4096, "q_heads": 64, "kv_heads": 4, "head_dim": 128, "experts": "128 x 1536, top-8, 0 shared", "vocab": 151936, "shared_with_subject": ["64 Q heads EXACT", "4 KV heads EXACT", "o_proj input dim 8192 EXACT (64x128)", "aux-free routing", "Qwen code adjacency"], "geometry_match": "2 of 4 (heads only); hidden 4096 vs 4608, layers 94 vs 50", "class": "closest head-config match found anywhere"},
+    {"repo": "google/gemma-2-27b", "model_type": "gemma2", "layers": 46, "hidden": 4608, "q_heads": 32, "kv_heads": 16, "head_dim": 128, "experts": "dense", "vocab": 256000, "shared_with_subject": ["hidden 4608 EXACT — the ONLY model found with this hidden", "partial-RoPE design lineage (rope_pct family)", "query_pre_attn_scalar 144 = 4608/32"], "geometry_match": "1 of 4; dense vs MoE, vocab alien, 46 layers", "class": "only hidden-dimension hit"},
+    {"repo": "openai/gpt-oss-120b (and -20b)", "model_type": "gpt_oss", "layers": 36, "hidden": 2880, "q_heads": 64, "kv_heads": 8, "head_dim": 64, "experts": "128 x 2880, top-4, 0 shared, router AUX LOSS 0.9 (not aux-free)", "vocab": 201088, "attn_pattern": "sliding(128)/full hybrid", "shared_with_subject": ["64 Q heads", "attention sink token concept (self_attn.sinks)", "attention_bias true"], "geometry_match": "1 of 4; sink parametrization differs (per-head scalar vs per-KV-head 128-dim vectors)", "class": "sink-token lineage, not a geometry donor"},
+    {"repo": "deepseek-ai/DeepSeek-V3 / V3-0324 / V3.1 / R1", "model_type": "deepseek_v3", "layers": 61, "hidden": 7168, "q_heads": 128, "kv_heads": 128, "attn": "MLA (nope 128 / rope 64 / v 128)", "experts": "256 x 2048, top-8, 1 shared", "vocab": 129280, "shared_with_subject": ["routed_scaling_factor 2.5 EXACT", "noaux_tc aux-free routing + e_score_correction_bias EXACT mechanism", "MTP tensor names byte-identical (eh_proj/shared_head/enorm/hnorm)", "head-dim trio 128/64/128", "first-k-dense layout"], "geometry_match": "0 of 4; MLA vs GQA", "class": "strongest design/code lineage; zero geometry"},
+    {"repo": "baidu/ERNIE-4.5-21B-A3B-Thinking", "model_type": "ernie4_5_moe", "layers": 28, "hidden": 2560, "q_heads": 20, "kv_heads": 4, "head_dim": 128, "experts": "64 x 1536, top-6, 2 shared, moe_use_aux_free=true", "vocab": 103424, "shared_with_subject": ["4 KV heads", "aux-free routing", "2 shared experts", "MTP (ERNIE-4.5-300B: use_mtp=1, 64 q heads)"], "geometry_match": "1 of 4", "class": "design-adjacent Chinese MoE lineage"},
+    {"repo": "baidu/ERNIE-4.5-300B-A47B-PT", "layers": 54, "hidden": 8192, "q_heads": 64, "kv_heads": 8, "experts": "64 x 3584", "shared_with_subject": ["64 Q heads", "aux-free", "MTP"], "geometry_match": "1 of 4"},
+    {"repo": "zai-org/GLM-4.5-Air", "model_type": "glm4_moe", "layers": 46, "hidden": 4096, "q_heads": 96, "kv_heads": 8, "head_dim": 128, "partial_rotary_factor": 0.5, "experts": "128 x 1408, top-8, 1 shared", "vocab": 151552, "mtp": 1, "shared_with_subject": ["partial RoPE", "MTP", "first-k-dense"], "geometry_match": "0 of 4"},
+    {"repo": "zai-org/GLM-4.6", "layers": 92, "hidden": 5120, "q_heads": 96, "kv_heads": 8, "experts": "160 x 1536, top-8, 1 shared", "geometry_match": "0 of 4"},
+    {"repo": "tencent/Hunyuan-A13B-Instruct", "model_type": "hunyuan_v1_moe", "layers": 32, "hidden": 4096, "q_heads": 32, "kv_heads": 8, "head_dim": 128, "experts": "64, per-layer mixed widths [1536,512], use_qk_norm=true", "vocab": 128167, "shared_with_subject": ["QK-norm concept (Pangu uses key-only variant)", "dense_list ~ mlp_only_layers concept"], "geometry_match": "0 of 4"},
+    {"repo": "MiniMaxAI/MiniMax-M1", "layers": 80, "hidden": 6144, "q_heads": 64, "kv_heads": 8, "head_dim": 128, "attn": "lightning/full hybrid", "vocab": 200064, "shared_with_subject": ["64 Q heads"], "geometry_match": "1 of 4"},
+    {"repo": "MiniMaxAI/MiniMax-M2", "layers": 62, "hidden": 3072, "q_heads": 48, "kv_heads": 8, "head_dim": 128, "rotary_dim": 64, "qk_norm": "per_layer", "experts": "256 x 1536, top-8, sigmoid scoring", "mtp": true, "shared_with_subject": ["partial rotation (rotary_dim 64)", "QK-norm", "MTP", "sigmoid aux-free-ish routing"], "geometry_match": "0 of 4"},
+    {"repo": "Qwen/Qwen3-Next-80B-A3B-Instruct", "model_type": "qwen3_next", "layers": 48, "hidden": 2048, "q_heads": 16, "kv_heads": 2, "head_dim": 256, "partial_rotary_factor": 0.25, "experts": "512 x 512, top-10", "vocab": 151936, "shared_with_subject": ["partial RoPE rotating exactly 64 dims/head (0.25 x 256 = 64 = subject's qk_rope_dim)", "wide-Q expansion pattern (4096/2048 = 2.0 vs subject 2.67)", "mlp_only_layers field name (identical)", "Qwen code lineage"], "geometry_match": "0 of 4", "class": "closest wide-head + partial-RoPE design kin; tiny geometry"},
+    {"repo": "moonshotai/Kimi-K2-Instruct", "layers": 61, "hidden": 7168, "q_heads": 64, "kv_heads": 64, "attn": "MLA (128/64/128)", "experts": "384 x 2048, top-8, 1 shared", "vocab": 163840, "shared_with_subject": ["head-dim trio", "MTP"], "geometry_match": "0 of 4"},
+    {"repo": "moonshotai/Kimi-Linear-48B-A3B-Instruct", "layers": 27, "hidden": 2304, "q_heads": 32, "kv_heads": 32, "attn": "hybrid linear, MLA dims 128/64/128", "experts": "256 x 1024", "geometry_match": "0 of 4"},
+    {"repo": "inclusionAI/Ling-Flash-2.0", "layers": 32, "hidden": 4096, "q_heads": 32, "kv_heads": 4, "head_dim": 128, "partial_rotary_factor": 0.5, "experts": "256 x 1024, top-8", "vocab": 157184, "shared_with_subject": ["4 KV heads", "partial RoPE"], "geometry_match": "1 of 4"},
+    {"repo": "inclusionAI/Ling-1T", "layers": 80, "hidden": 8192, "q_heads": 64, "kv_heads": 8, "experts": "256 x 2048, top-8", "geometry_match": "1 of 4 (64 Q heads)"},
+    {"repo": "Qwen/Qwen3-32B (dense)", "layers": 64, "hidden": 5120, "q_heads": 64, "kv_heads": 8, "head_dim": 128, "geometry_match": "1 of 4 (64 Q heads)"},
+    {"repo": "Qwen/Qwen3-30B-A3B-Instruct-2507", "layers": 48, "hidden": 2048, "q_heads": 32, "kv_heads": 4, "head_dim": 128, "experts": "128 x 768, top-8", "geometry_match": "1 of 4 (4 KV heads)"},
+    {"repo": "stepfun-ai/step3", "layers": 61, "hidden": 7168, "q_heads": 64, "head_dim": 256, "experts": "48 x 5120", "vocab": 128815, "geometry_match": "1 of 4 (64 Q heads)"},
+    {"repo": "Tele-AI/TeleChat2-115B", "layers": 96, "hidden": 8192, "n_head": 64, "num_key_value_heads": 8, "vocab": 131072, "geometry_match": "1 of 4 (64 Q heads)"},
+    {"repo": "internlm/Intern-S1", "layers": 94, "hidden": 4096, "q_heads": 64, "kv_heads": 4, "head_dim": 128, "vocab": 153216, "shared_with_subject": ["64 Q + 4 KV heads (2 of 4, like Qwen3-235B)"], "geometry_match": "2 of 4 (heads only); 94 layers, hidden 4096"},
+    {"repo": "bigcode/starcoder2-15b", "layers": 40, "hidden": 6144, "q_heads": 48, "kv_heads": 4, "geometry_match": "1 of 4 (4 KV heads)"},
+    {"repo": "ByteDance-Seed/Seed-OSS-36B-Base", "layers": 64, "hidden": 5120, "q_heads": 80, "kv_heads": 8, "dense": true, "vocab": 155136, "geometry_match": "0 of 4"},
+    {"repo": "allenai/OLMoE-1B-7B-0924", "layers": 16, "hidden": 2048, "q_heads": 16, "kv_heads": 16, "experts": "64 x 1024, top-8", "geometry_match": "0 of 4"},
+    {"repo": "deepseek-ai/DeepSeek-V2-Lite", "layers": 27, "hidden": 2048, "q_heads": 16, "kv_heads": 16, "attn": "MLA (128/64/128)", "experts": "64 x 1408, top-6, 2 shared", "geometry_match": "0 of 4"},
+    {"repo": "microsoft/Phi-4", "layers": 40, "hidden": 5120, "q_heads": 40, "kv_heads": 10, "geometry_match": "0 of 4"},
+    {"repo": "ibm-granite/granite-4.0-h-small", "layers": 40, "hidden": 4096, "q_heads": 32, "kv_heads": 8, "experts": "72 x 768", "geometry_match": "0 of 4"},
+    {"repo": "ServiceNow-AI/Apriel-1.5-15B-Thinker", "layers": 48, "hidden": 5120, "q_heads": 32, "kv_heads": 8, "head_dim": 128, "vocab": 131072, "geometry_match": "0 of 4"},
+    {"repo": "mistralai/Mistral-Small-3.1-24B / Mixtral-8x22B / Yi-1.5-34B / gemma-3-27b / internlm3-8b", "geometry_match": "0 of 4", "note": "checked and excluded"}
+  ],
+
+  "unverified_or_unreachable": [
+    "nvidia Nemotron-H-8B/47B: config 404s at every plausible repo id tried (nvidia/Nemotron-H-*, NemotronH-*); publicly documented as Mamba-hybrid MoEs — hybrid SSM attention makes them non-comparable to R-72B's full attention regardless; excluded on architecture",
+    "tencent/Tencent-Hunyuan-Large: /resolve/main/config.json serves a 17-byte 'downloads counted' artifact instead of JSON (repo quirk); public docs put it at 8192 hidden / 64 heads / MLA-ish; excluded on hidden size",
+    "Dou/Doubao large MoEs beyond Seed-OSS-36B: no open weights; Seed-OSS-36B checked (0 of 4)",
+    "Kimi K2 base, Step-3 base, Ling-1T variants: instruct/base share geometry with the checked siblings",
+    "GPT-family closed models, Grok, Qwen3-Next base: not open-weights or covered by checked siblings"
+  ],
+
+  "geometry_matching_summary": {
+    "target": "(50 layers, 4608 hidden, 64 Q heads, 4 KV heads)",
+    "exact_4tuple_matches": 0,
+    "exact_3of4_matches": 0,
+    "exact_2of4_matches": ["Qwen/Qwen3-235B-A22B (64, 4 + o_proj input 8192; 94 layers, 4096 hidden)", "internlm/Intern-S1 (64, 4; 94 layers, 4096 hidden)"],
+    "exact_1of4_matches": {
+      "hidden_4608": ["google/gemma-2-27b (the only model found; dense, 46 layers, 32/16 heads, vocab 256k)"],
+      "layers_50": ["none"],
+      "q64_kv4": ["Qwen3-235B-A22B", "Intern-S1"],
+      "q64": ["gpt-oss-20b/120b", "MiniMax-M1", "ERNIE-4.5-300B", "step3", "TeleChat2-115B", "Ling-1T", "Kimi-K2", "Qwen3-32B"],
+      "kv4": ["ERNIE-4.5-21B", "Ling-Flash-2.0", "Qwen3-30B-A3B", "starcoder2-15b"]
+    },
+    "distinctive_fingerprints": [
+      "Wide-Q: q_total 12288 = 2.67x hidden (4608). No open model checked has q expansion above 2.0 (Qwen3-Next at 2.0, head 256). A weight-preserving upcycle would have to keep donor qkv shapes; no donor has anything close.",
+      "Head-dim trio 128 nope / 64 rope / 128 v is exactly DeepSeek's MLA trio, but applied as plain GQA 16:1 without latent compression — a design not present in any open model (MLA models use 128/128 heads; GQA models use uniform head dims).",
+      "rope_theta 25600000 + vocab 153600 + tokenizer bytes are shared with exactly one model family on Earth: openPangu Ultra-MoE-718B (in-house)."
+    ],
+    "element_aligned_probe_availability": "NONE for any candidate. Every candidate differs in hidden_size and/or head_dim, so no two tensors of the same shape exist on both sides (o_proj [4608,8192] vs Qwen3-235B [4096,8192] shares only the column count; embeddings differ in both vocab and width). Even the in-family Ultra-MoE pair (same vocab 153600, same tokenizer) differs in embedding width (7680 vs 4608), so per-token cosine is undefined. The entire element-aligned instrument class of the Pangu campaign is inapplicable."
+  },
+
+  "feature_lineage_map": {
+    "preamble": "Design/code inheritance indicates which families Huawei's team was adjacent to. It is NOT weight evidence — the Pangu case states this explicitly (final_verdict.md: 'the conceded transformers code reuse is not weight evidence').",
+    "features": [
+      {"feature": "Aux-free sigmoid routing (router_enable_expert_bias + e_score_correction_bias + norm_topk_prob + routed_scaling_factor 2.5)", "precedent": "DeepSeek-V3 noaux_tc — constants and mechanism byte-level identical in config; ERNIE-4.5 independently aux-free", "strength": "very strong code/design inheritance"},
+      {"feature": "MTP module (eh_proj, shared_head.head/norm, enorm, hnorm, own embed_tokens)", "precedent": "DeepSeek-V3 — tensor names identical to DeepSeek-V3's MTP", "strength": "very strong code/design inheritance"},
+      {"feature": "Parametric sink token (param_sink_key/value, 128-dim learned per-KV-head K/V)", "precedent": "gpt-oss self_attn.sinks is the closest public precedent but is a per-head scalar logit bias, not a learned K/V vector; concept from StreamingLLM attention sinks", "strength": "concept-level adjacency; parametrization is Pangu's own (param_sink_with_value)"},
+      {"feature": "Partial RoPE on 1/3 dims (64 of 192)", "precedent": "Gemma (rope_pct), Qwen3-Next (partial_rotary_factor 0.25 — also exactly 64 rotated dims/head), GLM-4.5 (0.5)", "strength": "common 2025 design pattern, multi-lineage"},
+      {"feature": "K-Norm (key-only RMS norm)", "precedent": "QK-Norm family (gpt-oss q/k norms, MiniMax-M2, Hunyuan); key-only variant claimed by Huawei as their own cost reduction", "strength": "adjacent to QK-norm lineage"},
+      {"feature": "Depth-scaled sandwich norm (3 norms/layer)", "precedent": "in-family: Ultra-MoE-718B has sandwich_norm=true with the same constants", "strength": "in-house continuity"},
+      {"feature": "mlp_only_layers field name", "precedent": "Qwen3-Next (identical field name); DeepSeek first_k_dense_replace concept", "strength": "Qwen code adjacency, consistent with the Qwen-team copyright header in configuration_pangu_moe.py"},
+      {"feature": "Tokenizer/vocab/rope_theta", "precedent": "in-family only: byte-identical SentencePiece across Pro MoE / Embedded / Ultra-MoE / R-72B; vocab extended 153376 -> 153600; rope_theta 25.6e6 = Ultra-MoE exactly", "strength": "in-house data-stack continuity"},
+      {"feature": "GQA 16:1 with 64/4", "precedent": "Qwen3-235B-A22B and Intern-S1 are the only open models with 64 Q / 4 KV", "strength": "head-count coincidence; both fail all other dims"}
+    ],
+    "families_huawei_was_adjacent_to": ["DeepSeek (routing + MTP, strongest)", "Qwen (config/modeling code copyright; mlp_only_layers; GQA head counts of 235B)", "OpenAI gpt-oss (sink concept)", "Gemma/Qwen3-Next/GLM (partial RoPE)", "own Pangu line (tokenizer, vocab, rope_theta, sandwich norm, Ultra-MoE architecture constants)"]
+  },
+
+  "feasibility_ranking": [
+    {
+      "rank": 1,
+      "candidate": "Qwen/Qwen3-235B-A22B",
+      "why": "Only plausible external geometry toehold: 64/4 head config exact, o_proj input dim 8192 exact (columns align per Q head at 128 dims), Qwen code adjacency already established by the copyright header, and the Pro MoE case's witness pool is Qwen-family (reusable calibration).",
+      "geometry_match": "partial — no element-aligned gate constructible (hidden 4096 vs 4608; layers 94 vs 50)",
+      "probe_type": "permutation-invariant only: per-head o_proj column-block canonical correlations across the 8192-dim shared input space; Qwen-family witness orientation (the pooled-SVD delta-overlap instrument from the Pro MoE campaign) with R-72B as subject; head-count-matched random nulls.",
+      "anchor_witness": "anchor: Qwen3-235B-A22B -> a known Qwen3-235B finetune through the same pipeline; witnesses: the four frozen Qwen-14B finetunes from the Pangu campaign do not apply at this geometry — new witnesses needed (Qwen3-235B finetunes), which barely exist openly; this materially weakens the test.",
+      "expected_power": "LOW. Per the Pangu case, permutation-invariant/layer-statistic probes saturate for unrelated same-architecture pairs (sigma-curve 0.85-0.95; s_MSA 0.24-0.74 independent band) and do not discriminate. A negative result would be uninformative; only an extreme positive (near-anchor) would mean anything.",
+      "ranged_fetch_cost": "subject attention ~10 GB bf16 (5.0B params, 51 shards, index available); Qwen3-235B attention ~17 GB bf16 (94 layers x ~92M params). ~27 GB total, sparse ranged fetch with per-window sha256 as in the Pro MoE campaign."
+    },
+    {
+      "rank": 2,
+      "candidate": "google/gemma-2-27b",
+      "why": "The only model with hidden 4608; partial-RoPE lineage home. A donor hypothesis here would be 'Pangu reused Gemma-2-27B's residual-stream width' — weak, but it is the single exact dimension.",
+      "geometry_match": "1 of 4; dense vs MoE; vocab alien (256k vs 153.6k); no tensor of matching shape exists.",
+      "probe_type": "none element-aligned; only layer-statistic / shape-family probes (quarantined class in the Pangu methodology — demonstration-only).",
+      "anchor_witness": "gemma-2-27b -> gemma-2-27b-it finetune anchor exists and is cheap.",
+      "expected_power": "VERY LOW — the non-discriminating instrument class. Not worth running as a gate.",
+      "ranged_fetch_cost": "subject ~10 GB + gemma-2-27b attention ~5 GB."
+    },
+    {
+      "rank": 3,
+      "candidate": "deepseek-ai/DeepSeek-V3 (or V3-0324)",
+      "why": "Strongest design/code inheritance (routing constants, MTP tensor names). If any code-level copy-paste extended to initialization recipes or expert clones, this is where it would show. But MLA vs GQA makes attention non-comparable; only the MoE layer is shape-adjacent (expert width 2048 vs 1280 — no match either).",
+      "probe_type": "structural only: MTP module wiring comparison (identical naming already established from the index — no weights needed for that part); router e_score_correction_bias distribution comparison (shapes [80] vs [256] — not aligned).",
+      "anchor_witness": "DeepSeek-V3 -> R1 (same base, different post-training) would be the natural anchor pair.",
+      "expected_power": "VERY LOW for weights; the lineage question is already answered at the code level without any fetch.",
+      "ranged_fetch_cost": "subject ~10 GB + V3 MLA attention ~18 GB."
+    },
+    {
+      "rank": 4,
+      "candidate": "openai/gpt-oss-120b",
+      "why": "Sink-token lineage. Compare param_sink parametrization: gpt-oss self_attn.sinks is [num_heads] scalars; Pangu param_sink_key/value are per-KV-head 128-dim vectors — different mechanism, established from configs/index alone. Nothing further to test at weight level.",
+      "expected_power": "NONE beyond what metadata already shows.",
+      "ranged_fetch_cost": "gpt-oss-120b attention ~2 GB if ever needed."
+    },
+    {
+      "rank": 5,
+      "candidate": "In-family: openPangu-Ultra-MoE-718B and Pangu Pro MoE (sanity/negative control, not a donor accusation)",
+      "why": "Same tokenizer bytes, same vocab (Ultra), same rope_theta, same routing constants. The realistic alternative to from-scratch is not an external donor but in-house weight reuse from the 718B run. Ultra is MLA 7680-hidden — no shape match; Pro MoE is 5120-hidden — no shape match. No element-aligned probe exists even here (embedding widths differ).",
+      "expected_power": "No gate constructible; documentation-level continuity only.",
+      "note": "This in-family continuity is also the strongest EXPLANATION for R-72B: a GQA little-sibling of Ultra-MoE-718B on the same tokenizer/data stack, designed for cheaper inference."
+    }
+  ],
+
+  "plausibility_verdict": {
+    "bottom_line": "No open model is a plausible weight-level donor for openPangu-R-72B-2512 on the evidence available. The from-scratch claim is consistent with everything observable and no cheaper hypothesis has a geometric toehold.",
+    "geometry_ruled_out": "All candidates fail at least 2 of the 4 core dims. gpt-oss, Qwen3-Next, OLMoE, DeepSeek-V2-Lite, Ling-Coder-lite, ERNIE-21B, Hunyuan-A13B, MiniMax-M2, granite, Apriel, Seed-OSS, StarCoder2, Phi-4, TeleChat2, Mixtral, Yi, Mistral, internlm3, gemma-3: excluded on geometry alone (fail >=3 of 4, most fail all 4).",
+    "survivors_after_geometry": "Only three survive as 'worth naming at all', all with weak-to-very-low test power: Qwen3-235B-A22B (head config + code adjacency), gemma-2-27b (hidden only), DeepSeek-V3 (design lineage only). None admits an element-aligned probe, so the instrument class that carried the Pro MoE verdict (byte-identity, element-aligned QPS, permutation transfer, witness delta-overlap with anchor calibration) is inapplicable in every case.",
+    "why_upcycling_is_implausible_here": [
+      "Pro MoE matched Qwen2.5-14B exactly on geometry (48, 5120, 40, 8) — that is what made an upcycling accusation testable and worth testing. R-72B matches nothing: 50 layers is unique, hidden 4608 exists only in dense Gemma-2-27B, and the 12288-dim wide-Q attention has no open-model precedent at any scale.",
+      "A weight-preserving upcycle must keep donor tensor shapes (the KAT/Pro MoE campaign proved drift-aware detection works when shapes match). With no shape matches anywhere, any hypothetical derivation would have to be shape-destroying surgery (re-projection, re-sharding, hidden resize), for which no probe — and no public precedent of a successful silent upcycle — exists.",
+      "The design is internally coherent as an in-house derivative: R-72B shares tokenizer bytes, vocab 153600, rope_theta 25.6e6, sandwich norm, routing constants (2.5, top-8, aux-free) and MTP with Ultra-MoE-718B, differing mainly by GQA-for-MLA and scale. The parsimonious explanation is a second model on the same in-house recipe and data stack.",
+      "Base rate: Huawei demonstrably trains at scale on Ascend — openPangu-2.0 training code is public, a 718B-parameter MoE exists in the open line, and 24T tokens over 74B total is within their documented capability. The prior for external upcycling is therefore far lower than it was for Pro MoE, where matching geometry demanded a test."
+    ],
+    "if_a_test_must_be_run": "Rank-1 (Qwen3-235B) only, scoped as exploratory: Qwen3-235B->finetune anchor through the identical pipeline, permutation-invariant head-level o_proj canonical correlations, witness orientation with newly-vetted Qwen3-235B witnesses, pre-registered nulls at matched head counts. State up front that a negative result is uninformative (non-discriminating instrument class) and only an anchor-level positive would be evidence. Estimated cost ~27 GB sparse ranged fetch, no full downloads.",
+    "honest_uncertainties": [
+      "Only open models were surveyed; closed models (GPT, Grok, Doubao-large, Step-3 internals, Nemotron-H weights) are unverifiable. Nothing can be said about them beyond their published specs where those exist (e.g. Nemotron-H is a Mamba hybrid — excluded on architecture).",
+      "Hunyuan-Large and Nemotron-H configs could not be fetched (repo quirks); both are excluded on publicly documented hidden sizes (8192) and hybrid/MLA attention.",
+      "A donor with (50, 4608, 64, 4) that is not publicly released — e.g. an internal Huawei dense intermediate — cannot be excluded by any external analysis. That scenario is not a 'derivation from an existing model' in the public-accusation sense.",
+      "The mirror config discrepancy (rope_theta 10000 vs 25.6e6, maxpos 4096 vs 131072) means any future weight work must pin the official gated revision and repeat the Pro-MoE-style fidelity check before analysis."
+    ]
+  }
+}

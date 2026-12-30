@@ -1,0 +1,118 @@
+{
+  "contract": {
+    "digest": {
+      "alg": "sha256",
+      "value": "fb4b83d5491fe49d33b6cefec8b6da77a98fc36ee26ff9cbe87133a50c4a6f84"
+    },
+    "id": "urn:aibom:contract:lineage:1",
+    "mediaType": "application/json",
+    "version": "1.0"
+  },
+  "envelope": "urn:aibom:assessment-record:1",
+  "envelopeVersion": "1.0",
+  "id": "sha256:cf32826eedf23db2432ea503de7f4157433326fe3747fd582e1d64714511c8ca",
+  "issuedAt": "2026-12-20T09:00:00Z",
+  "issuer": "https://example.org/verifier",
+  "kind": "run",
+  "lifecycle": {
+    "state": "active"
+  },
+  "result": {
+    "schema": {
+      "digest": {
+        "alg": "sha256",
+        "value": "d83ebfb96a4c7dde6ab2821d8613a8e25075eb98f8edaa0dc481b4784971b750"
+      },
+      "uri": "urn:aibom:schema:lineage-run:1",
+      "version": "1.0"
+    },
+    "type": "urn:aibom:result:lineage-run:1",
+    "typeVersion": "1.0",
+    "value": {
+      "failure": {
+        "attemptedRole": "candidate",
+        "attemptedType": "rep:manifest",
+        "reason": "not_assessable",
+        "status": "cannot_analyse"
+      },
+      "referenceSet": {
+        "digest": {
+          "alg": "sha256",
+          "value": "616653eb654815310ea8d04bb29f0b67c56f4053bfe516da82db4615f302956b"
+        },
+        "type": "urn:aibom:rep:catalogue-rows"
+      },
+      "relation": "descent",
+      "statistic": {
+        "unit": "log10_lr",
+        "value": null
+      },
+      "transformationClass": "training_descent"
+    }
+  },
+  "run": {
+    "coverage": {
+      "examined": 0,
+      "total": 224,
+      "unit": "tensors"
+    },
+    "endedAt": "2026-12-20T08:59:30Z",
+    "inputs": [
+      {
+        "digest": {
+          "alg": "sha256",
+          "value": "f034d1e95d9e29fec70b65bfed87cf95acf32bbec06026e254b8020ab3d5d892"
+        },
+        "role": "candidate",
+        "type": "rep:manifest"
+      },
+      {
+        "digest": {
+          "alg": "sha256",
+          "value": "3d61c5711725bbbbb849a6bfdab9fea9992f6058da199bb6ccbdaddfb91e649d"
+        },
+        "role": "candidate",
+        "type": "urn:aibom:rep:tensor-subset"
+      },
+      {
+        "digest": {
+          "alg": "sha256",
+          "value": "616653eb654815310ea8d04bb29f0b67c56f4053bfe516da82db4615f302956b"
+        },
+        "role": "reference_set",
+        "type": "urn:aibom:rep:catalogue-rows"
+      }
+    ],
+    "method": {
+      "digest": {
+        "alg": "sha256",
+        "value": "a9021ca6c854bee5af5f59615d24d304dfffa0fb864e34fcaa92e23a56783cdb"
+      },
+      "id": "urn:aibom:method:compare",
+      "version": "2.0"
+    },
+    "reasons": [
+      "not_assessable"
+    ],
+    "startedAt": "2026-12-20T08:59:00Z",
+    "status": "cannot_analyse"
+  },
+  "subjects": [
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "6c51444248de05d28987673a1e494e2b461ee896f993e442a38fdec0e5fb4613"
+      },
+      "role": "tested",
+      "type": "rep:manifest"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "bc7d794043d0bff3abcabe692974ea0d1cee636a052738f5ffb50e56b7dff789"
+      },
+      "role": "tested",
+      "type": "urn:aibom:rep:tensor-subset"
+    }
+  ]
+}

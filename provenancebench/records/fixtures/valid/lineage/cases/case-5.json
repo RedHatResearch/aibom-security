@@ -1,0 +1,142 @@
+{
+  "claim": {
+    "asserter": "https://example.org/publisher",
+    "id": "claim-2026-12-20-identity",
+    "parameters": {
+      "candidate": {
+        "digest": {
+          "alg": "sha256",
+          "value": "30c89e4b8cd017a8e3bcb7814517c76f1f9db7f45701b246f88c571111ba6c2c"
+        },
+        "type": "rep:manifest"
+      },
+      "candidateTensor": {
+        "digest": {
+          "alg": "sha256",
+          "value": "605781e5639315f8c2f278fde7dbb85e7009debc98b17c9c2d2f90d174e2f1e1"
+        },
+        "type": "urn:aibom:rep:tensor-subset"
+      },
+      "declared_completeness": "complete",
+      "declared_depth": "any",
+      "declared_origin": "explicit",
+      "declared_relation": {
+        "scheme": "urn:aibom:identity:1",
+        "term": "canonical_tensor_equality"
+      },
+      "mode": "identity",
+      "predicateLabel": "checksum"
+    },
+    "predicate": "urn:aibom:lineage:predicate:identical-content:1",
+    "source": {
+      "digest": {
+        "alg": "sha256",
+        "value": "8abf2d99a4da538d5e10a9359c05e41286f7ae837b7f5b15a0fdbb72724b8d57"
+      },
+      "mediaType": "text/markdown",
+      "role": "claim-source",
+      "uri": "https://example.org/models/candidate/README.md"
+    }
+  },
+  "contract": {
+    "digest": {
+      "alg": "sha256",
+      "value": "fb4b83d5491fe49d33b6cefec8b6da77a98fc36ee26ff9cbe87133a50c4a6f84"
+    },
+    "id": "urn:aibom:contract:lineage:1",
+    "mediaType": "application/json",
+    "version": "1.0"
+  },
+  "decision": {
+    "coverage": {
+      "examined": 224,
+      "total": 224,
+      "unit": "tensors"
+    },
+    "outcome": "satisfied"
+  },
+  "envelope": "urn:aibom:assessment-record:1",
+  "envelopeVersion": "1.0",
+  "evidence": [
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "8abf2d99a4da538d5e10a9359c05e41286f7ae837b7f5b15a0fdbb72724b8d57"
+      },
+      "mediaType": "text/markdown",
+      "role": "claim-source",
+      "uri": "https://example.org/models/candidate/README.md"
+    }
+  ],
+  "id": "sha256:4d9312bd05c2c065b7943bd2dbb061417366eeaeb5b4efc56a257432218dc2d5",
+  "issuedAt": "2026-12-20T10:00:00Z",
+  "issuer": "https://example.org/verifier",
+  "kind": "decision",
+  "lifecycle": {
+    "expiresAt": "2027-12-20T10:00:00Z",
+    "state": "active"
+  },
+  "observations": [
+    {
+      "id": "sha256:3c5cc0417a030951e7437a4973ba4edafdbd1b02eeb92fef74cc96c829400fb7",
+      "mediaType": "application/vnd.aibom.assessment-record+json",
+      "uri": "urn:aibom:record:sha256:3c5cc0417a030951e7437a4973ba4edafdbd1b02eeb92fef74cc96c829400fb7"
+    }
+  ],
+  "policy": {
+    "digest": {
+      "alg": "sha256",
+      "value": "8d2248190cb61b82bbb521684fa12fe035e76faa01be7a45928426a492b07a3f"
+    },
+    "id": "urn:aibom:policy:exact-identity",
+    "parameters": {
+      "procedure": "urn:aibom:procedure:exact-identity:1"
+    },
+    "version": "1.0"
+  },
+  "result": {
+    "schema": {
+      "digest": {
+        "alg": "sha256",
+        "value": "1c1e629c1a36f70235da6cc034d6f1f63152e9a6b8bf73bac3fd334c5ad6d626"
+      },
+      "uri": "urn:aibom:schema:lineage-decision:1",
+      "version": "1.0"
+    },
+    "type": "urn:aibom:result:lineage-decision:1",
+    "typeVersion": "1.0",
+    "value": {
+      "calibration": {
+        "digest": null,
+        "domain": null,
+        "fit": null,
+        "nullDistribution": null,
+        "status": "missing"
+      },
+      "relation": "identity",
+      "score": {
+        "unit": "canonical_tensor_match",
+        "value": "1"
+      },
+      "transformationClass": "identity"
+    }
+  },
+  "subjects": [
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "9dc0d28dbdaa05fdb95339c1c0acfa019d6b8c6cfb00f6b65d6cb78a67a6111d"
+      },
+      "role": "tested",
+      "type": "rep:manifest"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "8d7afb92613b0be1c7a2bd2956e79511a3f65abd94649f0be9c4d8d555abc70b"
+      },
+      "role": "tested",
+      "type": "urn:aibom:rep:tensor-subset"
+    }
+  ]
+}

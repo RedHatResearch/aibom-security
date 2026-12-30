@@ -1,0 +1,1229 @@
+{
+  "$defs": {
+    "BenchmarkBinding": {
+      "additionalProperties": false,
+      "description": "The benchmark under test.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the benchmark definition bytes."
+        },
+        "id": {
+          "description": "Benchmark URI.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        },
+        "revision": {
+          "description": "Benchmark revision under test.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "version": {
+          "description": "Benchmark version.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "revision",
+        "digest"
+      ],
+      "type": "object"
+    },
+    "BenchmarkRunValue": {
+      "additionalProperties": false,
+      "description": "Benchmark run observation: bindings, metrics, sample counts.",
+      "properties": {
+        "benchmark": {
+          "$ref": "#/$defs/BenchmarkBinding",
+          "description": "Benchmark under test."
+        },
+        "configuration": {
+          "additionalProperties": false,
+          "description": "The evaluation configuration artifact.",
+          "properties": {
+            "digest": {
+              "$ref": "#/$defs/Digest",
+              "description": "Digest over the configuration."
+            }
+          },
+          "required": [
+            "digest"
+          ],
+          "type": "object"
+        },
+        "dataset": {
+          "$ref": "#/$defs/DatasetBinding",
+          "description": "Dataset snapshot binding."
+        },
+        "externalResults": {
+          "description": "External results imported or referenced.",
+          "items": {
+            "$ref": "#/$defs/ExternalResult",
+            "description": "One external result."
+          },
+          "type": "array"
+        },
+        "harness": {
+          "$ref": "#/$defs/HarnessBinding",
+          "description": "Harness binding."
+        },
+        "method": {
+          "$ref": "#/$defs/MethodBinding",
+          "description": "Method under test binding."
+        },
+        "metrics": {
+          "description": "Measured metrics.",
+          "items": {
+            "$ref": "#/$defs/Metric",
+            "description": "One metric measurement."
+          },
+          "type": "array"
+        },
+        "sampleCounts": {
+          "$ref": "#/$defs/SampleCounts",
+          "description": "Sample accounting."
+        },
+        "subject": {
+          "$ref": "#/$defs/SubjectBinding",
+          "description": "Tested subject binding."
+        }
+      },
+      "required": [
+        "benchmark",
+        "subject",
+        "harness",
+        "method",
+        "dataset",
+        "configuration",
+        "metrics",
+        "sampleCounts"
+      ],
+      "type": "object"
+    },
+    "Claim": {
+      "additionalProperties": false,
+      "description": "The assertion under test, not a detector's label.",
+      "properties": {
+        "asserter": {
+          "description": "Optional URI of the party that made the claim.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        },
+        "id": {
+          "description": "Optional local identifier; MUST NOT carry the claim mode.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "parameters": {
+          "description": "Claim parameters; shape fixed by the assessment contract.",
+          "type": "object"
+        },
+        "predicate": {
+          "description": "URI naming the proposition under test.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/EvidenceRef",
+          "description": "Optional artifact the claim was read from."
+        }
+      },
+      "required": [
+        "predicate"
+      ],
+      "type": "object"
+    },
+    "ContractRef": {
+      "additionalProperties": false,
+      "description": "A digest-pinned machine-readable assessment contract reference.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the exact contract artifact bytes."
+        },
+        "id": {
+          "description": "URI identifying the assessment contract.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        },
+        "mediaType": {
+          "description": "Media type of the contract artifact.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "version": {
+          "description": "Contract version as MAJOR.MINOR.",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "digest",
+        "mediaType"
+      ],
+      "type": "object"
+    },
+    "Coverage": {
+      "additionalProperties": false,
+      "description": "How much of the declared population the method examined.",
+      "properties": {
+        "examined": {
+          "description": "Number of population units the method examined.",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "total": {
+          "anyOf": [
+            {
+              "description": "Value when present.",
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "description": "Explicit null when the value is absent.",
+              "type": "null"
+            }
+          ],
+          "description": "Population size; null only when genuinely unknown."
+        },
+        "unit": {
+          "description": "Population unit token, such as tensors.",
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "examined",
+        "total",
+        "unit"
+      ],
+      "type": "object"
+    },
+    "DatasetBinding": {
+      "additionalProperties": false,
+      "description": "The dataset snapshot binding.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the dataset snapshot bytes."
+        },
+        "id": {
+          "description": "Dataset URI.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        },
+        "revision": {
+          "description": "Dataset revision used.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "split": {
+          "description": "Dataset split used.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "split",
+        "digest"
+      ],
+      "type": "object"
+    },
+    "Decision": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "description": "An inconclusive outcome must carry at least one reason token.",
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "inconclusive"
+              }
+            },
+            "required": [
+              "outcome"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reasons": {
+                "minItems": 1
+              }
+            },
+            "required": [
+              "reasons"
+            ]
+          }
+        }
+      ],
+      "description": "The policy outcome and its reasons.",
+      "properties": {
+        "coverage": {
+          "$ref": "#/$defs/Coverage",
+          "description": "Optional coverage readback copied from the cited run."
+        },
+        "outcome": {
+          "description": "The core policy judgment about the claim.",
+          "enum": [
+            "satisfied",
+            "contradicted",
+            "inconclusive"
+          ],
+          "type": "string"
+        },
+        "reasons": {
+          "description": "Reasons; required non-empty for an inconclusive outcome.",
+          "items": {
+            "description": "Open lowercase snake-case reason token.",
+            "pattern": "^[a-z][a-z0-9_.-]*$",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "outcome"
+      ],
+      "type": "object"
+    },
+    "Digest": {
+      "additionalProperties": false,
+      "description": "Core Digest over exact bytes or RFC 8785 canonical bytes.",
+      "properties": {
+        "alg": {
+          "const": "sha256",
+          "description": "Digest algorithm; v1 allows sha256 only.",
+          "type": "string"
+        },
+        "value": {
+          "description": "64 lowercase hexadecimal digest octets.",
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "alg",
+        "value"
+      ],
+      "type": "object"
+    },
+    "EvidenceRef": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "description": "A record-typed evidence reference must carry recordId; other evidence must not.",
+          "else": {
+            "not": {
+              "required": [
+                "recordId"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "mediaType": {
+                "const": "application/vnd.aibom.assessment-record+json"
+              }
+            },
+            "required": [
+              "mediaType"
+            ]
+          },
+          "then": {
+            "required": [
+              "recordId"
+            ]
+          }
+        }
+      ],
+      "description": "A digest-pinned artifact or record relied on as evidence.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the evidence artifact bytes."
+        },
+        "mediaType": {
+          "description": "IANA media type of the evidence bytes.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "recordId": {
+          "description": "Required id of the record carried as evidence.",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "role": {
+          "description": "Evidence role fixed by the contract, such as null or fit.",
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "type": "string"
+        },
+        "uri": {
+          "description": "Retrieval hint; the digest is the identity.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "digest",
+        "mediaType"
+      ],
+      "type": "object"
+    },
+    "Extensions": {
+      "additionalProperties": {
+        "additionalProperties": false,
+        "description": "One extension: a criticality flag and a free-form value.",
+        "properties": {
+          "critical": {
+            "description": "True when a consumer that does not understand the extension MUST treat the record as unsupported.",
+            "type": "boolean"
+          },
+          "value": true
+        },
+        "required": [
+          "critical",
+          "value"
+        ],
+        "type": "object"
+      },
+      "description": "Contract-defined extensions; unknown critical members make the record unsupported for a must-understand consumer.",
+      "propertyNames": {
+        "description": "Extension name as a URI.",
+        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:"
+      },
+      "type": "object"
+    },
+    "ExternalResult": {
+      "additionalProperties": false,
+      "description": "An external result artifact imported or referenced by the run.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the external result bytes."
+        },
+        "format": {
+          "description": "External result format identifier.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "mediaType": {
+          "description": "Media type of the external result.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "metricMappings": {
+          "description": "Metric mappings into this run's metrics.",
+          "items": {
+            "additionalProperties": false,
+            "description": "One external metric mapping.",
+            "properties": {
+              "metric": {
+                "$ref": "#/$defs/MetricSelector",
+                "description": "The metric this mapping feeds."
+              },
+              "nativeName": {
+                "description": "Name in the external format.",
+                "minLength": 1,
+                "type": "string"
+              },
+              "pointer": {
+                "description": "Pointer to the value in the external format.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "metric",
+              "nativeName"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "nativeRunId": {
+          "description": "Run id in the external system, when present.",
+          "type": "string"
+        },
+        "role": {
+          "description": "Role the external result plays.",
+          "enum": [
+            "native_output",
+            "imported_source",
+            "published_reference"
+          ],
+          "type": "string"
+        },
+        "schemaVersion": {
+          "description": "Version of the external format's schema.",
+          "type": "string"
+        },
+        "uri": {
+          "description": "Retrieval hint for the artifact.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        }
+      },
+      "required": [
+        "format",
+        "role",
+        "uri",
+        "digest",
+        "mediaType"
+      ],
+      "type": "object"
+    },
+    "HarnessBinding": {
+      "additionalProperties": false,
+      "description": "The evaluation harness binding.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the harness implementation bytes."
+        },
+        "id": {
+          "description": "Harness URI.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        },
+        "revision": {
+          "description": "Harness revision used.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "version": {
+          "description": "Harness version.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "digest"
+      ],
+      "type": "object"
+    },
+    "Lifecycle": {
+      "additionalProperties": false,
+      "description": "Lifecycle state and supersession links for this record.",
+      "properties": {
+        "expiresAt": {
+          "description": "Optional RFC 3339 expiry timestamp.",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$",
+          "type": "string"
+        },
+        "state": {
+          "description": "active records are current; withdrawn records retract themselves.",
+          "enum": [
+            "active",
+            "withdrawn"
+          ],
+          "type": "string"
+        },
+        "supersedes": {
+          "description": "Record ids this record replaces under the same scope.",
+          "items": {
+            "description": "Id of the superseded record.",
+            "pattern": "^sha256:[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "state"
+      ],
+      "type": "object"
+    },
+    "Method": {
+      "additionalProperties": false,
+      "description": "The digest-pinned code or procedure that produced the run.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the method implementation bytes."
+        },
+        "id": {
+          "description": "URI identifying the method implementation.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        },
+        "mediaType": {
+          "description": "Optional media type of the method artifact.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "uri": {
+          "description": "Optional retrieval hint for the method implementation.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        },
+        "version": {
+          "description": "Publisher-defined method version.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "digest"
+      ],
+      "type": "object"
+    },
+    "MethodBinding": {
+      "additionalProperties": false,
+      "description": "The method under test binding.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the method implementation bytes."
+        },
+        "id": {
+          "description": "Method URI.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        },
+        "version": {
+          "description": "Method version.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "digest"
+      ],
+      "type": "object"
+    },
+    "Metric": {
+      "additionalProperties": false,
+      "description": "One metric measurement.",
+      "properties": {
+        "aggregation": {
+          "description": "Aggregation token, e.g. mean.",
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "type": "string"
+        },
+        "direction": {
+          "description": "Direction the metric is interpreted in.",
+          "enum": [
+            "higher_is_better",
+            "lower_is_better",
+            "informational"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "description": "Metric name token.",
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "type": "string"
+        },
+        "sampleCount": {
+          "description": "Number of samples behind the value.",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "slice": {
+          "description": "Population slice the metric covers.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "uncertainty": {
+          "$ref": "#/$defs/Uncertainty",
+          "description": "Optional uncertainty estimate."
+        },
+        "unit": {
+          "description": "Metric unit token.",
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "description": "Value when present.",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+              "type": "string"
+            },
+            {
+              "description": "Explicit null when the value is absent.",
+              "type": "null"
+            }
+          ],
+          "description": "Metric value; null when unmeasured."
+        }
+      },
+      "required": [
+        "name",
+        "slice",
+        "aggregation",
+        "value",
+        "unit",
+        "direction",
+        "sampleCount"
+      ],
+      "type": "object"
+    },
+    "MetricSelector": {
+      "additionalProperties": false,
+      "description": "Selector matching exactly one run metric.",
+      "properties": {
+        "aggregation": {
+          "description": "Aggregation token.",
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "type": "string"
+        },
+        "name": {
+          "description": "Metric name token.",
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "type": "string"
+        },
+        "slice": {
+          "description": "Population slice the metric covers.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "slice",
+        "aggregation"
+      ],
+      "type": "object"
+    },
+    "Policy": {
+      "additionalProperties": false,
+      "description": "The criteria and effective parameters used to reach the outcome.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the exact policy artifact bytes."
+        },
+        "id": {
+          "description": "URI identifying the assessment policy artifact.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        },
+        "mediaType": {
+          "description": "Media type of the policy artifact bytes.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "parameters": {
+          "description": "Effective policy parameters; shape fixed by the contract.",
+          "type": "object"
+        },
+        "uri": {
+          "description": "Retrieval hint for the policy artifact.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        },
+        "version": {
+          "description": "Publisher-defined policy version.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "digest",
+        "parameters"
+      ],
+      "type": "object"
+    },
+    "RecordRef": {
+      "additionalProperties": false,
+      "description": "A digest-pinned reference to another assessment record.",
+      "properties": {
+        "id": {
+          "description": "Content-addressed id of the cited record.",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "mediaType": {
+          "const": "application/vnd.aibom.assessment-record+json",
+          "description": "Media type of an assessment record.",
+          "type": "string"
+        },
+        "uri": {
+          "description": "Optional retrieval hint for the cited record.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "mediaType"
+      ],
+      "type": "object"
+    },
+    "ResourceRef": {
+      "additionalProperties": false,
+      "description": "A digest-pinned input artifact consumed by the run.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the input artifact bytes."
+        },
+        "mediaType": {
+          "description": "Optional IANA media type of the input bytes.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "role": {
+          "description": "Input role fixed by the contract, such as candidate.",
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "type": "string"
+        },
+        "type": {
+          "description": "Representation type of the input artifact.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "uri": {
+          "description": "Optional retrieval hint; the digest is the identity.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "digest"
+      ],
+      "type": "object"
+    },
+    "Result": {
+      "additionalProperties": false,
+      "description": "The typed result: semantics id, version, schema, and payload.",
+      "properties": {
+        "schema": {
+          "$ref": "#/$defs/SchemaRef",
+          "description": "Optional digest-pinned schema that validates the value."
+        },
+        "type": {
+          "description": "Result type URI identifying the payload semantics.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        },
+        "typeVersion": {
+          "description": "Major.minor version of the result type.",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "value": {
+          "description": "Typed payload validated by the result schema.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "typeVersion",
+        "value"
+      ],
+      "type": "object"
+    },
+    "Run": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "description": "A refusing run must carry at least one reason token.",
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "cannot_analyse",
+                  "out_of_scope"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reasons": {
+                "minItems": 1
+              }
+            },
+            "required": [
+              "reasons"
+            ]
+          }
+        }
+      ],
+      "description": "The execution record: method, inputs, status, coverage, reasons.",
+      "properties": {
+        "coverage": {
+          "$ref": "#/$defs/Coverage",
+          "description": "Population coverage of the execution."
+        },
+        "endedAt": {
+          "description": "RFC 3339 end of the execution.",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$",
+          "type": "string"
+        },
+        "inputs": {
+          "description": "Digest-pinned artifacts the method consumed.",
+          "items": {
+            "$ref": "#/$defs/ResourceRef",
+            "description": "One digest-pinned input artifact."
+          },
+          "type": "array"
+        },
+        "method": {
+          "$ref": "#/$defs/Method",
+          "description": "The method that produced this run."
+        },
+        "reasons": {
+          "description": "Reasons; required non-empty for cannot_analyse and out_of_scope.",
+          "items": {
+            "description": "Open lowercase snake-case reason token.",
+            "pattern": "^[a-z][a-z0-9_.-]*$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "startedAt": {
+          "description": "RFC 3339 start of the execution.",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$",
+          "type": "string"
+        },
+        "status": {
+          "description": "completed means the method ran; the other tokens record refusals.",
+          "enum": [
+            "completed",
+            "cannot_analyse",
+            "out_of_scope"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "method"
+      ],
+      "type": "object"
+    },
+    "SampleCounts": {
+      "additionalProperties": false,
+      "description": "Sample accounting for the run.",
+      "properties": {
+        "attempted": {
+          "description": "Samples the harness attempted.",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "failed": {
+          "description": "Samples that errored.",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "scored": {
+          "description": "Samples successfully scored.",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "skipped": {
+          "anyOf": [
+            {
+              "description": "Value when present.",
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "description": "Explicit null when the value is absent.",
+              "type": "null"
+            }
+          ],
+          "description": "Samples skipped; null when not tracked."
+        },
+        "total": {
+          "anyOf": [
+            {
+              "description": "Value when present.",
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "description": "Explicit null when the value is absent.",
+              "type": "null"
+            }
+          ],
+          "description": "Total samples; null when unknown."
+        }
+      },
+      "required": [
+        "total",
+        "attempted",
+        "scored",
+        "failed",
+        "skipped"
+      ],
+      "type": "object"
+    },
+    "SchemaRef": {
+      "additionalProperties": false,
+      "description": "A digest-pinned JSON Schema artifact reference.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the exact schema artifact bytes."
+        },
+        "uri": {
+          "description": "$id of the JSON Schema that validates the value.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        },
+        "version": {
+          "description": "Schema version, independent of the result type.",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "version",
+        "digest"
+      ],
+      "type": "object"
+    },
+    "Subject": {
+      "additionalProperties": false,
+      "description": "A digest-bound artifact the record is about; binding compares (role, type, digest).",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the subject's representation bytes."
+        },
+        "locator": {
+          "description": "Optional retrieval hint; never a substitute for the digest.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        },
+        "mediaType": {
+          "description": "Optional IANA media type of the bytes.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "role": {
+          "description": "The subject's function in the assessment, such as tested.",
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "type": "string"
+        },
+        "type": {
+          "description": "Representation type: what the digest covers, e.g. rep:manifest.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "type",
+        "digest"
+      ],
+      "type": "object"
+    },
+    "SubjectBinding": {
+      "additionalProperties": false,
+      "description": "The tested subject binding.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the subject bytes."
+        },
+        "locator": {
+          "description": "Optional retrieval hint.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "description": "Value when present.",
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "description": "Explicit null when the value is absent.",
+              "type": "null"
+            }
+          ],
+          "description": "Subject revision; null when not revision-pinned."
+        },
+        "type": {
+          "description": "Representation type of the subject.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "digest"
+      ],
+      "type": "object"
+    },
+    "Uncertainty": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "description": "A bounded interval requires its level and both endpoints.",
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "lower"
+                ]
+              },
+              {
+                "required": [
+                  "upper"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "level",
+              "lower",
+              "upper"
+            ]
+          }
+        }
+      ],
+      "description": "Uncertainty estimate; informational only.",
+      "properties": {
+        "level": {
+          "description": "Confidence level, e.g. 0.95.",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "type": "string"
+        },
+        "lower": {
+          "description": "Lower bound of the interval.",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "type": "string"
+        },
+        "method": {
+          "description": "Uncertainty method token.",
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "type": "string"
+        },
+        "resamples": {
+          "description": "Number of resamples used.",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seed": {
+          "description": "Resampling seed for reproducibility.",
+          "type": "string"
+        },
+        "standardError": {
+          "description": "Standard error estimate.",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "type": "string"
+        },
+        "upper": {
+          "description": "Upper bound of the interval.",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "method"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "urn:aibom:schema:benchmark-run:1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Benchmark run observation: bindings, metrics, sample counts.",
+  "properties": {
+    "benchmark": {
+      "$ref": "#/$defs/BenchmarkBinding",
+      "description": "Benchmark under test."
+    },
+    "configuration": {
+      "additionalProperties": false,
+      "description": "The evaluation configuration artifact.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the configuration."
+        }
+      },
+      "required": [
+        "digest"
+      ],
+      "type": "object"
+    },
+    "dataset": {
+      "$ref": "#/$defs/DatasetBinding",
+      "description": "Dataset snapshot binding."
+    },
+    "externalResults": {
+      "description": "External results imported or referenced.",
+      "items": {
+        "$ref": "#/$defs/ExternalResult",
+        "description": "One external result."
+      },
+      "type": "array"
+    },
+    "harness": {
+      "$ref": "#/$defs/HarnessBinding",
+      "description": "Harness binding."
+    },
+    "method": {
+      "$ref": "#/$defs/MethodBinding",
+      "description": "Method under test binding."
+    },
+    "metrics": {
+      "description": "Measured metrics.",
+      "items": {
+        "$ref": "#/$defs/Metric",
+        "description": "One metric measurement."
+      },
+      "type": "array"
+    },
+    "sampleCounts": {
+      "$ref": "#/$defs/SampleCounts",
+      "description": "Sample accounting."
+    },
+    "subject": {
+      "$ref": "#/$defs/SubjectBinding",
+      "description": "Tested subject binding."
+    }
+  },
+  "required": [
+    "benchmark",
+    "subject",
+    "harness",
+    "method",
+    "dataset",
+    "configuration",
+    "metrics",
+    "sampleCounts"
+  ],
+  "title": "Benchmark run result.value",
+  "type": "object"
+}

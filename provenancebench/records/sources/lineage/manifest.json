@@ -1,0 +1,257 @@
+{
+  "schema": "aibom-security.lineage-source-evidence/v1",
+  "collected_at": "2026-12-20T18:39:26Z",
+  "fixture": {
+    "candidate_base": "Qwen/Qwen3-0.6B-Base",
+    "tested_child": "Qwen/Qwen3-0.6B",
+    "claim": "The child model card declares base_model: Qwen/Qwen3-0.6B-Base.",
+    "claim_source": {
+      "path": "claim/Qwen3-0.6B.README.md",
+      "repo": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "sha256": "1ab64a26fcb3b461423b89a433a8c858f1bf8d4086f979cbb3ff878d47cf20e9",
+      "bytes": 13965,
+      "frontmatter": {
+        "base_model": [
+          "Qwen/Qwen3-0.6B-Base"
+        ]
+      },
+      "preservation": "Downloaded README bytes copied verbatim from the pinned Hub revision. No normalization or line-ending conversion."
+    },
+    "evaluation": "MPK is applied to local snapshot directories. The child is not scanned against a database containing itself, and no scan subcommand is used."
+  },
+  "environment": {
+    "platform": "Darwin arm64",
+    "os": "macOS 27.2.1 (26B131)",
+    "uv": "0.11.28",
+    "hf_cli": "1.29.0",
+    "python": "3.12.13"
+  },
+  "tool": {
+    "name": "Cisco Model Provenance Kit",
+    "distribution": "cisco-ai-provenance-kit",
+    "version": "1.2.0",
+    "install_command": "uv tool install 'git+https://github.com/cisco-ai-defense/model-provenance-kit@1.2.0'",
+    "vcs": "git",
+    "repository": "https://github.com/cisco-ai-defense/model-provenance-kit",
+    "requested_revision": "1.2.0",
+    "commit_id": "683e67825526ebea74893467380882f94dc8d8a6",
+    "help_verification": [
+      "provenancekit --help",
+      "provenancekit compare --help"
+    ],
+    "dependency_versions": {
+      "torch": "2.16.0",
+      "safetensors": "0.8.0",
+      "transformers": "5.5.4",
+      "tokenizers": "0.22.2"
+    }
+  },
+  "commands": {
+    "working_directory": "Repository root (the directory containing provenancebench/). Paths below are relative to it.",
+    "install": "uv tool install 'git+https://github.com/cisco-ai-defense/model-provenance-kit@1.2.0'",
+    "help": [
+      "provenancekit --help",
+      "provenancekit compare --help"
+    ],
+    "download_base": "hf download Qwen/Qwen3-0.6B-Base --revision da87bfb608c14b7cf20ba1ce41287e8de496c0cd --local-dir provenancebench/records/sources/lineage/.work/base",
+    "download_child": "hf download Qwen/Qwen3-0.6B --revision c1899de289a04d12100db370d81485cdf75e47ca --local-dir provenancebench/records/sources/lineage/.work/child",
+    "download_claim": "hf download Qwen/Qwen3-0.6B README.md --revision c1899de289a04d12100db370d81485cdf75e47ca --local-dir provenancebench/records/sources/lineage/.work/claim",
+    "compare": "provenancekit --verbose compare provenancebench/records/sources/lineage/.work/base provenancebench/records/sources/lineage/.work/child --json --timing --cache-dir provenancebench/records/sources/lineage/.work/cache",
+    "digest_environment_preparation": "uv run --with jcs --with safetensors python",
+    "digest_tool_versions": {
+      "jcs": "0.3.0",
+      "safetensors": "0.8.0"
+    },
+    "capture": {
+      "stdout": "> provenancebench/records/sources/lineage/.work/compare.stdout.json",
+      "stderr": "2> provenancebench/records/sources/lineage/.work/compare.stderr.log",
+      "fresh_cache": "The cache directory was removed and recreated immediately before compare; native timing.cache_hit is the string \"False\".",
+      "exit_code": 0
+    },
+    "staging_retention": {
+      "status": "Removed after verification to avoid retaining duplicate model weights.",
+      "removed_path": ".work/",
+      "removed_bytes_approx": 2733000000,
+      "reason": "The Hub snapshots, claim source, native outputs, and digests fully define the evidence. The model snapshots remain reproducible with the recorded download commands at the pinned 40-hex revisions.",
+      "consequence": "compare.native.json and compare.stderr.log retain the original .work/base and .work/child paths verbatim as provenance of the executed command; those local paths are not expected to exist after cleanup. Model file manifests and tensor-subset entries are the retained byte-level evidence."
+    }
+  },
+  "models": {
+    "base": {
+      "repo": "Qwen/Qwen3-0.6B-Base",
+      "role": "candidate_base",
+      "requested_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "resolved_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "snapshot": ".work/base",
+      "manifest_path": "base.file-manifest.jcs.json",
+      "file_manifest_digest": {
+        "path": "base.file-manifest.jcs.json",
+        "sha256": "6a5997c9eedadeac662a75020ac3ad513589137a010b521b04e3c995648be168"
+      },
+      "file_count": 11,
+      "tensor_count": 310,
+      "safetensors_sha256": "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba",
+      "safetensors_bytes": 1192135096,
+      "snapshot_retained": false
+    },
+    "child": {
+      "repo": "Qwen/Qwen3-0.6B",
+      "role": "tested_child",
+      "requested_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "resolved_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "snapshot": ".work/child",
+      "manifest_path": "child.file-manifest.jcs.json",
+      "file_manifest_digest": {
+        "path": "child.file-manifest.jcs.json",
+        "sha256": "e77990a87387a8bd81db5a96b8ec8b2853d08b1c4b7fa65c8a34d768eab6459b"
+      },
+      "file_count": 11,
+      "tensor_count": 311,
+      "safetensors_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+      "safetensors_bytes": 1503300328,
+      "snapshot_retained": false
+    }
+  },
+  "digest_definitions": {
+    "canonicalization": "RFC 8785 JSON Canonicalization Scheme (JCS), UTF-8, implemented by Python jcs 0.3.0. The digest is lowercase hex SHA-256 of the JCS serialization. The .jcs.json artifacts contain that serialization followed by one newline; the digest covers the serialization bytes before the trailing newline.",
+    "file_manifest": "An array of {path, sha256} objects sorted by path. path is POSIX-style and relative to the local snapshot root. sha256 is over the file bytes. Includes every regular Hub snapshot file except local .cache/ bookkeeping. No symlinks are present. File byte lengths are retained in the base_files/child_files inventory in digests.json.",
+    "tensor_subset": "An object containing definition, tensor counts, base_only, child_only, byte_identical_tensor_count, byte_different_tensor_count, and entries. entries is sorted by tensor name over the intersection of tensor names in the two model.safetensors headers. Each entry records name, dtype, shape, byte length, and SHA-256 of the raw stored bytes delimited by that tensor's safetensors data_offsets, separately for base and child. No dtype conversion or re-serialization is performed.",
+    "tensor_subset_digest": {
+      "path": "tensor-subset.jcs.json",
+      "sha256": "2fec7861c446dacfde13ec6af08eea89053a63b4fae1070850e96d2ff68e7e14"
+    },
+    "tensor_subset_observations": {
+      "common_tensor_count": 310,
+      "base_tensor_count": 310,
+      "child_tensor_count": 311,
+      "base_only": [],
+      "child_only": [
+        "lm_head.weight"
+      ],
+      "byte_identical_tensor_count": 7,
+      "byte_different_tensor_count": 303,
+      "byte_identical_tensors": [
+        "model.layers.21.input_layernorm.weight",
+        "model.layers.22.input_layernorm.weight",
+        "model.layers.23.input_layernorm.weight",
+        "model.layers.24.input_layernorm.weight",
+        "model.layers.25.input_layernorm.weight",
+        "model.layers.26.input_layernorm.weight",
+        "model.layers.27.input_layernorm.weight"
+      ],
+      "note": "These are byte observations only. They are not an ancestry direction test and are not used as the record verdict."
+    },
+    "mpk_native_tensor_subset": "No MPK-native tensor-subset digest is exposed in the compare JSON or CLI help. The declared subset definition above is therefore used. MPK's internal weight-signal extraction is not represented as a stable tensor-set digest.",
+    "full_digests_artifact": {
+      "path": "digests.json",
+      "sha256": "ff1b7b0f70f006ad9eabfda8ad07c5ab7eb5b0fe5ebbf80003550aba1215c4ba"
+    }
+  },
+  "native_outputs": {
+    "compare_json": {
+      "path": "compare.native.json",
+      "sha256": "83033c8bb1d223111711c82844bb3c0db8b53c2a1705b1fd4f1646d1fe351173",
+      "bytes": 835,
+      "preservation": "MPK stdout copied verbatim. Key order, whitespace, numeric values, string values, and local .work snapshot paths are unchanged."
+    },
+    "compare_stderr_log": {
+      "path": "compare.stderr.log",
+      "sha256": "d458800261b006434c803d42dae7be124934388a4c53a7ca9ed20913963101e1",
+      "bytes": 10371,
+      "preservation": "MPK stderr copied verbatim, including local absolute paths emitted by the tool and the observed model parameter estimates."
+    },
+    "download_logs": {
+      "base": {
+        "path": "hf-download-base.log",
+        "sha256": "75decff354466f4efdcfd639264d2826b1e5717ba16af177ad118b7ff07b050f"
+      },
+      "child": {
+        "path": "hf-download-child.log",
+        "sha256": "7fad9a4ec413b5e84512c5a48fe49ed823bca389dbb80a7226337c8d9e17e7ab"
+      },
+      "claim": {
+        "path": "hf-download-claim.log",
+        "sha256": "24f80a381fd4b9b1d75724492d90760c9c5aba2369773d05af92120f98e32a81"
+      }
+    }
+  },
+  "measured_observation": {
+    "signals": {
+      "eas": 0.9985,
+      "nlf": 1.0,
+      "lep": 1.0,
+      "end": 0.9912,
+      "wvc": 0.992,
+      "tfv": 0.96,
+      "voa": 1.0
+    },
+    "scores": {
+      "mfi_score": 0.9,
+      "mfi_tier": 2,
+      "mfi_match": "family",
+      "identity_score": 0.9961,
+      "tokenizer_score": 0.99,
+      "pipeline_score": 0.9961,
+      "provenance_decision": "Confirmed Match",
+      "verification": "weights_agree"
+    },
+    "interpretation": {
+      "label": "High-Confidence Match",
+      "colour": "#2ecc71"
+    },
+    "time_seconds": 5.002,
+    "timing": {
+      "total_seconds": 5.002,
+      "metadata_extract_seconds": 1.728,
+      "weight_feature_extract_seconds": 3.167,
+      "cache_hit": "False"
+    },
+    "config_inconsistent": [],
+    "observed_parameter_estimates_from_stderr": {
+      "base": 595984384,
+      "child": 595984384
+    }
+  },
+  "calibration_statement": "MPK compare output is an uncalibrated similarity observation. It supplies no probability, likelihood ratio, null distribution, or direction test. Its labels (including 'Confirmed Match' and 'High-Confidence Match') do not establish ancestry and must not be read as P(related), a likelihood ratio, a false-match rate, or evidence that the candidate is the parent rather than the child or a sibling. No threshold calibration is performed in this record.",
+  "record_outcome": {
+    "outcome": "inconclusive",
+    "reason": "calibration_missing",
+    "basis": "The MPK observation is recorded verbatim, but it cannot be mapped to a calibrated lineage verdict. The card's declared base_model relation is preserved as claim-source evidence and is not independently proven by similarity."
+  },
+  "artifacts": {
+    "claim/Qwen3-0.6B.README.md": {
+      "sha256": "1ab64a26fcb3b461423b89a433a8c858f1bf8d4086f979cbb3ff878d47cf20e9"
+    },
+    "compare.native.json": {
+      "sha256": "83033c8bb1d223111711c82844bb3c0db8b53c2a1705b1fd4f1646d1fe351173"
+    },
+    "compare.stderr.log": {
+      "sha256": "d458800261b006434c803d42dae7be124934388a4c53a7ca9ed20913963101e1"
+    },
+    "base.file-manifest.jcs.json": {
+      "sha256": "8132a7078ff6f6d0f137f6fa3ff6258edd2b2d26ab44facdd4dd1d5c681e98e9"
+    },
+    "child.file-manifest.jcs.json": {
+      "sha256": "ca10200b9c24aa8efb2626ac852b426543e338e6a6cda6ec1793af484aa340e0"
+    },
+    "tensor-subset.jcs.json": {
+      "sha256": "1853a9f3ca712d44b508b2cfa03592784290b6b3378f3c7456e43e547e807a49"
+    },
+    "digests.json": {
+      "sha256": "ff1b7b0f70f006ad9eabfda8ad07c5ab7eb5b0fe5ebbf80003550aba1215c4ba"
+    },
+    "hf-download-base.log": {
+      "sha256": "75decff354466f4efdcfd639264d2826b1e5717ba16af177ad118b7ff07b050f"
+    },
+    "hf-download-child.log": {
+      "sha256": "7fad9a4ec413b5e84512c5a48fe49ed823bca389dbb80a7226337c8d9e17e7ab"
+    },
+    "hf-download-claim.log": {
+      "sha256": "24f80a381fd4b9b1d75724492d90760c9c5aba2369773d05af92120f98e32a81"
+    },
+    "manifest.json": {
+      "sha256": "Self-hash is not embedded; compute SHA-256 of this file externally."
+    }
+  }
+}

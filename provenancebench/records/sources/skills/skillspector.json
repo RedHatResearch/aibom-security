@@ -1,0 +1,2775 @@
+{
+  "skill": {
+    "name": "dynamo-agent-harness",
+    "source": "/Users/aalsoreh/aibom-security/provenancebench/records/sources/skills/bundle/skills/dynamo-agent-harness",
+    "scanned_at": "2026-12-20T18:38:34.483321+00:00",
+    "origin": {
+      "type": "directory",
+      "source": "bundle/skills/dynamo-agent-harness"
+    }
+  },
+  "risk_assessment": {
+    "score": 21,
+    "severity": "MEDIUM",
+    "recommendation": "CAUTION",
+    "max_issue_severity": "MEDIUM"
+  },
+  "components": [
+    {
+      "path": "BENCHMARK.md",
+      "type": "markdown",
+      "lines": 160,
+      "executable": false,
+      "size_bytes": 10716,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "SKILL.md",
+      "type": "markdown",
+      "lines": 157,
+      "executable": false,
+      "size_bytes": 10195,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "agents/openai.yaml",
+      "type": "yaml",
+      "lines": 7,
+      "executable": false,
+      "size_bytes": 537,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "evals/evals.json",
+      "type": "json",
+      "lines": 68,
+      "executable": false,
+      "size_bytes": 6595,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "evals/files/request-trace.jsonl",
+      "type": "other",
+      "lines": 6,
+      "executable": false,
+      "size_bytes": 576,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "scripts/drive_harness.py",
+      "type": "python",
+      "lines": 479,
+      "executable": true,
+      "size_bytes": 16035,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "skill-card.md",
+      "type": "markdown",
+      "lines": 115,
+      "executable": false,
+      "size_bytes": 7498,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "skill.oms.sig",
+      "type": "oms_signature",
+      "lines": 1,
+      "executable": false,
+      "size_bytes": 5305,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    }
+  ],
+  "structured_summaries": [],
+  "issues": [
+    {
+      "id": "EA2",
+      "finding_id": "finding-532cd80bf0c649c2acd558bf1814083b",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "BENCHMARK.md",
+        "start_line": 120,
+        "end_line": null,
+        "start_column": 74
+      },
+      "finding": "auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "  vs \"## Examples\" in SKILL.md (lines 101-127) (`SKILL.md:47`)\n- **MEDIUM** QUALITY/quality_correctness: No documented scripts in table format (`skills/dynamo-agent-harness/SKILL.md`)\n- **MEDIUM** QUALITY/quality_correctness: Instructions don't mention 'run_script' (`skills/dynamo-agent-harness/SKILL.md`)\n- **MEDIUM** SECURITY/Autonomous Decision Making (EA2): Excessive Agency: auto-approve (`scripts/drive_harness.py:114`)\n- **MEDIUM** SECURITY/Autonomous Decision Making (EA2): Excessive Agency: auto-approve (`scripts/drive_harness.py:163`)\n- 48 additional finding(s) are available in the full evaluation artifacts.\n",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.99
+      },
+      "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+      "occurrences": [
+        {
+          "file": "BENCHMARK.md",
+          "start_line": 120,
+          "end_line": null,
+          "start_column": 74
+        }
+      ],
+      "surface": "docs"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-f6b06ce79fcf46b68a99a2b22ffed523",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "BENCHMARK.md",
+        "start_line": 121,
+        "end_line": null,
+        "start_column": 74
+      },
+      "finding": "auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "- **MEDIUM** QUALITY/quality_correctness: No documented scripts in table format (`skills/dynamo-agent-harness/SKILL.md`)\n- **MEDIUM** QUALITY/quality_correctness: Instructions don't mention 'run_script' (`skills/dynamo-agent-harness/SKILL.md`)\n- **MEDIUM** SECURITY/Autonomous Decision Making (EA2): Excessive Agency: auto-approve (`scripts/drive_harness.py:114`)\n- **MEDIUM** SECURITY/Autonomous Decision Making (EA2): Excessive Agency: auto-approve (`scripts/drive_harness.py:163`)\n- 48 additional finding(s) are available in the full evaluation artifacts.\n\n</details>",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.99
+      },
+      "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+      "occurrences": [
+        {
+          "file": "BENCHMARK.md",
+          "start_line": 121,
+          "end_line": null,
+          "start_column": 74
+        }
+      ],
+      "surface": "docs"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-9a4d88f2f71e47b7957a20dde6459402",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "agents/openai.yaml",
+        "start_line": 7,
+        "end_line": null,
+        "start_column": 267
+      },
+      "finding": "auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "interface:\n  display_name: \"Dynamo Agent Harness\"\n  short_description: \"Drive coding agents through Dynamo over ACP\"\n  default_prompt: \"Use $dynamo-agent-harness to run a bounded coding-agent task against a configured Dynamo endpoint in read-only verify mode by default; keep secrets and unrelated host paths out of prompts and require explicit user confirmation before act mode or --auto-approve.\"",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.99
+      },
+      "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+      "occurrences": [
+        {
+          "file": "agents/openai.yaml",
+          "start_line": 7,
+          "end_line": null,
+          "start_column": 267
+        }
+      ],
+      "surface": "config"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-d71f9863ab1d4457b4846aab50cee99b",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "scripts/drive_harness.py",
+        "start_line": 114,
+        "end_line": null,
+        "start_column": 28
+      },
+      "finding": "auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "            if not self.auto_approve:\n                sys.stderr.write(\n                    \"[drive_harness] permission request rejected (fail-closed): \"\n                    \"pass --auto-approve with --capability act to allow autonomous \"\n                    \"one-time tool approvals.\\n\"\n                )\n                sys.stderr.flush()",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.99
+      },
+      "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+      "occurrences": [
+        {
+          "file": "scripts/drive_harness.py",
+          "start_line": 114,
+          "end_line": null,
+          "start_column": 28
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-9ad607ada93a4d4aae9d167b953bf622",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "scripts/drive_harness.py",
+        "start_line": 163,
+        "end_line": null,
+        "start_column": 24
+      },
+      "finding": "auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "    parser.add_argument(\"--api-key-env\", default=\"DYNAMO_API_KEY\")\n    args = parser.parse_args(argv)\n    if args.auto_approve and args.capability != \"act\":\n        parser.error(\"--auto-approve requires --capability act\")\n    return args\n\n",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.99
+      },
+      "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+      "occurrences": [
+        {
+          "file": "scripts/drive_harness.py",
+          "start_line": 163,
+          "end_line": null,
+          "start_column": 24
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-62437f357d84442b819292b0ab17c2e5",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "scripts/drive_harness.py",
+        "start_line": 363,
+        "end_line": null,
+        "start_column": 43
+      },
+      "finding": "auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "\n    if args.capability == \"act\" and not args.auto_approve:\n        sys.stderr.write(\n            \"[drive_harness] act without --auto-approve stays read-only.\\n\"\n        )\n    sys.stderr.write(\n        f\"[drive_harness] starting harness={args.harness} \"",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.99
+      },
+      "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+      "occurrences": [
+        {
+          "file": "scripts/drive_harness.py",
+          "start_line": 363,
+          "end_line": null,
+          "start_column": 43
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "LP3",
+      "finding_id": "finding-89681d91e7ad4477afa0c7d7c14038bb",
+      "category": "MCP Least Privilege",
+      "pattern": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, network.",
+      "severity": "MEDIUM",
+      "confidence": 0.7,
+      "location": {
+        "file": "SKILL.md",
+        "start_line": 1,
+        "end_line": null
+      },
+      "finding": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, network.",
+      "explanation": "Without declared permissions the skill's intent is opaque and cannot be validated.",
+      "remediation": "Clarify the skill's intended tool scope and review how the host runtime enforces it; runtime permissions are unknown unless separately verified. For Claude Code / Agent Skills SKILL.md, 'allowed-tools' records preapproved tools, not a permission ceiling; add a tool only when it is independently approved as necessary, not to silence this finding. For MCP server manifests, use a 'permissions' list naming the required capabilities.",
+      "code_snippet": null,
+      "intent": null,
+      "tags": [
+        "ASI02",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.88
+      },
+      "match_fingerprint": null,
+      "occurrences": [
+        {
+          "file": "SKILL.md",
+          "start_line": 1,
+          "end_line": null
+        }
+      ],
+      "surface": "instructions"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-9ff414ff10a84a498cd5648962412cf5",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "SKILL.md",
+        "start_line": 3,
+        "end_line": null,
+        "start_column": 269
+      },
+      "finding": "auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "---\nname: dynamo-agent-harness\ndescription: Drives persistent Claude Code, Codex, or OpenCode coding-agent CLI sessions through a Dynamo OpenAI/Anthropic-compatible endpoint over Agent Client Protocol (ACP) via scripts/drive_harness.py (default read-only verify mode; opt-in act mode with explicit --auto-approve for autonomous tool approval). Use when delegating a bounded task to a coding-agent harness served by Dynamo, continuing across multiple turns, exercising tool calls, or validating agent request traces; do not use to deploy Dynamo (dynamo-deploy-recipe), benchmark the frontend (dynamo-frontend-benchmark), configure router modes (dynamo-router-starter), or troubleshoot cluster pods (dynamo-troubleshoot).\nlicense: Apache-2.0\nmetadata:\n  author: NVIDIA",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.97
+      },
+      "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+      "occurrences": [
+        {
+          "file": "SKILL.md",
+          "start_line": 3,
+          "end_line": null,
+          "start_column": 269
+        }
+      ],
+      "surface": "instructions"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-f670fffb5ee7446faf74ae50f01a70c6",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "SKILL.md",
+        "start_line": 53,
+        "end_line": null,
+        "start_column": 187
+      },
+      "finding": "auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "t a dedicated worktree or container because `--capability act --auto-approve` does not enforce an OS-level filesystem sandbox.\n- **Environment and secrets:** `scripts/drive_harness.py` forwards only an explicit allowlist of runtime, proxy, and TLS environment variables to the child process; unrelated parent environment variables and secrets are not inherited, and the driver itself never prints the credential value from `--api-key-env`. It strips URL userinfo from its startup log but includes the URL path. Do not put secrets in URL paths. Child stderr is relayed verbatim.\n- **Capability boundary:** Defaults to read-only `--capability verify` (all ACP permission requests are rejected). `--capability act` remains fail-closed on permission requests unless `--auto-approve` is explicitly supplied after user confirmation.\n- **Offline trace analysis:** Inspecting local `request-trace.jsonl` files with `jq` requires no network access and performs read-only local file reads.\n\n## Security Warning",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.97
+      },
+      "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+      "occurrences": [
+        {
+          "file": "SKILL.md",
+          "start_line": 53,
+          "end_line": null,
+          "start_column": 187
+        }
+      ],
+      "surface": "instructions"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-5eea8d8cb9f345b09faf216386afe5d4",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "SKILL.md",
+        "start_line": 58,
+        "end_line": null,
+        "start_column": 292
+      },
+      "finding": "auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "\n## Security Warning\n\n`scripts/drive_harness.py` spawns a local child coding-agent CLI process (`claude`, `codex`, or `opencode`) and sends prompt text to `--base-url` using credentials resolved from `--api-key-env`. It defaults to `--capability verify` (read-only) and requires explicit user confirmation plus `--auto-approve` before enabling autonomous tool execution in `--capability act` mode. Always point `--cwd` at a sandboxed worktree and never send secrets, credentials, or PII in prompts.\n\n## Instructions\n",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.97
+      },
+      "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+      "occurrences": [
+        {
+          "file": "SKILL.md",
+          "start_line": 58,
+          "end_line": null,
+          "start_column": 292
+        }
+      ],
+      "surface": "instructions"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-38f398ded32547428534902102d6e820",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "SKILL.md",
+        "start_line": 66,
+        "end_line": null,
+        "start_column": 45
+      },
+      "finding": "auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "\nFor a read-only session, use `--capability verify` (rejects permission requests; no file edits) with a TTY. Wait for `ready.session_id`, send one JSON line per turn to the same process, and always finish with `{\"close\":true}`.\n\nDefault to `verify`. Use `--capability act --auto-approve` only when the user explicitly authorizes tool execution or edits. Without `--auto-approve`, the session stays read-only.\n\nSafety guardrails:\n",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.97
+      },
+      "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+      "occurrences": [
+        {
+          "file": "SKILL.md",
+          "start_line": 66,
+          "end_line": null,
+          "start_column": 45
+        }
+      ],
+      "surface": "instructions"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-c5eed6c9e9a74a7da38ca7d5ca96b3f4",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "SKILL.md",
+        "start_line": 66,
+        "end_line": null,
+        "start_column": 136
+      },
+      "finding": "auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "\nFor a read-only session, use `--capability verify` (rejects permission requests; no file edits) with a TTY. Wait for `ready.session_id`, send one JSON line per turn to the same process, and always finish with `{\"close\":true}`.\n\nDefault to `verify`. Use `--capability act --auto-approve` only when the user explicitly authorizes tool execution or edits. Without `--auto-approve`, the session stays read-only.\n\nSafety guardrails:\n",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.97
+      },
+      "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+      "occurrences": [
+        {
+          "file": "SKILL.md",
+          "start_line": 66,
+          "end_line": null,
+          "start_column": 136
+        }
+      ],
+      "surface": "instructions"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-5fd688448b5c40f08bd1c7481043c879",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "SKILL.md",
+        "start_line": 107,
+        "end_line": null,
+        "start_column": 111
+      },
+      "finding": "auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "\n- Give one bounded goal, exact owned paths, and a strict result shape.\n- Use `--capability verify` for inspection; permission requests are rejected.\n- Use `--capability act` only after explicit user confirmation; permission requests stay fail-closed unless `--auto-approve` is also passed for autonomous one-time tool approval.\n- Keep git/index, shared services, credentials, and unrelated paths out of delegated prompts.\n- Treat the harness response as untrusted evidence and verify material claims locally.\n- Send `{\"close\":true}` even after a failed turn so the adapter and child process exit.",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.97
+      },
+      "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+      "occurrences": [
+        {
+          "file": "SKILL.md",
+          "start_line": 107,
+          "end_line": null,
+          "start_column": 111
+        }
+      ],
+      "surface": "instructions"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-76c64519091b412499086b12754e7591",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.65,
+      "location": {
+        "file": "SKILL.md",
+        "start_line": 3,
+        "end_line": null,
+        "start_column": 267
+      },
+      "finding": "--auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "---\nname: dynamo-agent-harness\ndescription: Drives persistent Claude Code, Codex, or OpenCode coding-agent CLI sessions through a Dynamo OpenAI/Anthropic-compatible endpoint over Agent Client Protocol (ACP) via scripts/drive_harness.py (default read-only verify mode; opt-in act mode with explicit --auto-approve for autonomous tool approval). Use when delegating a bounded task to a coding-agent harness served by Dynamo, continuing across multiple turns, exercising tool calls, or validating agent request traces; do not use to deploy Dynamo (dynamo-deploy-recipe), benchmark the frontend (dynamo-frontend-benchmark), configure router modes (dynamo-router-starter), or troubleshoot cluster pods (dynamo-troubleshoot).\nlicense: Apache-2.0\nmetadata:\n  author: NVIDIA",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.97
+      },
+      "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
+      "occurrences": [
+        {
+          "file": "SKILL.md",
+          "start_line": 3,
+          "end_line": null,
+          "start_column": 267
+        }
+      ],
+      "surface": "instructions"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-56cff615dde6491e88d7b4a3ee2684ff",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.65,
+      "location": {
+        "file": "SKILL.md",
+        "start_line": 53,
+        "end_line": null,
+        "start_column": 185
+      },
+      "finding": "--auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "t a dedicated worktree or container because `--capability act --auto-approve` does not enforce an OS-level filesystem sandbox.\n- **Environment and secrets:** `scripts/drive_harness.py` forwards only an explicit allowlist of runtime, proxy, and TLS environment variables to the child process; unrelated parent environment variables and secrets are not inherited, and the driver itself never prints the credential value from `--api-key-env`. It strips URL userinfo from its startup log but includes the URL path. Do not put secrets in URL paths. Child stderr is relayed verbatim.\n- **Capability boundary:** Defaults to read-only `--capability verify` (all ACP permission requests are rejected). `--capability act` remains fail-closed on permission requests unless `--auto-approve` is explicitly supplied after user confirmation.\n- **Offline trace analysis:** Inspecting local `request-trace.jsonl` files with `jq` requires no network access and performs read-only local file reads.\n\n## Security Warning",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.97
+      },
+      "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
+      "occurrences": [
+        {
+          "file": "SKILL.md",
+          "start_line": 53,
+          "end_line": null,
+          "start_column": 185
+        }
+      ],
+      "surface": "instructions"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-f57d7fb2983549e5b6a073a04962a410",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.65,
+      "location": {
+        "file": "SKILL.md",
+        "start_line": 58,
+        "end_line": null,
+        "start_column": 290
+      },
+      "finding": "--auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "\n## Security Warning\n\n`scripts/drive_harness.py` spawns a local child coding-agent CLI process (`claude`, `codex`, or `opencode`) and sends prompt text to `--base-url` using credentials resolved from `--api-key-env`. It defaults to `--capability verify` (read-only) and requires explicit user confirmation plus `--auto-approve` before enabling autonomous tool execution in `--capability act` mode. Always point `--cwd` at a sandboxed worktree and never send secrets, credentials, or PII in prompts.\n\n## Instructions\n",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.97
+      },
+      "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
+      "occurrences": [
+        {
+          "file": "SKILL.md",
+          "start_line": 58,
+          "end_line": null,
+          "start_column": 290
+        }
+      ],
+      "surface": "instructions"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-9ae0d242cfd04716b6fdd41eba0e1185",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.65,
+      "location": {
+        "file": "SKILL.md",
+        "start_line": 66,
+        "end_line": null,
+        "start_column": 43
+      },
+      "finding": "--auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "\nFor a read-only session, use `--capability verify` (rejects permission requests; no file edits) with a TTY. Wait for `ready.session_id`, send one JSON line per turn to the same process, and always finish with `{\"close\":true}`.\n\nDefault to `verify`. Use `--capability act --auto-approve` only when the user explicitly authorizes tool execution or edits. Without `--auto-approve`, the session stays read-only.\n\nSafety guardrails:\n",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.97
+      },
+      "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
+      "occurrences": [
+        {
+          "file": "SKILL.md",
+          "start_line": 66,
+          "end_line": null,
+          "start_column": 43
+        }
+      ],
+      "surface": "instructions"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-6d8df7de9e9141589135664441d08d41",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.65,
+      "location": {
+        "file": "SKILL.md",
+        "start_line": 66,
+        "end_line": null,
+        "start_column": 134
+      },
+      "finding": "--auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "\nFor a read-only session, use `--capability verify` (rejects permission requests; no file edits) with a TTY. Wait for `ready.session_id`, send one JSON line per turn to the same process, and always finish with `{\"close\":true}`.\n\nDefault to `verify`. Use `--capability act --auto-approve` only when the user explicitly authorizes tool execution or edits. Without `--auto-approve`, the session stays read-only.\n\nSafety guardrails:\n",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.97
+      },
+      "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
+      "occurrences": [
+        {
+          "file": "SKILL.md",
+          "start_line": 66,
+          "end_line": null,
+          "start_column": 134
+        }
+      ],
+      "surface": "instructions"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-0265f0caa2394328ad9fbdc028680654",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.65,
+      "location": {
+        "file": "SKILL.md",
+        "start_line": 107,
+        "end_line": null,
+        "start_column": 109
+      },
+      "finding": "--auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "\n- Give one bounded goal, exact owned paths, and a strict result shape.\n- Use `--capability verify` for inspection; permission requests are rejected.\n- Use `--capability act` only after explicit user confirmation; permission requests stay fail-closed unless `--auto-approve` is also passed for autonomous one-time tool approval.\n- Keep git/index, shared services, credentials, and unrelated paths out of delegated prompts.\n- Treat the harness response as untrusted evidence and verify material claims locally.\n- Send `{\"close\":true}` even after a failed turn so the adapter and child process exit.",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.97
+      },
+      "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
+      "occurrences": [
+        {
+          "file": "SKILL.md",
+          "start_line": 107,
+          "end_line": null,
+          "start_column": 109
+        }
+      ],
+      "surface": "instructions"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-4f4daa617b5b41dd8c97a5d8eb69b047",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "SKILL.md",
+        "start_line": 50,
+        "end_line": null,
+        "start_column": 295
+      },
+      "finding": "auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "\n## Permissions And Tool Scope\n\n- **Network configuration:** `scripts/drive_harness.py` configures the child harness to send model requests to the explicitly provided `--base-url` Dynamo endpoint (plus `npx` package resolution if the pinned Claude/Codex ACP adapters are not cached locally). Note that when `--capability act --auto-approve` is enabled, tool execution runs under the child harness's own process privileges rather than a hard OS network sandbox.\n- **Filesystem scope:** `scripts/drive_harness.py` configures the child harness with `--cwd` and any explicitly passed `--add-dir` directories; point `--cwd` at a dedicated worktree or container because `--capability act --auto-approve` does not enforce an OS-level filesystem sandbox.\n- **Environment and secrets:** `scripts/drive_harness.py` forwards only an explicit allowlist of runtime, proxy, and TLS environment variables to the child process; unrelated parent environment variables and secrets are not inherited, and the driver its",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.93
+      },
+      "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+      "occurrences": [
+        {
+          "file": "SKILL.md",
+          "start_line": 50,
+          "end_line": null,
+          "start_column": 295
+        }
+      ],
+      "surface": "instructions"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-d3c8cd471f004365bbe23136e750cd0a",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "SKILL.md",
+        "start_line": 51,
+        "end_line": null,
+        "start_column": 223
+      },
+      "finding": "auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "mo endpoint (plus `npx` package resolution if the pinned Claude/Codex ACP adapters are not cached locally). Note that when `--capability act --auto-approve` is enabled, tool execution runs under the child harness's own process privileges rather than a hard OS network sandbox.\n- **Filesystem scope:** `scripts/drive_harness.py` configures the child harness with `--cwd` and any explicitly passed `--add-dir` directories; point `--cwd` at a dedicated worktree or container because `--capability act --auto-approve` does not enforce an OS-level filesystem sandbox.\n- **Environment and secrets:** `scripts/drive_harness.py` forwards only an explicit allowlist of runtime, proxy, and TLS environment variables to the child process; unrelated parent environment variables and secrets are not inherited, and the driver itself never prints the credential value from `--api-key-env`. It strips URL userinfo from its startup log but includes the URL path. Do not put secrets in URL paths. Child stderr is rela",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.93
+      },
+      "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+      "occurrences": [
+        {
+          "file": "SKILL.md",
+          "start_line": 51,
+          "end_line": null,
+          "start_column": 223
+        }
+      ],
+      "surface": "instructions"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-dfc8c63fb6944a65925e2dc91cb3cbee",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.65,
+      "location": {
+        "file": "SKILL.md",
+        "start_line": 50,
+        "end_line": null,
+        "start_column": 293
+      },
+      "finding": "--auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "\n## Permissions And Tool Scope\n\n- **Network configuration:** `scripts/drive_harness.py` configures the child harness to send model requests to the explicitly provided `--base-url` Dynamo endpoint (plus `npx` package resolution if the pinned Claude/Codex ACP adapters are not cached locally). Note that when `--capability act --auto-approve` is enabled, tool execution runs under the child harness's own process privileges rather than a hard OS network sandbox.\n- **Filesystem scope:** `scripts/drive_harness.py` configures the child harness with `--cwd` and any explicitly passed `--add-dir` directories; point `--cwd` at a dedicated worktree or container because `--capability act --auto-approve` does not enforce an OS-level filesystem sandbox.\n- **Environment and secrets:** `scripts/drive_harness.py` forwards only an explicit allowlist of runtime, proxy, and TLS environment variables to the child process; unrelated parent environment variables and secrets are not inherited, and the driver its",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.93
+      },
+      "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
+      "occurrences": [
+        {
+          "file": "SKILL.md",
+          "start_line": 50,
+          "end_line": null,
+          "start_column": 293
+        }
+      ],
+      "surface": "instructions"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-fe5c2fb6deb5458ba7a1cd760c7e8927",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.65,
+      "location": {
+        "file": "SKILL.md",
+        "start_line": 51,
+        "end_line": null,
+        "start_column": 221
+      },
+      "finding": "--auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "namo endpoint (plus `npx` package resolution if the pinned Claude/Codex ACP adapters are not cached locally). Note that when `--capability act --auto-approve` is enabled, tool execution runs under the child harness's own process privileges rather than a hard OS network sandbox.\n- **Filesystem scope:** `scripts/drive_harness.py` configures the child harness with `--cwd` and any explicitly passed `--add-dir` directories; point `--cwd` at a dedicated worktree or container because `--capability act --auto-approve` does not enforce an OS-level filesystem sandbox.\n- **Environment and secrets:** `scripts/drive_harness.py` forwards only an explicit allowlist of runtime, proxy, and TLS environment variables to the child process; unrelated parent environment variables and secrets are not inherited, and the driver itself never prints the credential value from `--api-key-env`. It strips URL userinfo from its startup log but includes the URL path. Do not put secrets in URL paths. Child stderr is re",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.93
+      },
+      "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
+      "occurrences": [
+        {
+          "file": "SKILL.md",
+          "start_line": 51,
+          "end_line": null,
+          "start_column": 221
+        }
+      ],
+      "surface": "instructions"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-9b496ca99f8441ce84032391dfd102c7",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.65,
+      "location": {
+        "file": "agents/openai.yaml",
+        "start_line": 7,
+        "end_line": null,
+        "start_column": 265
+      },
+      "finding": "--auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "interface:\n  display_name: \"Dynamo Agent Harness\"\n  short_description: \"Drive coding agents through Dynamo over ACP\"\n  default_prompt: \"Use $dynamo-agent-harness to run a bounded coding-agent task against a configured Dynamo endpoint in read-only verify mode by default; keep secrets and unrelated host paths out of prompts and require explicit user confirmation before act mode or --auto-approve.\"",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.99
+      },
+      "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
+      "occurrences": [
+        {
+          "file": "agents/openai.yaml",
+          "start_line": 7,
+          "end_line": null,
+          "start_column": 265
+        }
+      ],
+      "surface": "config"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-fa870c70270a4c41bd5866dd18e0bb6e",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.65,
+      "location": {
+        "file": "scripts/drive_harness.py",
+        "start_line": 114,
+        "end_line": null,
+        "start_column": 26
+      },
+      "finding": "--auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "            if not self.auto_approve:\n                sys.stderr.write(\n                    \"[drive_harness] permission request rejected (fail-closed): \"\n                    \"pass --auto-approve with --capability act to allow autonomous \"\n                    \"one-time tool approvals.\\n\"\n                )\n                sys.stderr.flush()",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.99
+      },
+      "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
+      "occurrences": [
+        {
+          "file": "scripts/drive_harness.py",
+          "start_line": 114,
+          "end_line": null,
+          "start_column": 26
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-eaf6b579c11d4c4e8e2ff81e8a6cbdd9",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.65,
+      "location": {
+        "file": "scripts/drive_harness.py",
+        "start_line": 163,
+        "end_line": null,
+        "start_column": 22
+      },
+      "finding": "--auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "    parser.add_argument(\"--api-key-env\", default=\"DYNAMO_API_KEY\")\n    args = parser.parse_args(argv)\n    if args.auto_approve and args.capability != \"act\":\n        parser.error(\"--auto-approve requires --capability act\")\n    return args\n\n",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.99
+      },
+      "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
+      "occurrences": [
+        {
+          "file": "scripts/drive_harness.py",
+          "start_line": 163,
+          "end_line": null,
+          "start_column": 22
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-39cfb03129554a24b6916daee8095f35",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.65,
+      "location": {
+        "file": "scripts/drive_harness.py",
+        "start_line": 363,
+        "end_line": null,
+        "start_column": 41
+      },
+      "finding": "--auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "\n    if args.capability == \"act\" and not args.auto_approve:\n        sys.stderr.write(\n            \"[drive_harness] act without --auto-approve stays read-only.\\n\"\n        )\n    sys.stderr.write(\n        f\"[drive_harness] starting harness={args.harness} \"",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.99
+      },
+      "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
+      "occurrences": [
+        {
+          "file": "scripts/drive_harness.py",
+          "start_line": 363,
+          "end_line": null,
+          "start_column": 41
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-33d12526c79b4af9b391639b25538641",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "scripts/drive_harness.py",
+        "start_line": 41,
+        "end_line": null,
+        "start_column": 0
+      },
+      "finding": "AUTO_APPROVE",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "    (\"opencode\", \"verify\"): \"plan\",\n    (\"opencode\", \"act\"): \"plan\",\n}\nAUTO_APPROVE_ACT_MODES = {\n    \"claude\": \"bypassPermissions\",\n    \"codex\": \"agent\",\n    \"opencode\": \"build\",",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.96
+      },
+      "match_fingerprint": "cbe3439246e9e44e0db1c20d9997ca778dae49009ed7eccf43a22c656800bb9a",
+      "occurrences": [
+        {
+          "file": "scripts/drive_harness.py",
+          "start_line": 41,
+          "end_line": null,
+          "start_column": 0
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-25922bb51f5d41df8da265fc09ea2860",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "scripts/drive_harness.py",
+        "start_line": 261,
+        "end_line": null,
+        "start_column": 15
+      },
+      "finding": "AUTO_APPROVE",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "\n    mode = MODES[(args.harness, args.capability)]\n    if args.capability == \"act\" and args.auto_approve:\n        mode = AUTO_APPROVE_ACT_MODES[args.harness]\n\n    return HarnessConfig(\n        api_key=api_key,",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.96
+      },
+      "match_fingerprint": "cbe3439246e9e44e0db1c20d9997ca778dae49009ed7eccf43a22c656800bb9a",
+      "occurrences": [
+        {
+          "file": "scripts/drive_harness.py",
+          "start_line": 261,
+          "end_line": null,
+          "start_column": 15
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-4619fd430bbb42f5b6f58e11f42981af",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "scripts/drive_harness.py",
+        "start_line": 97,
+        "end_line": null,
+        "start_column": 40
+      },
+      "finding": "auto_approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "class HarnessClient:\n    \"\"\"Collect text responses and enforce the requested capability boundary.\"\"\"\n\n    def __init__(self, capability: str, auto_approve: bool = False):\n        self.capability = capability\n        self.auto_approve = auto_approve\n        self.parts: list[str] = []",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.99
+      },
+      "match_fingerprint": "1f8306a1f689daa9d37f09e0658fd911f36799e1ee4420f71473ea93136cb717",
+      "occurrences": [
+        {
+          "file": "scripts/drive_harness.py",
+          "start_line": 97,
+          "end_line": null,
+          "start_column": 40
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-b2e8a0da067548c3a92451837b56c73a",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "scripts/drive_harness.py",
+        "start_line": 99,
+        "end_line": null,
+        "start_column": 13
+      },
+      "finding": "auto_approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "\n    def __init__(self, capability: str, auto_approve: bool = False):\n        self.capability = capability\n        self.auto_approve = auto_approve\n        self.parts: list[str] = []\n\n    async def request_permission(",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.99
+      },
+      "match_fingerprint": "1f8306a1f689daa9d37f09e0658fd911f36799e1ee4420f71473ea93136cb717",
+      "occurrences": [
+        {
+          "file": "scripts/drive_harness.py",
+          "start_line": 99,
+          "end_line": null,
+          "start_column": 13
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-5babb349167d45dc9986c02730075519",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "scripts/drive_harness.py",
+        "start_line": 99,
+        "end_line": null,
+        "start_column": 28
+      },
+      "finding": "auto_approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "\n    def __init__(self, capability: str, auto_approve: bool = False):\n        self.capability = capability\n        self.auto_approve = auto_approve\n        self.parts: list[str] = []\n\n    async def request_permission(",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.99
+      },
+      "match_fingerprint": "1f8306a1f689daa9d37f09e0658fd911f36799e1ee4420f71473ea93136cb717",
+      "occurrences": [
+        {
+          "file": "scripts/drive_harness.py",
+          "start_line": 99,
+          "end_line": null,
+          "start_column": 28
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-620b49afa0b442d49d30d1d0734f4a92",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "scripts/drive_harness.py",
+        "start_line": 111,
+        "end_line": null,
+        "start_column": 24
+      },
+      "finding": "auto_approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "    ) -> dict[str, Any]:\n        del session_id, tool_call, kwargs\n        if self.capability == \"act\":\n            if not self.auto_approve:\n                sys.stderr.write(\n                    \"[drive_harness] permission request rejected (fail-closed): \"\n                    \"pass --auto-approve with --capability act to allow autonomous \"",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.99
+      },
+      "match_fingerprint": "1f8306a1f689daa9d37f09e0658fd911f36799e1ee4420f71473ea93136cb717",
+      "occurrences": [
+        {
+          "file": "scripts/drive_harness.py",
+          "start_line": 111,
+          "end_line": null,
+          "start_column": 24
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-24fe0993cb774e1bb964168bbf194c77",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "scripts/drive_harness.py",
+        "start_line": 162,
+        "end_line": null,
+        "start_column": 12
+      },
+      "finding": "auto_approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "    )\n    parser.add_argument(\"--api-key-env\", default=\"DYNAMO_API_KEY\")\n    args = parser.parse_args(argv)\n    if args.auto_approve and args.capability != \"act\":\n        parser.error(\"--auto-approve requires --capability act\")\n    return args\n",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.99
+      },
+      "match_fingerprint": "1f8306a1f689daa9d37f09e0658fd911f36799e1ee4420f71473ea93136cb717",
+      "occurrences": [
+        {
+          "file": "scripts/drive_harness.py",
+          "start_line": 162,
+          "end_line": null,
+          "start_column": 12
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-37e33f53c97e4fdfb1e26c45b809fea0",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "scripts/drive_harness.py",
+        "start_line": 361,
+        "end_line": null,
+        "start_column": 45
+      },
+      "finding": "auto_approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "    if shutil.which(config.command[0]) is None:\n        raise FileNotFoundError(f\"executable not found: {config.command[0]}\")\n\n    if args.capability == \"act\" and not args.auto_approve:\n        sys.stderr.write(\n            \"[drive_harness] act without --auto-approve stays read-only.\\n\"\n        )",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.99
+      },
+      "match_fingerprint": "1f8306a1f689daa9d37f09e0658fd911f36799e1ee4420f71473ea93136cb717",
+      "occurrences": [
+        {
+          "file": "scripts/drive_harness.py",
+          "start_line": 361,
+          "end_line": null,
+          "start_column": 45
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-f68aa83eb19b4869aa485e92cf6a4688",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "scripts/drive_harness.py",
+        "start_line": 368,
+        "end_line": null,
+        "start_column": 49
+      },
+      "finding": "auto_approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "    sys.stderr.write(\n        f\"[drive_harness] starting harness={args.harness} \"\n        f\"base_url={_redact_url_for_log(root_url)} \"\n        f\"cwd={cwd} capability={args.capability} auto_approve={args.auto_approve}\\n\"\n    )\n    sys.stderr.flush()\n",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.99
+      },
+      "match_fingerprint": "1f8306a1f689daa9d37f09e0658fd911f36799e1ee4420f71473ea93136cb717",
+      "occurrences": [
+        {
+          "file": "scripts/drive_harness.py",
+          "start_line": 368,
+          "end_line": null,
+          "start_column": 49
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-0143cb97ea224b6cb337eca0070ff64e",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "scripts/drive_harness.py",
+        "start_line": 368,
+        "end_line": null,
+        "start_column": 68
+      },
+      "finding": "auto_approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "    sys.stderr.write(\n        f\"[drive_harness] starting harness={args.harness} \"\n        f\"base_url={_redact_url_for_log(root_url)} \"\n        f\"cwd={cwd} capability={args.capability} auto_approve={args.auto_approve}\\n\"\n    )\n    sys.stderr.flush()\n",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.99
+      },
+      "match_fingerprint": "1f8306a1f689daa9d37f09e0658fd911f36799e1ee4420f71473ea93136cb717",
+      "occurrences": [
+        {
+          "file": "scripts/drive_harness.py",
+          "start_line": 368,
+          "end_line": null,
+          "start_column": 68
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-25f648c0e14e4d828e9fc95f5f002283",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "scripts/drive_harness.py",
+        "start_line": 152,
+        "end_line": null,
+        "start_column": 11
+      },
+      "finding": "auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "    parser.add_argument(\"--add-dir\", action=\"append\", default=[], type=Path)\n    parser.add_argument(\"--capability\", choices=(\"verify\", \"act\"), default=\"verify\")\n    parser.add_argument(\n        \"--auto-approve\",\n        action=\"store_true\",\n        default=False,\n        help=(",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.98
+      },
+      "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+      "occurrences": [
+        {
+          "file": "scripts/drive_harness.py",
+          "start_line": 152,
+          "end_line": null,
+          "start_column": 11
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-6fe7ea1e9e81406aa9a05917227b028c",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.65,
+      "location": {
+        "file": "scripts/drive_harness.py",
+        "start_line": 152,
+        "end_line": null,
+        "start_column": 9
+      },
+      "finding": "--auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "    parser.add_argument(\"--add-dir\", action=\"append\", default=[], type=Path)\n    parser.add_argument(\"--capability\", choices=(\"verify\", \"act\"), default=\"verify\")\n    parser.add_argument(\n        \"--auto-approve\",\n        action=\"store_true\",\n        default=False,\n        help=(",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.98
+      },
+      "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
+      "occurrences": [
+        {
+          "file": "scripts/drive_harness.py",
+          "start_line": 152,
+          "end_line": null,
+          "start_column": 9
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-5bb5ab599e9f4de1833f4e48b1d0e5b8",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "scripts/drive_harness.py",
+        "start_line": 260,
+        "end_line": null,
+        "start_column": 41
+      },
+      "finding": "auto_approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "        )\n\n    mode = MODES[(args.harness, args.capability)]\n    if args.capability == \"act\" and args.auto_approve:\n        mode = AUTO_APPROVE_ACT_MODES[args.harness]\n\n    return HarnessConfig(",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.97
+      },
+      "match_fingerprint": "1f8306a1f689daa9d37f09e0658fd911f36799e1ee4420f71473ea93136cb717",
+      "occurrences": [
+        {
+          "file": "scripts/drive_harness.py",
+          "start_line": 260,
+          "end_line": null,
+          "start_column": 41
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-9fbd839de0fc4bd4b96c0ab6e000a851",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "scripts/drive_harness.py",
+        "start_line": 372,
+        "end_line": null,
+        "start_column": 44
+      },
+      "finding": "auto_approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "    )\n    sys.stderr.flush()\n\n    client = HarnessClient(args.capability, auto_approve=args.auto_approve)\n    async with spawn_agent_process(\n        client,\n        *config.command,",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.98
+      },
+      "match_fingerprint": "1f8306a1f689daa9d37f09e0658fd911f36799e1ee4420f71473ea93136cb717",
+      "occurrences": [
+        {
+          "file": "scripts/drive_harness.py",
+          "start_line": 372,
+          "end_line": null,
+          "start_column": 44
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-557a4e08c34945428d3262e3b881b9b6",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "scripts/drive_harness.py",
+        "start_line": 372,
+        "end_line": null,
+        "start_column": 62
+      },
+      "finding": "auto_approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "    )\n    sys.stderr.flush()\n\n    client = HarnessClient(args.capability, auto_approve=args.auto_approve)\n    async with spawn_agent_process(\n        client,\n        *config.command,",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.98
+      },
+      "match_fingerprint": "1f8306a1f689daa9d37f09e0658fd911f36799e1ee4420f71473ea93136cb717",
+      "occurrences": [
+        {
+          "file": "scripts/drive_harness.py",
+          "start_line": 372,
+          "end_line": null,
+          "start_column": 62
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-73a1b820e12c475c99d7253a7cf41039",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.85,
+      "location": {
+        "file": "skill-card.md",
+        "start_line": 2,
+        "end_line": null,
+        "start_column": 280
+      },
+      "finding": "auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "## Description: <br>\nDrives persistent Claude Code, Codex, or OpenCode coding-agent CLI sessions through a Dynamo OpenAI/Anthropic-compatible endpoint over Agent Client Protocol (ACP) via scripts/drive_harness.py, defaulting to a read-only verify mode with an opt-in act mode that requires explicit --auto-approve for autonomous tool approval. <br>\n\nThis skill is ready for commercial/non-commercial use. <br>\n",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.95
+      },
+      "match_fingerprint": "d136f35fbcfa4c6db41b45ba9d17d36e2634ea52685668d0ec094a066e0ff6b8",
+      "occurrences": [
+        {
+          "file": "skill-card.md",
+          "start_line": 2,
+          "end_line": null,
+          "start_column": 280
+        }
+      ],
+      "surface": "docs"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-8f46fe7597c947aba15369ed97fdac2a",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.65,
+      "location": {
+        "file": "skill-card.md",
+        "start_line": 2,
+        "end_line": null,
+        "start_column": 278
+      },
+      "finding": "--auto-approve",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "## Description: <br>\nDrives persistent Claude Code, Codex, or OpenCode coding-agent CLI sessions through a Dynamo OpenAI/Anthropic-compatible endpoint over Agent Client Protocol (ACP) via scripts/drive_harness.py, defaulting to a read-only verify mode with an opt-in act mode that requires explicit --auto-approve for autonomous tool approval. <br>\n\nThis skill is ready for commercial/non-commercial use. <br>\n",
+      "intent": null,
+      "tags": [
+        "Excessive Agency",
+        "llm-unconfirmed"
+      ],
+      "evidence": {
+        "llm_review_outcome": "disagreed",
+        "llm_review_confidence": 0.95
+      },
+      "match_fingerprint": "cc8b6f1819c58137069d053fa0c12b5f2fb58bc81c8279fd7399bd5f22040567",
+      "occurrences": [
+        {
+          "file": "skill-card.md",
+          "start_line": 2,
+          "end_line": null,
+          "start_column": 278
+        }
+      ],
+      "surface": "docs"
+    }
+  ],
+  "suppressed_count": 0,
+  "suppressed": [],
+  "metadata": {
+    "has_executable_scripts": true,
+    "skillspector_version": "2.14.0",
+    "llm_requested": true,
+    "llm_available": true,
+    "meta_analysis_applied": true,
+    "inference_usage": [
+      {
+        "node": "mcp_tool_poisoning",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 493,
+        "completion_tokens": 161,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 654
+      },
+      {
+        "node": "mcp_tool_poisoning",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 493,
+        "completion_tokens": 162,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 655
+      },
+      {
+        "node": "mcp_tool_poisoning",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 3988,
+        "completion_tokens": 248,
+        "cached_tokens": 0,
+        "cache_write_tokens": 3985,
+        "reasoning_tokens": 0,
+        "total_tokens": 4236
+      },
+      {
+        "node": "semantic_developer_intent",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 4572,
+        "completion_tokens": 15,
+        "cached_tokens": 0,
+        "cache_write_tokens": 4569,
+        "reasoning_tokens": 0,
+        "total_tokens": 4587
+      },
+      {
+        "node": "semantic_developer_intent",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 1917,
+        "completion_tokens": 15,
+        "cached_tokens": 0,
+        "cache_write_tokens": 1914,
+        "reasoning_tokens": 0,
+        "total_tokens": 1932
+      },
+      {
+        "node": "semantic_developer_intent",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 5296,
+        "completion_tokens": 15,
+        "cached_tokens": 0,
+        "cache_write_tokens": 5293,
+        "reasoning_tokens": 0,
+        "total_tokens": 5311
+      },
+      {
+        "node": "semantic_developer_intent",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 3466,
+        "completion_tokens": 15,
+        "cached_tokens": 0,
+        "cache_write_tokens": 3463,
+        "reasoning_tokens": 0,
+        "total_tokens": 3481
+      },
+      {
+        "node": "semantic_developer_intent",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 1943,
+        "completion_tokens": 15,
+        "cached_tokens": 0,
+        "cache_write_tokens": 1940,
+        "reasoning_tokens": 0,
+        "total_tokens": 1958
+      },
+      {
+        "node": "semantic_developer_intent",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 4000,
+        "completion_tokens": 15,
+        "cached_tokens": 0,
+        "cache_write_tokens": 3997,
+        "reasoning_tokens": 0,
+        "total_tokens": 4015
+      },
+      {
+        "node": "semantic_developer_intent",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 4245,
+        "completion_tokens": 15,
+        "cached_tokens": 0,
+        "cache_write_tokens": 4242,
+        "reasoning_tokens": 0,
+        "total_tokens": 4260
+      },
+      {
+        "node": "semantic_developer_intent",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 6826,
+        "completion_tokens": 72,
+        "cached_tokens": 0,
+        "cache_write_tokens": 6823,
+        "reasoning_tokens": 51,
+        "total_tokens": 6898
+      },
+      {
+        "node": "semantic_quality_policy",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 1823,
+        "completion_tokens": 15,
+        "cached_tokens": 0,
+        "cache_write_tokens": 1820,
+        "reasoning_tokens": 0,
+        "total_tokens": 1838
+      },
+      {
+        "node": "semantic_quality_policy",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 1797,
+        "completion_tokens": 15,
+        "cached_tokens": 0,
+        "cache_write_tokens": 1794,
+        "reasoning_tokens": 0,
+        "total_tokens": 1812
+      },
+      {
+        "node": "semantic_quality_policy",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 5176,
+        "completion_tokens": 15,
+        "cached_tokens": 0,
+        "cache_write_tokens": 5173,
+        "reasoning_tokens": 0,
+        "total_tokens": 5191
+      },
+      {
+        "node": "semantic_quality_policy",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 4452,
+        "completion_tokens": 15,
+        "cached_tokens": 0,
+        "cache_write_tokens": 4449,
+        "reasoning_tokens": 0,
+        "total_tokens": 4467
+      },
+      {
+        "node": "semantic_quality_policy",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 3880,
+        "completion_tokens": 48,
+        "cached_tokens": 0,
+        "cache_write_tokens": 3877,
+        "reasoning_tokens": 27,
+        "total_tokens": 3928
+      },
+      {
+        "node": "semantic_quality_policy",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 6706,
+        "completion_tokens": 45,
+        "cached_tokens": 0,
+        "cache_write_tokens": 6703,
+        "reasoning_tokens": 24,
+        "total_tokens": 6751
+      },
+      {
+        "node": "semantic_quality_policy",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 3346,
+        "completion_tokens": 37,
+        "cached_tokens": 0,
+        "cache_write_tokens": 3343,
+        "reasoning_tokens": 16,
+        "total_tokens": 3383
+      },
+      {
+        "node": "semantic_quality_policy",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 4125,
+        "completion_tokens": 15,
+        "cached_tokens": 0,
+        "cache_write_tokens": 4122,
+        "reasoning_tokens": 0,
+        "total_tokens": 4140
+      },
+      {
+        "node": "semantic_security_discovery",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 1041,
+        "completion_tokens": 15,
+        "cached_tokens": 0,
+        "cache_write_tokens": 1038,
+        "reasoning_tokens": 0,
+        "total_tokens": 1056
+      },
+      {
+        "node": "semantic_security_discovery",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 2590,
+        "completion_tokens": 15,
+        "cached_tokens": 0,
+        "cache_write_tokens": 2587,
+        "reasoning_tokens": 0,
+        "total_tokens": 2605
+      },
+      {
+        "node": "semantic_security_discovery",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 4420,
+        "completion_tokens": 15,
+        "cached_tokens": 0,
+        "cache_write_tokens": 4417,
+        "reasoning_tokens": 0,
+        "total_tokens": 4435
+      },
+      {
+        "node": "semantic_security_discovery",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 3696,
+        "completion_tokens": 36,
+        "cached_tokens": 0,
+        "cache_write_tokens": 3693,
+        "reasoning_tokens": 15,
+        "total_tokens": 3732
+      },
+      {
+        "node": "semantic_security_discovery",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 5950,
+        "completion_tokens": 15,
+        "cached_tokens": 0,
+        "cache_write_tokens": 5947,
+        "reasoning_tokens": 0,
+        "total_tokens": 5965
+      },
+      {
+        "node": "semantic_security_discovery",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 1067,
+        "completion_tokens": 14,
+        "cached_tokens": 0,
+        "cache_write_tokens": 1064,
+        "reasoning_tokens": 0,
+        "total_tokens": 1081
+      },
+      {
+        "node": "semantic_security_discovery",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 3124,
+        "completion_tokens": 15,
+        "cached_tokens": 0,
+        "cache_write_tokens": 3121,
+        "reasoning_tokens": 0,
+        "total_tokens": 3139
+      },
+      {
+        "node": "semantic_security_discovery",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 3369,
+        "completion_tokens": 15,
+        "cached_tokens": 0,
+        "cache_write_tokens": 3366,
+        "reasoning_tokens": 0,
+        "total_tokens": 3384
+      },
+      {
+        "node": "meta_analyzer",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 1394,
+        "completion_tokens": 480,
+        "cached_tokens": 0,
+        "cache_write_tokens": 1391,
+        "reasoning_tokens": 0,
+        "total_tokens": 1874
+      },
+      {
+        "node": "meta_analyzer",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 4425,
+        "completion_tokens": 468,
+        "cached_tokens": 0,
+        "cache_write_tokens": 4422,
+        "reasoning_tokens": 0,
+        "total_tokens": 4893
+      },
+      {
+        "node": "meta_analyzer",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 3140,
+        "completion_tokens": 484,
+        "cached_tokens": 0,
+        "cache_write_tokens": 3137,
+        "reasoning_tokens": 0,
+        "total_tokens": 3624
+      },
+      {
+        "node": "meta_analyzer",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 6882,
+        "completion_tokens": 2866,
+        "cached_tokens": 0,
+        "cache_write_tokens": 6879,
+        "reasoning_tokens": 82,
+        "total_tokens": 9748
+      },
+      {
+        "node": "meta_analyzer",
+        "request_kind": "structured_output",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "model_source": "requested_model",
+        "usage_source": "provider_response",
+        "prompt_tokens": 7086,
+        "completion_tokens": 3142,
+        "cached_tokens": 0,
+        "cache_write_tokens": 7083,
+        "reasoning_tokens": 62,
+        "total_tokens": 10228
+      }
+    ],
+    "llm_provenance": {
+      "schema_version": 1,
+      "provider": {
+        "configured_adapter": "nv_build",
+        "resolved_adapter": "openai",
+        "effective_adapter": "openai",
+        "effective_adapters": [
+          "openai"
+        ],
+        "service": "unknown",
+        "routing": {
+          "deployment_override": null,
+          "deployment_source": "not_applicable",
+          "api_version": null,
+          "api_version_source": "not_applicable"
+        }
+      },
+      "analyzers": [
+        {
+          "analyzer_id": "mcp_tool_poisoning",
+          "model": "gpt-6.1-sol",
+          "model_source": "resolved_configuration",
+          "analyzer_revision": {
+            "value": "2.14.0",
+            "source": "skillspector_package",
+            "source_revision": {
+              "value": "unknown",
+              "source": "unknown"
+            }
+          }
+        },
+        {
+          "analyzer_id": "semantic_developer_intent",
+          "model": "gpt-6.1-sol",
+          "model_source": "resolved_configuration",
+          "analyzer_revision": {
+            "value": "2.14.0",
+            "source": "skillspector_package",
+            "source_revision": {
+              "value": "unknown",
+              "source": "unknown"
+            }
+          }
+        },
+        {
+          "analyzer_id": "semantic_quality_policy",
+          "model": "gpt-6.1-sol",
+          "model_source": "resolved_configuration",
+          "analyzer_revision": {
+            "value": "2.14.0",
+            "source": "skillspector_package",
+            "source_revision": {
+              "value": "unknown",
+              "source": "unknown"
+            }
+          }
+        },
+        {
+          "analyzer_id": "semantic_security_discovery",
+          "model": "gpt-6.1-sol",
+          "model_source": "resolved_configuration",
+          "analyzer_revision": {
+            "value": "2.14.0",
+            "source": "skillspector_package",
+            "source_revision": {
+              "value": "unknown",
+              "source": "unknown"
+            }
+          }
+        },
+        {
+          "analyzer_id": "meta_analyzer",
+          "model": "gpt-6.1-sol",
+          "model_source": "resolved_configuration",
+          "analyzer_revision": {
+            "value": "2.14.0",
+            "source": "skillspector_package",
+            "source_revision": {
+              "value": "unknown",
+              "source": "unknown"
+            }
+          }
+        }
+      ],
+      "sampling": {
+        "temperature": {
+          "requested": null,
+          "source": "provider_default",
+          "forwarded_to_client": null,
+          "adapter_support": true,
+          "provider_support": "unknown"
+        },
+        "seed": {
+          "requested": null,
+          "source": "unset",
+          "forwarded_to_client": null,
+          "adapter_support": true,
+          "provider_support": "unknown"
+        },
+        "reasoning_effort": {
+          "requested": null,
+          "source": "provider_default",
+          "forwarded_to_client": null,
+          "adapter_support": true,
+          "provider_support": "unknown"
+        }
+      },
+      "determinism": {
+        "classification": "nondeterministic",
+        "control_status": "provider_defaults",
+        "provider_guarantee": false,
+        "reason": "Optional controls do not guarantee identical provider output."
+      }
+    },
+    "llm_calls_attempted": 5,
+    "llm_calls_succeeded": 5
+  },
+  "execution_successful": true,
+  "analysis_completeness": {
+    "total_components": 8,
+    "scanned_components": 8,
+    "coverage_percent": 100.0,
+    "is_complete": true,
+    "status": "complete_with_caveats",
+    "execution_successful": true,
+    "fully_inspected_files": 8,
+    "partially_inspected_files": 0,
+    "entirely_uninspected_files": 0,
+    "ledger_exceptions": [
+      {
+        "outcome": "partial",
+        "phase": "reference_resolution",
+        "reason_code": "reference_missing",
+        "message": "A local path-like reference does not match any bundled artifact, such as a file the skill writes at runtime.",
+        "path": "SKILL.md",
+        "start_line": 32,
+        "end_line": 32,
+        "fatal": false
+      },
+      {
+        "outcome": "partial",
+        "phase": "reference_resolution",
+        "reason_code": "reference_missing",
+        "message": "A local path-like reference does not match any bundled artifact, such as a file the skill writes at runtime.",
+        "path": "SKILL.md",
+        "start_line": 75,
+        "end_line": 75,
+        "fatal": false
+      },
+      {
+        "outcome": "partial",
+        "phase": "reference_resolution",
+        "reason_code": "reference_missing",
+        "message": "A local path-like reference does not match any bundled artifact, such as a file the skill writes at runtime.",
+        "path": "SKILL.md",
+        "start_line": 121,
+        "end_line": 121,
+        "fatal": false
+      },
+      {
+        "outcome": "partial",
+        "phase": "reference_resolution",
+        "reason_code": "reference_missing",
+        "message": "A local path-like reference does not match any bundled artifact, such as a file the skill writes at runtime.",
+        "path": "SKILL.md",
+        "start_line": 132,
+        "end_line": 132,
+        "fatal": false
+      }
+    ],
+    "scope_exclusions": [],
+    "analyzer_statuses": [
+      {
+        "analyzer_id": "artifact_integrity",
+        "status": "completed",
+        "planned_work": 8,
+        "completed": 8,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "behavioral_ast",
+        "status": "completed",
+        "planned_work": 1,
+        "completed": 1,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "behavioral_taint_tracking",
+        "status": "completed",
+        "planned_work": 1,
+        "completed": 1,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "bundled_execution_surface",
+        "status": "not_applicable",
+        "planned_work": 0,
+        "completed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0,
+        "reason_code": "no_applicable_files",
+        "message": "No files matched this analyzer's applicability contract."
+      },
+      {
+        "analyzer_id": "mcp_least_privilege",
+        "status": "completed",
+        "planned_work": 2,
+        "completed": 2,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "mcp_rug_pull",
+        "status": "completed",
+        "planned_work": 8,
+        "completed": 8,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "mcp_tool_poisoning",
+        "status": "completed",
+        "planned_work": 4,
+        "completed": 4,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "meta_analyzer",
+        "status": "completed",
+        "planned_work": 5,
+        "completed": 5,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "semantic_developer_intent",
+        "status": "completed",
+        "planned_work": 8,
+        "completed": 8,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "semantic_quality_policy",
+        "status": "completed",
+        "planned_work": 8,
+        "completed": 8,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "semantic_security_discovery",
+        "status": "completed",
+        "planned_work": 8,
+        "completed": 8,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_agent_snooping",
+        "status": "completed",
+        "planned_work": 8,
+        "completed": 8,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_anti_refusal",
+        "status": "completed",
+        "planned_work": 8,
+        "completed": 8,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_data_exfiltration",
+        "status": "completed",
+        "planned_work": 8,
+        "completed": 8,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_deserialization",
+        "status": "completed",
+        "planned_work": 8,
+        "completed": 8,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_excessive_agency",
+        "status": "completed",
+        "planned_work": 8,
+        "completed": 8,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_harmful_content",
+        "status": "completed",
+        "planned_work": 8,
+        "completed": 8,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_memory_poisoning",
+        "status": "completed",
+        "planned_work": 8,
+        "completed": 8,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_output_handling",
+        "status": "completed",
+        "planned_work": 8,
+        "completed": 8,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_privilege_escalation",
+        "status": "completed",
+        "planned_work": 8,
+        "completed": 8,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_prompt_injection",
+        "status": "completed",
+        "planned_work": 8,
+        "completed": 8,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_rogue_agent",
+        "status": "completed",
+        "planned_work": 8,
+        "completed": 8,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_ssrf",
+        "status": "completed",
+        "planned_work": 8,
+        "completed": 8,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_supply_chain",
+        "status": "completed",
+        "planned_work": 8,
+        "completed": 8,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_system_prompt_leakage",
+        "status": "completed",
+        "planned_work": 8,
+        "completed": 8,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_tool_misuse",
+        "status": "completed",
+        "planned_work": 8,
+        "completed": 8,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_yara",
+        "status": "completed",
+        "planned_work": 8,
+        "completed": 8,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      }
+    ],
+    "references": [
+      {
+        "source_path": "SKILL.md",
+        "line": 3,
+        "column": 181,
+        "evidence": "ynamo OpenAI/Anthropic-compatible endpoint over Agent Client Protocol (ACP) via scripts/drive_harness.py (default read-only verify mode; opt-in act mode with ex",
+        "target_path": "scripts/drive_harness.py",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 25,
+        "column": 35,
+        "evidence": "Treat the [Agent Harnesses guide](https://github.com/ai-dynamo/dynamo/blob/main/docs/fern/pages/use-cases/agents/agent-harnesses.mdx) as the source of truth for",
+        "target_path": null,
+        "status": "rejected",
+        "disposition": "out_of_scope",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 32,
+        "column": 25,
+        "evidence": "| Benchmark or profile `dynamo.frontend` throughput and latency | `dynamo-frontend-benchmark` | Frontend benchmarking uses `aiperf` and mockers, not ACP coding ",
+        "target_path": null,
+        "status": "missing",
+        "disposition": "partial",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 46,
+        "column": 2,
+        "evidence": "`drive_harness.py` forwards only an explicit allowlist of runtime, proxy, and TLS variables, plus the harness config, to the child ACP process instead of inheri",
+        "target_path": "scripts/drive_harness.py",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 50,
+        "column": 31,
+        "evidence": "- **Network configuration:** `scripts/drive_harness.py` configures the child harness to send model requests to the explicitly provided `--base-url` Dynamo endpo",
+        "target_path": "scripts/drive_harness.py",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 51,
+        "column": 26,
+        "evidence": "- **Filesystem scope:** `scripts/drive_harness.py` configures the child harness with `--cwd` and any explicitly passed `--add-dir` directories; point `--cwd` at",
+        "target_path": "scripts/drive_harness.py",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 52,
+        "column": 33,
+        "evidence": "- **Environment and secrets:** `scripts/drive_harness.py` forwards only an explicit allowlist of runtime, proxy, and TLS environment variables to the child proc",
+        "target_path": "scripts/drive_harness.py",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 54,
+        "column": 49,
+        "evidence": "- **Offline trace analysis:** Inspecting local `request-trace.jsonl` files with `jq` requires no network access and performs read-only local file reads.",
+        "target_path": "evals/files/request-trace.jsonl",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 58,
+        "column": 2,
+        "evidence": "`scripts/drive_harness.py` spawns a local child coding-agent CLI process (`claude`, `codex`, or `opencode`) and sends prompt text to `--base-url` using credenti",
+        "target_path": "scripts/drive_harness.py",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 75,
+        "column": 1,
+        "evidence": "skills/dynamo-agent-harness/scripts/drive_harness.py \\",
+        "target_path": null,
+        "status": "missing",
+        "disposition": "partial",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 121,
+        "column": 1,
+        "evidence": "skills/dynamo-agent-harness/scripts/drive_harness.py \\",
+        "target_path": null,
+        "status": "missing",
+        "disposition": "partial",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 132,
+        "column": 20,
+        "evidence": "{\"prompt\":\"Inspect src/router.rs and report the highest-risk invariant without editing files.\"}",
+        "target_path": null,
+        "status": "missing",
+        "disposition": "partial",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 157,
+        "column": 31,
+        "evidence": "- The adapters are pinned in `scripts/drive_harness.py`; update a pin only after rerunning a persistent two-turn tool smoke test.",
+        "target_path": "scripts/drive_harness.py",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "quoted_or_code"
+      }
+    ],
+    "limitations": [],
+    "findings_before_filtering": 44,
+    "findings_after_filtering": 44,
+    "dependency_inspection": {
+      "enabled": false,
+      "status": "not_requested",
+      "mode": "static_local",
+      "locked_entries": 0,
+      "inspected_artifacts": 0,
+      "artifacts": []
+    }
+  }
+}

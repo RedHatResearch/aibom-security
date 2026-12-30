@@ -1,0 +1,19 @@
+HTTP/2 200 
+date: Sun, 20 Dec 2026 18:59:05 GMT
+content-type: application/json
+x-ratelimit-limit: 180
+x-ratelimit-reset: 1797793205
+x-ratelimit-remaining: 180
+x-ratelimit-ip: [REDACTED_IP]
+x-trace-id: 959125c6de3815b6bce3336b8483bc7a
+x-trace-sampled: false
+x-frame-options: deny
+x-content-type-options: nosniff
+x-xss-protection: 1; mode=block
+set-cookie: [REDACTED_COOKIE]; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=hub.docker.com; Expires=Sun, 20 Dec 2026 19:29:05 GMT
+strict-transport-security: max-age=31536000
+cf-cache-status: DYNAMIC
+vary: accept-encoding
+server: cloudflare
+cf-ray: a6d0e1d52b7ff97c-PRG
+

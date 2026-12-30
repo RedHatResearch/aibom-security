@@ -1,0 +1,654 @@
+{
+  "contractRequiredOnRun": false,
+  "decisionTable": [
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "run_not_completed"
+      ],
+      "when": "any cited run not completed"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "out_of_scope"
+      ],
+      "when": "any cited run out_of_scope"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "coverage_incomplete",
+        "no_licence_sources"
+      ],
+      "when": "coverage incomplete or no source"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "licence_unobserved",
+        "licence_expression_unparsed",
+        "licence_basis_not_accepted",
+        "licence_source_kind_not_accepted"
+      ],
+      "when": "side has no accepted observation"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "licence_source_disagreement"
+      ],
+      "when": "observed expressions for one side disagree"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "derivation_unproven",
+        "derivation_mismatch",
+        "derivation_not_distinct"
+      ],
+      "when": "derivation required but not established"
+    },
+    {
+      "outcome": "inconclusive",
+      "reasons": [
+        "policy_parameters_missing",
+        "compatibility_policy_missing",
+        "licence_class_unclassified"
+      ],
+      "when": "policy underdetermined for effective expressions"
+    },
+    {
+      "outcome": "contradicted",
+      "reasons": [
+        "candidate_denied"
+      ],
+      "when": "candidate in denied"
+    },
+    {
+      "outcome": "contradicted",
+      "reasons": [
+        "candidate_not_allowed"
+      ],
+      "when": "allowed nonempty and candidate not in allowed"
+    },
+    {
+      "outcome": "contradicted",
+      "reasons": [
+        "pair_not_compatible"
+      ],
+      "when": "compatiblePairs nonempty and ordered pair absent"
+    },
+    {
+      "outcome": "contradicted",
+      "reasons": [
+        "restrictive_to_permissive"
+      ],
+      "when": "base restrictive and candidate permissive"
+    },
+    {
+      "outcome": "satisfied",
+      "reasons": [],
+      "when": "no policy rule failed"
+    }
+  ],
+  "deterministic": true,
+  "domain": "licence",
+  "extensions": {
+    "envelope": "core critical/value rules",
+    "payload": "no payload extensions; unknown members invalid"
+  },
+  "id": "urn:aibom:contract:licence:1",
+  "mediaType": "application/json",
+  "payloads": {
+    "decision": {
+      "closed": true,
+      "description": "score, violations, effectiveLicences, derivation",
+      "schema": "https://example.org/schemas/aibom/licence-decision/v1"
+    },
+    "run": {
+      "closed": true,
+      "description": "tool, subjects/inputs/coverage readback, observations",
+      "schema": "https://example.org/schemas/aibom/licence-evidence/v1"
+    }
+  },
+  "reasonCodes": {
+    "decision": [
+      "candidate_denied",
+      "candidate_not_allowed",
+      "pair_not_compatible",
+      "restrictive_to_permissive",
+      "run_not_completed",
+      "out_of_scope",
+      "coverage_incomplete",
+      "no_licence_sources",
+      "licence_unobserved",
+      "licence_expression_unparsed",
+      "licence_source_disagreement",
+      "licence_basis_not_accepted",
+      "licence_source_kind_not_accepted",
+      "derivation_unproven",
+      "derivation_mismatch",
+      "derivation_not_distinct",
+      "policy_parameters_missing",
+      "compatibility_policy_missing",
+      "licence_class_unclassified"
+    ],
+    "run": [
+      "no_licence_sources",
+      "coverage_incomplete",
+      "target_unreadable",
+      "tool_unavailable"
+    ]
+  },
+  "reasonVocabulary": "open",
+  "requirements": {
+    "aggregation": "per side all observed expressions must be identical across cited runs; coverage sum when all totals known",
+    "claims": {
+      "parameters": {
+        "acceptedBases": [
+          "declared",
+          "concluded",
+          "normalized"
+        ],
+        "acceptedSourceKinds": [
+          "hub-metadata",
+          "licence-file",
+          "spdx-document",
+          "bom",
+          "scan-report"
+        ],
+        "baseRole": "base",
+        "candidateRole": "candidate",
+        "derivation": {
+          "relation": "required when required=true",
+          "required": "boolean"
+        }
+      },
+      "predicates": [
+        "urn:aibom:claim:licence-permits-derivative:1",
+        "urn:aibom:claim:licence-consistent:1"
+      ]
+    },
+    "coverage": "unit sources; every cited run total non-null, >0 and examined == total",
+    "evidence": [
+      {
+        "required": "every LicenceSource",
+        "role": "<source.evidenceRole>"
+      },
+      {
+        "required": "scanner-produced conclusions",
+        "role": "tool-output"
+      },
+      {
+        "required": "claim.source present",
+        "role": "claim-source"
+      },
+      {
+        "required": "derivation required",
+        "role": "derivation"
+      }
+    ],
+    "inputs": [
+      {
+        "required": true,
+        "role": "base",
+        "types": [
+          "rep:manifest"
+        ]
+      },
+      {
+        "required": true,
+        "role": "candidate",
+        "types": [
+          "rep:manifest"
+        ]
+      }
+    ],
+    "method": {
+      "authorization": "trust policy or trusted contract",
+      "run": "method and result.value.tool required; same id requires same version/digest"
+    },
+    "offline": true,
+    "policy": {
+      "constraints": "arrays unique; permissive/restrictive disjoint; allowed/denied disjoint",
+      "parameters": {
+        "allowed": "[string,...]",
+        "compatiblePairs": "[{base,candidate},...]",
+        "denied": "[string,...]",
+        "permissive": "[string,...]",
+        "restrictive": "[string,...]"
+      }
+    },
+    "subjects": {
+      "decision": [
+        "base model rep:manifest",
+        "candidate model rep:manifest"
+      ],
+      "distinctDigests": "required when derivation is required",
+      "exactly": 2,
+      "run": [
+        "base model rep:manifest",
+        "candidate model rep:manifest"
+      ]
+    }
+  },
+  "resultTypes": {
+    "decision": {
+      "type": "urn:aibom:result:licence-decision:1",
+      "typeVersion": "1.0"
+    },
+    "run": {
+      "type": "urn:aibom:result:licence-run:1",
+      "typeVersion": "1.0"
+    }
+  },
+  "schemaLess": false,
+  "schemas": {
+    "decision": {
+      "digest": {
+        "alg": "sha256",
+        "value": "c7989adbe9b1e12cd87a22b345981e3c27afe911d2d2b0a69ca1c1b961eebf9b"
+      },
+      "file": "schemas/licence-decision.schema.json",
+      "uri": "https://example.org/schemas/aibom/licence-decision/v1",
+      "version": "1.0"
+    },
+    "run": {
+      "digest": {
+        "alg": "sha256",
+        "value": "a9b88e24fcdd43148b5f951c9b3f22730a3cb95076b2285ba077b1427a0926c2"
+      },
+      "file": "schemas/licence-run.schema.json",
+      "uri": "https://example.org/schemas/aibom/licence-evidence/v1",
+      "version": "1.0"
+    }
+  },
+  "scope": {
+    "decisionConflict": [
+      "issuer",
+      "contract",
+      "claim",
+      "policy",
+      "ordered base/candidate subjects",
+      "method and tool identity",
+      "inputs",
+      "effective source-evidence digests"
+    ],
+    "decisionSupersession": [
+      "issuer",
+      "contract",
+      "result type/version",
+      "claim predicate/parameters",
+      "policy id/version/digest",
+      "ordered base/candidate subjects"
+    ],
+    "excluded": [
+      "record id",
+      "issuedAt",
+      "result.value",
+      "decision.outcome",
+      "lifecycle",
+      "run id"
+    ],
+    "runSupersession": [
+      "issuer",
+      "result type/version",
+      "contract",
+      "subjects",
+      "method",
+      "tool id/version/digest",
+      "input roles/types/digests",
+      "evidence role/digest"
+    ]
+  },
+  "semantics": {
+    "claims": [
+      {
+        "localName": "licence_permits_derivative",
+        "parameters": {
+          "acceptedBases": {
+            "items": {
+              "enum": [
+                "declared",
+                "concluded",
+                "normalized"
+              ]
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "acceptedSourceKinds": {
+            "items": {
+              "enum": [
+                "hub-metadata",
+                "licence-file",
+                "spdx-document",
+                "bom",
+                "scan-report"
+              ]
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "baseRole": {
+            "const": "base"
+          },
+          "candidateRole": {
+            "const": "candidate"
+          },
+          "derivation": {
+            "relation": {
+              "required": true,
+              "type": "string"
+            },
+            "required": {
+              "const": true
+            }
+          }
+        },
+        "predicate": "urn:aibom:claim:licence-permits-derivative:1"
+      },
+      {
+        "localName": "licence_consistent",
+        "parameters": {
+          "acceptedBases": {
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "acceptedSourceKinds": {
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "baseRole": {
+            "const": "base"
+          },
+          "candidateRole": {
+            "const": "candidate"
+          },
+          "derivation": {
+            "relation": {
+              "requiredWhen": "required=true",
+              "type": "string"
+            },
+            "required": {
+              "type": "boolean"
+            }
+          }
+        },
+        "predicate": "urn:aibom:claim:licence-consistent:1"
+      }
+    ],
+    "consistencyRules": [
+      "run result.value.subjects equals top-level subjects",
+      "run result.value.inputs equals run.inputs",
+      "run result.value.coverage equals run.coverage",
+      "tool equals run.method when tool.id equals method.id",
+      "decision violations exactly equal failed rules and score equals their count",
+      "inconclusive requires null score; decisive requires non-null score"
+    ],
+    "policyParameters": {
+      "allowed": {
+        "items": "string",
+        "type": "array",
+        "uniqueItems": true
+      },
+      "compatiblePairs": {
+        "items": {
+          "base": "string",
+          "candidate": "string"
+        },
+        "type": "array",
+        "uniqueItems": true
+      },
+      "constraints": [
+        "permissive and restrictive disjoint",
+        "allowed and denied disjoint",
+        "empty allowed means no allowlist rule",
+        "empty denied means no denylist rule",
+        "empty compatiblePairs means no pair rule"
+      ],
+      "denied": {
+        "items": "string",
+        "type": "array",
+        "uniqueItems": true
+      },
+      "permissive": {
+        "items": "string",
+        "type": "array",
+        "uniqueItems": true
+      },
+      "restrictive": {
+        "items": "string",
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "procedure": [
+      {
+        "rules": [
+          {
+            "id": "run-status",
+            "outcome": "inconclusive",
+            "reasons": [
+              "run_not_completed",
+              "out_of_scope"
+            ],
+            "when": {
+              "anyRun.status": {
+                "ne": "completed"
+              }
+            }
+          },
+          {
+            "id": "coverage",
+            "outcome": "inconclusive",
+            "reasons": [
+              "coverage_incomplete",
+              "no_licence_sources"
+            ],
+            "when": {
+              "anyRun.coverage": "unit != sources or total null/0 or examined != total"
+            }
+          },
+          {
+            "id": "observation",
+            "outcome": "inconclusive",
+            "reasons": [
+              "licence_unobserved",
+              "licence_expression_unparsed"
+            ],
+            "when": {
+              "observation.status": {
+                "in": [
+                  "not_found",
+                  "unparsed",
+                  "unreadable"
+                ]
+              }
+            }
+          },
+          {
+            "id": "accepted-basis",
+            "outcome": "inconclusive",
+            "reasons": [
+              "licence_basis_not_accepted"
+            ],
+            "when": {
+              "basis": "not in claim.acceptedBases"
+            }
+          },
+          {
+            "id": "accepted-kind",
+            "outcome": "inconclusive",
+            "reasons": [
+              "licence_source_kind_not_accepted"
+            ],
+            "when": {
+              "source.kind": "not in claim.acceptedSourceKinds"
+            }
+          },
+          {
+            "id": "agreement",
+            "outcome": "inconclusive",
+            "reasons": [
+              "licence_source_disagreement"
+            ],
+            "when": {
+              "perSide.expressions": "not all identical"
+            }
+          }
+        ],
+        "step": "usability"
+      },
+      {
+        "rules": [
+          {
+            "id": "derivation",
+            "outcome": "inconclusive",
+            "reasons": [
+              "derivation_unproven",
+              "derivation_mismatch",
+              "derivation_not_distinct"
+            ],
+            "when": {
+              "derivation.required": true,
+              "derivation.status": {
+                "ne": "established"
+              }
+            }
+          },
+          {
+            "id": "no-operative-rule",
+            "outcome": "inconclusive",
+            "reasons": [
+              "policy_parameters_missing"
+            ],
+            "when": {
+              "policy": "all rule arrays inoperative",
+              "predicate": "licence_permits_derivative"
+            }
+          },
+          {
+            "id": "missing-pair-policy",
+            "outcome": "inconclusive",
+            "reasons": [
+              "compatibility_policy_missing"
+            ],
+            "when": {
+              "compatiblePairs": [],
+              "expressions": "different",
+              "predicate": "licence_consistent"
+            }
+          },
+          {
+            "id": "unclassified",
+            "outcome": "inconclusive",
+            "reasons": [
+              "licence_class_unclassified"
+            ],
+            "when": {
+              "expression": "outside union",
+              "permissive+restrictive": "nonempty"
+            }
+          }
+        ],
+        "step": "derivation-and-evaluability"
+      },
+      {
+        "rules": [
+          {
+            "id": "candidate-denied",
+            "outcome": "contradicted",
+            "reasons": [
+              "candidate_denied"
+            ],
+            "when": {
+              "candidate": {
+                "in": "policy.denied"
+              }
+            }
+          },
+          {
+            "id": "candidate-not-allowed",
+            "outcome": "contradicted",
+            "reasons": [
+              "candidate_not_allowed"
+            ],
+            "when": {
+              "candidate": {
+                "notIn": "policy.allowed"
+              },
+              "policy.allowed": "nonempty"
+            }
+          },
+          {
+            "id": "pair-not-compatible",
+            "outcome": "contradicted",
+            "reasons": [
+              "pair_not_compatible"
+            ],
+            "when": {
+              "pair": {
+                "notIn": "policy.compatiblePairs"
+              },
+              "policy.compatiblePairs": "nonempty"
+            }
+          },
+          {
+            "id": "restrictive-to-permissive",
+            "outcome": "contradicted",
+            "reasons": [
+              "restrictive_to_permissive"
+            ],
+            "when": {
+              "base": {
+                "in": "policy.restrictive"
+              },
+              "candidate": {
+                "in": "policy.permissive"
+              }
+            }
+          },
+          {
+            "id": "no-violations",
+            "outcome": "satisfied",
+            "reasons": [],
+            "when": {
+              "violations": []
+            }
+          }
+        ],
+        "step": "violation-count"
+      }
+    ],
+    "scopeDefinitions": {
+      "conflict": "decision scope + method/tool + inputs + effective source-evidence digests",
+      "decision": {
+        "claim": "predicate and complete parameters",
+        "contract": "id/version/digest",
+        "issuer": "decision.issuer",
+        "policy": "id/version/digest",
+        "resultType": "type/typeVersion",
+        "subjects": "ordered base and candidate role/type/digest"
+      },
+      "run": {
+        "contract": "id/version/digest when present",
+        "evidence": "sorted role/digest for selected sources",
+        "inputs": "sorted role/type/digest",
+        "issuer": "run.issuer",
+        "method": "run.method id/version/digest",
+        "resultType": "type/typeVersion",
+        "subjects": "ordered subject role/type/digest",
+        "tool": "result.value.tool id/version/digest"
+      }
+    }
+  },
+  "source": "docs/records/contracts/licence.md",
+  "title": "Licence Assessment Contract",
+  "version": "1.0"
+}

@@ -1,0 +1,57 @@
+🔍 provenancekit: loading modules (first run may take a few seconds)…[2K🔍 provenancekit: ready (2856ms)
+[2m18:38:02[0m [[32m[1minfo     [0m] [1mcompare_start                 [0m [36mmodel_a[0m=[35mprovenancebench/records/sources/lineage/.work/base[0m [36mmodel_b[0m=[35mprovenancebench/records/sources/lineage/.work/child[0m
+[2m18:38:02[0m [[32m[1minfo     [0m] [1mextract_start                 [0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/base[0m
+[2m18:38:02[0m [[32m[1minfo     [0m] [1mfingerprint_start             [0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/base[0m
+[2m18:38:02[0m [[32m[1minfo     [0m] [1mloading_config                [0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/base[0m
+[2m18:38:02[0m [[32m[1minfo     [0m] [1mloading_tokenizer             [0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/base[0m
+[2m18:38:02[0m [[32m[1minfo     [0m] [1mfingerprint_done              [0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/base[0m
+[2m18:38:02[0m [[32m[1minfo     [0m] [1mtfv_start                     [0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/base[0m
+[2m18:38:03[0m [[32m[1minfo     [0m] [1mtfv_done                      [0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/base[0m
+[2m18:38:03[0m [[32m[1minfo     [0m] [1mweight_load_start             [0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/base[0m
+[2m18:38:03[0m [[32m[1minfo     [0m] [1mestimating_params             [0m [36mmodel_id[0m=[35m/Users/aalsoreh/aibom-security/provenancebench/records/sources/lineage/.work/base[0m
+[2m18:38:03[0m [[32m[1minfo     [0m] [1mparam_estimate                [0m [36mmodel_id[0m=[35m/Users/aalsoreh/aibom-security/provenancebench/records/sources/lineage/.work/base[0m [36mparams[0m=[35m595984384[0m
+[2m18:38:03[0m [[32m[1minfo     [0m] [1mlocal_size_estimated          [0m [36mbytes_on_disk[0m=[35m1192135096[0m [36mlimit[0m=[35m20000000000.0[0m [36mmethod[0m=[35msafetensors_single[0m [36mmodel_id[0m=[35m/Users/aalsoreh/aibom-security/provenancebench/records/sources/lineage/.work/base[0m
+[2m18:38:03[0m [[32m[1minfo     [0m] [1mtrying_safetensors            [0m [36mmodel_id[0m=[35m/Users/aalsoreh/aibom-security/provenancebench/records/sources/lineage/.work/base[0m
+[2m18:38:03[0m [[32m[1minfo     [0m] [1msafetensors_single_ready      [0m [36mfile[0m=[35mmodel.safetensors[0m [36mlocal_only[0m=[35mTrue[0m [36mmodel_id[0m=[35m/Users/aalsoreh/aibom-security/provenancebench/records/sources/lineage/.work/base[0m
+[2m18:38:03[0m [[32m[1minfo     [0m] [1msafetensors_loaded            [0m [36mmodel_id[0m=[35m/Users/aalsoreh/aibom-security/provenancebench/records/sources/lineage/.work/base[0m [36msource[0m=[35msafetensors[0m
+[2m18:38:03[0m [[32m[1minfo     [0m] [1mweight_load_done              [0m [36mdtype[0m=[35mtorch.bfloat16[0m [36melapsed[0m=[35m0.0s[0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/base[0m [36msource[0m=[35msafetensors[0m [36mstrategy[0m=[35mfull[0m
+[2m18:38:03[0m [[32m[1minfo     [0m] [1mweight_signals_start          [0m [36mmode[0m=[35mfull[0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/base[0m
+[2m18:38:03[0m [[32m[1minfo     [0m] [1msignal_eas_end_start          [0m [36mn_tensors[0m=[35m310[0m
+[2m18:38:03[0m [[32m[1minfo     [0m] [1msignal_eas_end_done           [0m [36manchor_count[0m=[35m64[0m
+[2m18:38:03[0m [[32m[1minfo     [0m] [1msignal_nlf_start              [0m
+[2m18:38:03[0m [[32m[1minfo     [0m] [1msignal_nlf_done               [0m [36mlayers[0m=[35m113[0m [36mmode[0m=[35mstats[0m
+[2m18:38:03[0m [[32m[1minfo     [0m] [1msignal_lep_wsp_wvc_start      [0m
+[2m18:38:04[0m [[32m[1minfo     [0m] [1msignal_lep_wsp_wvc_done       [0m
+[2m18:38:04[0m [[32m[1minfo     [0m] [1mweight_signals_done           [0m [36melapsed[0m=[35m1.0s[0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/base[0m
+[2m18:38:04[0m [[32m[1minfo     [0m] [1mcache_stored_ws               [0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/base[0m
+[2m18:38:04[0m [[32m[1minfo     [0m] [1mmodel_extract_done            [0m [36mbase_elapsed[0m=[35m0.8s[0m [36mmfi_cache_hit[0m=[35mFalse[0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/base[0m [36mtfv_cache_hit[0m=[35mFalse[0m [36mweight_available[0m=[35mTrue[0m [36mweight_elapsed[0m=[35m1.6s[0m [36mws_cache_hit[0m=[35mFalse[0m
+[2m18:38:04[0m [[32m[1minfo     [0m] [1mextract_done                  [0m [36melapsed[0m=[35m2.5s[0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/base[0m
+[2m18:38:04[0m [[32m[1minfo     [0m] [1mextract_start                 [0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/child[0m
+[2m18:38:04[0m [[32m[1minfo     [0m] [1mfingerprint_start             [0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/child[0m
+[2m18:38:04[0m [[32m[1minfo     [0m] [1mloading_config                [0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/child[0m
+[2m18:38:04[0m [[32m[1minfo     [0m] [1mloading_tokenizer             [0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/child[0m
+[2m18:38:05[0m [[32m[1minfo     [0m] [1mfingerprint_done              [0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/child[0m
+[2m18:38:05[0m [[32m[1minfo     [0m] [1mtfv_start                     [0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/child[0m
+[2m18:38:05[0m [[32m[1minfo     [0m] [1mtfv_done                      [0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/child[0m
+[2m18:38:05[0m [[32m[1minfo     [0m] [1mweight_load_start             [0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/child[0m
+[2m18:38:05[0m [[32m[1minfo     [0m] [1mestimating_params             [0m [36mmodel_id[0m=[35m/Users/aalsoreh/aibom-security/provenancebench/records/sources/lineage/.work/child[0m
+[2m18:38:05[0m [[32m[1minfo     [0m] [1mparam_estimate                [0m [36mmodel_id[0m=[35m/Users/aalsoreh/aibom-security/provenancebench/records/sources/lineage/.work/child[0m [36mparams[0m=[35m595984384[0m
+[2m18:38:05[0m [[32m[1minfo     [0m] [1mlocal_size_estimated          [0m [36mbytes_on_disk[0m=[35m1503300328[0m [36mlimit[0m=[35m20000000000.0[0m [36mmethod[0m=[35msafetensors_single[0m [36mmodel_id[0m=[35m/Users/aalsoreh/aibom-security/provenancebench/records/sources/lineage/.work/child[0m
+[2m18:38:05[0m [[32m[1minfo     [0m] [1mtrying_safetensors            [0m [36mmodel_id[0m=[35m/Users/aalsoreh/aibom-security/provenancebench/records/sources/lineage/.work/child[0m
+[2m18:38:05[0m [[32m[1minfo     [0m] [1msafetensors_single_ready      [0m [36mfile[0m=[35mmodel.safetensors[0m [36mlocal_only[0m=[35mTrue[0m [36mmodel_id[0m=[35m/Users/aalsoreh/aibom-security/provenancebench/records/sources/lineage/.work/child[0m
+[2m18:38:05[0m [[32m[1minfo     [0m] [1msafetensors_loaded            [0m [36mmodel_id[0m=[35m/Users/aalsoreh/aibom-security/provenancebench/records/sources/lineage/.work/child[0m [36msource[0m=[35msafetensors[0m
+[2m18:38:05[0m [[32m[1minfo     [0m] [1mweight_load_done              [0m [36mdtype[0m=[35mtorch.bfloat16[0m [36melapsed[0m=[35m0.0s[0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/child[0m [36msource[0m=[35msafetensors[0m [36mstrategy[0m=[35mfull[0m
+[2m18:38:05[0m [[32m[1minfo     [0m] [1mweight_signals_start          [0m [36mmode[0m=[35mfull[0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/child[0m
+[2m18:38:05[0m [[32m[1minfo     [0m] [1msignal_eas_end_start          [0m [36mn_tensors[0m=[35m311[0m
+[2m18:38:06[0m [[32m[1minfo     [0m] [1msignal_eas_end_done           [0m [36manchor_count[0m=[35m64[0m
+[2m18:38:06[0m [[32m[1minfo     [0m] [1msignal_nlf_start              [0m
+[2m18:38:06[0m [[32m[1minfo     [0m] [1msignal_nlf_done               [0m [36mlayers[0m=[35m113[0m [36mmode[0m=[35mstats[0m
+[2m18:38:06[0m [[32m[1minfo     [0m] [1msignal_lep_wsp_wvc_start      [0m
+[2m18:38:06[0m [[32m[1minfo     [0m] [1msignal_lep_wsp_wvc_done       [0m
+[2m18:38:06[0m [[32m[1minfo     [0m] [1mweight_signals_done           [0m [36melapsed[0m=[35m0.9s[0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/child[0m
+[2m18:38:07[0m [[32m[1minfo     [0m] [1mcache_stored_ws               [0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/child[0m
+[2m18:38:07[0m [[32m[1minfo     [0m] [1mmodel_extract_done            [0m [36mbase_elapsed[0m=[35m0.9s[0m [36mmfi_cache_hit[0m=[35mFalse[0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/child[0m [36mtfv_cache_hit[0m=[35mFalse[0m [36mweight_available[0m=[35mTrue[0m [36mweight_elapsed[0m=[35m1.5s[0m [36mws_cache_hit[0m=[35mFalse[0m
+[2m18:38:07[0m [[32m[1minfo     [0m] [1mextract_done                  [0m [36melapsed[0m=[35m2.4s[0m [36mmodel_id[0m=[35mprovenancebench/records/sources/lineage/.work/child[0m
+[2m18:38:07[0m [[32m[1minfo     [0m] [1mscoring_start                 [0m
+[2m18:38:07[0m [[32m[1minfo     [0m] [1mscoring_done                  [0m [36melapsed[0m=[35m0.1s[0m
+[2m18:38:07[0m [[32m[1minfo     [0m] [1mcompare_done                  [0m [36mcache_hit[0m=[35mFalse[0m [36mdecision[0m=[35m'Confirmed Match'[0m [36melapsed[0m=[35m5.0s[0m [36mmetadata_extract_elapsed[0m=[35m1.7s[0m [36mmfi_tier[0m=[35m2[0m [36mpipeline_score[0m=[35m0.9961[0m [36mscoring_elapsed[0m=[35m0.1s[0m [36mweight_feature_extract_elapsed[0m=[35m3.2s[0m

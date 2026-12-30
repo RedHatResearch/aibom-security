@@ -1,0 +1,22 @@
+[
+  {
+    "severity": "Medium",
+    "count": 5533
+  },
+  {
+    "severity": "Low",
+    "count": 456
+  },
+  {
+    "severity": "High",
+    "count": 292
+  },
+  {
+    "severity": "Negligible",
+    "count": 38
+  },
+  {
+    "severity": "Critical",
+    "count": 26
+  }
+]

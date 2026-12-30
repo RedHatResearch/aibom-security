@@ -1,0 +1,374 @@
+{
+  "format": "urn:aibom:fixture-index:1",
+  "invalid": [
+    {
+      "domain": "benchmark",
+      "file": "invalid/benchmark-score-readback-mismatch.json",
+      "layer": "contract",
+      "mutation": "changes the decision score away from the selected metric",
+      "name": "benchmark-score-readback-mismatch",
+      "reason": "score_readback_mismatch"
+    },
+    {
+      "domain": "cve",
+      "file": "invalid/cve-supersession-wrong-scope.json",
+      "layer": "contract",
+      "mutation": "changes the superseding decision's tested subject so its supersedes link falls outside the superseded decision's scope (cve.md section 7.2) and is ignored",
+      "name": "cve-supersession-wrong-scope",
+      "reason": "subject_mismatch"
+    },
+    {
+      "domain": "cve",
+      "file": "invalid/cve-unknown-payload-member.json",
+      "layer": "schema",
+      "mutation": "adds an unknown member to result.value",
+      "name": "cve-unknown-payload-member",
+      "reason": "additionalProperties"
+    },
+    {
+      "domain": "licence",
+      "file": "invalid/envelope-run-with-decision.json",
+      "layer": "envelope",
+      "mutation": "adds a decision member to a run",
+      "name": "envelope-run-with-decision",
+      "reason": "kind_member_mismatch"
+    },
+    {
+      "domain": "lineage",
+      "file": "invalid/envelope-unknown-member.json",
+      "layer": "envelope",
+      "mutation": "adds an unknown top-level member",
+      "name": "envelope-unknown-member",
+      "reason": "additionalProperties"
+    },
+    {
+      "domain": "licence",
+      "file": "invalid/licence-duplicate-subject.json",
+      "layer": "contract",
+      "mutation": "duplicates the base subject entry",
+      "name": "licence-duplicate-subject",
+      "reason": "duplicate_subject"
+    },
+    {
+      "domain": "lineage",
+      "file": "invalid/lineage-bad-record-id.json",
+      "layer": "id",
+      "mutation": "replaces the content-addressed id without resealing",
+      "name": "lineage-bad-record-id",
+      "reason": "id_mismatch"
+    },
+    {
+      "domain": "lineage",
+      "file": "invalid/lineage-score-outcome-mismatch.json",
+      "layer": "contract",
+      "mutation": "changes an in-band inconclusive decision to satisfied",
+      "name": "lineage-score-outcome-mismatch",
+      "reason": "score_outcome_inconsistent"
+    },
+    {
+      "domain": "mcp",
+      "file": "invalid/mcp-readback-mismatch.json",
+      "layer": "contract",
+      "mutation": "changes evaluatedTools away from the value derived from the run",
+      "name": "mcp-readback-mismatch",
+      "reason": "readback_mismatch"
+    },
+    {
+      "domain": "core",
+      "file": "invalid/parse-duplicate-member.json",
+      "layer": "parse",
+      "mutation": "contains a duplicate JSON member name",
+      "name": "parse-duplicate-member",
+      "reason": "duplicate_member"
+    },
+    {
+      "domain": "skills",
+      "file": "invalid/skills-bundle-digest-mismatch.json",
+      "layer": "contract",
+      "mutation": "changes decision bundleDigest away from the subject and run",
+      "name": "skills-bundle-digest-mismatch",
+      "reason": "bundle_digest_mismatch"
+    }
+  ],
+  "lineageCases": [
+    {
+      "case": "case-1",
+      "file": "valid/lineage/cases/case-1.json",
+      "gate": "pass",
+      "id": "sha256:1bf83e2face32e67097725b5c0c017ecbce63fd35f72fdaec72bc464eaa5e512",
+      "outcome": "satisfied",
+      "run": "valid/lineage/cases/case-1-run.json",
+      "runId": "sha256:993ef939dec8dd8a0a091f76f15596f7b853bb1f83490a33d1ea7f55212cf82c",
+      "runStatus": "completed"
+    },
+    {
+      "case": "case-2",
+      "file": "valid/lineage/cases/case-2.json",
+      "gate": "fail",
+      "id": "sha256:38560f88695c4bf23eaaa98a17a336df0a12efc3b711d91a4fe050d7acca4252",
+      "outcome": "contradicted",
+      "run": "valid/lineage/cases/case-2-run.json",
+      "runId": "sha256:c46e67a0ff460782a7bb3757a09bf0cdf5e12e6e63c330d3595886661296a24d",
+      "runStatus": "completed"
+    },
+    {
+      "case": "case-3",
+      "file": "valid/lineage/cases/case-3.json",
+      "gate": "hold",
+      "id": "sha256:38c7ba66fbc5bb457b1248f495a2845f6a3b2daefd3b76ac9fc36af5e097c1b0",
+      "outcome": "inconclusive",
+      "run": "valid/lineage/cases/case-3-run.json",
+      "runId": "sha256:d6e22251719cee88edc2d919116348408a0ced2434bc79642cea27c7d91f513f",
+      "runStatus": "cannot_analyse"
+    },
+    {
+      "case": "case-4",
+      "file": "valid/lineage/cases/case-4.json",
+      "gate": "hold",
+      "id": "sha256:79349579381d7ce2ed242096c2444e865c1168d3dde69fa44758e585c2d1dea6",
+      "outcome": "inconclusive",
+      "run": "valid/lineage/cases/case-4-run.json",
+      "runId": "sha256:40593a974495e4928e8d0096b7daf03c1ebe37d76d410ab7053b827b27ccd950",
+      "runStatus": "completed"
+    },
+    {
+      "case": "case-5",
+      "file": "valid/lineage/cases/case-5.json",
+      "gate": "pass",
+      "id": "sha256:4d9312bd05c2c065b7943bd2dbb061417366eeaeb5b4efc56a257432218dc2d5",
+      "outcome": "satisfied",
+      "run": "valid/lineage/cases/case-5-run.json",
+      "runId": "sha256:3c5cc0417a030951e7437a4973ba4edafdbd1b02eeb92fef74cc96c829400fb7",
+      "runStatus": "completed"
+    },
+    {
+      "case": "case-6",
+      "file": "valid/lineage/cases/case-6.json",
+      "gate": "hold",
+      "id": "sha256:6d0f63024d46bd4aa3897007027c94c42e6d04d4fba245273189846e5b88ca9b",
+      "outcome": "inconclusive",
+      "run": "valid/lineage/cases/case-6-run.json",
+      "runId": "sha256:cf32826eedf23db2432ea503de7f4157433326fe3747fd582e1d64714511c8ca",
+      "runStatus": "cannot_analyse"
+    }
+  ],
+  "valid": [
+    {
+      "domain": "benchmark",
+      "file": "valid/benchmark/benchmark-decision.json",
+      "id": "sha256:137b6d25990893a4e2c02474ab702a5f68ccafcf449748b874006bde93ed735c",
+      "kind": "decision",
+      "name": "benchmark-decision",
+      "resultType": "urn:aibom:result:benchmark-decision:1"
+    },
+    {
+      "domain": "benchmark",
+      "file": "valid/benchmark/benchmark-run.json",
+      "id": "sha256:29a288320af03dc49bff4dfb684e60b696ceb5c24772e834124707149a834b54",
+      "kind": "run",
+      "name": "benchmark-run",
+      "resultType": "urn:aibom:result:benchmark-run:1"
+    },
+    {
+      "domain": "cve",
+      "file": "valid/cve/cve-decision-i1.json",
+      "id": "sha256:f05fe517ece734d8dcf0f0a471f0fdbdd1f25a69ec56c366161b55f37131f287",
+      "kind": "decision",
+      "name": "cve-decision-i1",
+      "resultType": "urn:aibom:result:cve-decision:1"
+    },
+    {
+      "domain": "cve",
+      "file": "valid/cve/cve-decision-i2.json",
+      "id": "sha256:fa41c43cd562015cc4af2ac5e533c13983af2763e71577bdc6c6687666a4427f",
+      "kind": "decision",
+      "name": "cve-decision-i2",
+      "resultType": "urn:aibom:result:cve-decision:1"
+    },
+    {
+      "domain": "cve",
+      "file": "valid/cve/cve-decision.json",
+      "id": "sha256:061b62fc821e48f52b20d4c541a8f7209d0a1dcad9acf1708be54ade87e5a399",
+      "kind": "decision",
+      "name": "cve-decision",
+      "resultType": "urn:aibom:result:cve-decision:1"
+    },
+    {
+      "domain": "cve",
+      "file": "valid/cve/cve-run-i1.json",
+      "id": "sha256:646fcc6a4ccaf2546f80baad64e1f3a5432d3366f13909d09e7c9cdd37421a9f",
+      "kind": "run",
+      "name": "cve-run-i1",
+      "resultType": "urn:aibom:result:cve-run:1"
+    },
+    {
+      "domain": "cve",
+      "file": "valid/cve/cve-run-i2.json",
+      "id": "sha256:a15a0f60d2bb16f96751df9f45312ead9be581b73557d6aecda8cbc65825139d",
+      "kind": "run",
+      "name": "cve-run-i2",
+      "resultType": "urn:aibom:result:cve-run:1"
+    },
+    {
+      "domain": "cve",
+      "file": "valid/cve/cve-run.json",
+      "id": "sha256:95b927ce7cd451f0da564f0b834a78a9f3b67cea3a8d5d514d884faf2ece377d",
+      "kind": "run",
+      "name": "cve-run",
+      "resultType": "urn:aibom:result:cve-run:1"
+    },
+    {
+      "domain": "licence",
+      "file": "valid/licence/licence-decision.json",
+      "id": "sha256:252d0d89259e9924cf8b0dd4620f53baf5236732a326fff6537b80ea3276f98d",
+      "kind": "decision",
+      "name": "licence-decision",
+      "resultType": "urn:aibom:result:licence-decision:1"
+    },
+    {
+      "domain": "licence",
+      "file": "valid/licence/licence-run.json",
+      "id": "sha256:7a51e0bfa365878bcb9670c6a5f01e5510f8f182ac454022eb84ba83d90d87b5",
+      "kind": "run",
+      "name": "licence-run",
+      "resultType": "urn:aibom:result:licence-run:1"
+    },
+    {
+      "domain": "lineage",
+      "file": "valid/lineage/cases/case-1-run.json",
+      "id": "sha256:993ef939dec8dd8a0a091f76f15596f7b853bb1f83490a33d1ea7f55212cf82c",
+      "kind": "run",
+      "name": "case-1-run",
+      "resultType": "urn:aibom:result:lineage-run:1"
+    },
+    {
+      "domain": "lineage",
+      "file": "valid/lineage/cases/case-1.json",
+      "id": "sha256:1bf83e2face32e67097725b5c0c017ecbce63fd35f72fdaec72bc464eaa5e512",
+      "kind": "decision",
+      "name": "case-1",
+      "resultType": "urn:aibom:result:lineage-decision:1"
+    },
+    {
+      "domain": "lineage",
+      "file": "valid/lineage/cases/case-2-run.json",
+      "id": "sha256:c46e67a0ff460782a7bb3757a09bf0cdf5e12e6e63c330d3595886661296a24d",
+      "kind": "run",
+      "name": "case-2-run",
+      "resultType": "urn:aibom:result:lineage-run:1"
+    },
+    {
+      "domain": "lineage",
+      "file": "valid/lineage/cases/case-2.json",
+      "id": "sha256:38560f88695c4bf23eaaa98a17a336df0a12efc3b711d91a4fe050d7acca4252",
+      "kind": "decision",
+      "name": "case-2",
+      "resultType": "urn:aibom:result:lineage-decision:1"
+    },
+    {
+      "domain": "lineage",
+      "file": "valid/lineage/cases/case-3-run.json",
+      "id": "sha256:d6e22251719cee88edc2d919116348408a0ced2434bc79642cea27c7d91f513f",
+      "kind": "run",
+      "name": "case-3-run",
+      "resultType": "urn:aibom:result:lineage-run:1"
+    },
+    {
+      "domain": "lineage",
+      "file": "valid/lineage/cases/case-3.json",
+      "id": "sha256:38c7ba66fbc5bb457b1248f495a2845f6a3b2daefd3b76ac9fc36af5e097c1b0",
+      "kind": "decision",
+      "name": "case-3",
+      "resultType": "urn:aibom:result:lineage-decision:1"
+    },
+    {
+      "domain": "lineage",
+      "file": "valid/lineage/cases/case-4-run.json",
+      "id": "sha256:40593a974495e4928e8d0096b7daf03c1ebe37d76d410ab7053b827b27ccd950",
+      "kind": "run",
+      "name": "case-4-run",
+      "resultType": "urn:aibom:result:lineage-run:1"
+    },
+    {
+      "domain": "lineage",
+      "file": "valid/lineage/cases/case-4.json",
+      "id": "sha256:79349579381d7ce2ed242096c2444e865c1168d3dde69fa44758e585c2d1dea6",
+      "kind": "decision",
+      "name": "case-4",
+      "resultType": "urn:aibom:result:lineage-decision:1"
+    },
+    {
+      "domain": "lineage",
+      "file": "valid/lineage/cases/case-5-run.json",
+      "id": "sha256:3c5cc0417a030951e7437a4973ba4edafdbd1b02eeb92fef74cc96c829400fb7",
+      "kind": "run",
+      "name": "case-5-run",
+      "resultType": "urn:aibom:result:lineage-run:1"
+    },
+    {
+      "domain": "lineage",
+      "file": "valid/lineage/cases/case-5.json",
+      "id": "sha256:4d9312bd05c2c065b7943bd2dbb061417366eeaeb5b4efc56a257432218dc2d5",
+      "kind": "decision",
+      "name": "case-5",
+      "resultType": "urn:aibom:result:lineage-decision:1"
+    },
+    {
+      "domain": "lineage",
+      "file": "valid/lineage/cases/case-6-run.json",
+      "id": "sha256:cf32826eedf23db2432ea503de7f4157433326fe3747fd582e1d64714511c8ca",
+      "kind": "run",
+      "name": "case-6-run",
+      "resultType": "urn:aibom:result:lineage-run:1"
+    },
+    {
+      "domain": "lineage",
+      "file": "valid/lineage/cases/case-6.json",
+      "id": "sha256:6d0f63024d46bd4aa3897007027c94c42e6d04d4fba245273189846e5b88ca9b",
+      "kind": "decision",
+      "name": "case-6",
+      "resultType": "urn:aibom:result:lineage-decision:1"
+    },
+    {
+      "domain": "lineage",
+      "file": "valid/lineage/oms-root-run.json",
+      "id": "sha256:fa9f66dfab077c01ae9fdb21a61c0592bbb1c3435868f2660b6c36bfe5148efa",
+      "kind": "run",
+      "name": "oms-root-run",
+      "resultType": "urn:aibom:result:lineage-run:1"
+    },
+    {
+      "domain": "mcp",
+      "file": "valid/mcp/mcp-decision.json",
+      "id": "sha256:e76eed9cd416eee0e7dffe935b71c45c29bd9740bee378d9ab279f2419c6f30b",
+      "kind": "decision",
+      "name": "mcp-decision",
+      "resultType": "urn:aibom:result:mcp-decision:1"
+    },
+    {
+      "domain": "mcp",
+      "file": "valid/mcp/mcp-run.json",
+      "id": "sha256:680285da64a7e5b0adeb996291e7481187b40af2c95cf6bbaa8c53cea79e16e8",
+      "kind": "run",
+      "name": "mcp-run",
+      "resultType": "urn:aibom:result:mcp-run:1"
+    },
+    {
+      "domain": "skills",
+      "file": "valid/skills/skills-decision.json",
+      "id": "sha256:6c71038e597c73e4f3fbe09c53375544d3054e1a56ca70a8226163ef52c75df5",
+      "kind": "decision",
+      "name": "skills-decision",
+      "resultType": "urn:aibom:result:skills-decision:1"
+    },
+    {
+      "domain": "skills",
+      "file": "valid/skills/skills-run.json",
+      "id": "sha256:6717001fce9d24de7b1dbc7d986800a440971d667df461f1884e15f1be31f787",
+      "kind": "run",
+      "name": "skills-run",
+      "resultType": "urn:aibom:result:skills-run:1"
+    }
+  ],
+  "version": "1.0"
+}

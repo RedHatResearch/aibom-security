@@ -1,0 +1,3 @@
+Name: vllm
+Version: 0.10.2
+Requires-Dist: ray[cgraph]>=2.48.0

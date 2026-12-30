@@ -1,0 +1,1 @@
+{"id":"urn:example:policy:licence-consistent:1","parameters":{"allowed":["Apache-2.0"],"compatiblePairs":[{"base":"CC-BY-NC-4.0","candidate":"Apache-2.0"}],"denied":[],"permissive":[],"restrictive":[]},"uri":"https://example.org/aibom/policies/licence-consistent-policy-1.0.json","version":"1.0"}

@@ -1,0 +1,46 @@
+Requires-Dist: setuptools<80,>=77.0.3; python_version > "3.11"
+Requires-Dist: einops
+Requires-Dist: compressed-tensors==0.11.0
+Requires-Dist: depyf==0.19.0
+Requires-Dist: cloudpickle
+Requires-Dist: watchfiles
+Requires-Dist: python-json-logger
+Requires-Dist: scipy
+Requires-Dist: ninja
+Requires-Dist: pybase64
+Requires-Dist: cbor2
+Requires-Dist: setproctitle
+Requires-Dist: openai-harmony>=0.0.3
+Requires-Dist: numba==0.60.0; python_version == "3.9"
+Requires-Dist: numba==0.61.2; python_version > "3.9"
+Requires-Dist: ray[cgraph]>=2.48.0
+Requires-Dist: torch==2.8.0
+Requires-Dist: torchaudio==2.8.0
+Requires-Dist: torchvision==0.23.0
+Requires-Dist: xformers==0.0.32.post1; platform_system == "Linux" and platform_machine == "x86_64"
+Provides-Extra: bench
+Requires-Dist: pandas; extra == "bench"
+Requires-Dist: datasets; extra == "bench"
+Provides-Extra: tensorizer
+Requires-Dist: tensorizer==2.10.1; extra == "tensorizer"
+Provides-Extra: fastsafetensors
+Requires-Dist: fastsafetensors>=0.1.10; extra == "fastsafetensors"
+Provides-Extra: runai
+Requires-Dist: runai-model-streamer>=0.14.0; extra == "runai"
+Requires-Dist: runai-model-streamer-gcs; extra == "runai"
+Requires-Dist: google-cloud-storage; extra == "runai"
+Requires-Dist: runai-model-streamer-s3; extra == "runai"
+Requires-Dist: boto3; extra == "runai"
+Provides-Extra: audio
+Requires-Dist: librosa; extra == "audio"
+Requires-Dist: soundfile; extra == "audio"
+Requires-Dist: mistral_common[audio]; extra == "audio"
+Provides-Extra: video
+Provides-Extra: flashinfer
+Requires-Dist: flashinfer-python==0.3.0; extra == "flashinfer"
+Provides-Extra: petit-kernel
+Requires-Dist: petit-kernel; extra == "petit-kernel"
+Dynamic: license-file
+Dynamic: provides-extra
+Dynamic: requires-dist
+

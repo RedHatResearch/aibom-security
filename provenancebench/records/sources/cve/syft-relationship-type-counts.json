@@ -1,0 +1,18 @@
+[
+  {
+    "type": "contains",
+    "count": 20539
+  },
+  {
+    "type": "dependency-of",
+    "count": 2977
+  },
+  {
+    "type": "evident-by",
+    "count": 4089
+  },
+  {
+    "type": "ownership-by-file-overlap",
+    "count": 28
+  }
+]

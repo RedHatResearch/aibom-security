@@ -1,0 +1,29 @@
+HTTP/2 307 
+date: Sun, 20 Dec 2026 18:41:08 GMT
+content-type: application/octet-stream
+content-length: 0
+location: https://production.cloudfront.docker.com/registry-v2/docker/registry/v2/blobs/sha256/57/5791f8642d1b71d45d832e232250aeca6a9aeb99b89698dff3c1ca5eea7a9655/data?[REDACTED_SIGNED_QUERY]
+docker-distribution-api-version: registry/2.0
+x-ratelimit-limit: 1500;w=60
+ratelimit-limit: 1500;w=60
+x-ratelimit-remaining: 1499;w=60
+ratelimit-remaining: 1499;w=60
+strict-transport-security: max-age=31536000
+
+HTTP/2 200 
+content-type: application/octet-stream
+content-length: 39019
+accept-ranges: bytes
+date: Sat, 19 Dec 2026 20:58:39 GMT
+server: AmazonS3
+last-modified: Sat, 13 Sep 2025 23:04:01 GMT
+etag: "4da6f4025d471bff7c00648026175749"
+x-amz-version-id: p4YydRWi4_gDysrypmqbC8xJTdpuKptW
+x-amz-server-side-encryption: AES256
+x-cache: Hit from cloudfront
+via: 1.1 770792c23abbb4154eb4df80f27b77ac.cloudfront.net (CloudFront)
+x-amz-cf-pop: PRG50-P2
+alt-svc: h3=":443"; ma=86400
+x-amz-cf-id: GgkCG1rzWvSLq8HltesaCHtZzpIkUr8iVsrzF1n841-kWH511IxgnQ==
+age: 78149
+

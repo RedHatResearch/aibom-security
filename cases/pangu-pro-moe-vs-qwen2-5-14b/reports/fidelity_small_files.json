@@ -1,0 +1,118 @@
+{
+  "node": "wave0-2",
+  "utc_timestamp": "2026-12-29T01:09:56.084261+00:00",
+  "repo": "IntervitensInc/pangu-pro-moe-model",
+  "revision": "de0cda650ed01675fbe689f9a525b6a8767981d5",
+  "source_urls": "https://huggingface.co/IntervitensInc/pangu-pro-moe-model/resolve/de0cda650ed01675fbe689f9a525b6a8767981d5/<file>",
+  "files": {
+    "config.json": {
+      "sha256": "54332b7782e806d0508b84863fbdd4af779613d789961d0892be82a61856831b",
+      "md5": "829f4f25c066d17f9de2ffeec699b11a",
+      "size": 958,
+      "http_status": 200
+    },
+    "generation_config.json": {
+      "sha256": "090112344eed6ce4729a50e96e49884e3d45470fa65085cc48d8763b937f8043",
+      "md5": "5530c86e9de9c6eb6297bfe947517093",
+      "size": 221,
+      "http_status": 200
+    },
+    "configuration_pangu_moe.py": {
+      "sha256": "14ccbd931b39173c5709423e3871711984f016f56d7f10f8db85add432581f5b",
+      "md5": "f290f3c6ccbbd635cc14f7e76099ba9b",
+      "size": 2638,
+      "http_status": 200
+    },
+    "modeling_pangu_moe.py": {
+      "sha256": "5b8d5c77b1b01c3b9ae65b6d2287d44861d556adfe2a047372f9b8c149ab8e63",
+      "md5": "f704d10889b7ce5c3abb01b89fe7a429",
+      "size": 44757,
+      "http_status": 200
+    },
+    "tokenization_pangu_moe.py": {
+      "sha256": "4b3abf091fc9b91c2b497a235f17f3714c8b76acc77676c0c689f97a52150fad",
+      "md5": "802ac2995192a488eb0997c4dfcc70b0",
+      "size": 10050,
+      "http_status": 200
+    },
+    "special_tokens_map.json": {
+      "sha256": "3c1b5555d1e3fd5162adf91169c7a53bca2c8cbcec5f33684a4239332af4c4fb",
+      "md5": "3296eaa8d86a025b3357155b4220b8f2",
+      "size": 420,
+      "http_status": 200
+    },
+    "tokenizer_config.json": {
+      "sha256": "7f71aaf03b095357680e4155b58d4deeed3fffea2dcea498671e7c8f920dab86",
+      "md5": "0a60ccca2283b2dc3e2fa91d01501de1",
+      "size": 6321,
+      "http_status": 200
+    },
+    "model.safetensors.index.json": {
+      "sha256": "aa61309d729c5aba74d447af0bfae73c8770ea959a3952ffb1b493fe5dc8d1e4",
+      "md5": "6813f7e33cf845413cbcf432836d2cb6",
+      "size": 889747,
+      "http_status": 200
+    },
+    "tokenizer.model": {
+      "sha256": "6b16f1558c0cd4ae6ef1a2c605713be0a514f50e1ce2d2c878979ce988c148ec",
+      "md5": "dcdad36664804ecfce35aeb7d27dc65f",
+      "size": 2477809,
+      "http_status": 200
+    },
+    "checklist.chk": {
+      "sha256": "949709cd16cc9afe90646f61b47f89b305ad3f5937a9ae25200ba13bd8d5eead",
+      "md5": "dc42436dfa7e48623b65c7d16d95d86e",
+      "size": 2450,
+      "http_status": 200
+    }
+  },
+  "checklist_md5_cross_check": {
+    "config.json": {
+      "rehost_md5": "829f4f25c066d17f9de2ffeec699b11a",
+      "checklist_md5": "829f4f25c066d17f9de2ffeec699b11a",
+      "match": true
+    },
+    "generation_config.json": {
+      "rehost_md5": "5530c86e9de9c6eb6297bfe947517093",
+      "checklist_md5": "5530c86e9de9c6eb6297bfe947517093",
+      "match": true
+    },
+    "configuration_pangu_moe.py": {
+      "rehost_md5": "f290f3c6ccbbd635cc14f7e76099ba9b",
+      "checklist_md5": "f290f3c6ccbbd635cc14f7e76099ba9b",
+      "match": true
+    },
+    "modeling_pangu_moe.py": {
+      "rehost_md5": "f704d10889b7ce5c3abb01b89fe7a429",
+      "checklist_md5": "f704d10889b7ce5c3abb01b89fe7a429",
+      "match": true
+    },
+    "tokenization_pangu_moe.py": {
+      "rehost_md5": "802ac2995192a488eb0997c4dfcc70b0",
+      "checklist_md5": "802ac2995192a488eb0997c4dfcc70b0",
+      "match": true
+    },
+    "special_tokens_map.json": {
+      "rehost_md5": "3296eaa8d86a025b3357155b4220b8f2",
+      "checklist_md5": "3296eaa8d86a025b3357155b4220b8f2",
+      "match": true
+    },
+    "tokenizer_config.json": {
+      "rehost_md5": "0a60ccca2283b2dc3e2fa91d01501de1",
+      "checklist_md5": "0a60ccca2283b2dc3e2fa91d01501de1",
+      "match": true
+    },
+    "model.safetensors.index.json": {
+      "rehost_md5": "6813f7e33cf845413cbcf432836d2cb6",
+      "checklist_md5": "6813f7e33cf845413cbcf432836d2cb6",
+      "match": true
+    },
+    "tokenizer.model": {
+      "rehost_md5": "dcdad36664804ecfce35aeb7d27dc65f",
+      "checklist_md5": "dcdad36664804ecfce35aeb7d27dc65f",
+      "match": true
+    }
+  },
+  "bytes_fetched": 3435371,
+  "script": ".scratch/pangu/wave0/fidelity/hash_rehost_small.py"
+}

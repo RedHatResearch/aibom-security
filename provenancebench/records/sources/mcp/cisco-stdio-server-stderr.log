@@ -1,0 +1,3 @@
+Secure MCP Filesystem Server running on stdio
+Effective allowed directories (from the command line):
+  <WORK>/sandbox/allowed

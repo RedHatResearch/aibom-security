@@ -1,0 +1,10 @@
+{
+  "userInput": "vllm/vllm-openai@sha256:df2607b26bdda2875de4832f4d08da0055b4b6e3570347f3a849bcc652771dd6",
+  "imageID": "sha256:5791f8642d1b71d45d832e232250aeca6a9aeb99b89698dff3c1ca5eea7a9655",
+  "manifestDigest": "sha256:8690901598142a8d39baeeced888012a3b3f3fca70c33a8be46aba3cac903d32",
+  "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+  "tags": [],
+  "architecture": "amd64",
+  "os": "linux",
+  "layers": 32
+}

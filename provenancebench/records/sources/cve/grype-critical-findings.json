@@ -1,0 +1,158 @@
+[
+  {
+    "id": "CVE-2025-62593",
+    "artifact": "ray",
+    "version": "2.49.1",
+    "namespace": "github:language:python"
+  },
+  {
+    "id": "CVE-2023-48022",
+    "artifact": "ray",
+    "version": "2.49.1",
+    "namespace": "github:language:python"
+  },
+  {
+    "id": "CVE-2026-22778",
+    "artifact": "vllm",
+    "version": "0.10.2",
+    "namespace": "nvd:language:python"
+  },
+  {
+    "id": "CVE-2026-22778",
+    "artifact": "vllm",
+    "version": "0.10.2",
+    "namespace": "github:language:python"
+  },
+  {
+    "id": "CVE-2026-112403",
+    "artifact": "pillow",
+    "version": "11.3.0",
+    "namespace": "nvd:language:python"
+  },
+  {
+    "id": "CVE-2026-112403",
+    "artifact": "pillow",
+    "version": "11.3.0",
+    "namespace": "github:language:python"
+  },
+  {
+    "id": "CVE-2026-112900",
+    "artifact": "pillow",
+    "version": "11.3.0",
+    "namespace": "nvd:language:python"
+  },
+  {
+    "id": "CVE-2026-112900",
+    "artifact": "pillow",
+    "version": "11.3.0",
+    "namespace": "github:language:python"
+  },
+  {
+    "id": "CVE-2026-112393",
+    "artifact": "pillow",
+    "version": "11.3.0",
+    "namespace": "nvd:language:python"
+  },
+  {
+    "id": "CVE-2026-112393",
+    "artifact": "pillow",
+    "version": "11.3.0",
+    "namespace": "github:language:python"
+  },
+  {
+    "id": "CVE-2026-48746",
+    "artifact": "vllm",
+    "version": "0.10.2",
+    "namespace": "github:language:python"
+  },
+  {
+    "id": "CVE-2026-22807",
+    "artifact": "vllm",
+    "version": "0.10.2",
+    "namespace": "nvd:language:python"
+  },
+  {
+    "id": "CVE-2026-135736",
+    "artifact": "ffmpeg",
+    "version": "5.1.6",
+    "namespace": "nvd:cpe"
+  },
+  {
+    "id": "CVE-2026-135743",
+    "artifact": "ffmpeg",
+    "version": "5.1.6",
+    "namespace": "nvd:cpe"
+  },
+  {
+    "id": "CVE-2026-96639",
+    "artifact": "pillow",
+    "version": "11.3.0",
+    "namespace": "github:language:python"
+  },
+  {
+    "id": "CVE-2026-96639",
+    "artifact": "pillow",
+    "version": "11.3.0",
+    "namespace": "nvd:language:python"
+  },
+  {
+    "id": "CVE-2026-112398",
+    "artifact": "pillow",
+    "version": "11.3.0",
+    "namespace": "nvd:language:python"
+  },
+  {
+    "id": "CVE-2026-112398",
+    "artifact": "pillow",
+    "version": "11.3.0",
+    "namespace": "github:language:python"
+  },
+  {
+    "id": "CVE-2026-112902",
+    "artifact": "pillow",
+    "version": "11.3.0",
+    "namespace": "nvd:language:python"
+  },
+  {
+    "id": "CVE-2026-114053",
+    "artifact": "vllm",
+    "version": "0.10.2",
+    "namespace": "nvd:language:python"
+  },
+  {
+    "id": "CVE-2026-54058",
+    "artifact": "pillow",
+    "version": "11.3.0",
+    "namespace": "nvd:language:python"
+  },
+  {
+    "id": "CVE-2026-144304",
+    "artifact": "certifi",
+    "version": "2025.8.3",
+    "namespace": "github:language:python"
+  },
+  {
+    "id": "CVE-2026-63374",
+    "artifact": "anyio",
+    "version": "4.10.0",
+    "namespace": "github:language:python"
+  },
+  {
+    "id": "CVE-2026-40962",
+    "artifact": "ffmpeg",
+    "version": "5.1.6",
+    "namespace": "nvd:cpe"
+  },
+  {
+    "id": "CVE-2025-34351",
+    "artifact": "ray",
+    "version": "2.49.1",
+    "namespace": "github:language:python"
+  },
+  {
+    "id": "GHSA-hq85-5cpj-mr62",
+    "artifact": "uv",
+    "version": "0.8.17",
+    "namespace": "github:language:python"
+  }
+]

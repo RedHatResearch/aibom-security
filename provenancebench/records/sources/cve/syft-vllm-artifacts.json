@@ -1,0 +1,9 @@
+[
+  {
+    "id": "e705dde4df62a7f6",
+    "name": "vllm",
+    "version": "0.10.2",
+    "type": "python",
+    "purl": "pkg:pypi/vllm@0.10.2"
+  }
+]

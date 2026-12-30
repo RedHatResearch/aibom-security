@@ -1,0 +1,26 @@
+[
+  {
+    "type": "deb",
+    "count": 579
+  },
+  {
+    "type": "python",
+    "count": 234
+  },
+  {
+    "type": "java-archive",
+    "count": 32
+  },
+  {
+    "type": "binary",
+    "count": 15
+  },
+  {
+    "type": "go-module",
+    "count": 3
+  },
+  {
+    "type": "model",
+    "count": 1
+  }
+]

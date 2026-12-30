@@ -1,0 +1,65 @@
+{
+  "name": "@modelcontextprotocol/server-filesystem",
+  "version": "2.5.0",
+  "description": "MCP server for filesystem access",
+  "license": "SEE LICENSE IN LICENSE",
+  "mcpName": "io.github.modelcontextprotocol/server-filesystem",
+  "author": "Model Context Protocol a Series of LF Projects, LLC.",
+  "homepage": "https://modelcontextprotocol.io",
+  "bugs": {
+    "url": "https://github.com/modelcontextprotocol/servers/issues"
+  },
+  "repository": {
+    "url": "git+https://github.com/modelcontextprotocol/servers.git",
+    "type": "git"
+  },
+  "dist": {
+    "shasum": "964e2d6e7e27f55c25c341e5cf9ce7d868a7f4bb",
+    "tarball": "https://registry.npmjs.org/@modelcontextprotocol/server-filesystem/-/server-filesystem-2.5.0.tgz",
+    "fileCount": 16,
+    "integrity": "sha512-9G1lYOkaOFKsEOy5Uqewkk/343GcPCcRJdJ+dzGq7jqmre3U0zLdvgyXoe9MNIZb9cAOGFaMPin5vQBD0r+2AQ==",
+    "signatures": [
+      {
+        "sig": "MEUCIQDFeKB0OOTWrhQu+26yYUt2Mwq1A3feADkqz0X79D/KwgIgC2hyBLhUeMhew9g6gxnZe3jSKMqFffNFfVghabP80J0=",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      },
+      {
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+        "sig": "MEYCIQCGbtxYpAQXV3YTOaRsK0ErOXqLIBeSm7XZ2iS225jfPwIhAPVPN3WHd0SVLAl5scG1i1vBd2oP8ysWc8CNaaDAf9aG"
+      }
+    ],
+    "attestations": {
+      "url": "https://registry.npmjs.org/-/npm/v1/attestations/@modelcontextprotocol%2fserver-filesystem@2.5.0",
+      "provenance": {
+        "predicateType": "https://slsa.dev/provenance/v1"
+      }
+    },
+    "unpackedSize": 332430
+  },
+  "bin": {
+    "mcp-server-filesystem": "dist/index.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "zod": "^4.2.0",
+    "diff": "^9.0.0",
+    "minimatch": "^11.0.8",
+    "@modelcontextprotocol/node": "^2.1.1",
+    "@modelcontextprotocol/server": "^2.3.1"
+  },
+  "_npmVersion": "11.19.0",
+  "_nodeVersion": "24.21.0",
+  "_npmOperationalInternal": {
+    "host": "s3://npm-registry-packages-npm-production",
+    "tmp": "tmp/server-filesystem_2.5.0_1797578557635_0.570725152514443"
+  },
+  "source_repository_reference": {
+    "repository": "https://github.com/modelcontextprotocol/servers",
+    "path": "src/filesystem",
+    "tag": "v2.9.0",
+    "commit": "27190e142ff46b7795382ebdb54bff916d751726",
+    "evidence": "npm SLSA provenance attestation (npm/attestations.json): workflow .github/workflows/release.yml@refs/tags/v2.9.0"
+  }
+}

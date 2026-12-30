@@ -1,0 +1,24 @@
+Snyk Agent Scan v0.7.4
+
+--dangerously-run-mcp-servers is set: contacting every MCP server listed in the 
+scanned configs without prompting. This starts stdio subprocesses and connects 
+to remote URLs.
+Tip: set --suppress-mcpserver-io=true to hide server stderr output.
+
+[filesystem] Secure MCP Filesystem Server running on stdio
+[filesystem] Effective allowed directories (from the command line):
+[filesystem]   
+<WORK>/sandbox
+/allowed
+[filesystem] Client does not support MCP Roots, using allowed directories set 
+from server args: [
+[filesystem]   
+'<WORK>/sandbo
+x/allowed'
+[filesystem] ]
+[filesystem] Effective allowed directories (from the command line):
+[filesystem]   
+<WORK>/sandbox
+/allowed
+To use Agent Scan, set the SNYK_TOKEN environment variable. To get a token, go 
+to https://app.snyk.io/account (API Token -> KEY -> click to show).

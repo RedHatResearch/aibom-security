@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aibom - Licence fixtures</title>
+<link rel="stylesheet" href="../rhds/rhds-skin.css">
+</head>
+<body id="root">
+<header class="rh-masthead"><img src="../rhds/rh-logo.svg" alt="Red Hat" width="34" height="34"><span class="rh-title">AI-BOM assessment record</span><span class="rh-sub">Fixture gallery</span><span class="rh-spacer"></span><span class="rh-links"><a href="index.html">Index</a></span></header>
+<div class="rh-layout">
+<nav class="rh-sidebar">
+<h3>Fixture domains</h3>
+<ul>
+<li><a href="index.html">Index</a></li>
+<li><a href="core.html">Core envelope</a></li>
+<li><a href="lineage.html">Lineage</a></li>
+<li><a class="rh-current" href="licence.html">Licence</a></li>
+<li><a href="cve.html">CVE</a></li>
+<li><a href="mcp.html">MCP</a></li>
+<li><a href="skills.html">Skills</a></li>
+<li><a href="benchmark.html">Benchmark</a></li>
+</ul>
+</nav>
+<main class="rh-main">
+<h1>Licence fixtures</h1><p class="intro">2 valid fixtures and 2 invalid fixtures. Hover a key for the JSON Schema description of that property path; keys with no matching schema have no tooltip.</p><section class="fixture valid" id="f-licence-decision"><h2>licence-decision <span class="tag valid">valid</span></h2><p class="meta">kind: <code>decision</code> · result: <a href="../reference/licence-decision.schema.html"><code>urn:aibom:result:licence-decision:1</code></a> · id: <code>sha256:252d0d89259e9924cf8b0dd4620f53baf5236732a326fff6537b80ea3276f98d</code></p><details open class="root"><summary title="Closed envelope for the two record kinds; subject entries carry role, representation type, and digest.">licence-decision (decision)</summary><ul class="tree"><li><details><summary title="The assertion under test; decisions only.">claim</summary><ul class="tree"><li><span class="k" title="Optional URI of the party that made the claim.">asserter</span>: <span class="v t-str">&quot;https://example.org/publisher&quot;</span></li><li><span class="k" title="Optional local identifier; MUST NOT carry the claim mode.">id</span>: <span class="v t-str">&quot;licence-claim-1&quot;</span></li><li><details><summary title="Claim parameters; shape fixed by the assessment contract.">parameters</summary><ul class="tree"><li><details><summary>acceptedBases</summary><ul class="tree"><li><span class="k">[0]</span>: <span class="v t-str">&quot;declared&quot;</span></li><li><span class="k">[1]</span>: <span class="v t-str">&quot;normalized&quot;</span></li></ul></details></li><li><details><summary>acceptedSourceKinds</summary><ul class="tree"><li><span class="k">[0]</span>: <span class="v t-str">&quot;hub-metadata&quot;</span></li><li><span class="k">[1]</span>: <span class="v t-str">&quot;licence-file&quot;</span></li><li><span class="k">[2]</span>: <span class="v t-str">&quot;spdx-document&quot;</span></li><li><span class="k">[3]</span>: <span class="v t-str">&quot;bom&quot;</span></li></ul></details></li><li><span class="k">baseRole</span>: <span class="v t-str">&quot;base&quot;</span></li><li><span class="k">candidateRole</span>: <span class="v t-str">&quot;candidate&quot;</span></li><li><details><summary>derivation</summary><ul class="tree"><li><span class="k">relation</span>: <span class="v t-str">&quot;descent&quot;</span></li><li><span class="k">required</span>: <span class="v t-bool">true</span></li></ul></details></li></ul></details></li><li><span class="k" title="URI naming the proposition under test.">predicate</span>: <span class="v t-str">&quot;urn:aibom:claim:licence-permits-derivative:1&quot;</span></li><li><details><summary title="Optional artifact the claim was read from.">source</summary><ul class="tree"><li><details><summary title="Digest over the evidence artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;0fff682aa3ce8bb13a9957739a2ec4e70bfd0f495f9114bc89be3697d65e0443&quot;</span></li></ul></details></li><li><span class="k" title="IANA media type of the evidence bytes.">mediaType</span>: <span class="v t-str">&quot;text/markdown&quot;</span></li><li><span class="k" title="Evidence role fixed by the contract, such as null or fit.">role</span>: <span class="v t-str">&quot;claim-source&quot;</span></li><li><span class="k" title="Retrieval hint; the digest is the identity.">uri</span>: <span class="v t-str">&quot;https://example.org/models/candidate/README.md&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="The machine contract that governs this record.">contract</summary><ul class="tree"><li><details><summary title="Digest over the exact contract artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;1ea1d94a335ee90091a23835d281117cfa09af5841ab078b405b20dfa9e24110&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the assessment contract.">id</span>: <span class="v t-str">&quot;urn:aibom:contract:licence:1&quot;</span></li><li><span class="k" title="Media type of the contract artifact.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Contract version as MAJOR.MINOR.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><details><summary title="The outcome; decisions only.">decision</summary><ul class="tree"><li><details><summary title="Optional coverage readback copied from the cited run.">coverage</summary><ul class="tree"><li><span class="k" title="Number of population units the method examined.">examined</span>: <span class="v t-num">2</span></li><li><span class="k" title="Population size; null only when genuinely unknown.">total</span>: <span class="v t-num">2</span></li><li><span class="k" title="Population unit token, such as tensors.">unit</span>: <span class="v t-str">&quot;sources&quot;</span></li></ul></details></li><li><span class="k" title="The core policy judgment about the claim.">outcome</span>: <span class="v t-str">&quot;contradicted&quot;</span></li><li><details><summary title="Reasons; required non-empty for an inconclusive outcome.">reasons</summary><ul class="tree"><li><span class="k" title="Open lowercase snake-case reason token.">[0]</span>: <span class="v t-str">&quot;restrictive_to_permissive&quot;</span></li></ul></details></li></ul></details></li><li><span class="k" title="Envelope identifier for this version.">envelope</span>: <span class="v t-str">&quot;urn:aibom:assessment-record:1&quot;</span></li><li><span class="k" title="Envelope version as MAJOR.MINOR.">envelopeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><details><summary title="Evidence artifacts and records this record relies on.">evidence</summary><ul class="tree"><li><details><summary title="One digest-pinned evidence artifact.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the evidence artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;0fff682aa3ce8bb13a9957739a2ec4e70bfd0f495f9114bc89be3697d65e0443&quot;</span></li></ul></details></li><li><span class="k" title="IANA media type of the evidence bytes.">mediaType</span>: <span class="v t-str">&quot;text/markdown&quot;</span></li><li><span class="k" title="Evidence role fixed by the contract, such as null or fit.">role</span>: <span class="v t-str">&quot;claim-source&quot;</span></li><li><span class="k" title="Retrieval hint; the digest is the identity.">uri</span>: <span class="v t-str">&quot;https://example.org/models/candidate/README.md&quot;</span></li></ul></details></li><li><details><summary title="One digest-pinned evidence artifact.">[1]</summary><ul class="tree"><li><details><summary title="Digest over the evidence artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;bf7777e818b4a3e37bed97c3f62b151bb3eee5f1485bd842e54101af658c3bd5&quot;</span></li></ul></details></li><li><span class="k" title="IANA media type of the evidence bytes.">mediaType</span>: <span class="v t-str">&quot;application/vnd.aibom.derivation-attestation+json&quot;</span></li><li><span class="k" title="Evidence role fixed by the contract, such as null or fit.">role</span>: <span class="v t-str">&quot;derivation-attestation&quot;</span></li><li><span class="k" title="Retrieval hint; the digest is the identity.">uri</span>: <span class="v t-str">&quot;https://example.org/attestations/derivation.json&quot;</span></li></ul></details></li></ul></details></li><li><span class="k" title="sha256 over the RFC 8785 canonical body with id removed.">id</span>: <span class="v t-str">&quot;sha256:252d0d89259e9924cf8b0dd4620f53baf5236732a326fff6537b80ea3276f98d&quot;</span></li><li><span class="k" title="RFC 3339 issuance timestamp.">issuedAt</span>: <span class="v t-str">&quot;2026-12-20T10:00:00Z&quot;</span></li><li><span class="k" title="URI claiming the record&#x27;s issuer identity.">issuer</span>: <span class="v t-str">&quot;https://example.org/policy-service&quot;</span></li><li><span class="k" title="run records an execution; decision records a policy outcome.">kind</span>: <span class="v t-str">&quot;decision&quot;</span></li><li><details><summary title="Lifecycle state and supersession links.">lifecycle</summary><ul class="tree"><li><span class="k" title="Optional RFC 3339 expiry timestamp.">expiresAt</span>: <span class="v t-str">&quot;2027-12-20T10:00:00Z&quot;</span></li><li><span class="k" title="active records are current; withdrawn records retract themselves.">state</span>: <span class="v t-str">&quot;active&quot;</span></li></ul></details></li><li><details><summary title="The runs this decision interprets.">observations</summary><ul class="tree"><li><details><summary title="One cited run reference.">[0]</summary><ul class="tree"><li><span class="k" title="Content-addressed id of the cited record.">id</span>: <span class="v t-str">&quot;sha256:7a51e0bfa365878bcb9670c6a5f01e5510f8f182ac454022eb84ba83d90d87b5&quot;</span></li><li><span class="k" title="Media type of an assessment record.">mediaType</span>: <span class="v t-str">&quot;application/vnd.aibom.assessment-record+json&quot;</span></li><li><span class="k" title="Optional retrieval hint for the cited record.">uri</span>: <span class="v t-str">&quot;urn:aibom:record:sha256:7a51e0bfa365878bcb9670c6a5f01e5510f8f182ac454022eb84ba83d90d87b5&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="The assessment policy; decisions only.">policy</summary><ul class="tree"><li><details><summary title="Digest over the exact policy artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;2844d66c68c47900cbe804edb9201055de2e59ffd40936320539fb5c9f8b1b91&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the assessment policy artifact.">id</span>: <span class="v t-str">&quot;urn:example:policy:licence-gate:1&quot;</span></li><li><details><summary title="Effective policy parameters; shape fixed by the contract.">parameters</summary><ul class="tree"><li><details><summary>allowed</summary><ul class="tree"><li><span class="k">[0]</span>: <span class="v t-str">&quot;Apache-2.0&quot;</span></li><li><span class="k">[1]</span>: <span class="v t-str">&quot;MIT&quot;</span></li></ul></details></li><li><span class="k">compatiblePairs</span>: <span class="v t-str">[]</span></li><li><details><summary>denied</summary><ul class="tree"><li><span class="k">[0]</span>: <span class="v t-str">&quot;GPL-3.0-only&quot;</span></li><li><span class="k">[1]</span>: <span class="v t-str">&quot;AGPL-3.0-only&quot;</span></li></ul></details></li><li><details><summary>permissive</summary><ul class="tree"><li><span class="k">[0]</span>: <span class="v t-str">&quot;MIT&quot;</span></li><li><span class="k">[1]</span>: <span class="v t-str">&quot;Apache-2.0&quot;</span></li><li><span class="k">[2]</span>: <span class="v t-str">&quot;BSD-2-Clause&quot;</span></li><li><span class="k">[3]</span>: <span class="v t-str">&quot;BSD-3-Clause&quot;</span></li></ul></details></li><li><details><summary>restrictive</summary><ul class="tree"><li><span class="k">[0]</span>: <span class="v t-str">&quot;CC-BY-NC-4.0&quot;</span></li><li><span class="k">[1]</span>: <span class="v t-str">&quot;CC-BY-NC-SA-4.0&quot;</span></li><li><span class="k">[2]</span>: <span class="v t-str">&quot;CC-BY-SA-4.0&quot;</span></li><li><span class="k">[3]</span>: <span class="v t-str">&quot;GPL-3.0-only&quot;</span></li><li><span class="k">[4]</span>: <span class="v t-str">&quot;AGPL-3.0-only&quot;</span></li></ul></details></li></ul></details></li><li><span class="k" title="Retrieval hint for the policy artifact.">uri</span>: <span class="v t-str">&quot;https://example.org/aibom/policies/licence-policy-1.0.json&quot;</span></li><li><span class="k" title="Publisher-defined policy version.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><details><summary title="The typed result payload.">result</summary><ul class="tree"><li><details><summary title="Optional digest-pinned schema that validates the value.">schema</summary><ul class="tree"><li><details><summary title="Digest over the exact schema artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;c7989adbe9b1e12cd87a22b345981e3c27afe911d2d2b0a69ca1c1b961eebf9b&quot;</span></li></ul></details></li><li><span class="k" title="$id of the JSON Schema that validates the value.">uri</span>: <span class="v t-str">&quot;https://example.org/schemas/aibom/licence-decision/v1&quot;</span></li><li><span class="k" title="Schema version, independent of the result type.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><span class="k" title="Result type URI identifying the payload semantics.">type</span>: <span class="v t-str">&quot;urn:aibom:result:licence-decision:1&quot;</span></li><li><span class="k" title="Major.minor version of the result type.">typeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><details><summary title="Typed payload validated by the result schema.">value</summary><ul class="tree"><li><details><summary title="Derivation status and evidence.">derivation</summary><ul class="tree"><li><span class="k" title="What the derivation status rests on.">basis</span>: <span class="v t-str">&quot;derivation-attestation&quot;</span></li><li><details><summary title="Digests of the derivation evidence.">evidence</summary><ul class="tree"><li><details><summary title="Digest of one derivation evidence artifact.">[0]</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;bf7777e818b4a3e37bed97c3f62b151bb3eee5f1485bd842e54101af658c3bd5&quot;</span></li></ul></details></li></ul></details></li><li><span class="k" title="Whether derivation between base and candidate is established.">status</span>: <span class="v t-str">&quot;established&quot;</span></li></ul></details></li><li><details><summary title="Effective licence expressions per side.">effectiveLicences</summary><ul class="tree"><li><span class="k" title="Effective base licence expression.">base</span>: <span class="v t-str">&quot;CC-BY-NC-4.0&quot;</span></li><li><span class="k" title="Effective candidate licence expression.">candidate</span>: <span class="v t-str">&quot;Apache-2.0&quot;</span></li></ul></details></li><li><details><summary title="Violation-count score; null when no decisive count exists.">score</summary><ul class="tree"><li><span class="k">unit</span>: <span class="v t-str">&quot;violations&quot;</span></li><li><span class="k">value</span>: <span class="v t-num">1</span></li></ul></details></li><li><details><summary title="Exactly the failed policy rules.">violations</summary><ul class="tree"><li><details><summary title="One failed policy rule.">[0]</summary><ul class="tree"><li><span class="k" title="Effective base licence expression.">base</span>: <span class="v t-str">&quot;CC-BY-NC-4.0&quot;</span></li><li><span class="k" title="Effective candidate licence expression.">candidate</span>: <span class="v t-str">&quot;Apache-2.0&quot;</span></li><li><span class="k" title="Policy rule that failed.">rule</span>: <span class="v t-str">&quot;restrictive_to_permissive&quot;</span></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li><li><details><summary title="The artifacts this record is about.">subjects</summary><ul class="tree"><li><details><summary title="One digest-bound subject entry.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the subject&#x27;s representation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;</span></li></ul></details></li><li><span class="k" title="The subject&#x27;s function in the assessment, such as tested.">role</span>: <span class="v t-str">&quot;base&quot;</span></li><li><span class="k" title="Representation type: what the digest covers, e.g. rep:manifest.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li><li><details><summary title="One digest-bound subject entry.">[1]</summary><ul class="tree"><li><details><summary title="Digest over the subject&#x27;s representation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264&quot;</span></li></ul></details></li><li><span class="k" title="The subject&#x27;s function in the assessment, such as tested.">role</span>: <span class="v t-str">&quot;candidate&quot;</span></li><li><span class="k" title="Representation type: what the digest covers, e.g. rep:manifest.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li></ul></details></li></ul></details><details class="raw"><summary>raw JSON</summary><pre>{
+  &quot;claim&quot;: {
+    &quot;asserter&quot;: &quot;https://example.org/publisher&quot;,
+    &quot;id&quot;: &quot;licence-claim-1&quot;,
+    &quot;parameters&quot;: {
+      &quot;acceptedBases&quot;: [
+        &quot;declared&quot;,
+        &quot;normalized&quot;
+      ],
+      &quot;acceptedSourceKinds&quot;: [
+        &quot;hub-metadata&quot;,
+        &quot;licence-file&quot;,
+        &quot;spdx-document&quot;,
+        &quot;bom&quot;
+      ],
+      &quot;baseRole&quot;: &quot;base&quot;,
+      &quot;candidateRole&quot;: &quot;candidate&quot;,
+      &quot;derivation&quot;: {
+        &quot;relation&quot;: &quot;descent&quot;,
+        &quot;required&quot;: true
+      }
+    },
+    &quot;predicate&quot;: &quot;urn:aibom:claim:licence-permits-derivative:1&quot;,
+    &quot;source&quot;: {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;0fff682aa3ce8bb13a9957739a2ec4e70bfd0f495f9114bc89be3697d65e0443&quot;
+      },
+      &quot;mediaType&quot;: &quot;text/markdown&quot;,
+      &quot;role&quot;: &quot;claim-source&quot;,
+      &quot;uri&quot;: &quot;https://example.org/models/candidate/README.md&quot;
+    }
+  },
+  &quot;contract&quot;: {
+    &quot;digest&quot;: {
+      &quot;alg&quot;: &quot;sha256&quot;,
+      &quot;value&quot;: &quot;1ea1d94a335ee90091a23835d281117cfa09af5841ab078b405b20dfa9e24110&quot;
+    },
+    &quot;id&quot;: &quot;urn:aibom:contract:licence:1&quot;,
+    &quot;mediaType&quot;: &quot;application/json&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  &quot;decision&quot;: {
+    &quot;coverage&quot;: {
+      &quot;examined&quot;: 2,
+      &quot;total&quot;: 2,
+      &quot;unit&quot;: &quot;sources&quot;
+    },
+    &quot;outcome&quot;: &quot;contradicted&quot;,
+    &quot;reasons&quot;: [
+      &quot;restrictive_to_permissive&quot;
+    ]
+  },
+  &quot;envelope&quot;: &quot;urn:aibom:assessment-record:1&quot;,
+  &quot;envelopeVersion&quot;: &quot;1.0&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;0fff682aa3ce8bb13a9957739a2ec4e70bfd0f495f9114bc89be3697d65e0443&quot;
+      },
+      &quot;mediaType&quot;: &quot;text/markdown&quot;,
+      &quot;role&quot;: &quot;claim-source&quot;,
+      &quot;uri&quot;: &quot;https://example.org/models/candidate/README.md&quot;
+    },
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;bf7777e818b4a3e37bed97c3f62b151bb3eee5f1485bd842e54101af658c3bd5&quot;
+      },
+      &quot;mediaType&quot;: &quot;application/vnd.aibom.derivation-attestation+json&quot;,
+      &quot;role&quot;: &quot;derivation-attestation&quot;,
+      &quot;uri&quot;: &quot;https://example.org/attestations/derivation.json&quot;
+    }
+  ],
+  &quot;id&quot;: &quot;sha256:252d0d89259e9924cf8b0dd4620f53baf5236732a326fff6537b80ea3276f98d&quot;,
+  &quot;issuedAt&quot;: &quot;2026-12-20T10:00:00Z&quot;,
+  &quot;issuer&quot;: &quot;https://example.org/policy-service&quot;,
+  &quot;kind&quot;: &quot;decision&quot;,
+  &quot;lifecycle&quot;: {
+    &quot;expiresAt&quot;: &quot;2027-12-20T10:00:00Z&quot;,
+    &quot;state&quot;: &quot;active&quot;
+  },
+  &quot;observations&quot;: [
+    {
+      &quot;id&quot;: &quot;sha256:7a51e0bfa365878bcb9670c6a5f01e5510f8f182ac454022eb84ba83d90d87b5&quot;,
+      &quot;mediaType&quot;: &quot;application/vnd.aibom.assessment-record+json&quot;,
+      &quot;uri&quot;: &quot;urn:aibom:record:sha256:7a51e0bfa365878bcb9670c6a5f01e5510f8f182ac454022eb84ba83d90d87b5&quot;
+    }
+  ],
+  &quot;policy&quot;: {
+    &quot;digest&quot;: {
+      &quot;alg&quot;: &quot;sha256&quot;,
+      &quot;value&quot;: &quot;2844d66c68c47900cbe804edb9201055de2e59ffd40936320539fb5c9f8b1b91&quot;
+    },
+    &quot;id&quot;: &quot;urn:example:policy:licence-gate:1&quot;,
+    &quot;parameters&quot;: {
+      &quot;allowed&quot;: [
+        &quot;Apache-2.0&quot;,
+        &quot;MIT&quot;
+      ],
+      &quot;compatiblePairs&quot;: [],
+      &quot;denied&quot;: [
+        &quot;GPL-3.0-only&quot;,
+        &quot;AGPL-3.0-only&quot;
+      ],
+      &quot;permissive&quot;: [
+        &quot;MIT&quot;,
+        &quot;Apache-2.0&quot;,
+        &quot;BSD-2-Clause&quot;,
+        &quot;BSD-3-Clause&quot;
+      ],
+      &quot;restrictive&quot;: [
+        &quot;CC-BY-NC-4.0&quot;,
+        &quot;CC-BY-NC-SA-4.0&quot;,
+        &quot;CC-BY-SA-4.0&quot;,
+        &quot;GPL-3.0-only&quot;,
+        &quot;AGPL-3.0-only&quot;
+      ]
+    },
+    &quot;uri&quot;: &quot;https://example.org/aibom/policies/licence-policy-1.0.json&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  &quot;result&quot;: {
+    &quot;schema&quot;: {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;c7989adbe9b1e12cd87a22b345981e3c27afe911d2d2b0a69ca1c1b961eebf9b&quot;
+      },
+      &quot;uri&quot;: &quot;https://example.org/schemas/aibom/licence-decision/v1&quot;,
+      &quot;version&quot;: &quot;1.0&quot;
+    },
+    &quot;type&quot;: &quot;urn:aibom:result:licence-decision:1&quot;,
+    &quot;typeVersion&quot;: &quot;1.0&quot;,
+    &quot;value&quot;: {
+      &quot;derivation&quot;: {
+        &quot;basis&quot;: &quot;derivation-attestation&quot;,
+        &quot;evidence&quot;: [
+          {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;bf7777e818b4a3e37bed97c3f62b151bb3eee5f1485bd842e54101af658c3bd5&quot;
+          }
+        ],
+        &quot;status&quot;: &quot;established&quot;
+      },
+      &quot;effectiveLicences&quot;: {
+        &quot;base&quot;: &quot;CC-BY-NC-4.0&quot;,
+        &quot;candidate&quot;: &quot;Apache-2.0&quot;
+      },
+      &quot;score&quot;: {
+        &quot;unit&quot;: &quot;violations&quot;,
+        &quot;value&quot;: 1
+      },
+      &quot;violations&quot;: [
+        {
+          &quot;base&quot;: &quot;CC-BY-NC-4.0&quot;,
+          &quot;candidate&quot;: &quot;Apache-2.0&quot;,
+          &quot;rule&quot;: &quot;restrictive_to_permissive&quot;
+        }
+      ]
+    }
+  },
+  &quot;subjects&quot;: [
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;
+      },
+      &quot;role&quot;: &quot;base&quot;,
+      &quot;type&quot;: &quot;rep:manifest&quot;
+    },
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264&quot;
+      },
+      &quot;role&quot;: &quot;candidate&quot;,
+      &quot;type&quot;: &quot;rep:manifest&quot;
+    }
+  ]
+}
+</pre></details></section><section class="fixture valid" id="f-licence-run"><h2>licence-run <span class="tag valid">valid</span></h2><p class="meta">kind: <code>run</code> · result: <a href="../reference/licence-run.schema.html"><code>urn:aibom:result:licence-run:1</code></a> · id: <code>sha256:7a51e0bfa365878bcb9670c6a5f01e5510f8f182ac454022eb84ba83d90d87b5</code></p><details open class="root"><summary title="Closed envelope for the two record kinds; subject entries carry role, representation type, and digest.">licence-run (run)</summary><ul class="tree"><li><details><summary title="The machine contract that governs this record.">contract</summary><ul class="tree"><li><details><summary title="Digest over the exact contract artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;1ea1d94a335ee90091a23835d281117cfa09af5841ab078b405b20dfa9e24110&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the assessment contract.">id</span>: <span class="v t-str">&quot;urn:aibom:contract:licence:1&quot;</span></li><li><span class="k" title="Media type of the contract artifact.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Contract version as MAJOR.MINOR.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><span class="k" title="Envelope identifier for this version.">envelope</span>: <span class="v t-str">&quot;urn:aibom:assessment-record:1&quot;</span></li><li><span class="k" title="Envelope version as MAJOR.MINOR.">envelopeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><details><summary title="Evidence artifacts and records this record relies on.">evidence</summary><ul class="tree"><li><details><summary title="One digest-pinned evidence artifact.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the evidence artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;10f66798b47054f98f8d2eea7dd5fe5bec853c87b19f7e62989beb6a30ebed4b&quot;</span></li></ul></details></li><li><span class="k" title="IANA media type of the evidence bytes.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Evidence role fixed by the contract, such as null or fit.">role</span>: <span class="v t-str">&quot;base-licence-source&quot;</span></li><li><span class="k" title="Retrieval hint; the digest is the identity.">uri</span>: <span class="v t-str">&quot;https://example.org/api/models/base&quot;</span></li></ul></details></li><li><details><summary title="One digest-pinned evidence artifact.">[1]</summary><ul class="tree"><li><details><summary title="Digest over the evidence artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;1aeba6fd9c830eb2cc49f62e6f4b6ebb59f7c80cd47584d832985deafc3958b6&quot;</span></li></ul></details></li><li><span class="k" title="IANA media type of the evidence bytes.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Evidence role fixed by the contract, such as null or fit.">role</span>: <span class="v t-str">&quot;candidate-licence-source&quot;</span></li><li><span class="k" title="Retrieval hint; the digest is the identity.">uri</span>: <span class="v t-str">&quot;https://example.org/api/models/candidate&quot;</span></li></ul></details></li></ul></details></li><li><span class="k" title="sha256 over the RFC 8785 canonical body with id removed.">id</span>: <span class="v t-str">&quot;sha256:7a51e0bfa365878bcb9670c6a5f01e5510f8f182ac454022eb84ba83d90d87b5&quot;</span></li><li><span class="k" title="RFC 3339 issuance timestamp.">issuedAt</span>: <span class="v t-str">&quot;2026-12-20T09:00:00Z&quot;</span></li><li><span class="k" title="URI claiming the record&#x27;s issuer identity.">issuer</span>: <span class="v t-str">&quot;https://example.org/verifier&quot;</span></li><li><span class="k" title="run records an execution; decision records a policy outcome.">kind</span>: <span class="v t-str">&quot;run&quot;</span></li><li><details><summary title="Lifecycle state and supersession links.">lifecycle</summary><ul class="tree"><li><span class="k" title="active records are current; withdrawn records retract themselves.">state</span>: <span class="v t-str">&quot;active&quot;</span></li></ul></details></li><li><details><summary title="The typed result payload.">result</summary><ul class="tree"><li><details><summary title="Optional digest-pinned schema that validates the value.">schema</summary><ul class="tree"><li><details><summary title="Digest over the exact schema artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;a9b88e24fcdd43148b5f951c9b3f22730a3cb95076b2285ba077b1427a0926c2&quot;</span></li></ul></details></li><li><span class="k" title="$id of the JSON Schema that validates the value.">uri</span>: <span class="v t-str">&quot;https://example.org/schemas/aibom/licence-evidence/v1&quot;</span></li><li><span class="k" title="Schema version, independent of the result type.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><span class="k" title="Result type URI identifying the payload semantics.">type</span>: <span class="v t-str">&quot;urn:aibom:result:licence-run:1&quot;</span></li><li><span class="k" title="Major.minor version of the result type.">typeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><details><summary title="Typed payload validated by the result schema.">value</summary><ul class="tree"><li><details><summary title="Source-level coverage of the examination.">coverage</summary><ul class="tree"><li><span class="k" title="Number of population units the method examined.">examined</span>: <span class="v t-num">2</span></li><li><span class="k" title="Population size; null only when genuinely unknown.">total</span>: <span class="v t-num">2</span></li><li><span class="k" title="Population unit token, such as tensors.">unit</span>: <span class="v t-str">&quot;sources&quot;</span></li></ul></details></li><li><details><summary title="Readback of run.inputs; equals the envelope member.">inputs</summary><ul class="tree"><li><details><summary title="One input readback entry.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the input artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;</span></li></ul></details></li><li><span class="k" title="Input role fixed by the contract, such as candidate.">role</span>: <span class="v t-str">&quot;base&quot;</span></li><li><span class="k" title="Representation type of the input artifact.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li><li><details><summary title="One input readback entry.">[1]</summary><ul class="tree"><li><details><summary title="Digest over the input artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264&quot;</span></li></ul></details></li><li><span class="k" title="Input role fixed by the contract, such as candidate.">role</span>: <span class="v t-str">&quot;candidate&quot;</span></li><li><span class="k" title="Representation type of the input artifact.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="Licence observations for the base and candidate.">observations</summary><ul class="tree"><li><details><summary title="One side&#x27;s licence observation.">[0]</summary><ul class="tree"><li><span class="k" title="Basis of the expression; required when status is observed.">basis</span>: <span class="v t-str">&quot;declared&quot;</span></li><li><span class="k" title="Licence expression as observed; null unless observed.">expression</span>: <span class="v t-str">&quot;CC-BY-NC-4.0&quot;</span></li><li><span class="k" title="Verbatim source expression before normalization.">rawExpression</span>: <span class="v t-str">&quot;CC-BY-NC-4.0&quot;</span></li><li><details><summary title="The source this was read from.">source</summary><ul class="tree"><li><details><summary title="Digest over the source artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;10f66798b47054f98f8d2eea7dd5fe5bec853c87b19f7e62989beb6a30ebed4b&quot;</span></li></ul></details></li><li><span class="k" title="Evidence role matching the run&#x27;s evidence entry.">evidenceRole</span>: <span class="v t-str">&quot;base-licence-source&quot;</span></li><li><span class="k" title="Kind of source the expression was read from.">kind</span>: <span class="v t-str">&quot;hub-metadata&quot;</span></li><li><span class="k" title="Where in the source the expression was read, e.g. a pointer.">location</span>: <span class="v t-str">&quot;JSON Pointer /cardData/license&quot;</span></li><li><span class="k" title="Media type of the source artifact.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Retrieval hint for the source artifact.">uri</span>: <span class="v t-str">&quot;https://example.org/api/models/base&quot;</span></li></ul></details></li><li><span class="k" title="Observation status for this side.">status</span>: <span class="v t-str">&quot;observed&quot;</span></li><li><span class="k" title="Which subject the observation is about.">subjectRole</span>: <span class="v t-str">&quot;base&quot;</span></li></ul></details></li><li><details><summary title="One side&#x27;s licence observation.">[1]</summary><ul class="tree"><li><span class="k" title="Basis of the expression; required when status is observed.">basis</span>: <span class="v t-str">&quot;declared&quot;</span></li><li><span class="k" title="Licence expression as observed; null unless observed.">expression</span>: <span class="v t-str">&quot;Apache-2.0&quot;</span></li><li><span class="k" title="Verbatim source expression before normalization.">rawExpression</span>: <span class="v t-str">&quot;Apache-2.0&quot;</span></li><li><details><summary title="The source this was read from.">source</summary><ul class="tree"><li><details><summary title="Digest over the source artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;1aeba6fd9c830eb2cc49f62e6f4b6ebb59f7c80cd47584d832985deafc3958b6&quot;</span></li></ul></details></li><li><span class="k" title="Evidence role matching the run&#x27;s evidence entry.">evidenceRole</span>: <span class="v t-str">&quot;candidate-licence-source&quot;</span></li><li><span class="k" title="Kind of source the expression was read from.">kind</span>: <span class="v t-str">&quot;hub-metadata&quot;</span></li><li><span class="k" title="Where in the source the expression was read, e.g. a pointer.">location</span>: <span class="v t-str">&quot;JSON Pointer /cardData/license&quot;</span></li><li><span class="k" title="Media type of the source artifact.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Retrieval hint for the source artifact.">uri</span>: <span class="v t-str">&quot;https://example.org/api/models/candidate&quot;</span></li></ul></details></li><li><span class="k" title="Observation status for this side.">status</span>: <span class="v t-str">&quot;observed&quot;</span></li><li><span class="k" title="Which subject the observation is about.">subjectRole</span>: <span class="v t-str">&quot;candidate&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="Readback of the record&#x27;s subjects; equals the envelope member.">subjects</summary><ul class="tree"><li><details><summary title="One subject readback entry.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the subject&#x27;s representation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;</span></li></ul></details></li><li><span class="k" title="The subject&#x27;s function in the assessment, such as tested.">role</span>: <span class="v t-str">&quot;base&quot;</span></li><li><span class="k" title="Representation type: what the digest covers, e.g. rep:manifest.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li><li><details><summary title="One subject readback entry.">[1]</summary><ul class="tree"><li><details><summary title="Digest over the subject&#x27;s representation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264&quot;</span></li></ul></details></li><li><span class="k" title="The subject&#x27;s function in the assessment, such as tested.">role</span>: <span class="v t-str">&quot;candidate&quot;</span></li><li><span class="k" title="Representation type: what the digest covers, e.g. rep:manifest.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="The licence-reading tool.">tool</summary><ul class="tree"><li><details><summary title="Digest over the tool implementation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;c67f24643c5894e375d4c123847042cba1b83b03a11ccf1ab26471aaf2fb5961&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the tool implementation.">id</span>: <span class="v t-str">&quot;urn:example:tool:hub-licence-reader&quot;</span></li><li><span class="k" title="Publisher-defined tool version.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li></ul></details></li></ul></details></li><li><details><summary title="Execution member; present on runs only.">run</summary><ul class="tree"><li><details><summary title="Population coverage of the execution.">coverage</summary><ul class="tree"><li><span class="k" title="Number of population units the method examined.">examined</span>: <span class="v t-num">2</span></li><li><span class="k" title="Population size; null only when genuinely unknown.">total</span>: <span class="v t-num">2</span></li><li><span class="k" title="Population unit token, such as tensors.">unit</span>: <span class="v t-str">&quot;sources&quot;</span></li></ul></details></li><li><span class="k" title="RFC 3339 end of the execution.">endedAt</span>: <span class="v t-str">&quot;2026-12-20T08:59:10Z&quot;</span></li><li><details><summary title="Digest-pinned artifacts the method consumed.">inputs</summary><ul class="tree"><li><details><summary title="One digest-pinned input artifact.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the input artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;</span></li></ul></details></li><li><span class="k" title="Input role fixed by the contract, such as candidate.">role</span>: <span class="v t-str">&quot;base&quot;</span></li><li><span class="k" title="Representation type of the input artifact.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li><li><details><summary title="One digest-pinned input artifact.">[1]</summary><ul class="tree"><li><details><summary title="Digest over the input artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264&quot;</span></li></ul></details></li><li><span class="k" title="Input role fixed by the contract, such as candidate.">role</span>: <span class="v t-str">&quot;candidate&quot;</span></li><li><span class="k" title="Representation type of the input artifact.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="The method that produced this run.">method</summary><ul class="tree"><li><details><summary title="Digest over the method implementation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;c67f24643c5894e375d4c123847042cba1b83b03a11ccf1ab26471aaf2fb5961&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the method implementation.">id</span>: <span class="v t-str">&quot;urn:example:tool:hub-licence-reader&quot;</span></li><li><span class="k" title="Publisher-defined method version.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><span class="k" title="RFC 3339 start of the execution.">startedAt</span>: <span class="v t-str">&quot;2026-12-20T08:59:00Z&quot;</span></li><li><span class="k" title="completed means the method ran; the other tokens record refusals.">status</span>: <span class="v t-str">&quot;completed&quot;</span></li></ul></details></li><li><details><summary title="The artifacts this record is about.">subjects</summary><ul class="tree"><li><details><summary title="One digest-bound subject entry.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the subject&#x27;s representation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;</span></li></ul></details></li><li><span class="k" title="The subject&#x27;s function in the assessment, such as tested.">role</span>: <span class="v t-str">&quot;base&quot;</span></li><li><span class="k" title="Representation type: what the digest covers, e.g. rep:manifest.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li><li><details><summary title="One digest-bound subject entry.">[1]</summary><ul class="tree"><li><details><summary title="Digest over the subject&#x27;s representation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264&quot;</span></li></ul></details></li><li><span class="k" title="The subject&#x27;s function in the assessment, such as tested.">role</span>: <span class="v t-str">&quot;candidate&quot;</span></li><li><span class="k" title="Representation type: what the digest covers, e.g. rep:manifest.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li></ul></details></li></ul></details><details class="raw"><summary>raw JSON</summary><pre>{
+  &quot;contract&quot;: {
+    &quot;digest&quot;: {
+      &quot;alg&quot;: &quot;sha256&quot;,
+      &quot;value&quot;: &quot;1ea1d94a335ee90091a23835d281117cfa09af5841ab078b405b20dfa9e24110&quot;
+    },
+    &quot;id&quot;: &quot;urn:aibom:contract:licence:1&quot;,
+    &quot;mediaType&quot;: &quot;application/json&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  &quot;envelope&quot;: &quot;urn:aibom:assessment-record:1&quot;,
+  &quot;envelopeVersion&quot;: &quot;1.0&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;10f66798b47054f98f8d2eea7dd5fe5bec853c87b19f7e62989beb6a30ebed4b&quot;
+      },
+      &quot;mediaType&quot;: &quot;application/json&quot;,
+      &quot;role&quot;: &quot;base-licence-source&quot;,
+      &quot;uri&quot;: &quot;https://example.org/api/models/base&quot;
+    },
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;1aeba6fd9c830eb2cc49f62e6f4b6ebb59f7c80cd47584d832985deafc3958b6&quot;
+      },
+      &quot;mediaType&quot;: &quot;application/json&quot;,
+      &quot;role&quot;: &quot;candidate-licence-source&quot;,
+      &quot;uri&quot;: &quot;https://example.org/api/models/candidate&quot;
+    }
+  ],
+  &quot;id&quot;: &quot;sha256:7a51e0bfa365878bcb9670c6a5f01e5510f8f182ac454022eb84ba83d90d87b5&quot;,
+  &quot;issuedAt&quot;: &quot;2026-12-20T09:00:00Z&quot;,
+  &quot;issuer&quot;: &quot;https://example.org/verifier&quot;,
+  &quot;kind&quot;: &quot;run&quot;,
+  &quot;lifecycle&quot;: {
+    &quot;state&quot;: &quot;active&quot;
+  },
+  &quot;result&quot;: {
+    &quot;schema&quot;: {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;a9b88e24fcdd43148b5f951c9b3f22730a3cb95076b2285ba077b1427a0926c2&quot;
+      },
+      &quot;uri&quot;: &quot;https://example.org/schemas/aibom/licence-evidence/v1&quot;,
+      &quot;version&quot;: &quot;1.0&quot;
+    },
+    &quot;type&quot;: &quot;urn:aibom:result:licence-run:1&quot;,
+    &quot;typeVersion&quot;: &quot;1.0&quot;,
+    &quot;value&quot;: {
+      &quot;coverage&quot;: {
+        &quot;examined&quot;: 2,
+        &quot;total&quot;: 2,
+        &quot;unit&quot;: &quot;sources&quot;
+      },
+      &quot;inputs&quot;: [
+        {
+          &quot;digest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;
+          },
+          &quot;role&quot;: &quot;base&quot;,
+          &quot;type&quot;: &quot;rep:manifest&quot;
+        },
+        {
+          &quot;digest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264&quot;
+          },
+          &quot;role&quot;: &quot;candidate&quot;,
+          &quot;type&quot;: &quot;rep:manifest&quot;
+        }
+      ],
+      &quot;observations&quot;: [
+        {
+          &quot;basis&quot;: &quot;declared&quot;,
+          &quot;expression&quot;: &quot;CC-BY-NC-4.0&quot;,
+          &quot;rawExpression&quot;: &quot;CC-BY-NC-4.0&quot;,
+          &quot;source&quot;: {
+            &quot;digest&quot;: {
+              &quot;alg&quot;: &quot;sha256&quot;,
+              &quot;value&quot;: &quot;10f66798b47054f98f8d2eea7dd5fe5bec853c87b19f7e62989beb6a30ebed4b&quot;
+            },
+            &quot;evidenceRole&quot;: &quot;base-licence-source&quot;,
+            &quot;kind&quot;: &quot;hub-metadata&quot;,
+            &quot;location&quot;: &quot;JSON Pointer /cardData/license&quot;,
+            &quot;mediaType&quot;: &quot;application/json&quot;,
+            &quot;uri&quot;: &quot;https://example.org/api/models/base&quot;
+          },
+          &quot;status&quot;: &quot;observed&quot;,
+          &quot;subjectRole&quot;: &quot;base&quot;
+        },
+        {
+          &quot;basis&quot;: &quot;declared&quot;,
+          &quot;expression&quot;: &quot;Apache-2.0&quot;,
+          &quot;rawExpression&quot;: &quot;Apache-2.0&quot;,
+          &quot;source&quot;: {
+            &quot;digest&quot;: {
+              &quot;alg&quot;: &quot;sha256&quot;,
+              &quot;value&quot;: &quot;1aeba6fd9c830eb2cc49f62e6f4b6ebb59f7c80cd47584d832985deafc3958b6&quot;
+            },
+            &quot;evidenceRole&quot;: &quot;candidate-licence-source&quot;,
+            &quot;kind&quot;: &quot;hub-metadata&quot;,
+            &quot;location&quot;: &quot;JSON Pointer /cardData/license&quot;,
+            &quot;mediaType&quot;: &quot;application/json&quot;,
+            &quot;uri&quot;: &quot;https://example.org/api/models/candidate&quot;
+          },
+          &quot;status&quot;: &quot;observed&quot;,
+          &quot;subjectRole&quot;: &quot;candidate&quot;
+        }
+      ],
+      &quot;subjects&quot;: [
+        {
+          &quot;digest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;
+          },
+          &quot;role&quot;: &quot;base&quot;,
+          &quot;type&quot;: &quot;rep:manifest&quot;
+        },
+        {
+          &quot;digest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264&quot;
+          },
+          &quot;role&quot;: &quot;candidate&quot;,
+          &quot;type&quot;: &quot;rep:manifest&quot;
+        }
+      ],
+      &quot;tool&quot;: {
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;c67f24643c5894e375d4c123847042cba1b83b03a11ccf1ab26471aaf2fb5961&quot;
+        },
+        &quot;id&quot;: &quot;urn:example:tool:hub-licence-reader&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      }
+    }
+  },
+  &quot;run&quot;: {
+    &quot;coverage&quot;: {
+      &quot;examined&quot;: 2,
+      &quot;total&quot;: 2,
+      &quot;unit&quot;: &quot;sources&quot;
+    },
+    &quot;endedAt&quot;: &quot;2026-12-20T08:59:10Z&quot;,
+    &quot;inputs&quot;: [
+      {
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;
+        },
+        &quot;role&quot;: &quot;base&quot;,
+        &quot;type&quot;: &quot;rep:manifest&quot;
+      },
+      {
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264&quot;
+        },
+        &quot;role&quot;: &quot;candidate&quot;,
+        &quot;type&quot;: &quot;rep:manifest&quot;
+      }
+    ],
+    &quot;method&quot;: {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;c67f24643c5894e375d4c123847042cba1b83b03a11ccf1ab26471aaf2fb5961&quot;
+      },
+      &quot;id&quot;: &quot;urn:example:tool:hub-licence-reader&quot;,
+      &quot;version&quot;: &quot;1.0&quot;
+    },
+    &quot;startedAt&quot;: &quot;2026-12-20T08:59:00Z&quot;,
+    &quot;status&quot;: &quot;completed&quot;
+  },
+  &quot;subjects&quot;: [
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;
+      },
+      &quot;role&quot;: &quot;base&quot;,
+      &quot;type&quot;: &quot;rep:manifest&quot;
+    },
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264&quot;
+      },
+      &quot;role&quot;: &quot;candidate&quot;,
+      &quot;type&quot;: &quot;rep:manifest&quot;
+    }
+  ]
+}
+</pre></details></section><section class="fixture invalid" id="f-envelope-run-with-decision"><h2>envelope-run-with-decision <span class="tag invalid">invalid</span></h2><p class="meta">kind: <code>run</code> · result: <a href="../reference/licence-run.schema.html"><code>urn:aibom:result:licence-run:1</code></a> · id: <code>sha256:1cb9fa041f5953a129d40ed3c0df1722a7718424958c577bebc6779e7a0f80e6</code></p><div class="banner"><strong>Invalid fixture — must fail verification.</strong> Layer: <code>envelope</code> · reason: <code>kind_member_mismatch</code>. Mutation: adds a decision member to a run.</div><details open class="root"><summary title="Closed envelope for the two record kinds; subject entries carry role, representation type, and digest.">envelope-run-with-decision (run)</summary><ul class="tree"><li><details><summary title="The machine contract that governs this record.">contract</summary><ul class="tree"><li><details><summary title="Digest over the exact contract artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;1ea1d94a335ee90091a23835d281117cfa09af5841ab078b405b20dfa9e24110&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the assessment contract.">id</span>: <span class="v t-str">&quot;urn:aibom:contract:licence:1&quot;</span></li><li><span class="k" title="Media type of the contract artifact.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Contract version as MAJOR.MINOR.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><details><summary title="The outcome; decisions only.">decision</summary><ul class="tree"><li><span class="k" title="The core policy judgment about the claim.">outcome</span>: <span class="v t-str">&quot;satisfied&quot;</span></li></ul></details></li><li><span class="k" title="Envelope identifier for this version.">envelope</span>: <span class="v t-str">&quot;urn:aibom:assessment-record:1&quot;</span></li><li><span class="k" title="Envelope version as MAJOR.MINOR.">envelopeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><details><summary title="Evidence artifacts and records this record relies on.">evidence</summary><ul class="tree"><li><details><summary title="One digest-pinned evidence artifact.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the evidence artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;10f66798b47054f98f8d2eea7dd5fe5bec853c87b19f7e62989beb6a30ebed4b&quot;</span></li></ul></details></li><li><span class="k" title="IANA media type of the evidence bytes.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Evidence role fixed by the contract, such as null or fit.">role</span>: <span class="v t-str">&quot;base-licence-source&quot;</span></li><li><span class="k" title="Retrieval hint; the digest is the identity.">uri</span>: <span class="v t-str">&quot;https://example.org/api/models/base&quot;</span></li></ul></details></li><li><details><summary title="One digest-pinned evidence artifact.">[1]</summary><ul class="tree"><li><details><summary title="Digest over the evidence artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;1aeba6fd9c830eb2cc49f62e6f4b6ebb59f7c80cd47584d832985deafc3958b6&quot;</span></li></ul></details></li><li><span class="k" title="IANA media type of the evidence bytes.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Evidence role fixed by the contract, such as null or fit.">role</span>: <span class="v t-str">&quot;candidate-licence-source&quot;</span></li><li><span class="k" title="Retrieval hint; the digest is the identity.">uri</span>: <span class="v t-str">&quot;https://example.org/api/models/candidate&quot;</span></li></ul></details></li></ul></details></li><li><span class="k" title="sha256 over the RFC 8785 canonical body with id removed.">id</span>: <span class="v t-str">&quot;sha256:1cb9fa041f5953a129d40ed3c0df1722a7718424958c577bebc6779e7a0f80e6&quot;</span></li><li><span class="k" title="RFC 3339 issuance timestamp.">issuedAt</span>: <span class="v t-str">&quot;2026-12-20T09:00:00Z&quot;</span></li><li><span class="k" title="URI claiming the record&#x27;s issuer identity.">issuer</span>: <span class="v t-str">&quot;https://example.org/verifier&quot;</span></li><li><span class="k" title="run records an execution; decision records a policy outcome.">kind</span>: <span class="v t-str">&quot;run&quot;</span></li><li><details><summary title="Lifecycle state and supersession links.">lifecycle</summary><ul class="tree"><li><span class="k" title="active records are current; withdrawn records retract themselves.">state</span>: <span class="v t-str">&quot;active&quot;</span></li></ul></details></li><li><details><summary title="The typed result payload.">result</summary><ul class="tree"><li><details><summary title="Optional digest-pinned schema that validates the value.">schema</summary><ul class="tree"><li><details><summary title="Digest over the exact schema artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;a9b88e24fcdd43148b5f951c9b3f22730a3cb95076b2285ba077b1427a0926c2&quot;</span></li></ul></details></li><li><span class="k" title="$id of the JSON Schema that validates the value.">uri</span>: <span class="v t-str">&quot;https://example.org/schemas/aibom/licence-evidence/v1&quot;</span></li><li><span class="k" title="Schema version, independent of the result type.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><span class="k" title="Result type URI identifying the payload semantics.">type</span>: <span class="v t-str">&quot;urn:aibom:result:licence-run:1&quot;</span></li><li><span class="k" title="Major.minor version of the result type.">typeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><details><summary title="Typed payload validated by the result schema.">value</summary><ul class="tree"><li><details><summary title="Source-level coverage of the examination.">coverage</summary><ul class="tree"><li><span class="k" title="Number of population units the method examined.">examined</span>: <span class="v t-num">2</span></li><li><span class="k" title="Population size; null only when genuinely unknown.">total</span>: <span class="v t-num">2</span></li><li><span class="k" title="Population unit token, such as tensors.">unit</span>: <span class="v t-str">&quot;sources&quot;</span></li></ul></details></li><li><details><summary title="Readback of run.inputs; equals the envelope member.">inputs</summary><ul class="tree"><li><details><summary title="One input readback entry.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the input artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;</span></li></ul></details></li><li><span class="k" title="Input role fixed by the contract, such as candidate.">role</span>: <span class="v t-str">&quot;base&quot;</span></li><li><span class="k" title="Representation type of the input artifact.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li><li><details><summary title="One input readback entry.">[1]</summary><ul class="tree"><li><details><summary title="Digest over the input artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264&quot;</span></li></ul></details></li><li><span class="k" title="Input role fixed by the contract, such as candidate.">role</span>: <span class="v t-str">&quot;candidate&quot;</span></li><li><span class="k" title="Representation type of the input artifact.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="Licence observations for the base and candidate.">observations</summary><ul class="tree"><li><details><summary title="One side&#x27;s licence observation.">[0]</summary><ul class="tree"><li><span class="k" title="Basis of the expression; required when status is observed.">basis</span>: <span class="v t-str">&quot;declared&quot;</span></li><li><span class="k" title="Licence expression as observed; null unless observed.">expression</span>: <span class="v t-str">&quot;CC-BY-NC-4.0&quot;</span></li><li><span class="k" title="Verbatim source expression before normalization.">rawExpression</span>: <span class="v t-str">&quot;CC-BY-NC-4.0&quot;</span></li><li><details><summary title="The source this was read from.">source</summary><ul class="tree"><li><details><summary title="Digest over the source artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;10f66798b47054f98f8d2eea7dd5fe5bec853c87b19f7e62989beb6a30ebed4b&quot;</span></li></ul></details></li><li><span class="k" title="Evidence role matching the run&#x27;s evidence entry.">evidenceRole</span>: <span class="v t-str">&quot;base-licence-source&quot;</span></li><li><span class="k" title="Kind of source the expression was read from.">kind</span>: <span class="v t-str">&quot;hub-metadata&quot;</span></li><li><span class="k" title="Where in the source the expression was read, e.g. a pointer.">location</span>: <span class="v t-str">&quot;JSON Pointer /cardData/license&quot;</span></li><li><span class="k" title="Media type of the source artifact.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Retrieval hint for the source artifact.">uri</span>: <span class="v t-str">&quot;https://example.org/api/models/base&quot;</span></li></ul></details></li><li><span class="k" title="Observation status for this side.">status</span>: <span class="v t-str">&quot;observed&quot;</span></li><li><span class="k" title="Which subject the observation is about.">subjectRole</span>: <span class="v t-str">&quot;base&quot;</span></li></ul></details></li><li><details><summary title="One side&#x27;s licence observation.">[1]</summary><ul class="tree"><li><span class="k" title="Basis of the expression; required when status is observed.">basis</span>: <span class="v t-str">&quot;declared&quot;</span></li><li><span class="k" title="Licence expression as observed; null unless observed.">expression</span>: <span class="v t-str">&quot;Apache-2.0&quot;</span></li><li><span class="k" title="Verbatim source expression before normalization.">rawExpression</span>: <span class="v t-str">&quot;Apache-2.0&quot;</span></li><li><details><summary title="The source this was read from.">source</summary><ul class="tree"><li><details><summary title="Digest over the source artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;1aeba6fd9c830eb2cc49f62e6f4b6ebb59f7c80cd47584d832985deafc3958b6&quot;</span></li></ul></details></li><li><span class="k" title="Evidence role matching the run&#x27;s evidence entry.">evidenceRole</span>: <span class="v t-str">&quot;candidate-licence-source&quot;</span></li><li><span class="k" title="Kind of source the expression was read from.">kind</span>: <span class="v t-str">&quot;hub-metadata&quot;</span></li><li><span class="k" title="Where in the source the expression was read, e.g. a pointer.">location</span>: <span class="v t-str">&quot;JSON Pointer /cardData/license&quot;</span></li><li><span class="k" title="Media type of the source artifact.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Retrieval hint for the source artifact.">uri</span>: <span class="v t-str">&quot;https://example.org/api/models/candidate&quot;</span></li></ul></details></li><li><span class="k" title="Observation status for this side.">status</span>: <span class="v t-str">&quot;observed&quot;</span></li><li><span class="k" title="Which subject the observation is about.">subjectRole</span>: <span class="v t-str">&quot;candidate&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="Readback of the record&#x27;s subjects; equals the envelope member.">subjects</summary><ul class="tree"><li><details><summary title="One subject readback entry.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the subject&#x27;s representation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;</span></li></ul></details></li><li><span class="k" title="The subject&#x27;s function in the assessment, such as tested.">role</span>: <span class="v t-str">&quot;base&quot;</span></li><li><span class="k" title="Representation type: what the digest covers, e.g. rep:manifest.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li><li><details><summary title="One subject readback entry.">[1]</summary><ul class="tree"><li><details><summary title="Digest over the subject&#x27;s representation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264&quot;</span></li></ul></details></li><li><span class="k" title="The subject&#x27;s function in the assessment, such as tested.">role</span>: <span class="v t-str">&quot;candidate&quot;</span></li><li><span class="k" title="Representation type: what the digest covers, e.g. rep:manifest.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="The licence-reading tool.">tool</summary><ul class="tree"><li><details><summary title="Digest over the tool implementation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;c67f24643c5894e375d4c123847042cba1b83b03a11ccf1ab26471aaf2fb5961&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the tool implementation.">id</span>: <span class="v t-str">&quot;urn:example:tool:hub-licence-reader&quot;</span></li><li><span class="k" title="Publisher-defined tool version.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li></ul></details></li></ul></details></li><li><details><summary title="Execution member; present on runs only.">run</summary><ul class="tree"><li><details><summary title="Population coverage of the execution.">coverage</summary><ul class="tree"><li><span class="k" title="Number of population units the method examined.">examined</span>: <span class="v t-num">2</span></li><li><span class="k" title="Population size; null only when genuinely unknown.">total</span>: <span class="v t-num">2</span></li><li><span class="k" title="Population unit token, such as tensors.">unit</span>: <span class="v t-str">&quot;sources&quot;</span></li></ul></details></li><li><span class="k" title="RFC 3339 end of the execution.">endedAt</span>: <span class="v t-str">&quot;2026-12-20T08:59:10Z&quot;</span></li><li><details><summary title="Digest-pinned artifacts the method consumed.">inputs</summary><ul class="tree"><li><details><summary title="One digest-pinned input artifact.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the input artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;</span></li></ul></details></li><li><span class="k" title="Input role fixed by the contract, such as candidate.">role</span>: <span class="v t-str">&quot;base&quot;</span></li><li><span class="k" title="Representation type of the input artifact.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li><li><details><summary title="One digest-pinned input artifact.">[1]</summary><ul class="tree"><li><details><summary title="Digest over the input artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264&quot;</span></li></ul></details></li><li><span class="k" title="Input role fixed by the contract, such as candidate.">role</span>: <span class="v t-str">&quot;candidate&quot;</span></li><li><span class="k" title="Representation type of the input artifact.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="The method that produced this run.">method</summary><ul class="tree"><li><details><summary title="Digest over the method implementation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;c67f24643c5894e375d4c123847042cba1b83b03a11ccf1ab26471aaf2fb5961&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the method implementation.">id</span>: <span class="v t-str">&quot;urn:example:tool:hub-licence-reader&quot;</span></li><li><span class="k" title="Publisher-defined method version.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><span class="k" title="RFC 3339 start of the execution.">startedAt</span>: <span class="v t-str">&quot;2026-12-20T08:59:00Z&quot;</span></li><li><span class="k" title="completed means the method ran; the other tokens record refusals.">status</span>: <span class="v t-str">&quot;completed&quot;</span></li></ul></details></li><li><details><summary title="The artifacts this record is about.">subjects</summary><ul class="tree"><li><details><summary title="One digest-bound subject entry.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the subject&#x27;s representation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;</span></li></ul></details></li><li><span class="k" title="The subject&#x27;s function in the assessment, such as tested.">role</span>: <span class="v t-str">&quot;base&quot;</span></li><li><span class="k" title="Representation type: what the digest covers, e.g. rep:manifest.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li><li><details><summary title="One digest-bound subject entry.">[1]</summary><ul class="tree"><li><details><summary title="Digest over the subject&#x27;s representation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264&quot;</span></li></ul></details></li><li><span class="k" title="The subject&#x27;s function in the assessment, such as tested.">role</span>: <span class="v t-str">&quot;candidate&quot;</span></li><li><span class="k" title="Representation type: what the digest covers, e.g. rep:manifest.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li></ul></details></li></ul></details><details class="raw"><summary>raw JSON</summary><pre>{
+  &quot;contract&quot;: {
+    &quot;digest&quot;: {
+      &quot;alg&quot;: &quot;sha256&quot;,
+      &quot;value&quot;: &quot;1ea1d94a335ee90091a23835d281117cfa09af5841ab078b405b20dfa9e24110&quot;
+    },
+    &quot;id&quot;: &quot;urn:aibom:contract:licence:1&quot;,
+    &quot;mediaType&quot;: &quot;application/json&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  &quot;decision&quot;: {
+    &quot;outcome&quot;: &quot;satisfied&quot;
+  },
+  &quot;envelope&quot;: &quot;urn:aibom:assessment-record:1&quot;,
+  &quot;envelopeVersion&quot;: &quot;1.0&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;10f66798b47054f98f8d2eea7dd5fe5bec853c87b19f7e62989beb6a30ebed4b&quot;
+      },
+      &quot;mediaType&quot;: &quot;application/json&quot;,
+      &quot;role&quot;: &quot;base-licence-source&quot;,
+      &quot;uri&quot;: &quot;https://example.org/api/models/base&quot;
+    },
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;1aeba6fd9c830eb2cc49f62e6f4b6ebb59f7c80cd47584d832985deafc3958b6&quot;
+      },
+      &quot;mediaType&quot;: &quot;application/json&quot;,
+      &quot;role&quot;: &quot;candidate-licence-source&quot;,
+      &quot;uri&quot;: &quot;https://example.org/api/models/candidate&quot;
+    }
+  ],
+  &quot;id&quot;: &quot;sha256:1cb9fa041f5953a129d40ed3c0df1722a7718424958c577bebc6779e7a0f80e6&quot;,
+  &quot;issuedAt&quot;: &quot;2026-12-20T09:00:00Z&quot;,
+  &quot;issuer&quot;: &quot;https://example.org/verifier&quot;,
+  &quot;kind&quot;: &quot;run&quot;,
+  &quot;lifecycle&quot;: {
+    &quot;state&quot;: &quot;active&quot;
+  },
+  &quot;result&quot;: {
+    &quot;schema&quot;: {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;a9b88e24fcdd43148b5f951c9b3f22730a3cb95076b2285ba077b1427a0926c2&quot;
+      },
+      &quot;uri&quot;: &quot;https://example.org/schemas/aibom/licence-evidence/v1&quot;,
+      &quot;version&quot;: &quot;1.0&quot;
+    },
+    &quot;type&quot;: &quot;urn:aibom:result:licence-run:1&quot;,
+    &quot;typeVersion&quot;: &quot;1.0&quot;,
+    &quot;value&quot;: {
+      &quot;coverage&quot;: {
+        &quot;examined&quot;: 2,
+        &quot;total&quot;: 2,
+        &quot;unit&quot;: &quot;sources&quot;
+      },
+      &quot;inputs&quot;: [
+        {
+          &quot;digest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;
+          },
+          &quot;role&quot;: &quot;base&quot;,
+          &quot;type&quot;: &quot;rep:manifest&quot;
+        },
+        {
+          &quot;digest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264&quot;
+          },
+          &quot;role&quot;: &quot;candidate&quot;,
+          &quot;type&quot;: &quot;rep:manifest&quot;
+        }
+      ],
+      &quot;observations&quot;: [
+        {
+          &quot;basis&quot;: &quot;declared&quot;,
+          &quot;expression&quot;: &quot;CC-BY-NC-4.0&quot;,
+          &quot;rawExpression&quot;: &quot;CC-BY-NC-4.0&quot;,
+          &quot;source&quot;: {
+            &quot;digest&quot;: {
+              &quot;alg&quot;: &quot;sha256&quot;,
+              &quot;value&quot;: &quot;10f66798b47054f98f8d2eea7dd5fe5bec853c87b19f7e62989beb6a30ebed4b&quot;
+            },
+            &quot;evidenceRole&quot;: &quot;base-licence-source&quot;,
+            &quot;kind&quot;: &quot;hub-metadata&quot;,
+            &quot;location&quot;: &quot;JSON Pointer /cardData/license&quot;,
+            &quot;mediaType&quot;: &quot;application/json&quot;,
+            &quot;uri&quot;: &quot;https://example.org/api/models/base&quot;
+          },
+          &quot;status&quot;: &quot;observed&quot;,
+          &quot;subjectRole&quot;: &quot;base&quot;
+        },
+        {
+          &quot;basis&quot;: &quot;declared&quot;,
+          &quot;expression&quot;: &quot;Apache-2.0&quot;,
+          &quot;rawExpression&quot;: &quot;Apache-2.0&quot;,
+          &quot;source&quot;: {
+            &quot;digest&quot;: {
+              &quot;alg&quot;: &quot;sha256&quot;,
+              &quot;value&quot;: &quot;1aeba6fd9c830eb2cc49f62e6f4b6ebb59f7c80cd47584d832985deafc3958b6&quot;
+            },
+            &quot;evidenceRole&quot;: &quot;candidate-licence-source&quot;,
+            &quot;kind&quot;: &quot;hub-metadata&quot;,
+            &quot;location&quot;: &quot;JSON Pointer /cardData/license&quot;,
+            &quot;mediaType&quot;: &quot;application/json&quot;,
+            &quot;uri&quot;: &quot;https://example.org/api/models/candidate&quot;
+          },
+          &quot;status&quot;: &quot;observed&quot;,
+          &quot;subjectRole&quot;: &quot;candidate&quot;
+        }
+      ],
+      &quot;subjects&quot;: [
+        {
+          &quot;digest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;
+          },
+          &quot;role&quot;: &quot;base&quot;,
+          &quot;type&quot;: &quot;rep:manifest&quot;
+        },
+        {
+          &quot;digest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264&quot;
+          },
+          &quot;role&quot;: &quot;candidate&quot;,
+          &quot;type&quot;: &quot;rep:manifest&quot;
+        }
+      ],
+      &quot;tool&quot;: {
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;c67f24643c5894e375d4c123847042cba1b83b03a11ccf1ab26471aaf2fb5961&quot;
+        },
+        &quot;id&quot;: &quot;urn:example:tool:hub-licence-reader&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      }
+    }
+  },
+  &quot;run&quot;: {
+    &quot;coverage&quot;: {
+      &quot;examined&quot;: 2,
+      &quot;total&quot;: 2,
+      &quot;unit&quot;: &quot;sources&quot;
+    },
+    &quot;endedAt&quot;: &quot;2026-12-20T08:59:10Z&quot;,
+    &quot;inputs&quot;: [
+      {
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;
+        },
+        &quot;role&quot;: &quot;base&quot;,
+        &quot;type&quot;: &quot;rep:manifest&quot;
+      },
+      {
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264&quot;
+        },
+        &quot;role&quot;: &quot;candidate&quot;,
+        &quot;type&quot;: &quot;rep:manifest&quot;
+      }
+    ],
+    &quot;method&quot;: {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;c67f24643c5894e375d4c123847042cba1b83b03a11ccf1ab26471aaf2fb5961&quot;
+      },
+      &quot;id&quot;: &quot;urn:example:tool:hub-licence-reader&quot;,
+      &quot;version&quot;: &quot;1.0&quot;
+    },
+    &quot;startedAt&quot;: &quot;2026-12-20T08:59:00Z&quot;,
+    &quot;status&quot;: &quot;completed&quot;
+  },
+  &quot;subjects&quot;: [
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;
+      },
+      &quot;role&quot;: &quot;base&quot;,
+      &quot;type&quot;: &quot;rep:manifest&quot;
+    },
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264&quot;
+      },
+      &quot;role&quot;: &quot;candidate&quot;,
+      &quot;type&quot;: &quot;rep:manifest&quot;
+    }
+  ]
+}
+</pre></details></section><section class="fixture invalid" id="f-licence-duplicate-subject"><h2>licence-duplicate-subject <span class="tag invalid">invalid</span></h2><p class="meta">kind: <code>run</code> · result: <a href="../reference/licence-run.schema.html"><code>urn:aibom:result:licence-run:1</code></a> · id: <code>sha256:33786de53696c6bcf45dc9c5994cfc73167b63a763ef11351b2436f93d5fd40b</code></p><div class="banner"><strong>Invalid fixture — must fail verification.</strong> Layer: <code>contract</code> · reason: <code>duplicate_subject</code>. Mutation: duplicates the base subject entry.</div><details open class="root"><summary title="Closed envelope for the two record kinds; subject entries carry role, representation type, and digest.">licence-duplicate-subject (run)</summary><ul class="tree"><li><details><summary title="The machine contract that governs this record.">contract</summary><ul class="tree"><li><details><summary title="Digest over the exact contract artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;1ea1d94a335ee90091a23835d281117cfa09af5841ab078b405b20dfa9e24110&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the assessment contract.">id</span>: <span class="v t-str">&quot;urn:aibom:contract:licence:1&quot;</span></li><li><span class="k" title="Media type of the contract artifact.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Contract version as MAJOR.MINOR.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><span class="k" title="Envelope identifier for this version.">envelope</span>: <span class="v t-str">&quot;urn:aibom:assessment-record:1&quot;</span></li><li><span class="k" title="Envelope version as MAJOR.MINOR.">envelopeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><details><summary title="Evidence artifacts and records this record relies on.">evidence</summary><ul class="tree"><li><details><summary title="One digest-pinned evidence artifact.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the evidence artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;10f66798b47054f98f8d2eea7dd5fe5bec853c87b19f7e62989beb6a30ebed4b&quot;</span></li></ul></details></li><li><span class="k" title="IANA media type of the evidence bytes.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Evidence role fixed by the contract, such as null or fit.">role</span>: <span class="v t-str">&quot;base-licence-source&quot;</span></li><li><span class="k" title="Retrieval hint; the digest is the identity.">uri</span>: <span class="v t-str">&quot;https://example.org/api/models/base&quot;</span></li></ul></details></li><li><details><summary title="One digest-pinned evidence artifact.">[1]</summary><ul class="tree"><li><details><summary title="Digest over the evidence artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;1aeba6fd9c830eb2cc49f62e6f4b6ebb59f7c80cd47584d832985deafc3958b6&quot;</span></li></ul></details></li><li><span class="k" title="IANA media type of the evidence bytes.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Evidence role fixed by the contract, such as null or fit.">role</span>: <span class="v t-str">&quot;candidate-licence-source&quot;</span></li><li><span class="k" title="Retrieval hint; the digest is the identity.">uri</span>: <span class="v t-str">&quot;https://example.org/api/models/candidate&quot;</span></li></ul></details></li></ul></details></li><li><span class="k" title="sha256 over the RFC 8785 canonical body with id removed.">id</span>: <span class="v t-str">&quot;sha256:33786de53696c6bcf45dc9c5994cfc73167b63a763ef11351b2436f93d5fd40b&quot;</span></li><li><span class="k" title="RFC 3339 issuance timestamp.">issuedAt</span>: <span class="v t-str">&quot;2026-12-20T09:00:00Z&quot;</span></li><li><span class="k" title="URI claiming the record&#x27;s issuer identity.">issuer</span>: <span class="v t-str">&quot;https://example.org/verifier&quot;</span></li><li><span class="k" title="run records an execution; decision records a policy outcome.">kind</span>: <span class="v t-str">&quot;run&quot;</span></li><li><details><summary title="Lifecycle state and supersession links.">lifecycle</summary><ul class="tree"><li><span class="k" title="active records are current; withdrawn records retract themselves.">state</span>: <span class="v t-str">&quot;active&quot;</span></li></ul></details></li><li><details><summary title="The typed result payload.">result</summary><ul class="tree"><li><details><summary title="Optional digest-pinned schema that validates the value.">schema</summary><ul class="tree"><li><details><summary title="Digest over the exact schema artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;a9b88e24fcdd43148b5f951c9b3f22730a3cb95076b2285ba077b1427a0926c2&quot;</span></li></ul></details></li><li><span class="k" title="$id of the JSON Schema that validates the value.">uri</span>: <span class="v t-str">&quot;https://example.org/schemas/aibom/licence-evidence/v1&quot;</span></li><li><span class="k" title="Schema version, independent of the result type.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><span class="k" title="Result type URI identifying the payload semantics.">type</span>: <span class="v t-str">&quot;urn:aibom:result:licence-run:1&quot;</span></li><li><span class="k" title="Major.minor version of the result type.">typeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><details><summary title="Typed payload validated by the result schema.">value</summary><ul class="tree"><li><details><summary title="Source-level coverage of the examination.">coverage</summary><ul class="tree"><li><span class="k" title="Number of population units the method examined.">examined</span>: <span class="v t-num">2</span></li><li><span class="k" title="Population size; null only when genuinely unknown.">total</span>: <span class="v t-num">2</span></li><li><span class="k" title="Population unit token, such as tensors.">unit</span>: <span class="v t-str">&quot;sources&quot;</span></li></ul></details></li><li><details><summary title="Readback of run.inputs; equals the envelope member.">inputs</summary><ul class="tree"><li><details><summary title="One input readback entry.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the input artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;</span></li></ul></details></li><li><span class="k" title="Input role fixed by the contract, such as candidate.">role</span>: <span class="v t-str">&quot;base&quot;</span></li><li><span class="k" title="Representation type of the input artifact.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li><li><details><summary title="One input readback entry.">[1]</summary><ul class="tree"><li><details><summary title="Digest over the input artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264&quot;</span></li></ul></details></li><li><span class="k" title="Input role fixed by the contract, such as candidate.">role</span>: <span class="v t-str">&quot;candidate&quot;</span></li><li><span class="k" title="Representation type of the input artifact.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="Licence observations for the base and candidate.">observations</summary><ul class="tree"><li><details><summary title="One side&#x27;s licence observation.">[0]</summary><ul class="tree"><li><span class="k" title="Basis of the expression; required when status is observed.">basis</span>: <span class="v t-str">&quot;declared&quot;</span></li><li><span class="k" title="Licence expression as observed; null unless observed.">expression</span>: <span class="v t-str">&quot;CC-BY-NC-4.0&quot;</span></li><li><span class="k" title="Verbatim source expression before normalization.">rawExpression</span>: <span class="v t-str">&quot;CC-BY-NC-4.0&quot;</span></li><li><details><summary title="The source this was read from.">source</summary><ul class="tree"><li><details><summary title="Digest over the source artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;10f66798b47054f98f8d2eea7dd5fe5bec853c87b19f7e62989beb6a30ebed4b&quot;</span></li></ul></details></li><li><span class="k" title="Evidence role matching the run&#x27;s evidence entry.">evidenceRole</span>: <span class="v t-str">&quot;base-licence-source&quot;</span></li><li><span class="k" title="Kind of source the expression was read from.">kind</span>: <span class="v t-str">&quot;hub-metadata&quot;</span></li><li><span class="k" title="Where in the source the expression was read, e.g. a pointer.">location</span>: <span class="v t-str">&quot;JSON Pointer /cardData/license&quot;</span></li><li><span class="k" title="Media type of the source artifact.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Retrieval hint for the source artifact.">uri</span>: <span class="v t-str">&quot;https://example.org/api/models/base&quot;</span></li></ul></details></li><li><span class="k" title="Observation status for this side.">status</span>: <span class="v t-str">&quot;observed&quot;</span></li><li><span class="k" title="Which subject the observation is about.">subjectRole</span>: <span class="v t-str">&quot;base&quot;</span></li></ul></details></li><li><details><summary title="One side&#x27;s licence observation.">[1]</summary><ul class="tree"><li><span class="k" title="Basis of the expression; required when status is observed.">basis</span>: <span class="v t-str">&quot;declared&quot;</span></li><li><span class="k" title="Licence expression as observed; null unless observed.">expression</span>: <span class="v t-str">&quot;Apache-2.0&quot;</span></li><li><span class="k" title="Verbatim source expression before normalization.">rawExpression</span>: <span class="v t-str">&quot;Apache-2.0&quot;</span></li><li><details><summary title="The source this was read from.">source</summary><ul class="tree"><li><details><summary title="Digest over the source artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;1aeba6fd9c830eb2cc49f62e6f4b6ebb59f7c80cd47584d832985deafc3958b6&quot;</span></li></ul></details></li><li><span class="k" title="Evidence role matching the run&#x27;s evidence entry.">evidenceRole</span>: <span class="v t-str">&quot;candidate-licence-source&quot;</span></li><li><span class="k" title="Kind of source the expression was read from.">kind</span>: <span class="v t-str">&quot;hub-metadata&quot;</span></li><li><span class="k" title="Where in the source the expression was read, e.g. a pointer.">location</span>: <span class="v t-str">&quot;JSON Pointer /cardData/license&quot;</span></li><li><span class="k" title="Media type of the source artifact.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Retrieval hint for the source artifact.">uri</span>: <span class="v t-str">&quot;https://example.org/api/models/candidate&quot;</span></li></ul></details></li><li><span class="k" title="Observation status for this side.">status</span>: <span class="v t-str">&quot;observed&quot;</span></li><li><span class="k" title="Which subject the observation is about.">subjectRole</span>: <span class="v t-str">&quot;candidate&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="Readback of the record&#x27;s subjects; equals the envelope member.">subjects</summary><ul class="tree"><li><details><summary title="One subject readback entry.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the subject&#x27;s representation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;</span></li></ul></details></li><li><span class="k" title="The subject&#x27;s function in the assessment, such as tested.">role</span>: <span class="v t-str">&quot;base&quot;</span></li><li><span class="k" title="Representation type: what the digest covers, e.g. rep:manifest.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li><li><details><summary title="One subject readback entry.">[1]</summary><ul class="tree"><li><details><summary title="Digest over the subject&#x27;s representation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;</span></li></ul></details></li><li><span class="k" title="The subject&#x27;s function in the assessment, such as tested.">role</span>: <span class="v t-str">&quot;base&quot;</span></li><li><span class="k" title="Representation type: what the digest covers, e.g. rep:manifest.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="The licence-reading tool.">tool</summary><ul class="tree"><li><details><summary title="Digest over the tool implementation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;c67f24643c5894e375d4c123847042cba1b83b03a11ccf1ab26471aaf2fb5961&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the tool implementation.">id</span>: <span class="v t-str">&quot;urn:example:tool:hub-licence-reader&quot;</span></li><li><span class="k" title="Publisher-defined tool version.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li></ul></details></li></ul></details></li><li><details><summary title="Execution member; present on runs only.">run</summary><ul class="tree"><li><details><summary title="Population coverage of the execution.">coverage</summary><ul class="tree"><li><span class="k" title="Number of population units the method examined.">examined</span>: <span class="v t-num">2</span></li><li><span class="k" title="Population size; null only when genuinely unknown.">total</span>: <span class="v t-num">2</span></li><li><span class="k" title="Population unit token, such as tensors.">unit</span>: <span class="v t-str">&quot;sources&quot;</span></li></ul></details></li><li><span class="k" title="RFC 3339 end of the execution.">endedAt</span>: <span class="v t-str">&quot;2026-12-20T08:59:10Z&quot;</span></li><li><details><summary title="Digest-pinned artifacts the method consumed.">inputs</summary><ul class="tree"><li><details><summary title="One digest-pinned input artifact.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the input artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;</span></li></ul></details></li><li><span class="k" title="Input role fixed by the contract, such as candidate.">role</span>: <span class="v t-str">&quot;base&quot;</span></li><li><span class="k" title="Representation type of the input artifact.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li><li><details><summary title="One digest-pinned input artifact.">[1]</summary><ul class="tree"><li><details><summary title="Digest over the input artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264&quot;</span></li></ul></details></li><li><span class="k" title="Input role fixed by the contract, such as candidate.">role</span>: <span class="v t-str">&quot;candidate&quot;</span></li><li><span class="k" title="Representation type of the input artifact.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="The method that produced this run.">method</summary><ul class="tree"><li><details><summary title="Digest over the method implementation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;c67f24643c5894e375d4c123847042cba1b83b03a11ccf1ab26471aaf2fb5961&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the method implementation.">id</span>: <span class="v t-str">&quot;urn:example:tool:hub-licence-reader&quot;</span></li><li><span class="k" title="Publisher-defined method version.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><span class="k" title="RFC 3339 start of the execution.">startedAt</span>: <span class="v t-str">&quot;2026-12-20T08:59:00Z&quot;</span></li><li><span class="k" title="completed means the method ran; the other tokens record refusals.">status</span>: <span class="v t-str">&quot;completed&quot;</span></li></ul></details></li><li><details><summary title="The artifacts this record is about.">subjects</summary><ul class="tree"><li><details><summary title="One digest-bound subject entry.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the subject&#x27;s representation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;</span></li></ul></details></li><li><span class="k" title="The subject&#x27;s function in the assessment, such as tested.">role</span>: <span class="v t-str">&quot;base&quot;</span></li><li><span class="k" title="Representation type: what the digest covers, e.g. rep:manifest.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li><li><details><summary title="One digest-bound subject entry.">[1]</summary><ul class="tree"><li><details><summary title="Digest over the subject&#x27;s representation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;</span></li></ul></details></li><li><span class="k" title="The subject&#x27;s function in the assessment, such as tested.">role</span>: <span class="v t-str">&quot;base&quot;</span></li><li><span class="k" title="Representation type: what the digest covers, e.g. rep:manifest.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li></ul></details></li></ul></details><details class="raw"><summary>raw JSON</summary><pre>{
+  &quot;contract&quot;: {
+    &quot;digest&quot;: {
+      &quot;alg&quot;: &quot;sha256&quot;,
+      &quot;value&quot;: &quot;1ea1d94a335ee90091a23835d281117cfa09af5841ab078b405b20dfa9e24110&quot;
+    },
+    &quot;id&quot;: &quot;urn:aibom:contract:licence:1&quot;,
+    &quot;mediaType&quot;: &quot;application/json&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  &quot;envelope&quot;: &quot;urn:aibom:assessment-record:1&quot;,
+  &quot;envelopeVersion&quot;: &quot;1.0&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;10f66798b47054f98f8d2eea7dd5fe5bec853c87b19f7e62989beb6a30ebed4b&quot;
+      },
+      &quot;mediaType&quot;: &quot;application/json&quot;,
+      &quot;role&quot;: &quot;base-licence-source&quot;,
+      &quot;uri&quot;: &quot;https://example.org/api/models/base&quot;
+    },
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;1aeba6fd9c830eb2cc49f62e6f4b6ebb59f7c80cd47584d832985deafc3958b6&quot;
+      },
+      &quot;mediaType&quot;: &quot;application/json&quot;,
+      &quot;role&quot;: &quot;candidate-licence-source&quot;,
+      &quot;uri&quot;: &quot;https://example.org/api/models/candidate&quot;
+    }
+  ],
+  &quot;id&quot;: &quot;sha256:33786de53696c6bcf45dc9c5994cfc73167b63a763ef11351b2436f93d5fd40b&quot;,
+  &quot;issuedAt&quot;: &quot;2026-12-20T09:00:00Z&quot;,
+  &quot;issuer&quot;: &quot;https://example.org/verifier&quot;,
+  &quot;kind&quot;: &quot;run&quot;,
+  &quot;lifecycle&quot;: {
+    &quot;state&quot;: &quot;active&quot;
+  },
+  &quot;result&quot;: {
+    &quot;schema&quot;: {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;a9b88e24fcdd43148b5f951c9b3f22730a3cb95076b2285ba077b1427a0926c2&quot;
+      },
+      &quot;uri&quot;: &quot;https://example.org/schemas/aibom/licence-evidence/v1&quot;,
+      &quot;version&quot;: &quot;1.0&quot;
+    },
+    &quot;type&quot;: &quot;urn:aibom:result:licence-run:1&quot;,
+    &quot;typeVersion&quot;: &quot;1.0&quot;,
+    &quot;value&quot;: {
+      &quot;coverage&quot;: {
+        &quot;examined&quot;: 2,
+        &quot;total&quot;: 2,
+        &quot;unit&quot;: &quot;sources&quot;
+      },
+      &quot;inputs&quot;: [
+        {
+          &quot;digest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;
+          },
+          &quot;role&quot;: &quot;base&quot;,
+          &quot;type&quot;: &quot;rep:manifest&quot;
+        },
+        {
+          &quot;digest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264&quot;
+          },
+          &quot;role&quot;: &quot;candidate&quot;,
+          &quot;type&quot;: &quot;rep:manifest&quot;
+        }
+      ],
+      &quot;observations&quot;: [
+        {
+          &quot;basis&quot;: &quot;declared&quot;,
+          &quot;expression&quot;: &quot;CC-BY-NC-4.0&quot;,
+          &quot;rawExpression&quot;: &quot;CC-BY-NC-4.0&quot;,
+          &quot;source&quot;: {
+            &quot;digest&quot;: {
+              &quot;alg&quot;: &quot;sha256&quot;,
+              &quot;value&quot;: &quot;10f66798b47054f98f8d2eea7dd5fe5bec853c87b19f7e62989beb6a30ebed4b&quot;
+            },
+            &quot;evidenceRole&quot;: &quot;base-licence-source&quot;,
+            &quot;kind&quot;: &quot;hub-metadata&quot;,
+            &quot;location&quot;: &quot;JSON Pointer /cardData/license&quot;,
+            &quot;mediaType&quot;: &quot;application/json&quot;,
+            &quot;uri&quot;: &quot;https://example.org/api/models/base&quot;
+          },
+          &quot;status&quot;: &quot;observed&quot;,
+          &quot;subjectRole&quot;: &quot;base&quot;
+        },
+        {
+          &quot;basis&quot;: &quot;declared&quot;,
+          &quot;expression&quot;: &quot;Apache-2.0&quot;,
+          &quot;rawExpression&quot;: &quot;Apache-2.0&quot;,
+          &quot;source&quot;: {
+            &quot;digest&quot;: {
+              &quot;alg&quot;: &quot;sha256&quot;,
+              &quot;value&quot;: &quot;1aeba6fd9c830eb2cc49f62e6f4b6ebb59f7c80cd47584d832985deafc3958b6&quot;
+            },
+            &quot;evidenceRole&quot;: &quot;candidate-licence-source&quot;,
+            &quot;kind&quot;: &quot;hub-metadata&quot;,
+            &quot;location&quot;: &quot;JSON Pointer /cardData/license&quot;,
+            &quot;mediaType&quot;: &quot;application/json&quot;,
+            &quot;uri&quot;: &quot;https://example.org/api/models/candidate&quot;
+          },
+          &quot;status&quot;: &quot;observed&quot;,
+          &quot;subjectRole&quot;: &quot;candidate&quot;
+        }
+      ],
+      &quot;subjects&quot;: [
+        {
+          &quot;digest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;
+          },
+          &quot;role&quot;: &quot;base&quot;,
+          &quot;type&quot;: &quot;rep:manifest&quot;
+        },
+        {
+          &quot;digest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;
+          },
+          &quot;role&quot;: &quot;base&quot;,
+          &quot;type&quot;: &quot;rep:manifest&quot;
+        }
+      ],
+      &quot;tool&quot;: {
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;c67f24643c5894e375d4c123847042cba1b83b03a11ccf1ab26471aaf2fb5961&quot;
+        },
+        &quot;id&quot;: &quot;urn:example:tool:hub-licence-reader&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      }
+    }
+  },
+  &quot;run&quot;: {
+    &quot;coverage&quot;: {
+      &quot;examined&quot;: 2,
+      &quot;total&quot;: 2,
+      &quot;unit&quot;: &quot;sources&quot;
+    },
+    &quot;endedAt&quot;: &quot;2026-12-20T08:59:10Z&quot;,
+    &quot;inputs&quot;: [
+      {
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;
+        },
+        &quot;role&quot;: &quot;base&quot;,
+        &quot;type&quot;: &quot;rep:manifest&quot;
+      },
+      {
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264&quot;
+        },
+        &quot;role&quot;: &quot;candidate&quot;,
+        &quot;type&quot;: &quot;rep:manifest&quot;
+      }
+    ],
+    &quot;method&quot;: {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;c67f24643c5894e375d4c123847042cba1b83b03a11ccf1ab26471aaf2fb5961&quot;
+      },
+      &quot;id&quot;: &quot;urn:example:tool:hub-licence-reader&quot;,
+      &quot;version&quot;: &quot;1.0&quot;
+    },
+    &quot;startedAt&quot;: &quot;2026-12-20T08:59:00Z&quot;,
+    &quot;status&quot;: &quot;completed&quot;
+  },
+  &quot;subjects&quot;: [
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;
+      },
+      &quot;role&quot;: &quot;base&quot;,
+      &quot;type&quot;: &quot;rep:manifest&quot;
+    },
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244&quot;
+      },
+      &quot;role&quot;: &quot;base&quot;,
+      &quot;type&quot;: &quot;rep:manifest&quot;
+    }
+  ]
+}
+</pre></details></section>
+</main>
+</div>
+</body>
+</html>

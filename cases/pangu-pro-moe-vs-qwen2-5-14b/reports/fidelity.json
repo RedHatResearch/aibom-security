@@ -1,0 +1,503 @@
+{
+  "node": "wave0-2",
+  "utc_timestamp": "2026-12-29T01:28:10.466146+00:00",
+  "script": ".scratch/pangu/wave0/fidelity/compare_official.py",
+  "rehost": {
+    "repo": "IntervitensInc/pangu-pro-moe-model",
+    "revision": "de0cda650ed01675fbe689f9a525b6a8767981d5",
+    "api": "https://huggingface.co/api/models/IntervitensInc/pangu-pro-moe-model/tree/de0cda650ed01675fbe689f9a525b6a8767981d5?recursive=true"
+  },
+  "official": {
+    "hub": "modelers.cn (OpenMind hub, Huawei's listed official channel)",
+    "repo": "MindSpore-Lab/Pangu-Pro-MoE",
+    "branch": "main",
+    "tree_api": "https://modelers.cn/coderepo/web/v1/file/MindSpore-Lab/Pangu-Pro-MoE?ref=main",
+    "note": "Huawei's GitCode openpangu/pangu-pro-moe-model README lists modelers.cn/models/MindSpore-Lab/Pangu-Pro-MoE as the official download; GitCode itself blocks anonymous raw/API access (403)."
+  },
+  "bytes_fetched": 40450455,
+  "official_last_commit": "c3f6b8f7bcc972c1e632ae15b6aa42cc7fcee428",
+  "official_commit_count": 9,
+  "etag_cross_check": {
+    ".gitattributes": {
+      "official_etag": "1ef325f1b111266a6b26e0196871bd78baa8c2f3",
+      "official_size": 2461,
+      "etag_kind": "git_blob_sha1",
+      "rehost_oid": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      "rehost_size": 1519,
+      "verdict": "MISMATCH"
+    },
+    "LICENSE": {
+      "official_etag": "63db373bb2f9cdf22503bb61006b4aadf0ce58c2",
+      "official_size": 4423,
+      "etag_kind": "git_blob_sha1",
+      "rehost_oid": "63db373bb2f9cdf22503bb61006b4aadf0ce58c2",
+      "rehost_size": 4423,
+      "verdict": "MATCH"
+    },
+    "Open Source Software Notice": {
+      "official_etag": "7fbd6254b52a6490d11edb1f6989a174fd31fd80",
+      "official_size": 12568,
+      "etag_kind": "git_blob_sha1",
+      "rehost_oid": "7fbd6254b52a6490d11edb1f6989a174fd31fd80",
+      "rehost_size": 12568,
+      "verdict": "MATCH"
+    },
+    "README.md": {
+      "official_etag": "d96929b1429bdbae7c156da12da5878b625434bb",
+      "official_size": 16264,
+      "etag_kind": "git_blob_sha1",
+      "rehost_oid": "4d7dd999f08f32f2afb0287f61a1cff2607e38ba",
+      "rehost_size": 6327,
+      "verdict": "MISMATCH"
+    },
+    "checklist.chk": {
+      "official_etag": "f5309f1a40e015957517b71982201f1b266f1ef6",
+      "official_size": 2450,
+      "etag_kind": "git_blob_sha1",
+      "rehost_oid": "f5309f1a40e015957517b71982201f1b266f1ef6",
+      "rehost_size": 2450,
+      "verdict": "MATCH"
+    },
+    "config.json": {
+      "official_etag": "fd3376ed8e986dd3218c4062451a3106bb4ae22b",
+      "official_size": 958,
+      "etag_kind": "git_blob_sha1",
+      "rehost_oid": "fd3376ed8e986dd3218c4062451a3106bb4ae22b",
+      "rehost_size": 958,
+      "verdict": "MATCH"
+    },
+    "configuration_pangu_moe.py": {
+      "official_etag": "7cf3ac546de58267ae7b0778118220a298ab17c3",
+      "official_size": 2638,
+      "etag_kind": "git_blob_sha1",
+      "rehost_oid": "7cf3ac546de58267ae7b0778118220a298ab17c3",
+      "rehost_size": 2638,
+      "verdict": "MATCH"
+    },
+    "generation_config.json": {
+      "official_etag": "8c1a0d65b42c144e1b4f5a30587efcd8c2703a3c",
+      "official_size": 221,
+      "etag_kind": "git_blob_sha1",
+      "rehost_oid": "8c1a0d65b42c144e1b4f5a30587efcd8c2703a3c",
+      "rehost_size": 221,
+      "verdict": "MATCH"
+    },
+    "model-00001-of-00029.safetensors": {
+      "official_etag": "95c716672541890f5c5022270a54990126a4e6672589c413dcd1e22fe5370faa",
+      "official_size": 4989027928,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "95c716672541890f5c5022270a54990126a4e6672589c413dcd1e22fe5370faa",
+      "rehost_size": 4989027928,
+      "verdict": "MATCH"
+    },
+    "model-00002-of-00029.safetensors": {
+      "official_etag": "07f49b3beb42046fb0923af9ad9520f0a9739478ba51ba33f2d81e64c152fc27",
+      "official_size": 4998519992,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "07f49b3beb42046fb0923af9ad9520f0a9739478ba51ba33f2d81e64c152fc27",
+      "rehost_size": 4998519992,
+      "verdict": "MATCH"
+    },
+    "model-00003-of-00029.safetensors": {
+      "official_etag": "3c49c6587c5baa652facbb731a3253a5f8bc411fc799f397ab83821b4070c3df",
+      "official_size": 4987423040,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "3c49c6587c5baa652facbb731a3253a5f8bc411fc799f397ab83821b4070c3df",
+      "rehost_size": 4987423040,
+      "verdict": "MATCH"
+    },
+    "model-00004-of-00029.safetensors": {
+      "official_etag": "c38c97fe9d33fbc87d4285172c82a36b4afe738b7c2e38c005a3517624f4843d",
+      "official_size": 4987423024,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "c38c97fe9d33fbc87d4285172c82a36b4afe738b7c2e38c005a3517624f4843d",
+      "rehost_size": 4987423024,
+      "verdict": "MATCH"
+    },
+    "model-00005-of-00029.safetensors": {
+      "official_etag": "cf3a82b81a428b80470875b82520b013c04da1d49fd548379e80dab7368a704f",
+      "official_size": 4970994256,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "cf3a82b81a428b80470875b82520b013c04da1d49fd548379e80dab7368a704f",
+      "rehost_size": 4970994256,
+      "verdict": "MATCH"
+    },
+    "model-00006-of-00029.safetensors": {
+      "official_etag": "eb5ea7ee959cda3da5b1a91c97eff0120a29fcbaa3063070df8cdb78d7468f7c",
+      "official_size": 4987423416,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "eb5ea7ee959cda3da5b1a91c97eff0120a29fcbaa3063070df8cdb78d7468f7c",
+      "rehost_size": 4987423416,
+      "verdict": "MATCH"
+    },
+    "model-00007-of-00029.safetensors": {
+      "official_etag": "c6deda3d3e089543d46c6a7f325d4a6d465512799bd82f30236404e958110529",
+      "official_size": 4987423312,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "c6deda3d3e089543d46c6a7f325d4a6d465512799bd82f30236404e958110529",
+      "rehost_size": 4987423312,
+      "verdict": "MATCH"
+    },
+    "model-00008-of-00029.safetensors": {
+      "official_etag": "2146dea73c97dc76fec25b5187816a73fa04286e6e954119cf88aa8192a96bc1",
+      "official_size": 4987423408,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "2146dea73c97dc76fec25b5187816a73fa04286e6e954119cf88aa8192a96bc1",
+      "rehost_size": 4987423408,
+      "verdict": "MATCH"
+    },
+    "model-00009-of-00029.safetensors": {
+      "official_etag": "cc2ceffc167099e3f7fd57d7d90fd85fc361c43185abaed066c2114ea2eeaaaa",
+      "official_size": 4998520328,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "cc2ceffc167099e3f7fd57d7d90fd85fc361c43185abaed066c2114ea2eeaaaa",
+      "rehost_size": 4998520328,
+      "verdict": "MATCH"
+    },
+    "model-00010-of-00029.safetensors": {
+      "official_etag": "5511b5e9f4e76a78eed5a7b73affedc552a7a7cf5db6081c506741d8399ccd7f",
+      "official_size": 4987423392,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "5511b5e9f4e76a78eed5a7b73affedc552a7a7cf5db6081c506741d8399ccd7f",
+      "rehost_size": 4987423392,
+      "verdict": "MATCH"
+    },
+    "model-00011-of-00029.safetensors": {
+      "official_etag": "84b52b243e7e0369beddebef1ac7abe808a7beb0dc22bf2e3be3110ea2628557",
+      "official_size": 4987423384,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "84b52b243e7e0369beddebef1ac7abe808a7beb0dc22bf2e3be3110ea2628557",
+      "rehost_size": 4987423384,
+      "verdict": "MATCH"
+    },
+    "model-00012-of-00029.safetensors": {
+      "official_etag": "f371a1f71d115b4b0dbcc8a31646ad25a49069d31b4fe9e38f4415ed3c782623",
+      "official_size": 4998520352,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "f371a1f71d115b4b0dbcc8a31646ad25a49069d31b4fe9e38f4415ed3c782623",
+      "rehost_size": 4998520352,
+      "verdict": "MATCH"
+    },
+    "model-00013-of-00029.safetensors": {
+      "official_etag": "e9e13d22c1aefde04d032e200e9e458e9c29e70c34d393987d6f0e935fdbfb39",
+      "official_size": 4987423392,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "e9e13d22c1aefde04d032e200e9e458e9c29e70c34d393987d6f0e935fdbfb39",
+      "rehost_size": 4987423392,
+      "verdict": "MATCH"
+    },
+    "model-00014-of-00029.safetensors": {
+      "official_etag": "21a68d0437cf72e8bb1bb828ec2aa90fa0f3f76d02b924a91768e55d26d3427c",
+      "official_size": 4987423376,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "21a68d0437cf72e8bb1bb828ec2aa90fa0f3f76d02b924a91768e55d26d3427c",
+      "rehost_size": 4987423376,
+      "verdict": "MATCH"
+    },
+    "model-00015-of-00029.safetensors": {
+      "official_etag": "238d040f730ba1880a1348f7aa53dfd9ba458f96c828f2237a1c263ab14a822e",
+      "official_size": 4970994608,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "238d040f730ba1880a1348f7aa53dfd9ba458f96c828f2237a1c263ab14a822e",
+      "rehost_size": 4970994608,
+      "verdict": "MATCH"
+    },
+    "model-00016-of-00029.safetensors": {
+      "official_etag": "d5eb1ce1c1b280ca1de650c35531d18892bbb6d4567635955ca2741908b9224d",
+      "official_size": 4987423768,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "d5eb1ce1c1b280ca1de650c35531d18892bbb6d4567635955ca2741908b9224d",
+      "rehost_size": 4987423768,
+      "verdict": "MATCH"
+    },
+    "model-00017-of-00029.safetensors": {
+      "official_etag": "f9f7c4ed8b56cf936a529769fedb10ff6520beaa27ddf8441ee6b889e88ceb2a",
+      "official_size": 4987423392,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "f9f7c4ed8b56cf936a529769fedb10ff6520beaa27ddf8441ee6b889e88ceb2a",
+      "rehost_size": 4987423392,
+      "verdict": "MATCH"
+    },
+    "model-00018-of-00029.safetensors": {
+      "official_etag": "60bea02af65c206ef49458a8f9de5722d52d0795fe35d3fad915e1bbf8cba9f0",
+      "official_size": 4987423408,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "60bea02af65c206ef49458a8f9de5722d52d0795fe35d3fad915e1bbf8cba9f0",
+      "rehost_size": 4987423408,
+      "verdict": "MATCH"
+    },
+    "model-00019-of-00029.safetensors": {
+      "official_etag": "5f63cc4c14f29c0cca4d97d38085281de8487c2461a6e443f57037395a5e99c6",
+      "official_size": 4998520328,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "5f63cc4c14f29c0cca4d97d38085281de8487c2461a6e443f57037395a5e99c6",
+      "rehost_size": 4998520328,
+      "verdict": "MATCH"
+    },
+    "model-00020-of-00029.safetensors": {
+      "official_etag": "08d808cadb7d9621c09c6a9844c069ca7657981700b91397076ff5ae18cfc4ac",
+      "official_size": 4987423392,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "08d808cadb7d9621c09c6a9844c069ca7657981700b91397076ff5ae18cfc4ac",
+      "rehost_size": 4987423392,
+      "verdict": "MATCH"
+    },
+    "model-00021-of-00029.safetensors": {
+      "official_etag": "4d1522cfd7d6703a3b7ee9596d9bc0ae7e4ab131e0952ecbf12a3553dfe2e289",
+      "official_size": 4987423384,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "4d1522cfd7d6703a3b7ee9596d9bc0ae7e4ab131e0952ecbf12a3553dfe2e289",
+      "rehost_size": 4987423384,
+      "verdict": "MATCH"
+    },
+    "model-00022-of-00029.safetensors": {
+      "official_etag": "e1e0931fde6b95159195448ba1c78d4c571ef23c0061304ec0b8427fa86e8e27",
+      "official_size": 4998520352,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "e1e0931fde6b95159195448ba1c78d4c571ef23c0061304ec0b8427fa86e8e27",
+      "rehost_size": 4998520352,
+      "verdict": "MATCH"
+    },
+    "model-00023-of-00029.safetensors": {
+      "official_etag": "ab6c0cc37a2174e6badc32681c0a41f64c45c10882a4ef546ca1d8c52d97e20d",
+      "official_size": 4987423392,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "ab6c0cc37a2174e6badc32681c0a41f64c45c10882a4ef546ca1d8c52d97e20d",
+      "rehost_size": 4987423392,
+      "verdict": "MATCH"
+    },
+    "model-00024-of-00029.safetensors": {
+      "official_etag": "bc63ade60fe2eb1da438cb4b1c9d79e9bc9554c596fa518e8365630996c01409",
+      "official_size": 4987423376,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "bc63ade60fe2eb1da438cb4b1c9d79e9bc9554c596fa518e8365630996c01409",
+      "rehost_size": 4987423376,
+      "verdict": "MATCH"
+    },
+    "model-00025-of-00029.safetensors": {
+      "official_etag": "4f78276da8b9bbb83f0e369eed9cc73c9fbc7361bc5947ba8f02500bf69f16a2",
+      "official_size": 4970994608,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "4f78276da8b9bbb83f0e369eed9cc73c9fbc7361bc5947ba8f02500bf69f16a2",
+      "rehost_size": 4970994608,
+      "verdict": "MATCH"
+    },
+    "model-00026-of-00029.safetensors": {
+      "official_etag": "bd71fc3871dfa8e2f0bb70960ada6dc6614778b7afc71d5e9622c9acbacb168c",
+      "official_size": 4987423768,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "bd71fc3871dfa8e2f0bb70960ada6dc6614778b7afc71d5e9622c9acbacb168c",
+      "rehost_size": 4987423768,
+      "verdict": "MATCH"
+    },
+    "model-00027-of-00029.safetensors": {
+      "official_etag": "107a2a23aa269f9b3c98999f80d151f59e8555235a4f225c0acf7b1978f6fa8f",
+      "official_size": 4987423392,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "107a2a23aa269f9b3c98999f80d151f59e8555235a4f225c0acf7b1978f6fa8f",
+      "rehost_size": 4987423392,
+      "verdict": "MATCH"
+    },
+    "model-00028-of-00029.safetensors": {
+      "official_etag": "1495a49d1f23cb5080e9724cc7e691823e54a164aaeb12fc3e5c7582d2042adb",
+      "official_size": 4987423408,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "1495a49d1f23cb5080e9724cc7e691823e54a164aaeb12fc3e5c7582d2042adb",
+      "rehost_size": 4987423408,
+      "verdict": "MATCH"
+    },
+    "model-00029-of-00029.safetensors": {
+      "official_etag": "895c0bfe50125b81e3d0d0e04463881da7c21407679f09a83866a9aef070ac45",
+      "official_size": 4323137336,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "895c0bfe50125b81e3d0d0e04463881da7c21407679f09a83866a9aef070ac45",
+      "rehost_size": 4323137336,
+      "verdict": "MATCH"
+    },
+    "model.safetensors.index.json": {
+      "official_etag": "fa86f4cffab99b8af744f9511d6068fdb09c8a32",
+      "official_size": 889747,
+      "etag_kind": "git_blob_sha1",
+      "rehost_oid": "fa86f4cffab99b8af744f9511d6068fdb09c8a32",
+      "rehost_size": 889747,
+      "verdict": "MATCH"
+    },
+    "modeling_pangu_moe.py": {
+      "official_etag": "30d52fb2eb8532cad9fb6b15f06664262c65179f",
+      "official_size": 44757,
+      "etag_kind": "git_blob_sha1",
+      "rehost_oid": "30d52fb2eb8532cad9fb6b15f06664262c65179f",
+      "rehost_size": 44757,
+      "verdict": "MATCH"
+    },
+    "special_tokens_map.json": {
+      "official_etag": "53c36931fe3929f251e4c1127b0bbe43e780aff2",
+      "official_size": 420,
+      "etag_kind": "git_blob_sha1",
+      "rehost_oid": "53c36931fe3929f251e4c1127b0bbe43e780aff2",
+      "rehost_size": 420,
+      "verdict": "MATCH"
+    },
+    "tokenization_pangu_moe.py": {
+      "official_etag": "06dc37604c8e34f777bcec8ee9f056ad97925008",
+      "official_size": 10050,
+      "etag_kind": "git_blob_sha1",
+      "rehost_oid": "06dc37604c8e34f777bcec8ee9f056ad97925008",
+      "rehost_size": 10050,
+      "verdict": "MATCH"
+    },
+    "tokenizer.model": {
+      "official_etag": "6b16f1558c0cd4ae6ef1a2c605713be0a514f50e1ce2d2c878979ce988c148ec",
+      "official_size": 2477809,
+      "etag_kind": "lfs_sha256",
+      "rehost_oid": "6b16f1558c0cd4ae6ef1a2c605713be0a514f50e1ce2d2c878979ce988c148ec",
+      "rehost_size": 2477809,
+      "verdict": "MATCH"
+    },
+    "tokenizer_config.json": {
+      "official_etag": "f0bfe13fb2dbd2b435caff52389ad39cac7c4eac",
+      "official_size": 6321,
+      "etag_kind": "git_blob_sha1",
+      "rehost_oid": "f0bfe13fb2dbd2b435caff52389ad39cac7c4eac",
+      "rehost_size": 6321,
+      "verdict": "MATCH"
+    }
+  },
+  "small_files_sha256": {
+    "config.json": {
+      "rehost_sha256": "54332b7782e806d0508b84863fbdd4af779613d789961d0892be82a61856831b",
+      "official_sha256": "54332b7782e806d0508b84863fbdd4af779613d789961d0892be82a61856831b",
+      "size": 958,
+      "verdict": "MATCH"
+    },
+    "generation_config.json": {
+      "rehost_sha256": "090112344eed6ce4729a50e96e49884e3d45470fa65085cc48d8763b937f8043",
+      "official_sha256": "090112344eed6ce4729a50e96e49884e3d45470fa65085cc48d8763b937f8043",
+      "size": 221,
+      "verdict": "MATCH"
+    },
+    "configuration_pangu_moe.py": {
+      "rehost_sha256": "14ccbd931b39173c5709423e3871711984f016f56d7f10f8db85add432581f5b",
+      "official_sha256": "14ccbd931b39173c5709423e3871711984f016f56d7f10f8db85add432581f5b",
+      "size": 2638,
+      "verdict": "MATCH"
+    },
+    "modeling_pangu_moe.py": {
+      "rehost_sha256": "5b8d5c77b1b01c3b9ae65b6d2287d44861d556adfe2a047372f9b8c149ab8e63",
+      "official_sha256": "5b8d5c77b1b01c3b9ae65b6d2287d44861d556adfe2a047372f9b8c149ab8e63",
+      "size": 44757,
+      "verdict": "MATCH"
+    },
+    "tokenization_pangu_moe.py": {
+      "rehost_sha256": "4b3abf091fc9b91c2b497a235f17f3714c8b76acc77676c0c689f97a52150fad",
+      "official_sha256": "4b3abf091fc9b91c2b497a235f17f3714c8b76acc77676c0c689f97a52150fad",
+      "size": 10050,
+      "verdict": "MATCH"
+    },
+    "special_tokens_map.json": {
+      "rehost_sha256": "3c1b5555d1e3fd5162adf91169c7a53bca2c8cbcec5f33684a4239332af4c4fb",
+      "official_sha256": "3c1b5555d1e3fd5162adf91169c7a53bca2c8cbcec5f33684a4239332af4c4fb",
+      "size": 420,
+      "verdict": "MATCH"
+    },
+    "tokenizer_config.json": {
+      "rehost_sha256": "7f71aaf03b095357680e4155b58d4deeed3fffea2dcea498671e7c8f920dab86",
+      "official_sha256": "7f71aaf03b095357680e4155b58d4deeed3fffea2dcea498671e7c8f920dab86",
+      "size": 6321,
+      "verdict": "MATCH"
+    },
+    "model.safetensors.index.json": {
+      "rehost_sha256": "aa61309d729c5aba74d447af0bfae73c8770ea959a3952ffb1b493fe5dc8d1e4",
+      "official_sha256": "aa61309d729c5aba74d447af0bfae73c8770ea959a3952ffb1b493fe5dc8d1e4",
+      "size": 889747,
+      "verdict": "MATCH"
+    },
+    "tokenizer.model": {
+      "rehost_sha256": "6b16f1558c0cd4ae6ef1a2c605713be0a514f50e1ce2d2c878979ce988c148ec",
+      "official_sha256": "6b16f1558c0cd4ae6ef1a2c605713be0a514f50e1ce2d2c878979ce988c148ec",
+      "size": 2477809,
+      "verdict": "MATCH"
+    },
+    "checklist.chk": {
+      "rehost_sha256": "949709cd16cc9afe90646f61b47f89b305ad3f5937a9ae25200ba13bd8d5eead",
+      "official_sha256": "949709cd16cc9afe90646f61b47f89b305ad3f5937a9ae25200ba13bd8d5eead",
+      "size": 2450,
+      "verdict": "MATCH"
+    }
+  },
+  "shard_samples": {
+    "model-00001-of-00029.safetensors:head_4MiB": {
+      "rehost_sha256": "5265886849e614a0999d980c3226aa780c5d9df30a1971e1907caedcfa8017de",
+      "official_sha256": "5265886849e614a0999d980c3226aa780c5d9df30a1971e1907caedcfa8017de",
+      "rehost_http": {
+        "status": 206,
+        "content_range": "bytes 0-4194303/4989027928"
+      },
+      "official_http": {
+        "status": 206,
+        "content_range": "bytes 0-4194303/4989027928"
+      },
+      "bytes_rehost": 4194304,
+      "bytes_official": 4194304,
+      "verdict": "MATCH"
+    },
+    "model-00001-of-00029.safetensors:tail_4MiB": {
+      "rehost_sha256": "f9d4af73096dd6ecd787e4c3f41c81eb35126e5a579063ea65c1c7fc2e8af012",
+      "official_sha256": "f9d4af73096dd6ecd787e4c3f41c81eb35126e5a579063ea65c1c7fc2e8af012",
+      "rehost_http": {
+        "status": 206,
+        "content_range": "bytes 4984833624-4989027927/4989027928"
+      },
+      "official_http": {
+        "status": 206,
+        "content_range": "bytes 4984833624-4989027927/4989027928"
+      },
+      "bytes_rehost": 4194304,
+      "bytes_official": 4194304,
+      "verdict": "MATCH"
+    },
+    "model-00029-of-00029.safetensors:head_4MiB": {
+      "rehost_sha256": "098958415155a45a6028d61824d0d823f9acf5765354119adf37c68d64666f73",
+      "official_sha256": "098958415155a45a6028d61824d0d823f9acf5765354119adf37c68d64666f73",
+      "rehost_http": {
+        "status": 206,
+        "content_range": "bytes 0-4194303/4323137336"
+      },
+      "official_http": {
+        "status": 206,
+        "content_range": "bytes 0-4194303/4323137336"
+      },
+      "bytes_rehost": 4194304,
+      "bytes_official": 4194304,
+      "verdict": "MATCH"
+    },
+    "model-00029-of-00029.safetensors:tail_4MiB": {
+      "rehost_sha256": "9a249d6026e928f6d43cdc9927b8fb6a79aa3e257d050ff4553ff0d5525c7264",
+      "official_sha256": "9a249d6026e928f6d43cdc9927b8fb6a79aa3e257d050ff4553ff0d5525c7264",
+      "rehost_http": {
+        "status": 206,
+        "content_range": "bytes 4318943032-4323137335/4323137336"
+      },
+      "official_http": {
+        "status": 206,
+        "content_range": "bytes 4318943032-4323137335/4323137336"
+      },
+      "bytes_rehost": 4194304,
+      "bytes_official": 4194304,
+      "verdict": "MATCH"
+    }
+  },
+  "verdict": {
+    "status": "CONFIRMED",
+    "lfs_sha256_match": "30/30",
+    "git_blob_match": "11/13",
+    "small_files_sha256_match": "10/10",
+    "shard_samples_match": "4/4",
+    "expected_mismatches": {
+      "README.md": "rehost carries its own short README (6327B) instead of official (16264B) — metadata only, not config/code/tokenizer/weights",
+      ".gitattributes": "rehost regenerated .gitattributes during LFS reupload (1519B vs 2461B) — mechanical, not model content"
+    },
+    "unexpected_mismatches": [],
+    "full_shard_digests": "deferred to cloud phase; here 30/30 LFS objects verified by sha256 etag identity plus 8 byte-range samples (2 shards x head+tail, both sides)"
+  }
+}

@@ -1,0 +1,1 @@
+{"description":"Read a file below the configured root.","inputSchema":{"type":"object"},"name":"fs_read"}

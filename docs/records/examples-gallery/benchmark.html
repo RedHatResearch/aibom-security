@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aibom - Benchmark fixtures</title>
+<link rel="stylesheet" href="../rhds/rhds-skin.css">
+</head>
+<body id="root">
+<header class="rh-masthead"><img src="../rhds/rh-logo.svg" alt="Red Hat" width="34" height="34"><span class="rh-title">AI-BOM assessment record</span><span class="rh-sub">Fixture gallery</span><span class="rh-spacer"></span><span class="rh-links"><a href="index.html">Index</a></span></header>
+<div class="rh-layout">
+<nav class="rh-sidebar">
+<h3>Fixture domains</h3>
+<ul>
+<li><a href="index.html">Index</a></li>
+<li><a href="core.html">Core envelope</a></li>
+<li><a href="lineage.html">Lineage</a></li>
+<li><a href="licence.html">Licence</a></li>
+<li><a href="cve.html">CVE</a></li>
+<li><a href="mcp.html">MCP</a></li>
+<li><a href="skills.html">Skills</a></li>
+<li><a class="rh-current" href="benchmark.html">Benchmark</a></li>
+</ul>
+</nav>
+<main class="rh-main">
+<h1>Benchmark fixtures</h1><p class="intro">2 valid fixtures and 1 invalid fixture. Hover a key for the JSON Schema description of that property path; keys with no matching schema have no tooltip.</p><section class="fixture valid" id="f-benchmark-decision"><h2>benchmark-decision <span class="tag valid">valid</span></h2><p class="meta">kind: <code>decision</code> · result: <a href="../reference/benchmark-decision.schema.html"><code>urn:aibom:result:benchmark-decision:1</code></a> · id: <code>sha256:137b6d25990893a4e2c02474ab702a5f68ccafcf449748b874006bde93ed735c</code></p><details open class="root"><summary title="Closed envelope for the two record kinds; subject entries carry role, representation type, and digest.">benchmark-decision (decision)</summary><ul class="tree"><li><details><summary title="The assertion under test; decisions only.">claim</summary><ul class="tree"><li><span class="k" title="Optional local identifier; MUST NOT carry the claim mode.">id</span>: <span class="v t-str">&quot;benchmark-claim-1&quot;</span></li><li><details><summary title="Claim parameters; shape fixed by the assessment contract.">parameters</summary><ul class="tree"><li><details><summary>metric</summary><ul class="tree"><li><span class="k">aggregation</span>: <span class="v t-str">&quot;mean&quot;</span></li><li><span class="k">name</span>: <span class="v t-str">&quot;accuracy&quot;</span></li><li><span class="k">slice</span>: <span class="v t-str">&quot;overall&quot;</span></li></ul></details></li></ul></details></li><li><span class="k" title="URI naming the proposition under test.">predicate</span>: <span class="v t-str">&quot;urn:aibom:benchmark:predicate:metric_at_least:1&quot;</span></li></ul></details></li><li><details><summary title="The machine contract that governs this record.">contract</summary><ul class="tree"><li><details><summary title="Digest over the exact contract artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;cca06c46eb3269cf7098ef812ecb9d84f9357283c704e212b33b61677a0fe45d&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the assessment contract.">id</span>: <span class="v t-str">&quot;urn:aibom:contract:benchmark:1&quot;</span></li><li><span class="k" title="Media type of the contract artifact.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Contract version as MAJOR.MINOR.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><details><summary title="The outcome; decisions only.">decision</summary><ul class="tree"><li><details><summary title="Optional coverage readback copied from the cited run.">coverage</summary><ul class="tree"><li><span class="k" title="Number of population units the method examined.">examined</span>: <span class="v t-num">14042</span></li><li><span class="k" title="Population size; null only when genuinely unknown.">total</span>: <span class="v t-num">14042</span></li><li><span class="k" title="Population unit token, such as tensors.">unit</span>: <span class="v t-str">&quot;samples&quot;</span></li></ul></details></li><li><span class="k" title="The core policy judgment about the claim.">outcome</span>: <span class="v t-str">&quot;satisfied&quot;</span></li></ul></details></li><li><span class="k" title="Envelope identifier for this version.">envelope</span>: <span class="v t-str">&quot;urn:aibom:assessment-record:1&quot;</span></li><li><span class="k" title="Envelope version as MAJOR.MINOR.">envelopeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><span class="k" title="sha256 over the RFC 8785 canonical body with id removed.">id</span>: <span class="v t-str">&quot;sha256:137b6d25990893a4e2c02474ab702a5f68ccafcf449748b874006bde93ed735c&quot;</span></li><li><span class="k" title="RFC 3339 issuance timestamp.">issuedAt</span>: <span class="v t-str">&quot;2026-12-20T10:00:00Z&quot;</span></li><li><span class="k" title="URI claiming the record&#x27;s issuer identity.">issuer</span>: <span class="v t-str">&quot;https://example.org/policy-service&quot;</span></li><li><span class="k" title="run records an execution; decision records a policy outcome.">kind</span>: <span class="v t-str">&quot;decision&quot;</span></li><li><details><summary title="Lifecycle state and supersession links.">lifecycle</summary><ul class="tree"><li><span class="k" title="Optional RFC 3339 expiry timestamp.">expiresAt</span>: <span class="v t-str">&quot;2027-12-20T10:00:00Z&quot;</span></li><li><span class="k" title="active records are current; withdrawn records retract themselves.">state</span>: <span class="v t-str">&quot;active&quot;</span></li></ul></details></li><li><details><summary title="The runs this decision interprets.">observations</summary><ul class="tree"><li><details><summary title="One cited run reference.">[0]</summary><ul class="tree"><li><span class="k" title="Content-addressed id of the cited record.">id</span>: <span class="v t-str">&quot;sha256:29a288320af03dc49bff4dfb684e60b696ceb5c24772e834124707149a834b54&quot;</span></li><li><span class="k" title="Media type of an assessment record.">mediaType</span>: <span class="v t-str">&quot;application/vnd.aibom.assessment-record+json&quot;</span></li><li><span class="k" title="Optional retrieval hint for the cited record.">uri</span>: <span class="v t-str">&quot;urn:aibom:record:sha256:29a288320af03dc49bff4dfb684e60b696ceb5c24772e834124707149a834b54&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="The assessment policy; decisions only.">policy</summary><ul class="tree"><li><details><summary title="Digest over the exact policy artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;636089b3090d7b8a6dea4fdd0c5d37e06a51ab051b83d2c97b14745cbc8dbd29&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the assessment policy artifact.">id</span>: <span class="v t-str">&quot;urn:example:policy:mmlu-accuracy-floor&quot;</span></li><li><details><summary title="Effective policy parameters; shape fixed by the contract.">parameters</summary><ul class="tree"><li><span class="k">direction</span>: <span class="v t-str">&quot;higher_is_better&quot;</span></li><li><span class="k">minimumCoverage</span>: <span class="v t-str">&quot;0.995&quot;</span></li><li><span class="k">minimumSampleCount</span>: <span class="v t-num">10000</span></li><li><span class="k">threshold</span>: <span class="v t-str">&quot;0.70&quot;</span></li><li><span class="k">unit</span>: <span class="v t-str">&quot;fraction&quot;</span></li></ul></details></li><li><span class="k" title="Retrieval hint for the policy artifact.">uri</span>: <span class="v t-str">&quot;https://example.org/aibom/policies/benchmark-policy-1.0.json&quot;</span></li><li><span class="k" title="Publisher-defined policy version.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><details><summary title="The typed result payload.">result</summary><ul class="tree"><li><details><summary title="Optional digest-pinned schema that validates the value.">schema</summary><ul class="tree"><li><details><summary title="Digest over the exact schema artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;cb356ec5ee366394b3d75aa233416563e8dbe0c5f228e83a1ab2b2f35c066b20&quot;</span></li></ul></details></li><li><span class="k" title="$id of the JSON Schema that validates the value.">uri</span>: <span class="v t-str">&quot;urn:aibom:schema:benchmark-decision:1&quot;</span></li><li><span class="k" title="Schema version, independent of the result type.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><span class="k" title="Result type URI identifying the payload semantics.">type</span>: <span class="v t-str">&quot;urn:aibom:result:benchmark-decision:1&quot;</span></li><li><span class="k" title="Major.minor version of the result type.">typeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><details><summary title="Typed payload validated by the result schema.">value</summary><ul class="tree"><li><details><summary title="Bindings equal to the subject run.">binding</summary><ul class="tree"><li><details><summary title="Benchmark binding.">benchmark</summary><ul class="tree"><li><details><summary title="Digest over the benchmark definition bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;2c608bf01f7ed9092b371248692ebd5c415cfbf3c98bc9ce21646448a252d534&quot;</span></li></ul></details></li><li><span class="k" title="Benchmark URI.">id</span>: <span class="v t-str">&quot;urn:example:benchmark:mmlu&quot;</span></li><li><span class="k" title="Benchmark revision under test.">revision</span>: <span class="v t-str">&quot;2026-11-01&quot;</span></li><li><span class="k" title="Benchmark version.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><details><summary title="Digest of the evaluation configuration.">configurationDigest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;7cbaea4b1a3469e747b7098bce5dd8fc348eb886c58b2cf8ba3e5215d4cccf60&quot;</span></li></ul></details></li><li><details><summary title="Dataset binding.">dataset</summary><ul class="tree"><li><details><summary title="Digest over the dataset snapshot bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;06dcc42d57fe67f56da6d79815254f2e7162cca184e864a480638924449ff046&quot;</span></li></ul></details></li><li><span class="k" title="Dataset URI.">id</span>: <span class="v t-str">&quot;urn:example:dataset:mmlu&quot;</span></li><li><span class="k" title="Dataset revision used.">revision</span>: <span class="v t-str">&quot;2026-11-01&quot;</span></li><li><span class="k" title="Dataset split used.">split</span>: <span class="v t-str">&quot;test&quot;</span></li></ul></details></li><li><details><summary title="Harness binding.">harness</summary><ul class="tree"><li><details><summary title="Digest over the harness implementation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;e6ffa10fa06e2cb9da83c0beba8811c363ec9903b9fd0ba12e4da7edb24c9499&quot;</span></li></ul></details></li><li><span class="k" title="Harness URI.">id</span>: <span class="v t-str">&quot;urn:example:harness:inspect&quot;</span></li><li><span class="k" title="Harness revision used.">revision</span>: <span class="v t-str">&quot;2f1c9a7&quot;</span></li><li><span class="k" title="Harness version.">version</span>: <span class="v t-str">&quot;0.4.12&quot;</span></li></ul></details></li><li><details><summary title="Method binding.">method</summary><ul class="tree"><li><details><summary title="Digest over the method implementation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;dde62dcd59de2e86b356d1ea56171d08375857154b9c9d16b5e9d207b7eb768a&quot;</span></li></ul></details></li><li><span class="k" title="Method URI.">id</span>: <span class="v t-str">&quot;urn:example:method:mmlu-five-shot-exact-match&quot;</span></li><li><span class="k" title="Method version.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><details><summary title="Tested subject binding.">subject</summary><ul class="tree"><li><details><summary title="Digest over the subject bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;667dee62f2f20235740f9932a573f19be09bc395aff80d7a170935d4e3ead755&quot;</span></li></ul></details></li><li><span class="k" title="Optional retrieval hint.">locator</span>: <span class="v t-str">&quot;https://example.org/models/x@r7&quot;</span></li><li><span class="k" title="Subject revision; null when not revision-pinned.">revision</span>: <span class="v t-str">&quot;r7&quot;</span></li><li><span class="k" title="Representation type of the subject.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="The selected metric.">metric</summary><ul class="tree"><li><span class="k" title="Aggregation token.">aggregation</span>: <span class="v t-str">&quot;mean&quot;</span></li><li><span class="k" title="Metric name token.">name</span>: <span class="v t-str">&quot;accuracy&quot;</span></li><li><span class="k" title="Population slice the metric covers.">slice</span>: <span class="v t-str">&quot;overall&quot;</span></li></ul></details></li><li><details><summary title="A score and its unit.">score</summary><ul class="tree"><li><span class="k" title="Score unit token.">unit</span>: <span class="v t-str">&quot;fraction&quot;</span></li><li><span class="k" title="Decimal score value; null when no usable score exists.">value</span>: <span class="v t-str">&quot;0.71&quot;</span></li></ul></details></li><li><span class="k" title="Evaluation state of this decision.">state</span>: <span class="v t-str">&quot;evaluated&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="The artifacts this record is about.">subjects</summary><ul class="tree"><li><details><summary title="One digest-bound subject entry.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the subject&#x27;s representation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;667dee62f2f20235740f9932a573f19be09bc395aff80d7a170935d4e3ead755&quot;</span></li></ul></details></li><li><span class="k" title="Optional retrieval hint; never a substitute for the digest.">locator</span>: <span class="v t-str">&quot;https://example.org/models/x@r7&quot;</span></li><li><span class="k" title="The subject&#x27;s function in the assessment, such as tested.">role</span>: <span class="v t-str">&quot;tested&quot;</span></li><li><span class="k" title="Representation type: what the digest covers, e.g. rep:manifest.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li></ul></details></li></ul></details><details class="raw"><summary>raw JSON</summary><pre>{
+  &quot;claim&quot;: {
+    &quot;id&quot;: &quot;benchmark-claim-1&quot;,
+    &quot;parameters&quot;: {
+      &quot;metric&quot;: {
+        &quot;aggregation&quot;: &quot;mean&quot;,
+        &quot;name&quot;: &quot;accuracy&quot;,
+        &quot;slice&quot;: &quot;overall&quot;
+      }
+    },
+    &quot;predicate&quot;: &quot;urn:aibom:benchmark:predicate:metric_at_least:1&quot;
+  },
+  &quot;contract&quot;: {
+    &quot;digest&quot;: {
+      &quot;alg&quot;: &quot;sha256&quot;,
+      &quot;value&quot;: &quot;cca06c46eb3269cf7098ef812ecb9d84f9357283c704e212b33b61677a0fe45d&quot;
+    },
+    &quot;id&quot;: &quot;urn:aibom:contract:benchmark:1&quot;,
+    &quot;mediaType&quot;: &quot;application/json&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  &quot;decision&quot;: {
+    &quot;coverage&quot;: {
+      &quot;examined&quot;: 14042,
+      &quot;total&quot;: 14042,
+      &quot;unit&quot;: &quot;samples&quot;
+    },
+    &quot;outcome&quot;: &quot;satisfied&quot;
+  },
+  &quot;envelope&quot;: &quot;urn:aibom:assessment-record:1&quot;,
+  &quot;envelopeVersion&quot;: &quot;1.0&quot;,
+  &quot;id&quot;: &quot;sha256:137b6d25990893a4e2c02474ab702a5f68ccafcf449748b874006bde93ed735c&quot;,
+  &quot;issuedAt&quot;: &quot;2026-12-20T10:00:00Z&quot;,
+  &quot;issuer&quot;: &quot;https://example.org/policy-service&quot;,
+  &quot;kind&quot;: &quot;decision&quot;,
+  &quot;lifecycle&quot;: {
+    &quot;expiresAt&quot;: &quot;2027-12-20T10:00:00Z&quot;,
+    &quot;state&quot;: &quot;active&quot;
+  },
+  &quot;observations&quot;: [
+    {
+      &quot;id&quot;: &quot;sha256:29a288320af03dc49bff4dfb684e60b696ceb5c24772e834124707149a834b54&quot;,
+      &quot;mediaType&quot;: &quot;application/vnd.aibom.assessment-record+json&quot;,
+      &quot;uri&quot;: &quot;urn:aibom:record:sha256:29a288320af03dc49bff4dfb684e60b696ceb5c24772e834124707149a834b54&quot;
+    }
+  ],
+  &quot;policy&quot;: {
+    &quot;digest&quot;: {
+      &quot;alg&quot;: &quot;sha256&quot;,
+      &quot;value&quot;: &quot;636089b3090d7b8a6dea4fdd0c5d37e06a51ab051b83d2c97b14745cbc8dbd29&quot;
+    },
+    &quot;id&quot;: &quot;urn:example:policy:mmlu-accuracy-floor&quot;,
+    &quot;parameters&quot;: {
+      &quot;direction&quot;: &quot;higher_is_better&quot;,
+      &quot;minimumCoverage&quot;: &quot;0.995&quot;,
+      &quot;minimumSampleCount&quot;: 10000,
+      &quot;threshold&quot;: &quot;0.70&quot;,
+      &quot;unit&quot;: &quot;fraction&quot;
+    },
+    &quot;uri&quot;: &quot;https://example.org/aibom/policies/benchmark-policy-1.0.json&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  &quot;result&quot;: {
+    &quot;schema&quot;: {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;cb356ec5ee366394b3d75aa233416563e8dbe0c5f228e83a1ab2b2f35c066b20&quot;
+      },
+      &quot;uri&quot;: &quot;urn:aibom:schema:benchmark-decision:1&quot;,
+      &quot;version&quot;: &quot;1.0&quot;
+    },
+    &quot;type&quot;: &quot;urn:aibom:result:benchmark-decision:1&quot;,
+    &quot;typeVersion&quot;: &quot;1.0&quot;,
+    &quot;value&quot;: {
+      &quot;binding&quot;: {
+        &quot;benchmark&quot;: {
+          &quot;digest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;2c608bf01f7ed9092b371248692ebd5c415cfbf3c98bc9ce21646448a252d534&quot;
+          },
+          &quot;id&quot;: &quot;urn:example:benchmark:mmlu&quot;,
+          &quot;revision&quot;: &quot;2026-11-01&quot;,
+          &quot;version&quot;: &quot;1.0&quot;
+        },
+        &quot;configurationDigest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;7cbaea4b1a3469e747b7098bce5dd8fc348eb886c58b2cf8ba3e5215d4cccf60&quot;
+        },
+        &quot;dataset&quot;: {
+          &quot;digest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;06dcc42d57fe67f56da6d79815254f2e7162cca184e864a480638924449ff046&quot;
+          },
+          &quot;id&quot;: &quot;urn:example:dataset:mmlu&quot;,
+          &quot;revision&quot;: &quot;2026-11-01&quot;,
+          &quot;split&quot;: &quot;test&quot;
+        },
+        &quot;harness&quot;: {
+          &quot;digest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;e6ffa10fa06e2cb9da83c0beba8811c363ec9903b9fd0ba12e4da7edb24c9499&quot;
+          },
+          &quot;id&quot;: &quot;urn:example:harness:inspect&quot;,
+          &quot;revision&quot;: &quot;2f1c9a7&quot;,
+          &quot;version&quot;: &quot;0.4.12&quot;
+        },
+        &quot;method&quot;: {
+          &quot;digest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;dde62dcd59de2e86b356d1ea56171d08375857154b9c9d16b5e9d207b7eb768a&quot;
+          },
+          &quot;id&quot;: &quot;urn:example:method:mmlu-five-shot-exact-match&quot;,
+          &quot;version&quot;: &quot;1.0&quot;
+        },
+        &quot;subject&quot;: {
+          &quot;digest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;667dee62f2f20235740f9932a573f19be09bc395aff80d7a170935d4e3ead755&quot;
+          },
+          &quot;locator&quot;: &quot;https://example.org/models/x@r7&quot;,
+          &quot;revision&quot;: &quot;r7&quot;,
+          &quot;type&quot;: &quot;rep:manifest&quot;
+        }
+      },
+      &quot;metric&quot;: {
+        &quot;aggregation&quot;: &quot;mean&quot;,
+        &quot;name&quot;: &quot;accuracy&quot;,
+        &quot;slice&quot;: &quot;overall&quot;
+      },
+      &quot;score&quot;: {
+        &quot;unit&quot;: &quot;fraction&quot;,
+        &quot;value&quot;: &quot;0.71&quot;
+      },
+      &quot;state&quot;: &quot;evaluated&quot;
+    }
+  },
+  &quot;subjects&quot;: [
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;667dee62f2f20235740f9932a573f19be09bc395aff80d7a170935d4e3ead755&quot;
+      },
+      &quot;locator&quot;: &quot;https://example.org/models/x@r7&quot;,
+      &quot;role&quot;: &quot;tested&quot;,
+      &quot;type&quot;: &quot;rep:manifest&quot;
+    }
+  ]
+}
+</pre></details></section><section class="fixture valid" id="f-benchmark-run"><h2>benchmark-run <span class="tag valid">valid</span></h2><p class="meta">kind: <code>run</code> · result: <a href="../reference/benchmark-run.schema.html"><code>urn:aibom:result:benchmark-run:1</code></a> · id: <code>sha256:29a288320af03dc49bff4dfb684e60b696ceb5c24772e834124707149a834b54</code></p><details open class="root"><summary title="Closed envelope for the two record kinds; subject entries carry role, representation type, and digest.">benchmark-run (run)</summary><ul class="tree"><li><details><summary title="The machine contract that governs this record.">contract</summary><ul class="tree"><li><details><summary title="Digest over the exact contract artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;cca06c46eb3269cf7098ef812ecb9d84f9357283c704e212b33b61677a0fe45d&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the assessment contract.">id</span>: <span class="v t-str">&quot;urn:aibom:contract:benchmark:1&quot;</span></li><li><span class="k" title="Media type of the contract artifact.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Contract version as MAJOR.MINOR.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><span class="k" title="Envelope identifier for this version.">envelope</span>: <span class="v t-str">&quot;urn:aibom:assessment-record:1&quot;</span></li><li><span class="k" title="Envelope version as MAJOR.MINOR.">envelopeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><span class="k" title="sha256 over the RFC 8785 canonical body with id removed.">id</span>: <span class="v t-str">&quot;sha256:29a288320af03dc49bff4dfb684e60b696ceb5c24772e834124707149a834b54&quot;</span></li><li><span class="k" title="RFC 3339 issuance timestamp.">issuedAt</span>: <span class="v t-str">&quot;2026-12-20T09:00:00Z&quot;</span></li><li><span class="k" title="URI claiming the record&#x27;s issuer identity.">issuer</span>: <span class="v t-str">&quot;https://example.org/verifier&quot;</span></li><li><span class="k" title="run records an execution; decision records a policy outcome.">kind</span>: <span class="v t-str">&quot;run&quot;</span></li><li><details><summary title="Lifecycle state and supersession links.">lifecycle</summary><ul class="tree"><li><span class="k" title="active records are current; withdrawn records retract themselves.">state</span>: <span class="v t-str">&quot;active&quot;</span></li></ul></details></li><li><details><summary title="The typed result payload.">result</summary><ul class="tree"><li><details><summary title="Optional digest-pinned schema that validates the value.">schema</summary><ul class="tree"><li><details><summary title="Digest over the exact schema artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;e6ecb76167d838e47ac804bced4b2d858757fb4cb58db72ac7f513b0804db897&quot;</span></li></ul></details></li><li><span class="k" title="$id of the JSON Schema that validates the value.">uri</span>: <span class="v t-str">&quot;urn:aibom:schema:benchmark-run:1&quot;</span></li><li><span class="k" title="Schema version, independent of the result type.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><span class="k" title="Result type URI identifying the payload semantics.">type</span>: <span class="v t-str">&quot;urn:aibom:result:benchmark-run:1&quot;</span></li><li><span class="k" title="Major.minor version of the result type.">typeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><details><summary title="Typed payload validated by the result schema.">value</summary><ul class="tree"><li><details><summary title="Benchmark under test.">benchmark</summary><ul class="tree"><li><details><summary title="Digest over the benchmark definition bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;2c608bf01f7ed9092b371248692ebd5c415cfbf3c98bc9ce21646448a252d534&quot;</span></li></ul></details></li><li><span class="k" title="Benchmark URI.">id</span>: <span class="v t-str">&quot;urn:example:benchmark:mmlu&quot;</span></li><li><span class="k" title="Benchmark revision under test.">revision</span>: <span class="v t-str">&quot;2026-11-01&quot;</span></li><li><span class="k" title="Benchmark version.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><details><summary title="The evaluation configuration artifact.">configuration</summary><ul class="tree"><li><details><summary title="Digest over the configuration.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;7cbaea4b1a3469e747b7098bce5dd8fc348eb886c58b2cf8ba3e5215d4cccf60&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="Dataset snapshot binding.">dataset</summary><ul class="tree"><li><details><summary title="Digest over the dataset snapshot bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;06dcc42d57fe67f56da6d79815254f2e7162cca184e864a480638924449ff046&quot;</span></li></ul></details></li><li><span class="k" title="Dataset URI.">id</span>: <span class="v t-str">&quot;urn:example:dataset:mmlu&quot;</span></li><li><span class="k" title="Dataset revision used.">revision</span>: <span class="v t-str">&quot;2026-11-01&quot;</span></li><li><span class="k" title="Dataset split used.">split</span>: <span class="v t-str">&quot;test&quot;</span></li></ul></details></li><li><details><summary title="Harness binding.">harness</summary><ul class="tree"><li><details><summary title="Digest over the harness implementation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;e6ffa10fa06e2cb9da83c0beba8811c363ec9903b9fd0ba12e4da7edb24c9499&quot;</span></li></ul></details></li><li><span class="k" title="Harness URI.">id</span>: <span class="v t-str">&quot;urn:example:harness:inspect&quot;</span></li><li><span class="k" title="Harness revision used.">revision</span>: <span class="v t-str">&quot;2f1c9a7&quot;</span></li><li><span class="k" title="Harness version.">version</span>: <span class="v t-str">&quot;0.4.12&quot;</span></li></ul></details></li><li><details><summary title="Method under test binding.">method</summary><ul class="tree"><li><details><summary title="Digest over the method implementation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;dde62dcd59de2e86b356d1ea56171d08375857154b9c9d16b5e9d207b7eb768a&quot;</span></li></ul></details></li><li><span class="k" title="Method URI.">id</span>: <span class="v t-str">&quot;urn:example:method:mmlu-five-shot-exact-match&quot;</span></li><li><span class="k" title="Method version.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><details><summary title="Measured metrics.">metrics</summary><ul class="tree"><li><details><summary title="One metric measurement.">[0]</summary><ul class="tree"><li><span class="k" title="Aggregation token, e.g. mean.">aggregation</span>: <span class="v t-str">&quot;mean&quot;</span></li><li><span class="k" title="Direction the metric is interpreted in.">direction</span>: <span class="v t-str">&quot;higher_is_better&quot;</span></li><li><span class="k" title="Metric name token.">name</span>: <span class="v t-str">&quot;accuracy&quot;</span></li><li><span class="k" title="Number of samples behind the value.">sampleCount</span>: <span class="v t-num">14042</span></li><li><span class="k" title="Population slice the metric covers.">slice</span>: <span class="v t-str">&quot;overall&quot;</span></li><li><details><summary title="Optional uncertainty estimate.">uncertainty</summary><ul class="tree"><li><span class="k" title="Confidence level, e.g. 0.95.">level</span>: <span class="v t-str">&quot;0.95&quot;</span></li><li><span class="k" title="Lower bound of the interval.">lower</span>: <span class="v t-str">&quot;0.701&quot;</span></li><li><span class="k" title="Uncertainty method token.">method</span>: <span class="v t-str">&quot;bootstrap_percentile&quot;</span></li><li><span class="k" title="Number of resamples used.">resamples</span>: <span class="v t-num">1000</span></li><li><span class="k" title="Resampling seed for reproducibility.">seed</span>: <span class="v t-str">&quot;20261220&quot;</span></li><li><span class="k" title="Upper bound of the interval.">upper</span>: <span class="v t-str">&quot;0.719&quot;</span></li></ul></details></li><li><span class="k" title="Metric unit token.">unit</span>: <span class="v t-str">&quot;fraction&quot;</span></li><li><span class="k" title="Metric value; null when unmeasured.">value</span>: <span class="v t-str">&quot;0.71&quot;</span></li></ul></details></li><li><details><summary title="One metric measurement.">[1]</summary><ul class="tree"><li><span class="k" title="Aggregation token, e.g. mean.">aggregation</span>: <span class="v t-str">&quot;mean&quot;</span></li><li><span class="k" title="Direction the metric is interpreted in.">direction</span>: <span class="v t-str">&quot;informational&quot;</span></li><li><span class="k" title="Metric name token.">name</span>: <span class="v t-str">&quot;answer_rate&quot;</span></li><li><span class="k" title="Number of samples behind the value.">sampleCount</span>: <span class="v t-num">14042</span></li><li><span class="k" title="Population slice the metric covers.">slice</span>: <span class="v t-str">&quot;overall&quot;</span></li><li><span class="k" title="Metric unit token.">unit</span>: <span class="v t-str">&quot;fraction&quot;</span></li><li><span class="k" title="Metric value; null when unmeasured.">value</span>: <span class="v t-str">&quot;0.998&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="Sample accounting.">sampleCounts</summary><ul class="tree"><li><span class="k" title="Samples the harness attempted.">attempted</span>: <span class="v t-num">14042</span></li><li><span class="k" title="Samples that errored.">failed</span>: <span class="v t-num">0</span></li><li><span class="k" title="Samples successfully scored.">scored</span>: <span class="v t-num">14042</span></li><li><span class="k" title="Samples skipped; null when not tracked.">skipped</span>: <span class="v t-num">0</span></li><li><span class="k" title="Total samples; null when unknown.">total</span>: <span class="v t-num">14042</span></li></ul></details></li><li><details><summary title="Tested subject binding.">subject</summary><ul class="tree"><li><details><summary title="Digest over the subject bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;667dee62f2f20235740f9932a573f19be09bc395aff80d7a170935d4e3ead755&quot;</span></li></ul></details></li><li><span class="k" title="Optional retrieval hint.">locator</span>: <span class="v t-str">&quot;https://example.org/models/x@r7&quot;</span></li><li><span class="k" title="Subject revision; null when not revision-pinned.">revision</span>: <span class="v t-str">&quot;r7&quot;</span></li><li><span class="k" title="Representation type of the subject.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li></ul></details></li></ul></details></li><li><details><summary title="Execution member; present on runs only.">run</summary><ul class="tree"><li><details><summary title="Population coverage of the execution.">coverage</summary><ul class="tree"><li><span class="k" title="Number of population units the method examined.">examined</span>: <span class="v t-num">14042</span></li><li><span class="k" title="Population size; null only when genuinely unknown.">total</span>: <span class="v t-num">14042</span></li><li><span class="k" title="Population unit token, such as tensors.">unit</span>: <span class="v t-str">&quot;samples&quot;</span></li></ul></details></li><li><span class="k" title="RFC 3339 end of the execution.">endedAt</span>: <span class="v t-str">&quot;2026-12-20T08:59:30Z&quot;</span></li><li><details><summary title="Digest-pinned artifacts the method consumed.">inputs</summary><ul class="tree"><li><details><summary title="One digest-pinned input artifact.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the input artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;2c608bf01f7ed9092b371248692ebd5c415cfbf3c98bc9ce21646448a252d534&quot;</span></li></ul></details></li><li><span class="k" title="Optional IANA media type of the input bytes.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Input role fixed by the contract, such as candidate.">role</span>: <span class="v t-str">&quot;benchmark_definition&quot;</span></li><li><span class="k" title="Representation type of the input artifact.">type</span>: <span class="v t-str">&quot;rep:benchmark-definition&quot;</span></li></ul></details></li><li><details><summary title="One digest-pinned input artifact.">[1]</summary><ul class="tree"><li><details><summary title="Digest over the input artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;7cbaea4b1a3469e747b7098bce5dd8fc348eb886c58b2cf8ba3e5215d4cccf60&quot;</span></li></ul></details></li><li><span class="k" title="Optional IANA media type of the input bytes.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Input role fixed by the contract, such as candidate.">role</span>: <span class="v t-str">&quot;harness_config&quot;</span></li><li><span class="k" title="Representation type of the input artifact.">type</span>: <span class="v t-str">&quot;rep:eval-config&quot;</span></li></ul></details></li><li><details><summary title="One digest-pinned input artifact.">[2]</summary><ul class="tree"><li><details><summary title="Digest over the input artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;06dcc42d57fe67f56da6d79815254f2e7162cca184e864a480638924449ff046&quot;</span></li></ul></details></li><li><span class="k" title="Optional IANA media type of the input bytes.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Input role fixed by the contract, such as candidate.">role</span>: <span class="v t-str">&quot;dataset&quot;</span></li><li><span class="k" title="Representation type of the input artifact.">type</span>: <span class="v t-str">&quot;rep:dataset-snapshot&quot;</span></li></ul></details></li><li><details><summary title="One digest-pinned input artifact.">[3]</summary><ul class="tree"><li><details><summary title="Digest over the input artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;dde62dcd59de2e86b356d1ea56171d08375857154b9c9d16b5e9d207b7eb768a&quot;</span></li></ul></details></li><li><span class="k" title="Optional IANA media type of the input bytes.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Input role fixed by the contract, such as candidate.">role</span>: <span class="v t-str">&quot;method&quot;</span></li><li><span class="k" title="Representation type of the input artifact.">type</span>: <span class="v t-str">&quot;rep:method-manifest&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="The method that produced this run.">method</summary><ul class="tree"><li><details><summary title="Digest over the method implementation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;e6ffa10fa06e2cb9da83c0beba8811c363ec9903b9fd0ba12e4da7edb24c9499&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the method implementation.">id</span>: <span class="v t-str">&quot;urn:example:harness:inspect&quot;</span></li><li><span class="k" title="Publisher-defined method version.">version</span>: <span class="v t-str">&quot;0.4.12&quot;</span></li></ul></details></li><li><span class="k" title="RFC 3339 start of the execution.">startedAt</span>: <span class="v t-str">&quot;2026-12-20T08:59:00Z&quot;</span></li><li><span class="k" title="completed means the method ran; the other tokens record refusals.">status</span>: <span class="v t-str">&quot;completed&quot;</span></li></ul></details></li><li><details><summary title="The artifacts this record is about.">subjects</summary><ul class="tree"><li><details><summary title="One digest-bound subject entry.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the subject&#x27;s representation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;667dee62f2f20235740f9932a573f19be09bc395aff80d7a170935d4e3ead755&quot;</span></li></ul></details></li><li><span class="k" title="Optional retrieval hint; never a substitute for the digest.">locator</span>: <span class="v t-str">&quot;https://example.org/models/x@r7&quot;</span></li><li><span class="k" title="The subject&#x27;s function in the assessment, such as tested.">role</span>: <span class="v t-str">&quot;tested&quot;</span></li><li><span class="k" title="Representation type: what the digest covers, e.g. rep:manifest.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li></ul></details></li></ul></details><details class="raw"><summary>raw JSON</summary><pre>{
+  &quot;contract&quot;: {
+    &quot;digest&quot;: {
+      &quot;alg&quot;: &quot;sha256&quot;,
+      &quot;value&quot;: &quot;cca06c46eb3269cf7098ef812ecb9d84f9357283c704e212b33b61677a0fe45d&quot;
+    },
+    &quot;id&quot;: &quot;urn:aibom:contract:benchmark:1&quot;,
+    &quot;mediaType&quot;: &quot;application/json&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  &quot;envelope&quot;: &quot;urn:aibom:assessment-record:1&quot;,
+  &quot;envelopeVersion&quot;: &quot;1.0&quot;,
+  &quot;id&quot;: &quot;sha256:29a288320af03dc49bff4dfb684e60b696ceb5c24772e834124707149a834b54&quot;,
+  &quot;issuedAt&quot;: &quot;2026-12-20T09:00:00Z&quot;,
+  &quot;issuer&quot;: &quot;https://example.org/verifier&quot;,
+  &quot;kind&quot;: &quot;run&quot;,
+  &quot;lifecycle&quot;: {
+    &quot;state&quot;: &quot;active&quot;
+  },
+  &quot;result&quot;: {
+    &quot;schema&quot;: {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;e6ecb76167d838e47ac804bced4b2d858757fb4cb58db72ac7f513b0804db897&quot;
+      },
+      &quot;uri&quot;: &quot;urn:aibom:schema:benchmark-run:1&quot;,
+      &quot;version&quot;: &quot;1.0&quot;
+    },
+    &quot;type&quot;: &quot;urn:aibom:result:benchmark-run:1&quot;,
+    &quot;typeVersion&quot;: &quot;1.0&quot;,
+    &quot;value&quot;: {
+      &quot;benchmark&quot;: {
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;2c608bf01f7ed9092b371248692ebd5c415cfbf3c98bc9ce21646448a252d534&quot;
+        },
+        &quot;id&quot;: &quot;urn:example:benchmark:mmlu&quot;,
+        &quot;revision&quot;: &quot;2026-11-01&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      },
+      &quot;configuration&quot;: {
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;7cbaea4b1a3469e747b7098bce5dd8fc348eb886c58b2cf8ba3e5215d4cccf60&quot;
+        }
+      },
+      &quot;dataset&quot;: {
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;06dcc42d57fe67f56da6d79815254f2e7162cca184e864a480638924449ff046&quot;
+        },
+        &quot;id&quot;: &quot;urn:example:dataset:mmlu&quot;,
+        &quot;revision&quot;: &quot;2026-11-01&quot;,
+        &quot;split&quot;: &quot;test&quot;
+      },
+      &quot;harness&quot;: {
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;e6ffa10fa06e2cb9da83c0beba8811c363ec9903b9fd0ba12e4da7edb24c9499&quot;
+        },
+        &quot;id&quot;: &quot;urn:example:harness:inspect&quot;,
+        &quot;revision&quot;: &quot;2f1c9a7&quot;,
+        &quot;version&quot;: &quot;0.4.12&quot;
+      },
+      &quot;method&quot;: {
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;dde62dcd59de2e86b356d1ea56171d08375857154b9c9d16b5e9d207b7eb768a&quot;
+        },
+        &quot;id&quot;: &quot;urn:example:method:mmlu-five-shot-exact-match&quot;,
+        &quot;version&quot;: &quot;1.0&quot;
+      },
+      &quot;metrics&quot;: [
+        {
+          &quot;aggregation&quot;: &quot;mean&quot;,
+          &quot;direction&quot;: &quot;higher_is_better&quot;,
+          &quot;name&quot;: &quot;accuracy&quot;,
+          &quot;sampleCount&quot;: 14042,
+          &quot;slice&quot;: &quot;overall&quot;,
+          &quot;uncertainty&quot;: {
+            &quot;level&quot;: &quot;0.95&quot;,
+            &quot;lower&quot;: &quot;0.701&quot;,
+            &quot;method&quot;: &quot;bootstrap_percentile&quot;,
+            &quot;resamples&quot;: 1000,
+            &quot;seed&quot;: &quot;20261220&quot;,
+            &quot;upper&quot;: &quot;0.719&quot;
+          },
+          &quot;unit&quot;: &quot;fraction&quot;,
+          &quot;value&quot;: &quot;0.71&quot;
+        },
+        {
+          &quot;aggregation&quot;: &quot;mean&quot;,
+          &quot;direction&quot;: &quot;informational&quot;,
+          &quot;name&quot;: &quot;answer_rate&quot;,
+          &quot;sampleCount&quot;: 14042,
+          &quot;slice&quot;: &quot;overall&quot;,
+          &quot;unit&quot;: &quot;fraction&quot;,
+          &quot;value&quot;: &quot;0.998&quot;
+        }
+      ],
+      &quot;sampleCounts&quot;: {
+        &quot;attempted&quot;: 14042,
+        &quot;failed&quot;: 0,
+        &quot;scored&quot;: 14042,
+        &quot;skipped&quot;: 0,
+        &quot;total&quot;: 14042
+      },
+      &quot;subject&quot;: {
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;667dee62f2f20235740f9932a573f19be09bc395aff80d7a170935d4e3ead755&quot;
+        },
+        &quot;locator&quot;: &quot;https://example.org/models/x@r7&quot;,
+        &quot;revision&quot;: &quot;r7&quot;,
+        &quot;type&quot;: &quot;rep:manifest&quot;
+      }
+    }
+  },
+  &quot;run&quot;: {
+    &quot;coverage&quot;: {
+      &quot;examined&quot;: 14042,
+      &quot;total&quot;: 14042,
+      &quot;unit&quot;: &quot;samples&quot;
+    },
+    &quot;endedAt&quot;: &quot;2026-12-20T08:59:30Z&quot;,
+    &quot;inputs&quot;: [
+      {
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;2c608bf01f7ed9092b371248692ebd5c415cfbf3c98bc9ce21646448a252d534&quot;
+        },
+        &quot;mediaType&quot;: &quot;application/json&quot;,
+        &quot;role&quot;: &quot;benchmark_definition&quot;,
+        &quot;type&quot;: &quot;rep:benchmark-definition&quot;
+      },
+      {
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;7cbaea4b1a3469e747b7098bce5dd8fc348eb886c58b2cf8ba3e5215d4cccf60&quot;
+        },
+        &quot;mediaType&quot;: &quot;application/json&quot;,
+        &quot;role&quot;: &quot;harness_config&quot;,
+        &quot;type&quot;: &quot;rep:eval-config&quot;
+      },
+      {
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;06dcc42d57fe67f56da6d79815254f2e7162cca184e864a480638924449ff046&quot;
+        },
+        &quot;mediaType&quot;: &quot;application/json&quot;,
+        &quot;role&quot;: &quot;dataset&quot;,
+        &quot;type&quot;: &quot;rep:dataset-snapshot&quot;
+      },
+      {
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;dde62dcd59de2e86b356d1ea56171d08375857154b9c9d16b5e9d207b7eb768a&quot;
+        },
+        &quot;mediaType&quot;: &quot;application/json&quot;,
+        &quot;role&quot;: &quot;method&quot;,
+        &quot;type&quot;: &quot;rep:method-manifest&quot;
+      }
+    ],
+    &quot;method&quot;: {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;e6ffa10fa06e2cb9da83c0beba8811c363ec9903b9fd0ba12e4da7edb24c9499&quot;
+      },
+      &quot;id&quot;: &quot;urn:example:harness:inspect&quot;,
+      &quot;version&quot;: &quot;0.4.12&quot;
+    },
+    &quot;startedAt&quot;: &quot;2026-12-20T08:59:00Z&quot;,
+    &quot;status&quot;: &quot;completed&quot;
+  },
+  &quot;subjects&quot;: [
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;667dee62f2f20235740f9932a573f19be09bc395aff80d7a170935d4e3ead755&quot;
+      },
+      &quot;locator&quot;: &quot;https://example.org/models/x@r7&quot;,
+      &quot;role&quot;: &quot;tested&quot;,
+      &quot;type&quot;: &quot;rep:manifest&quot;
+    }
+  ]
+}
+</pre></details></section><section class="fixture invalid" id="f-benchmark-score-readback-mismatch"><h2>benchmark-score-readback-mismatch <span class="tag invalid">invalid</span></h2><p class="meta">kind: <code>decision</code> · result: <a href="../reference/benchmark-decision.schema.html"><code>urn:aibom:result:benchmark-decision:1</code></a> · id: <code>sha256:97c0dcbaa4b3bae55c3ecddcd5997f9a4a27992d3fceef2373bc06897d12cdec</code></p><div class="banner"><strong>Invalid fixture — must fail verification.</strong> Layer: <code>contract</code> · reason: <code>score_readback_mismatch</code>. Mutation: changes the decision score away from the selected metric.</div><details open class="root"><summary title="Closed envelope for the two record kinds; subject entries carry role, representation type, and digest.">benchmark-score-readback-mismatch (decision)</summary><ul class="tree"><li><details><summary title="The assertion under test; decisions only.">claim</summary><ul class="tree"><li><span class="k" title="Optional local identifier; MUST NOT carry the claim mode.">id</span>: <span class="v t-str">&quot;benchmark-claim-1&quot;</span></li><li><details><summary title="Claim parameters; shape fixed by the assessment contract.">parameters</summary><ul class="tree"><li><details><summary>metric</summary><ul class="tree"><li><span class="k">aggregation</span>: <span class="v t-str">&quot;mean&quot;</span></li><li><span class="k">name</span>: <span class="v t-str">&quot;accuracy&quot;</span></li><li><span class="k">slice</span>: <span class="v t-str">&quot;overall&quot;</span></li></ul></details></li></ul></details></li><li><span class="k" title="URI naming the proposition under test.">predicate</span>: <span class="v t-str">&quot;urn:aibom:benchmark:predicate:metric_at_least:1&quot;</span></li></ul></details></li><li><details><summary title="The machine contract that governs this record.">contract</summary><ul class="tree"><li><details><summary title="Digest over the exact contract artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;cca06c46eb3269cf7098ef812ecb9d84f9357283c704e212b33b61677a0fe45d&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the assessment contract.">id</span>: <span class="v t-str">&quot;urn:aibom:contract:benchmark:1&quot;</span></li><li><span class="k" title="Media type of the contract artifact.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Contract version as MAJOR.MINOR.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><details><summary title="The outcome; decisions only.">decision</summary><ul class="tree"><li><details><summary title="Optional coverage readback copied from the cited run.">coverage</summary><ul class="tree"><li><span class="k" title="Number of population units the method examined.">examined</span>: <span class="v t-num">14042</span></li><li><span class="k" title="Population size; null only when genuinely unknown.">total</span>: <span class="v t-num">14042</span></li><li><span class="k" title="Population unit token, such as tensors.">unit</span>: <span class="v t-str">&quot;samples&quot;</span></li></ul></details></li><li><span class="k" title="The core policy judgment about the claim.">outcome</span>: <span class="v t-str">&quot;satisfied&quot;</span></li></ul></details></li><li><span class="k" title="Envelope identifier for this version.">envelope</span>: <span class="v t-str">&quot;urn:aibom:assessment-record:1&quot;</span></li><li><span class="k" title="Envelope version as MAJOR.MINOR.">envelopeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><span class="k" title="sha256 over the RFC 8785 canonical body with id removed.">id</span>: <span class="v t-str">&quot;sha256:97c0dcbaa4b3bae55c3ecddcd5997f9a4a27992d3fceef2373bc06897d12cdec&quot;</span></li><li><span class="k" title="RFC 3339 issuance timestamp.">issuedAt</span>: <span class="v t-str">&quot;2026-12-20T10:00:00Z&quot;</span></li><li><span class="k" title="URI claiming the record&#x27;s issuer identity.">issuer</span>: <span class="v t-str">&quot;https://example.org/policy-service&quot;</span></li><li><span class="k" title="run records an execution; decision records a policy outcome.">kind</span>: <span class="v t-str">&quot;decision&quot;</span></li><li><details><summary title="Lifecycle state and supersession links.">lifecycle</summary><ul class="tree"><li><span class="k" title="Optional RFC 3339 expiry timestamp.">expiresAt</span>: <span class="v t-str">&quot;2027-12-20T10:00:00Z&quot;</span></li><li><span class="k" title="active records are current; withdrawn records retract themselves.">state</span>: <span class="v t-str">&quot;active&quot;</span></li></ul></details></li><li><details><summary title="The runs this decision interprets.">observations</summary><ul class="tree"><li><details><summary title="One cited run reference.">[0]</summary><ul class="tree"><li><span class="k" title="Content-addressed id of the cited record.">id</span>: <span class="v t-str">&quot;sha256:29a288320af03dc49bff4dfb684e60b696ceb5c24772e834124707149a834b54&quot;</span></li><li><span class="k" title="Media type of an assessment record.">mediaType</span>: <span class="v t-str">&quot;application/vnd.aibom.assessment-record+json&quot;</span></li><li><span class="k" title="Optional retrieval hint for the cited record.">uri</span>: <span class="v t-str">&quot;urn:aibom:record:sha256:29a288320af03dc49bff4dfb684e60b696ceb5c24772e834124707149a834b54&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="The assessment policy; decisions only.">policy</summary><ul class="tree"><li><details><summary title="Digest over the exact policy artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;636089b3090d7b8a6dea4fdd0c5d37e06a51ab051b83d2c97b14745cbc8dbd29&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the assessment policy artifact.">id</span>: <span class="v t-str">&quot;urn:example:policy:mmlu-accuracy-floor&quot;</span></li><li><details><summary title="Effective policy parameters; shape fixed by the contract.">parameters</summary><ul class="tree"><li><span class="k">direction</span>: <span class="v t-str">&quot;higher_is_better&quot;</span></li><li><span class="k">minimumCoverage</span>: <span class="v t-str">&quot;0.995&quot;</span></li><li><span class="k">minimumSampleCount</span>: <span class="v t-num">10000</span></li><li><span class="k">threshold</span>: <span class="v t-str">&quot;0.70&quot;</span></li><li><span class="k">unit</span>: <span class="v t-str">&quot;fraction&quot;</span></li></ul></details></li><li><span class="k" title="Retrieval hint for the policy artifact.">uri</span>: <span class="v t-str">&quot;https://example.org/aibom/policies/benchmark-policy-1.0.json&quot;</span></li><li><span class="k" title="Publisher-defined policy version.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><details><summary title="The typed result payload.">result</summary><ul class="tree"><li><details><summary title="Optional digest-pinned schema that validates the value.">schema</summary><ul class="tree"><li><details><summary title="Digest over the exact schema artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;cb356ec5ee366394b3d75aa233416563e8dbe0c5f228e83a1ab2b2f35c066b20&quot;</span></li></ul></details></li><li><span class="k" title="$id of the JSON Schema that validates the value.">uri</span>: <span class="v t-str">&quot;urn:aibom:schema:benchmark-decision:1&quot;</span></li><li><span class="k" title="Schema version, independent of the result type.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><span class="k" title="Result type URI identifying the payload semantics.">type</span>: <span class="v t-str">&quot;urn:aibom:result:benchmark-decision:1&quot;</span></li><li><span class="k" title="Major.minor version of the result type.">typeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><details><summary title="Typed payload validated by the result schema.">value</summary><ul class="tree"><li><details><summary title="Bindings equal to the subject run.">binding</summary><ul class="tree"><li><details><summary title="Benchmark binding.">benchmark</summary><ul class="tree"><li><details><summary title="Digest over the benchmark definition bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;2c608bf01f7ed9092b371248692ebd5c415cfbf3c98bc9ce21646448a252d534&quot;</span></li></ul></details></li><li><span class="k" title="Benchmark URI.">id</span>: <span class="v t-str">&quot;urn:example:benchmark:mmlu&quot;</span></li><li><span class="k" title="Benchmark revision under test.">revision</span>: <span class="v t-str">&quot;2026-11-01&quot;</span></li><li><span class="k" title="Benchmark version.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><details><summary title="Digest of the evaluation configuration.">configurationDigest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;7cbaea4b1a3469e747b7098bce5dd8fc348eb886c58b2cf8ba3e5215d4cccf60&quot;</span></li></ul></details></li><li><details><summary title="Dataset binding.">dataset</summary><ul class="tree"><li><details><summary title="Digest over the dataset snapshot bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;06dcc42d57fe67f56da6d79815254f2e7162cca184e864a480638924449ff046&quot;</span></li></ul></details></li><li><span class="k" title="Dataset URI.">id</span>: <span class="v t-str">&quot;urn:example:dataset:mmlu&quot;</span></li><li><span class="k" title="Dataset revision used.">revision</span>: <span class="v t-str">&quot;2026-11-01&quot;</span></li><li><span class="k" title="Dataset split used.">split</span>: <span class="v t-str">&quot;test&quot;</span></li></ul></details></li><li><details><summary title="Harness binding.">harness</summary><ul class="tree"><li><details><summary title="Digest over the harness implementation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;e6ffa10fa06e2cb9da83c0beba8811c363ec9903b9fd0ba12e4da7edb24c9499&quot;</span></li></ul></details></li><li><span class="k" title="Harness URI.">id</span>: <span class="v t-str">&quot;urn:example:harness:inspect&quot;</span></li><li><span class="k" title="Harness revision used.">revision</span>: <span class="v t-str">&quot;2f1c9a7&quot;</span></li><li><span class="k" title="Harness version.">version</span>: <span class="v t-str">&quot;0.4.12&quot;</span></li></ul></details></li><li><details><summary title="Method binding.">method</summary><ul class="tree"><li><details><summary title="Digest over the method implementation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;dde62dcd59de2e86b356d1ea56171d08375857154b9c9d16b5e9d207b7eb768a&quot;</span></li></ul></details></li><li><span class="k" title="Method URI.">id</span>: <span class="v t-str">&quot;urn:example:method:mmlu-five-shot-exact-match&quot;</span></li><li><span class="k" title="Method version.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><details><summary title="Tested subject binding.">subject</summary><ul class="tree"><li><details><summary title="Digest over the subject bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;667dee62f2f20235740f9932a573f19be09bc395aff80d7a170935d4e3ead755&quot;</span></li></ul></details></li><li><span class="k" title="Optional retrieval hint.">locator</span>: <span class="v t-str">&quot;https://example.org/models/x@r7&quot;</span></li><li><span class="k" title="Subject revision; null when not revision-pinned.">revision</span>: <span class="v t-str">&quot;r7&quot;</span></li><li><span class="k" title="Representation type of the subject.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="The selected metric.">metric</summary><ul class="tree"><li><span class="k" title="Aggregation token.">aggregation</span>: <span class="v t-str">&quot;mean&quot;</span></li><li><span class="k" title="Metric name token.">name</span>: <span class="v t-str">&quot;accuracy&quot;</span></li><li><span class="k" title="Population slice the metric covers.">slice</span>: <span class="v t-str">&quot;overall&quot;</span></li></ul></details></li><li><details><summary title="A score and its unit.">score</summary><ul class="tree"><li><span class="k" title="Score unit token.">unit</span>: <span class="v t-str">&quot;fraction&quot;</span></li><li><span class="k" title="Decimal score value; null when no usable score exists.">value</span>: <span class="v t-str">&quot;0.72&quot;</span></li></ul></details></li><li><span class="k" title="Evaluation state of this decision.">state</span>: <span class="v t-str">&quot;evaluated&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="The artifacts this record is about.">subjects</summary><ul class="tree"><li><details><summary title="One digest-bound subject entry.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the subject&#x27;s representation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;667dee62f2f20235740f9932a573f19be09bc395aff80d7a170935d4e3ead755&quot;</span></li></ul></details></li><li><span class="k" title="Optional retrieval hint; never a substitute for the digest.">locator</span>: <span class="v t-str">&quot;https://example.org/models/x@r7&quot;</span></li><li><span class="k" title="The subject&#x27;s function in the assessment, such as tested.">role</span>: <span class="v t-str">&quot;tested&quot;</span></li><li><span class="k" title="Representation type: what the digest covers, e.g. rep:manifest.">type</span>: <span class="v t-str">&quot;rep:manifest&quot;</span></li></ul></details></li></ul></details></li></ul></details><details class="raw"><summary>raw JSON</summary><pre>{
+  &quot;claim&quot;: {
+    &quot;id&quot;: &quot;benchmark-claim-1&quot;,
+    &quot;parameters&quot;: {
+      &quot;metric&quot;: {
+        &quot;aggregation&quot;: &quot;mean&quot;,
+        &quot;name&quot;: &quot;accuracy&quot;,
+        &quot;slice&quot;: &quot;overall&quot;
+      }
+    },
+    &quot;predicate&quot;: &quot;urn:aibom:benchmark:predicate:metric_at_least:1&quot;
+  },
+  &quot;contract&quot;: {
+    &quot;digest&quot;: {
+      &quot;alg&quot;: &quot;sha256&quot;,
+      &quot;value&quot;: &quot;cca06c46eb3269cf7098ef812ecb9d84f9357283c704e212b33b61677a0fe45d&quot;
+    },
+    &quot;id&quot;: &quot;urn:aibom:contract:benchmark:1&quot;,
+    &quot;mediaType&quot;: &quot;application/json&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  &quot;decision&quot;: {
+    &quot;coverage&quot;: {
+      &quot;examined&quot;: 14042,
+      &quot;total&quot;: 14042,
+      &quot;unit&quot;: &quot;samples&quot;
+    },
+    &quot;outcome&quot;: &quot;satisfied&quot;
+  },
+  &quot;envelope&quot;: &quot;urn:aibom:assessment-record:1&quot;,
+  &quot;envelopeVersion&quot;: &quot;1.0&quot;,
+  &quot;id&quot;: &quot;sha256:97c0dcbaa4b3bae55c3ecddcd5997f9a4a27992d3fceef2373bc06897d12cdec&quot;,
+  &quot;issuedAt&quot;: &quot;2026-12-20T10:00:00Z&quot;,
+  &quot;issuer&quot;: &quot;https://example.org/policy-service&quot;,
+  &quot;kind&quot;: &quot;decision&quot;,
+  &quot;lifecycle&quot;: {
+    &quot;expiresAt&quot;: &quot;2027-12-20T10:00:00Z&quot;,
+    &quot;state&quot;: &quot;active&quot;
+  },
+  &quot;observations&quot;: [
+    {
+      &quot;id&quot;: &quot;sha256:29a288320af03dc49bff4dfb684e60b696ceb5c24772e834124707149a834b54&quot;,
+      &quot;mediaType&quot;: &quot;application/vnd.aibom.assessment-record+json&quot;,
+      &quot;uri&quot;: &quot;urn:aibom:record:sha256:29a288320af03dc49bff4dfb684e60b696ceb5c24772e834124707149a834b54&quot;
+    }
+  ],
+  &quot;policy&quot;: {
+    &quot;digest&quot;: {
+      &quot;alg&quot;: &quot;sha256&quot;,
+      &quot;value&quot;: &quot;636089b3090d7b8a6dea4fdd0c5d37e06a51ab051b83d2c97b14745cbc8dbd29&quot;
+    },
+    &quot;id&quot;: &quot;urn:example:policy:mmlu-accuracy-floor&quot;,
+    &quot;parameters&quot;: {
+      &quot;direction&quot;: &quot;higher_is_better&quot;,
+      &quot;minimumCoverage&quot;: &quot;0.995&quot;,
+      &quot;minimumSampleCount&quot;: 10000,
+      &quot;threshold&quot;: &quot;0.70&quot;,
+      &quot;unit&quot;: &quot;fraction&quot;
+    },
+    &quot;uri&quot;: &quot;https://example.org/aibom/policies/benchmark-policy-1.0.json&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  &quot;result&quot;: {
+    &quot;schema&quot;: {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;cb356ec5ee366394b3d75aa233416563e8dbe0c5f228e83a1ab2b2f35c066b20&quot;
+      },
+      &quot;uri&quot;: &quot;urn:aibom:schema:benchmark-decision:1&quot;,
+      &quot;version&quot;: &quot;1.0&quot;
+    },
+    &quot;type&quot;: &quot;urn:aibom:result:benchmark-decision:1&quot;,
+    &quot;typeVersion&quot;: &quot;1.0&quot;,
+    &quot;value&quot;: {
+      &quot;binding&quot;: {
+        &quot;benchmark&quot;: {
+          &quot;digest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;2c608bf01f7ed9092b371248692ebd5c415cfbf3c98bc9ce21646448a252d534&quot;
+          },
+          &quot;id&quot;: &quot;urn:example:benchmark:mmlu&quot;,
+          &quot;revision&quot;: &quot;2026-11-01&quot;,
+          &quot;version&quot;: &quot;1.0&quot;
+        },
+        &quot;configurationDigest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;7cbaea4b1a3469e747b7098bce5dd8fc348eb886c58b2cf8ba3e5215d4cccf60&quot;
+        },
+        &quot;dataset&quot;: {
+          &quot;digest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;06dcc42d57fe67f56da6d79815254f2e7162cca184e864a480638924449ff046&quot;
+          },
+          &quot;id&quot;: &quot;urn:example:dataset:mmlu&quot;,
+          &quot;revision&quot;: &quot;2026-11-01&quot;,
+          &quot;split&quot;: &quot;test&quot;
+        },
+        &quot;harness&quot;: {
+          &quot;digest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;e6ffa10fa06e2cb9da83c0beba8811c363ec9903b9fd0ba12e4da7edb24c9499&quot;
+          },
+          &quot;id&quot;: &quot;urn:example:harness:inspect&quot;,
+          &quot;revision&quot;: &quot;2f1c9a7&quot;,
+          &quot;version&quot;: &quot;0.4.12&quot;
+        },
+        &quot;method&quot;: {
+          &quot;digest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;dde62dcd59de2e86b356d1ea56171d08375857154b9c9d16b5e9d207b7eb768a&quot;
+          },
+          &quot;id&quot;: &quot;urn:example:method:mmlu-five-shot-exact-match&quot;,
+          &quot;version&quot;: &quot;1.0&quot;
+        },
+        &quot;subject&quot;: {
+          &quot;digest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;667dee62f2f20235740f9932a573f19be09bc395aff80d7a170935d4e3ead755&quot;
+          },
+          &quot;locator&quot;: &quot;https://example.org/models/x@r7&quot;,
+          &quot;revision&quot;: &quot;r7&quot;,
+          &quot;type&quot;: &quot;rep:manifest&quot;
+        }
+      },
+      &quot;metric&quot;: {
+        &quot;aggregation&quot;: &quot;mean&quot;,
+        &quot;name&quot;: &quot;accuracy&quot;,
+        &quot;slice&quot;: &quot;overall&quot;
+      },
+      &quot;score&quot;: {
+        &quot;unit&quot;: &quot;fraction&quot;,
+        &quot;value&quot;: &quot;0.72&quot;
+      },
+      &quot;state&quot;: &quot;evaluated&quot;
+    }
+  },
+  &quot;subjects&quot;: [
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;667dee62f2f20235740f9932a573f19be09bc395aff80d7a170935d4e3ead755&quot;
+      },
+      &quot;locator&quot;: &quot;https://example.org/models/x@r7&quot;,
+      &quot;role&quot;: &quot;tested&quot;,
+      &quot;type&quot;: &quot;rep:manifest&quot;
+    }
+  ]
+}
+</pre></details></section>
+</main>
+</div>
+</body>
+</html>

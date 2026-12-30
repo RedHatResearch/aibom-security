@@ -1,0 +1,831 @@
+{
+  "scanned": [
+    {
+      "repo": "mistralai/Mixtral-8x7B-v0.1",
+      "org": "Mistral AI",
+      "revision": "fc7ac94680e38d7348cfa806e51218e6273104b0",
+      "layers": 32,
+      "hidden": 4096,
+      "q_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "arch": "MixtralForCausalLM",
+      "vocab": 32000,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "num_local_experts": 8,
+        "experts_per_tok": 2,
+        "intermediate_size": 14336
+      },
+      "match": "NO",
+      "independence_note": "independent pretraining (GPT-3-like on EU web); tech report 2401.04088"
+    },
+    {
+      "repo": "mistralai/Mixtral-8x22B-v0.1",
+      "org": "Mistral AI",
+      "revision": "e1cd34ff1747406fb2277635ed25242803009bc2",
+      "layers": 56,
+      "hidden": 6144,
+      "q_heads": 48,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "arch": "MixtralForCausalLM",
+      "vocab": 32000,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "num_local_experts": 8,
+        "experts_per_tok": 2,
+        "intermediate_size": 16384
+      },
+      "match": "NO",
+      "independence_note": "independent pretraining; tech report 2401.04088"
+    },
+    {
+      "repo": "Qwen/Qwen3-Next-80B-A3B-Thinking",
+      "org": "Qwen",
+      "revision": "e502dd4100cc68c0de57643fd4317ec93a128670",
+      "layers": 48,
+      "hidden": 2048,
+      "q_heads": 16,
+      "kv_heads": 2,
+      "head_dim": 256,
+      "arch": "Qwen3NextForCausalLM",
+      "vocab": 151936,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "num_experts": 512,
+        "experts_per_tok": 10,
+        "intermediate_size": 5120,
+        "moe_intermediate_size": 512,
+        "shared_expert_intermediate_size": 512
+      },
+      "match": "NO",
+      "independence_note": "Qwen family - NOT independent"
+    },
+    {
+      "repo": "Qwen/Qwen3-30B-A3B",
+      "org": "Qwen",
+      "revision": "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+      "layers": 48,
+      "hidden": 2048,
+      "q_heads": 32,
+      "kv_heads": 4,
+      "head_dim": 128,
+      "arch": "Qwen3MoeForCausalLM",
+      "vocab": 151936,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "num_experts": 128,
+        "experts_per_tok": 8,
+        "intermediate_size": 6144,
+        "moe_intermediate_size": 768
+      },
+      "match": "NO",
+      "independence_note": "Qwen family - NOT independent"
+    },
+    {
+      "repo": "Qwen/Qwen3-32B",
+      "org": "Qwen",
+      "revision": "9216db5781bf21249d130ec9da846c4624c16137",
+      "layers": 64,
+      "hidden": 5120,
+      "q_heads": 64,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "arch": "Qwen3ForCausalLM",
+      "vocab": 151936,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "intermediate_size": 25600
+      },
+      "match": "WEAK(2/4)",
+      "independence_note": "Qwen family - NOT independent"
+    },
+    {
+      "repo": "Qwen/Qwen3-235B-A22B",
+      "org": "Qwen",
+      "revision": "8efa61729e24bd65b1d152b5ab5409052aa80e65",
+      "layers": 94,
+      "hidden": 4096,
+      "q_heads": 64,
+      "kv_heads": 4,
+      "head_dim": 128,
+      "arch": "Qwen3MoeForCausalLM",
+      "vocab": 151936,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "num_experts": 128,
+        "experts_per_tok": 8,
+        "intermediate_size": 12288,
+        "moe_intermediate_size": 1536
+      },
+      "match": "NO",
+      "independence_note": "Qwen family - NOT independent"
+    },
+    {
+      "repo": "zai-org/GLM-4.5-Air",
+      "org": "Zhipu AI",
+      "revision": "a24ceef6ce4f3536971efe9b778bdaa1bab18daa",
+      "layers": 46,
+      "hidden": 4096,
+      "q_heads": 96,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "arch": "Glm4MoeForCausalLM",
+      "vocab": 151552,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "n_routed_experts": 128,
+        "experts_per_tok": 8,
+        "intermediate_size": 10944,
+        "moe_intermediate_size": 1408
+      },
+      "match": "NO",
+      "independence_note": "independent pretraining (GLM line); tech report"
+    },
+    {
+      "repo": "zai-org/GLM-4.6",
+      "org": "Zhipu AI",
+      "revision": "be72194883d968d7923a07e2f61681ea9a2826d1",
+      "layers": 92,
+      "hidden": 5120,
+      "q_heads": 96,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "arch": "Glm4MoeForCausalLM",
+      "vocab": 151552,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "n_routed_experts": 160,
+        "experts_per_tok": 8,
+        "intermediate_size": 12288,
+        "moe_intermediate_size": 1536
+      },
+      "match": "WEAK(2/4)",
+      "independence_note": "independent pretraining; tech report"
+    },
+    {
+      "repo": "zai-org/GLM-4.5",
+      "org": "Zhipu AI",
+      "revision": "cbb2c7cfb52fa128a9660cb1a7a78e017899e115",
+      "layers": 92,
+      "hidden": 5120,
+      "q_heads": 96,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "arch": "Glm4MoeForCausalLM",
+      "vocab": 151552,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "n_routed_experts": 160,
+        "experts_per_tok": 8,
+        "intermediate_size": 12288,
+        "moe_intermediate_size": 1536
+      },
+      "match": "WEAK(2/4)",
+      "independence_note": "independent pretraining"
+    },
+    {
+      "repo": "MiniMaxAI/MiniMax-M1",
+      "org": "MiniMax",
+      "revision": "2d1d1c2f00c97fc1245bfce7648649b76e0a8e6e",
+      "layers": 80,
+      "hidden": 6144,
+      "q_heads": 64,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "arch": "MiniMaxM1ForCausalLM",
+      "vocab": 200064,
+      "torch_dtype": null,
+      "moe": {
+        "num_local_experts": 32,
+        "experts_per_tok": 2,
+        "intermediate_size": 9216
+      },
+      "match": "NO",
+      "independence_note": "independent pretraining; tech report 2506.13585"
+    },
+    {
+      "repo": "MiniMaxAI/MiniMax-Text-01",
+      "org": "MiniMax",
+      "revision": "a7351bf2bee0e1253919d349f1ad304e6dac13e9",
+      "layers": 80,
+      "hidden": 6144,
+      "q_heads": 64,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "arch": "MiniMaxText01ForCausalLM",
+      "vocab": 200064,
+      "torch_dtype": null,
+      "moe": {
+        "num_local_experts": 32,
+        "experts_per_tok": 2,
+        "intermediate_size": 9216
+      },
+      "match": "NO",
+      "independence_note": "independent pretraining"
+    },
+    {
+      "repo": "deepseek-ai/DeepSeek-V2",
+      "org": "DeepSeek",
+      "revision": "4461458f186c35188585855f28f77af5661ad489",
+      "layers": 60,
+      "hidden": 5120,
+      "q_heads": 128,
+      "kv_heads": 128,
+      "head_dim": 40,
+      "arch": "DeepseekV2ForCausalLM",
+      "vocab": 102400,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "n_routed_experts": 160,
+        "experts_per_tok": 6,
+        "intermediate_size": 12288,
+        "moe_intermediate_size": 1536
+      },
+      "match": "NO",
+      "independence_note": "independent pretraining; tech report 2405.04434"
+    },
+    {
+      "repo": "deepseek-ai/DeepSeek-V2-Lite",
+      "org": "DeepSeek",
+      "revision": "604d5664dddd88a0433dbae533b7fe9472482de0",
+      "layers": 27,
+      "hidden": 2048,
+      "q_heads": 16,
+      "kv_heads": 16,
+      "head_dim": 128,
+      "arch": "DeepseekV2ForCausalLM",
+      "vocab": 102400,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "n_routed_experts": 64,
+        "experts_per_tok": 6,
+        "intermediate_size": 10944,
+        "moe_intermediate_size": 1408
+      },
+      "match": "NO",
+      "independence_note": "independent pretraining"
+    },
+    {
+      "repo": "deepseek-ai/DeepSeek-V3",
+      "org": "DeepSeek",
+      "revision": "e815299b0bcbac849fa540c768ef21845365c9eb",
+      "layers": 61,
+      "hidden": 7168,
+      "q_heads": 128,
+      "kv_heads": 128,
+      "head_dim": 56,
+      "arch": "DeepseekV3ForCausalLM",
+      "vocab": 129280,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "n_routed_experts": 256,
+        "experts_per_tok": 8,
+        "intermediate_size": 18432,
+        "moe_intermediate_size": 2048
+      },
+      "match": "NO",
+      "independence_note": "independent pretraining; tech report 2412.19437"
+    },
+    {
+      "repo": "deepseek-ai/DeepSeek-R1",
+      "org": "DeepSeek",
+      "revision": "56d4cbbb4d29f4355bab4b9a39ccb717a14ad5ad",
+      "layers": 61,
+      "hidden": 7168,
+      "q_heads": 128,
+      "kv_heads": 128,
+      "head_dim": 56,
+      "arch": "DeepseekV3ForCausalLM",
+      "vocab": 129280,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "n_routed_experts": 256,
+        "experts_per_tok": 8,
+        "intermediate_size": 18432,
+        "moe_intermediate_size": 2048
+      },
+      "match": "NO",
+      "independence_note": "independent pretraining (V3 base + RL)"
+    },
+    {
+      "repo": "deepseek-ai/DeepSeek-V3-0324",
+      "org": "DeepSeek",
+      "revision": "e9b33add76883f293d6bf61f6bd89b497e80e335",
+      "layers": 61,
+      "hidden": 7168,
+      "q_heads": 128,
+      "kv_heads": 128,
+      "head_dim": 56,
+      "arch": "DeepseekV3ForCausalLM",
+      "vocab": 129280,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "n_routed_experts": 256,
+        "experts_per_tok": 8,
+        "intermediate_size": 18432,
+        "moe_intermediate_size": 2048
+      },
+      "match": "NO",
+      "independence_note": "independent pretraining"
+    },
+    {
+      "repo": "inclusionAI/Ling-1T",
+      "org": "inclusionAI (Ant Group)",
+      "revision": "9fd8c406bbd60bdad34dcd8be6af6f1896d7e8da",
+      "layers": 80,
+      "hidden": 8192,
+      "q_heads": 64,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "arch": "BailingMoeV2ForCausalLM",
+      "vocab": 157184,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "num_experts": 256,
+        "experts_per_tok": 8,
+        "intermediate_size": 18432,
+        "moe_intermediate_size": 2048
+      },
+      "match": "NO",
+      "independence_note": "independent pretraining"
+    },
+    {
+      "repo": "inclusionAI/Ling-Plus-Base",
+      "org": "inclusionAI (Ant Group)",
+      "revision": "7d722cc1817cf533673b55669fa2493a3cd7112c",
+      "layers": 88,
+      "hidden": 5376,
+      "q_heads": 56,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "arch": "BailingMoeForCausalLM",
+      "vocab": 126464,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "num_experts": 64,
+        "experts_per_tok": 4,
+        "intermediate_size": 12288,
+        "moe_intermediate_size": 3072
+      },
+      "match": "NO",
+      "independence_note": "independent pretraining"
+    },
+    {
+      "repo": "inclusionAI/Ling-lite-Base",
+      "org": "inclusionAI (Ant Group)",
+      "revision": "55fbe9506e414a9613399fdd376f1174d29baa8d",
+      "layers": 28,
+      "hidden": 2048,
+      "q_heads": 16,
+      "kv_heads": 4,
+      "head_dim": 0,
+      "arch": "BailingMoeForCausalLM",
+      "vocab": 126464,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "num_experts": 64,
+        "experts_per_tok": 6,
+        "intermediate_size": 5632,
+        "moe_intermediate_size": 1408
+      },
+      "match": "NO",
+      "independence_note": "independent pretraining"
+    },
+    {
+      "repo": "inclusionAI/Ling-plus-Base",
+      "org": "inclusionAI (Ant Group)",
+      "revision": "7d722cc1817cf533673b55669fa2493a3cd7112c",
+      "layers": 88,
+      "hidden": 5376,
+      "q_heads": 56,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "arch": "BailingMoeForCausalLM",
+      "vocab": 126464,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "num_experts": 64,
+        "experts_per_tok": 4,
+        "intermediate_size": 12288,
+        "moe_intermediate_size": 3072
+      },
+      "match": "NO",
+      "independence_note": "independent pretraining (legacy casing)"
+    },
+    {
+      "repo": "LiquidAI/LFM2-8B-A1B",
+      "org": "Liquid AI",
+      "revision": "7ed1404fdf502a5446c1b67d4fe1533158d6f2ad",
+      "layers": 24,
+      "hidden": 2048,
+      "q_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "arch": "Lfm2MoeForCausalLM",
+      "vocab": 65536,
+      "torch_dtype": null,
+      "moe": {
+        "num_experts": 32,
+        "experts_per_tok": 4,
+        "intermediate_size": 7168,
+        "moe_intermediate_size": 1792
+      },
+      "match": "NO",
+      "independence_note": "independent pretraining (LFM line)"
+    },
+    {
+      "repo": "openai/gpt-oss-120b",
+      "org": "OpenAI",
+      "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+      "layers": 36,
+      "hidden": 2880,
+      "q_heads": 64,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "arch": "GptOssForCausalLM",
+      "vocab": 201088,
+      "torch_dtype": null,
+      "moe": {
+        "num_local_experts": 128,
+        "experts_per_tok": 4,
+        "intermediate_size": 2880
+      },
+      "match": "NO",
+      "independence_note": "independent pretraining; system card 2025-08"
+    },
+    {
+      "repo": "openai/gpt-oss-20b",
+      "org": "OpenAI",
+      "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "layers": 24,
+      "hidden": 2880,
+      "q_heads": 64,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "arch": "GptOssForCausalLM",
+      "vocab": 201088,
+      "torch_dtype": null,
+      "moe": {
+        "num_local_experts": 32,
+        "experts_per_tok": 4,
+        "intermediate_size": 2880
+      },
+      "match": "NO",
+      "independence_note": "independent pretraining"
+    },
+    {
+      "repo": "microsoft/Phi-3.5-MoE-instruct",
+      "org": "Microsoft",
+      "revision": "43688451b462a3351d8580625ebe1931adb3986d",
+      "layers": 32,
+      "hidden": 4096,
+      "q_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "arch": "PhiMoEForCausalLM",
+      "vocab": 32064,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "num_local_experts": 16,
+        "experts_per_tok": 2,
+        "intermediate_size": 6400
+      },
+      "match": "NO",
+      "independence_note": "independent pretraining; tech report"
+    },
+    {
+      "repo": "microsoft/GRIN-MoE",
+      "org": "Microsoft",
+      "revision": "9322db36d650fe705bd0af245e1f3d9c52bd07d0",
+      "layers": 32,
+      "hidden": 4096,
+      "q_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "arch": "GRIN-MoE",
+      "vocab": 32064,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "num_local_experts": 16,
+        "experts_per_tok": 2,
+        "intermediate_size": 6400
+      },
+      "match": "NO",
+      "independence_note": "independent pretraining"
+    },
+    {
+      "repo": "allenai/OLMoE-1B-7B-0924",
+      "org": "Ai2",
+      "revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5",
+      "layers": 16,
+      "hidden": 2048,
+      "q_heads": 16,
+      "kv_heads": 16,
+      "head_dim": 128,
+      "arch": "OlmoeForCausalLM",
+      "vocab": 50304,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "num_experts": 64,
+        "experts_per_tok": 8,
+        "intermediate_size": 1024
+      },
+      "match": "NO",
+      "independence_note": "fully open independent pretraining; tech report 2409.04232"
+    },
+    {
+      "repo": "moonshotai/Moonlight-16B-A3B",
+      "org": "Moonshot AI x Tsinghua",
+      "revision": "476b36a473d4467f94469414bef6cee75c9c8172",
+      "layers": 27,
+      "hidden": 2048,
+      "q_heads": 16,
+      "kv_heads": 16,
+      "head_dim": 128,
+      "arch": "DeepseekV3ForCausalLM",
+      "vocab": 163840,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "n_routed_experts": 64,
+        "experts_per_tok": 6,
+        "intermediate_size": 11264,
+        "moe_intermediate_size": 1408
+      },
+      "match": "NO",
+      "independence_note": "Muon optimizer pretrain; independent"
+    },
+    {
+      "repo": "moonshotai/Kimi-K2-Instruct",
+      "org": "Moonshot AI",
+      "revision": "fd1984e2b7a3350dbf7305fe73a4ede25c14de50",
+      "layers": 61,
+      "hidden": 7168,
+      "q_heads": 64,
+      "kv_heads": 64,
+      "head_dim": 112,
+      "arch": "DeepseekV3ForCausalLM",
+      "vocab": 163840,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "n_routed_experts": 384,
+        "experts_per_tok": 8,
+        "intermediate_size": 18432,
+        "moe_intermediate_size": 2048
+      },
+      "match": "NO",
+      "independence_note": "independent pretraining; tech report 2507.20534"
+    },
+    {
+      "repo": "moonshotai/Kimi-K2-Base",
+      "org": "Moonshot AI",
+      "revision": "ce72df012259dcc55d945e890f815fe7ef69159c",
+      "layers": 61,
+      "hidden": 7168,
+      "q_heads": 64,
+      "kv_heads": 64,
+      "head_dim": 112,
+      "arch": "DeepseekV3ForCausalLM",
+      "vocab": 163840,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "n_routed_experts": 384,
+        "experts_per_tok": 8,
+        "intermediate_size": 18432,
+        "moe_intermediate_size": 2048
+      },
+      "match": "NO",
+      "independence_note": "independent pretraining"
+    },
+    {
+      "repo": "01-ai/Yi-Coder-9B",
+      "org": "01.AI",
+      "revision": "bc6e63fd26a654ee42dba737a553310bfa01dc5d",
+      "layers": 48,
+      "hidden": 4096,
+      "q_heads": 32,
+      "kv_heads": 4,
+      "head_dim": 128,
+      "arch": "LlamaForCausalLM",
+      "vocab": 64000,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "intermediate_size": 11008
+      },
+      "match": "NO",
+      "independence_note": "dense"
+    },
+    {
+      "repo": "ibm-granite/granite-4.0-h-small",
+      "org": "IBM Granite",
+      "revision": "b8c0982bab7fde4eb48110f5a069527c008fab39",
+      "layers": 40,
+      "hidden": 4096,
+      "q_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "arch": "GraniteMoeHybridForCausalLM",
+      "vocab": 100352,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "num_local_experts": 72,
+        "experts_per_tok": 10,
+        "intermediate_size": 768
+      },
+      "match": "NO",
+      "independence_note": "hybrid dense-MoE; independent"
+    },
+    {
+      "repo": "ibm-granite/granite-4.0-h-tiny",
+      "org": "IBM Granite",
+      "revision": "791e0d3d28c86e106c9b6e0b4cecdee0375b6124",
+      "layers": 40,
+      "hidden": 1536,
+      "q_heads": 12,
+      "kv_heads": 4,
+      "head_dim": 128,
+      "arch": "GraniteMoeHybridForCausalLM",
+      "vocab": 100352,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "num_local_experts": 64,
+        "experts_per_tok": 6,
+        "intermediate_size": 512
+      },
+      "match": "NO",
+      "independence_note": "hybrid dense-MoE"
+    },
+    {
+      "repo": "ibm-granite/granite-4.0-micro",
+      "org": "IBM Granite",
+      "revision": "56111ae135df9c53a78c99028e7bc24035a9e979",
+      "layers": 40,
+      "hidden": 2560,
+      "q_heads": 40,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "arch": "GraniteMoeHybridForCausalLM",
+      "vocab": 100352,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "num_local_experts": 0,
+        "intermediate_size": 8192
+      },
+      "match": "WEAK(2/4)",
+      "independence_note": "hybrid dense-MoE"
+    },
+    {
+      "repo": "Salesforce/SFR-Embedding-Mistral",
+      "org": "Salesforce",
+      "revision": "33a60fe7b5e00b9414981280c571e8a4f9f42f1b",
+      "layers": 32,
+      "hidden": 4096,
+      "q_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "arch": "MistralModel",
+      "vocab": 32000,
+      "torch_dtype": "float16",
+      "moe": {
+        "intermediate_size": 14336
+      },
+      "match": "NO",
+      "independence_note": "derivative"
+    },
+    {
+      "repo": "01-ai/Yi-1.5-34B-Chat",
+      "org": "01.AI",
+      "revision": "fa4ffba162f20948bf77c2a30eca952bf0812b7f",
+      "layers": 60,
+      "hidden": 7168,
+      "q_heads": 56,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "arch": "LlamaForCausalLM",
+      "vocab": 64000,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "intermediate_size": 20480
+      },
+      "match": "NO",
+      "independence_note": "dense"
+    },
+    {
+      "repo": "Nexusflow/Starling-LM-7B-beta",
+      "org": "Nexusflow",
+      "revision": "39a4d501472dfede947ca5f4c5af0c1896d0361b",
+      "layers": 32,
+      "hidden": 4096,
+      "q_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "arch": "MistralForCausalLM",
+      "vocab": 32002,
+      "torch_dtype": "bfloat16",
+      "moe": {
+        "intermediate_size": 14336
+      },
+      "match": "NO",
+      "independence_note": "dense"
+    }
+  ],
+  "errors": [
+    {
+      "repo": "Qwen/Qwen3-Next-80B-A3B",
+      "error": "HTTP 404"
+    },
+    {
+      "repo": "tencent-mlab-hunyuan/Hunyuan-A13B",
+      "error": "HTTP 404"
+    },
+    {
+      "repo": "tencent/Hunyuan-A13B",
+      "error": "HTTP 404"
+    },
+    {
+      "repo": "tencent-mlab-hunyuan/Hunyuan-Large-98B",
+      "error": "HTTP 404"
+    },
+    {
+      "repo": "inclusionAI/Ling-Flash-Base",
+      "error": "HTTP 404"
+    },
+    {
+      "repo": "LiquidAI/LFM2.5-2.5B",
+      "error": "HTTP 404"
+    },
+    {
+      "repo": "PaddlePaddle/ERNIE-4.5-300B-A47B",
+      "error": "HTTP 404"
+    },
+    {
+      "repo": "PaddlePaddle/ERNIE-4.5-21B-A3B",
+      "error": "HTTP 404"
+    },
+    {
+      "repo": "microsoft/Phi-4-multimodal-reasoning",
+      "error": "HTTP 404"
+    },
+    {
+      "repo": "SafariNLP/Mtonga",
+      "error": "HTTP 404"
+    },
+    {
+      "repo": "nvidia/Helix-4B",
+      "error": "HTTP 404"
+    },
+    {
+      "repo": "ServiceNow-AI/Apriel-1T-creativewriter",
+      "error": "HTTP 404"
+    },
+    {
+      "repo": "ServiceNow-AI/Apriel-15B-InstantEye",
+      "error": "HTTP 404"
+    },
+    {
+      "repo": "ServiceNow-AI/Apriel-Multimodal-8B-Instruct",
+      "error": "HTTP 404"
+    },
+    {
+      "repo": "nvidia/Llama-3.1-Nemotron-70B-Instruct-Hybrid",
+      "error": "HTTP 404"
+    },
+    {
+      "repo": "shenzhi-wang/Llama3.1-8B-MoE-4x8B",
+      "error": "HTTP 404"
+    },
+    {
+      "repo": "InternLM/InternLM3-8B",
+      "error": "HTTP 404"
+    },
+    {
+      "repo": "Infinigence/Infini-MoE-9B",
+      "error": "HTTP 404"
+    },
+    {
+      "repo": "ibm/PowerMoE-8B",
+      "error": "HTTP 404"
+    },
+    {
+      "repo": "BAAI/Emu3.5-32B",
+      "error": "HTTP 404"
+    },
+    {
+      "repo": "teleai/Tele-FLM-1T",
+      "error": "HTTP 404"
+    },
+    {
+      "repo": "Skywork/Skywork-MoE-Base-16B",
+      "error": "HTTP 404"
+    },
+    {
+      "repo": "RWKV/RWKV7-2.9B-World3",
+      "error": "HTTP 404"
+    },
+    {
+      "repo": "m-a-p/Neo_2.0_MoE_4B",
+      "error": "HTTP 404"
+    }
+  ]
+}

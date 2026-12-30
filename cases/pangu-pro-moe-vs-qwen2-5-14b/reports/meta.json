@@ -1,0 +1,241 @@
+{
+  "all_expectations_match": true,
+  "architecture_comparison": {
+    "IntervitensInc/pangu-pro-moe-model": {
+      "architectures": [
+        "PanguProMoEForCausalLM"
+      ],
+      "hidden_size": 5120,
+      "intermediate_size": null,
+      "model_type": "PanguProMoE",
+      "moe": {
+        "moe_intermediate_size": 1344,
+        "num_experts": 64,
+        "num_experts_per_tok": 8,
+        "shared_expert_intermediate_size": 5376
+      },
+      "num_attention_heads": 40,
+      "num_hidden_layers": 48,
+      "num_key_value_heads": 8,
+      "pinned_revision": "de0cda650ed01675fbe689f9a525b6a8767981d5",
+      "role": "subject",
+      "rope_theta": 16000000.0,
+      "torch_dtype": "bfloat16",
+      "vocab_size": 153376
+    },
+    "Qwen/Qwen2.5-14B": {
+      "architectures": [
+        "Qwen2ForCausalLM"
+      ],
+      "hidden_size": 5120,
+      "intermediate_size": 13824,
+      "model_type": "qwen2",
+      "moe": {},
+      "num_attention_heads": 40,
+      "num_hidden_layers": 48,
+      "num_key_value_heads": 8,
+      "pinned_revision": "97e1e76335b7017d8f67c08a19d103c0504298c9",
+      "role": "reference",
+      "rope_theta": 1000000.0,
+      "torch_dtype": "bfloat16",
+      "vocab_size": 152064
+    },
+    "Qwen/Qwen2.5-14B-Instruct": {
+      "architectures": [
+        "Qwen2ForCausalLM"
+      ],
+      "hidden_size": 5120,
+      "intermediate_size": 13824,
+      "model_type": "qwen2",
+      "moe": {},
+      "num_attention_heads": 40,
+      "num_hidden_layers": 48,
+      "num_key_value_heads": 8,
+      "pinned_revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+      "role": "anchor",
+      "rope_theta": 1000000.0,
+      "torch_dtype": "bfloat16",
+      "vocab_size": 152064
+    },
+    "arcee-ai/Virtuoso-Small-v2": {
+      "architectures": [
+        "Qwen2ForCausalLM"
+      ],
+      "hidden_size": 5120,
+      "intermediate_size": 13824,
+      "model_type": "qwen2",
+      "moe": {},
+      "num_attention_heads": 40,
+      "num_hidden_layers": 48,
+      "num_key_value_heads": 8,
+      "pinned_revision": "b1e0c424683cae4032aed31f43aa0cbda5255efb",
+      "role": "witness",
+      "rope_theta": 1000000.0,
+      "torch_dtype": "bfloat16",
+      "vocab_size": 151665
+    },
+    "deepcogito/cogito-v1-preview-qwen-14B": {
+      "architectures": [
+        "Qwen2ForCausalLM"
+      ],
+      "hidden_size": 5120,
+      "intermediate_size": 13824,
+      "model_type": "qwen2",
+      "moe": {},
+      "num_attention_heads": 40,
+      "num_hidden_layers": 48,
+      "num_key_value_heads": 8,
+      "pinned_revision": "b5a6c9ab8fc8e5bc786ae88f66af479096367566",
+      "role": "witness",
+      "rope_theta": 1000000.0,
+      "torch_dtype": "bfloat16",
+      "vocab_size": 151665
+    },
+    "legmlai/legml-v0.1": {
+      "architectures": [
+        "Qwen2ForCausalLM"
+      ],
+      "hidden_size": 5120,
+      "intermediate_size": 13824,
+      "model_type": "qwen2",
+      "moe": {},
+      "num_attention_heads": 40,
+      "num_hidden_layers": 48,
+      "num_key_value_heads": 8,
+      "pinned_revision": "8ede36da64eb65c83518ec396ba99520aefc6398",
+      "role": "witness",
+      "rope_theta": 1000000.0,
+      "torch_dtype": "float32",
+      "vocab_size": 152064
+    },
+    "nvidia/OpenMath-Nemotron-14B-Kaggle": {
+      "architectures": [
+        "Qwen2ForCausalLM"
+      ],
+      "hidden_size": 5120,
+      "intermediate_size": 13824,
+      "model_type": "qwen2",
+      "moe": {},
+      "num_attention_heads": 40,
+      "num_hidden_layers": 48,
+      "num_key_value_heads": 8,
+      "pinned_revision": "735d7fa01ed91486891fa10e27bdfe1085040071",
+      "role": "witness",
+      "rope_theta": 1000000.0,
+      "torch_dtype": "bfloat16",
+      "vocab_size": 152064
+    }
+  },
+  "bytes_transferred": 90210434,
+  "elapsed_s": 36.5,
+  "expectation_checks": [
+    {
+      "expected": 48,
+      "field": "num_hidden_layers",
+      "got": 48,
+      "match": true,
+      "repo_role": "subject"
+    },
+    {
+      "expected": 5120,
+      "field": "hidden_size",
+      "got": 5120,
+      "match": true,
+      "repo_role": "subject"
+    },
+    {
+      "expected": 40,
+      "field": "num_attention_heads",
+      "got": 40,
+      "match": true,
+      "repo_role": "subject"
+    },
+    {
+      "expected": 8,
+      "field": "num_key_value_heads",
+      "got": 8,
+      "match": true,
+      "repo_role": "subject"
+    },
+    {
+      "expected": 153376,
+      "field": "vocab_size",
+      "got": 153376,
+      "match": true,
+      "repo_role": "subject"
+    },
+    {
+      "expected": 152064,
+      "field": "vocab_size",
+      "got": 152064,
+      "match": true,
+      "repo_role": "reference"
+    }
+  ],
+  "manifests": [
+    "/Users/aalsoreh/aibom-security/.scratch/pangu/store/manifests/IntervitensInc__pangu-pro-moe-model__de0cda650ed0.json",
+    "/Users/aalsoreh/aibom-security/.scratch/pangu/store/manifests/Qwen__Qwen2.5-14B__97e1e76335b7.json",
+    "/Users/aalsoreh/aibom-security/.scratch/pangu/store/manifests/Qwen__Qwen2.5-14B-Instruct__cf98f3b3bbb4.json",
+    "/Users/aalsoreh/aibom-security/.scratch/pangu/store/manifests/deepcogito__cogito-v1-preview-qwen-14B__b5a6c9ab8fc8.json",
+    "/Users/aalsoreh/aibom-security/.scratch/pangu/store/manifests/nvidia__OpenMath-Nemotron-14B-Kaggle__735d7fa01ed9.json",
+    "/Users/aalsoreh/aibom-security/.scratch/pangu/store/manifests/legmlai__legml-v0.1__8ede36da64eb.json",
+    "/Users/aalsoreh/aibom-security/.scratch/pangu/store/manifests/arcee-ai__Virtuoso-Small-v2__b1e0c424683c.json"
+  ],
+  "node": "wave0-1",
+  "notes": {},
+  "pinned_revisions": {
+    "IntervitensInc/pangu-pro-moe-model": "de0cda650ed01675fbe689f9a525b6a8767981d5",
+    "Qwen/Qwen2.5-14B": "97e1e76335b7017d8f67c08a19d103c0504298c9",
+    "Qwen/Qwen2.5-14B-Instruct": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+    "arcee-ai/Virtuoso-Small-v2": "b1e0c424683cae4032aed31f43aa0cbda5255efb",
+    "deepcogito/cogito-v1-preview-qwen-14B": "b5a6c9ab8fc8e5bc786ae88f66af479096367566",
+    "legmlai/legml-v0.1": "8ede36da64eb65c83518ec396ba99520aefc6398",
+    "nvidia/OpenMath-Nemotron-14B-Kaggle": "735d7fa01ed91486891fa10e27bdfe1085040071"
+  },
+  "script": ".scratch/pangu/wave0/node_meta.py",
+  "utc": "2026-12-29T01:07:32.667388+00:00",
+  "weight_file_summary": {
+    "IntervitensInc/pangu-pro-moe-model": {
+      "bin_files": [],
+      "gguf_files": [],
+      "safetensors_shards": 29,
+      "single_safetensors": 0
+    },
+    "Qwen/Qwen2.5-14B": {
+      "bin_files": [],
+      "gguf_files": [],
+      "safetensors_shards": 8,
+      "single_safetensors": 0
+    },
+    "Qwen/Qwen2.5-14B-Instruct": {
+      "bin_files": [],
+      "gguf_files": [],
+      "safetensors_shards": 8,
+      "single_safetensors": 0
+    },
+    "arcee-ai/Virtuoso-Small-v2": {
+      "bin_files": [],
+      "gguf_files": [],
+      "safetensors_shards": 6,
+      "single_safetensors": 0
+    },
+    "deepcogito/cogito-v1-preview-qwen-14B": {
+      "bin_files": [],
+      "gguf_files": [],
+      "safetensors_shards": 6,
+      "single_safetensors": 0
+    },
+    "legmlai/legml-v0.1": {
+      "bin_files": [],
+      "gguf_files": [],
+      "safetensors_shards": 12,
+      "single_safetensors": 0
+    },
+    "nvidia/OpenMath-Nemotron-14B-Kaggle": {
+      "bin_files": [],
+      "gguf_files": [],
+      "safetensors_shards": 6,
+      "single_safetensors": 0
+    }
+  }
+}

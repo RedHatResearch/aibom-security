@@ -1,0 +1,10 @@
+HTTP/2 200 
+date: Sun, 20 Dec 2026 18:36:52 GMT
+content-type: application/vnd.docker.distribution.manifest.list.v2+json
+content-length: 743
+docker-content-digest: sha256:607442e407b0fea97f8a132a78b787c121a996dd4de181fa08e8da06e71ec2db
+docker-distribution-api-version: registry/2.0
+etag: "sha256:607442e407b0fea97f8a132a78b787c121a996dd4de181fa08e8da06e71ec2db"
+docker-ratelimit-source: [REDACTED_IP]
+strict-transport-security: max-age=31536000
+

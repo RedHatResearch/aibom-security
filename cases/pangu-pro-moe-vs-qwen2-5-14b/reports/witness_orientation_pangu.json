@@ -1,0 +1,314 @@
+{
+  "node": "wave34-witness-orientation",
+  "triple": "subject orientation: Qwen2.5-14B (base) -> pangu-pro-moe",
+  "parent": {
+    "repo": "Qwen/Qwen2.5-14B",
+    "revision": "97e1e76335b7017d8f67c08a19d103c0504298c9"
+  },
+  "child": {
+    "repo": "IntervitensInc/pangu-pro-moe-model",
+    "revision": "de0cda650ed01675fbe689f9a525b6a8767981d5"
+  },
+  "tensor_count": 192,
+  "k": 16,
+  "calibration_status": "ok",
+  "evidence_class": "gate",
+  "witnesses": [
+    {
+      "repo_id": "deepcogito/cogito-v1-preview-qwen-14B",
+      "revision": "b5a6c9ab8fc8e5bc786ae88f66af479096367566",
+      "kind": "fresh",
+      "status": "scored",
+      "s_A": {
+        "cos": null,
+        "svd": 0.025870931332277747
+      },
+      "s_B": {
+        "cos": 1.3074228054995234,
+        "svd": 0.9973682801893884
+      },
+      "per_role": {
+        "s_A": {
+          "cos": {},
+          "svd": {
+            "q_proj": 0.052969454610186935,
+            "k_proj": 0.026115831264183154,
+            "v_proj": 0.010494143977765167,
+            "o_proj": 0.013904295476975729
+          }
+        },
+        "s_B": {
+          "cos": {
+            "q_proj": 1.320405788353116,
+            "k_proj": 1.2990365468222693,
+            "v_proj": 1.3499709298021136,
+            "o_proj": 1.2602779570205949
+          },
+          "svd": {
+            "q_proj": 0.9984280154667614,
+            "k_proj": 0.9986425662959929,
+            "v_proj": 0.9938331069336126,
+            "o_proj": 0.9985694320611868
+          }
+        }
+      },
+      "predicted_parent": {
+        "cos": null,
+        "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+      },
+      "rho": null,
+      "eta": null,
+      "failure_tag": "neither",
+      "seconds": 314.9
+    },
+    {
+      "repo_id": "nvidia/OpenMath-Nemotron-14B-Kaggle",
+      "revision": "735d7fa01ed91486891fa10e27bdfe1085040071",
+      "kind": "fresh",
+      "status": "scored",
+      "s_A": {
+        "cos": null,
+        "svd": 0.03960414657626388
+      },
+      "s_B": {
+        "cos": 1.2920140597473102,
+        "svd": 0.9128039206556072
+      },
+      "per_role": {
+        "s_A": {
+          "cos": {},
+          "svd": {
+            "q_proj": 0.08258143868112354,
+            "k_proj": 0.04506367058479523,
+            "v_proj": 0.013906080228485352,
+            "o_proj": 0.016865396810651384
+          }
+        },
+        "s_B": {
+          "cos": {
+            "q_proj": 1.300509294283925,
+            "k_proj": 1.2822878959073458,
+            "v_proj": 1.3380910965817467,
+            "o_proj": 1.2471679522162236
+          },
+          "svd": {
+            "q_proj": 0.9327184107116363,
+            "k_proj": 0.9168170558422079,
+            "v_proj": 0.8542599017138262,
+            "o_proj": 0.9474203143547589
+          }
+        }
+      },
+      "predicted_parent": {
+        "cos": null,
+        "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+      },
+      "rho": null,
+      "eta": null,
+      "failure_tag": "neither",
+      "seconds": 195.7
+    },
+    {
+      "repo_id": "legmlai/legml-v0.1",
+      "revision": "8ede36da64eb65c83518ec396ba99520aefc6398",
+      "kind": "fresh",
+      "status": "scored",
+      "s_A": {
+        "cos": null,
+        "svd": 0.019840071166841264
+      },
+      "s_B": {
+        "cos": 1.3078732524677432,
+        "svd": 0.9999023581705919
+      },
+      "per_role": {
+        "s_A": {
+          "cos": {},
+          "svd": {
+            "q_proj": 0.037209213848811276,
+            "k_proj": 0.021306201858784887,
+            "v_proj": 0.00909555782106771,
+            "o_proj": 0.011749311138701186
+          }
+        },
+        "s_B": {
+          "cos": {
+            "q_proj": 1.3209073110307759,
+            "k_proj": 1.2994800493313727,
+            "v_proj": 1.3504434932519025,
+            "o_proj": 1.260662156256922
+          },
+          "svd": {
+            "q_proj": 0.999950669556941,
+            "k_proj": 0.9999343013140395,
+            "v_proj": 0.9997873824612666,
+            "o_proj": 0.9999370793501203
+          }
+        }
+      },
+      "predicted_parent": {
+        "cos": null,
+        "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+      },
+      "rho": null,
+      "eta": null,
+      "failure_tag": "neither",
+      "seconds": 195.5
+    },
+    {
+      "repo_id": "arcee-ai/Virtuoso-Small-v2",
+      "revision": "b1e0c424683cae4032aed31f43aa0cbda5255efb",
+      "kind": "fresh",
+      "status": "scored",
+      "s_A": {
+        "cos": null,
+        "svd": 0.021325858096054834
+      },
+      "s_B": {
+        "cos": 1.3078210176808227,
+        "svd": 0.9996671021076285
+      },
+      "per_role": {
+        "s_A": {
+          "cos": {},
+          "svd": {
+            "q_proj": 0.03772179849016443,
+            "k_proj": 0.022125105393858577,
+            "v_proj": 0.008903535266549358,
+            "o_proj": 0.016552993233646965
+          }
+        },
+        "s_B": {
+          "cos": {
+            "q_proj": 1.3208228714281909,
+            "k_proj": 1.299436519626339,
+            "v_proj": 1.3503981344242941,
+            "o_proj": 1.2606265452444665
+          },
+          "svd": {
+            "q_proj": 0.9998181900784454,
+            "k_proj": 0.9997570929228988,
+            "v_proj": 0.9993563396721546,
+            "o_proj": 0.9997367857570154
+          }
+        }
+      },
+      "predicted_parent": {
+        "cos": null,
+        "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+      },
+      "rho": null,
+      "eta": null,
+      "failure_tag": "neither",
+      "seconds": 187.5
+    }
+  ],
+  "pooled": {
+    "n_witnesses": 4,
+    "s_A": {
+      "cos": null,
+      "svd": 0.02666025179285943
+    },
+    "s_B": {
+      "cos": 1.3037827838488498,
+      "svd": 0.977435415280804
+    },
+    "predicted_parent": {
+      "cos": null,
+      "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+    }
+  },
+  "leave_one_out": [
+    {
+      "dropped": "deepcogito/cogito-v1-preview-qwen-14B",
+      "n_witnesses": 3,
+      "s_A": {
+        "cos": null,
+        "svd": 0.026923358613053325
+      },
+      "s_B": {
+        "cos": 1.3025694432986255,
+        "svd": 0.9707911269779426
+      },
+      "predicted_parent": {
+        "cos": null,
+        "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+      }
+    },
+    {
+      "dropped": "nvidia/OpenMath-Nemotron-14B-Kaggle",
+      "n_witnesses": 3,
+      "s_A": {
+        "cos": null,
+        "svd": 0.022345620198391283
+      },
+      "s_B": {
+        "cos": 1.3077056918826964,
+        "svd": 0.9989792468225364
+      },
+      "predicted_parent": {
+        "cos": null,
+        "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+      }
+    },
+    {
+      "dropped": "legmlai/legml-v0.1",
+      "n_witnesses": 3,
+      "s_A": {
+        "cos": null,
+        "svd": 0.028933645334865487
+      },
+      "s_B": {
+        "cos": 1.3024192943092188,
+        "svd": 0.9699464343175414
+      },
+      "predicted_parent": {
+        "cos": null,
+        "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+      }
+    },
+    {
+      "dropped": "arcee-ai/Virtuoso-Small-v2",
+      "n_witnesses": 3,
+      "s_A": {
+        "cos": null,
+        "svd": 0.02843838302512763
+      },
+      "s_B": {
+        "cos": 1.302436705904859,
+        "svd": 0.9700248530051958
+      },
+      "predicted_parent": {
+        "cos": null,
+        "svd": "Qwen/Qwen2.5-14B@97e1e76335b7"
+      }
+    }
+  ],
+  "bootstrap_ci": {
+    "pooled_cos_B": {
+      "point": 1.3037827838488498,
+      "lo": 1.2959657992306883,
+      "hi": 1.307847135074283,
+      "n": 4,
+      "B": 1000,
+      "seed": 20251229
+    },
+    "pooled_svd_A": {
+      "point": 0.02666025179285943,
+      "lo": 0.02058296463144805,
+      "hi": 0.035034574456211616,
+      "n": 4,
+      "B": 1000,
+      "seed": 20251229
+    },
+    "pooled_svd_B": {
+      "point": 0.977435415280804,
+      "lo": 0.9345197160186126,
+      "hi": 0.9997847301391103,
+      "n": 4,
+      "B": 1000,
+      "seed": 20251229
+    }
+  },
+  "compute_seconds": 931.9
+}

@@ -1,0 +1,26 @@
+{
+  "name": "cisco-ai-mcp-scanner",
+  "version": "4.8.9",
+  "summary": "A tool to scan MCP servers and tools for security findings",
+  "home_page": null,
+  "project_urls": {
+    "Documentation": "https://github.com/cisco-ai-defense/mcp-scanner#readme",
+    "Homepage": "https://github.com/cisco-ai-defense/mcp-scanner",
+    "Issues": "https://github.com/cisco-ai-defense/mcp-scanner/issues",
+    "Repository": "https://github.com/cisco-ai-defense/mcp-scanner"
+  },
+  "files": [
+    {
+      "filename": "cisco_ai_mcp_scanner-4.8.9-py3-none-any.whl",
+      "packagetype": "bdist_wheel",
+      "sha256": "bc7bcc836006625d05743e61335604088f49076760c03da78d5db503f7ef7b43",
+      "url": "https://files.pythonhosted.org/packages/7d/7d/522612146ffa73efaccbcc6cc58660d564bfaec78e5b5e5161e1e3c75582/cisco_ai_mcp_scanner-4.8.9-py3-none-any.whl"
+    },
+    {
+      "filename": "cisco_ai_mcp_scanner-4.8.9.tar.gz",
+      "packagetype": "sdist",
+      "sha256": "bce702926c0535a3657ccf9e2dc88a33b58cf65bc994663140e58cb0620e4b73",
+      "url": "https://files.pythonhosted.org/packages/a5/92/81edc4b73ecc623dbb49599c35c8b78cd21be9df0785d7f9fb168fcadc6d/cisco_ai_mcp_scanner-4.8.9.tar.gz"
+    }
+  ]
+}

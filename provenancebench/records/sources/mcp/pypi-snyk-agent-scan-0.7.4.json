@@ -1,0 +1,21 @@
+{
+  "name": "snyk-agent-scan",
+  "version": "0.7.4",
+  "summary": "Agent supply chain security scanner.",
+  "home_page": null,
+  "project_urls": null,
+  "files": [
+    {
+      "filename": "snyk_agent_scan-0.7.4-py3-none-any.whl",
+      "packagetype": "bdist_wheel",
+      "sha256": "a804d4410e2297bb7d7ff5196688b3ab742394da662d9aff37b453d4fe8600dc",
+      "url": "https://files.pythonhosted.org/packages/56/3f/b44c367e381a746b37f2dbf9e7a68ff28972adcabab56c6c55ccc35e5270/snyk_agent_scan-0.7.4-py3-none-any.whl"
+    },
+    {
+      "filename": "snyk_agent_scan-0.7.4.tar.gz",
+      "packagetype": "sdist",
+      "sha256": "cc07a72a8d64b7ed8e765823e5bb24a0a98e7098203b6178011f5e43c9a3f90a",
+      "url": "https://files.pythonhosted.org/packages/2d/5d/b8153bb4e3a623ff7ab9e228fb2bb7c067d040c77266687bb251728eb3cd/snyk_agent_scan-0.7.4.tar.gz"
+    }
+  ]
+}

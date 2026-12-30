@@ -1,0 +1,136 @@
+{
+  "fixture": "openssf-model-signing-authenticity",
+  "purpose": "Subject binding and OMS authenticity layer for the ProvenanceBench record pack. OMS authenticates the signer (possession of the paired private key) and the integrity of the signed file manifest. It does not prove lineage, licence, vulnerability status, or assessment truth.",
+  "created_utc": "2026-12-20T18:38:02Z",
+  "tool": {
+    "name": "model-signing",
+    "version": "1.1.1",
+    "executable": "model_signing",
+    "install_command": "uv tool install --with certifi --with pyopenssl model-signing",
+    "install_note": "The published model-signing 1.1.1 wheel imports certifi and OpenSSL but does not declare them as dependencies. The fixture install added both with uv --with; no project files were changed."
+  },
+  "key_material": {
+    "fixture_only": true,
+    "warning": "TEST FIXTURE ONLY — NOT A SECRET. Public test key pair generated for this fixture; no security value; do not reuse.",
+    "algorithm": "EC P-256",
+    "private_key": "keys/fixture_private_key.pem",
+    "public_key": "keys/fixture_public_key.pem",
+    "public_key_sha256": "d5e0828ce468647c846cb0b8a99219aebad2bc9c4679645a4163c36e17261550",
+    "private_key_sha256": "6c6bf75681046c0fec57a47dc9dec374f9154c4003a088091d263a1a0c35604b",
+    "bundle_public_key_hint": "d5e0828ce468647c846cb0b8a99219aebad2bc9c4679645a4163c36e17261550"
+  },
+  "model": {
+    "path": "model",
+    "files": {
+      "config.json": {
+        "sha256": "75fc0adcda3ba9b53162e646dbbe1753f21f7df41b45dff5e3c5497d9eb18a49",
+        "bytes": 189
+      },
+      "weights.bin": {
+        "sha256": "bb7e2079326de24044e19a808bb05b5a02338f14a70893c52f5e89f5bdc4c641",
+        "bytes": 46,
+        "description": "Deterministic synthetic bytes: ASCII header 'AIBOM-OMS-FIXTURE-WEIGHTS-V1\\n' followed by 0x00..0x10."
+      }
+    }
+  },
+  "bundle": {
+    "path": "bundle/model.sig",
+    "sha256": "35b6a6abd284a156f6392a2e755ebb58677817c556d61a1557ce74e1c1312d3c",
+    "bytes": 1567,
+    "media_type": "application/vnd.dev.sigstore.bundle.v0.3+json",
+    "predicate_type": "https://model_signing/signature/v1.0",
+    "subject_name": "model",
+    "subject_root_digest": {
+      "algorithm": "sha256",
+      "value": "513905cddc46c2016ecc863250c5d5d21c6eef46970649f4681e2d63b0b36511"
+    },
+    "resources_manifest": [
+      {
+        "name": "config.json",
+        "algorithm": "sha256",
+        "digest": "75fc0adcda3ba9b53162e646dbbe1753f21f7df41b45dff5e3c5497d9eb18a49"
+      },
+      {
+        "name": "weights.bin",
+        "algorithm": "sha256",
+        "digest": "bb7e2079326de24044e19a808bb05b5a02338f14a70893c52f5e89f5bdc4c641"
+      }
+    ],
+    "serialization": {
+      "method": "files",
+      "hash_type": "sha256",
+      "allow_symlinks": false,
+      "ignore_paths": [
+        ".git",
+        ".github",
+        ".gitignore",
+        ".gitattributes"
+      ]
+    },
+    "transparency_log_entries": 0,
+    "extracted_artifacts": {
+      "statement": "extracted/statement.json",
+      "predicate": "extracted/predicate.json",
+      "subject": "extracted/subject.json",
+      "resources_manifest": "extracted/resources_manifest.json",
+      "bundle_summary": "extracted/bundle_summary.json"
+    }
+  },
+  "commands": [
+    {
+      "step": "install",
+      "command": "uv tool install --with certifi --with pyopenssl model-signing"
+    },
+    {
+      "step": "generate_key",
+      "command": "openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out keys/fixture_private_key.pem && openssl pkey -in keys/fixture_private_key.pem -pubout -out keys/fixture_public_key.pem"
+    },
+    {
+      "step": "sign",
+      "command": "model_signing sign key --private_key keys/fixture_private_key.pem --signature bundle/model.sig model",
+      "exit_code": 0,
+      "stdout": "verification/sign.stdout.txt",
+      "stderr": "verification/sign.stderr.txt"
+    },
+    {
+      "step": "verify_success",
+      "command": "model_signing verify key --public_key keys/fixture_public_key.pem --signature bundle/model.sig model",
+      "exit_code": 0,
+      "stdout": "verification/verify_success.stdout.txt",
+      "stderr": "verification/verify_success.stderr.txt",
+      "stdout_text": "Verification succeeded"
+    },
+    {
+      "step": "tamper",
+      "command": "printf '\\377' | dd of=model/weights.bin bs=1 seek=40 count=1 conv=notrunc status=none",
+      "description": "Overwrite byte offset 40 of weights.bin (0x0b) with 0xff; the tampered file digest is 5771dcee8cc2b66a122a954d9af1db6f559bd3bf9c334f4f6be4d953a756f1e6."
+    },
+    {
+      "step": "verify_failure",
+      "command": "model_signing verify key --public_key keys/fixture_public_key.pem --signature bundle/model.sig model",
+      "exit_code": 1,
+      "stdout": "verification/verify_failure.stdout.txt",
+      "stderr": "verification/verify_failure.stderr.txt",
+      "stderr_text": "Verification failed with error: Signature mismatch: hash mismatch for 'weights.bin' (expected signed digest bb7e2079326de24044e19a808bb05b5a02338f14a70893c52f5e89f5bdc4c641, actual 5771dcee8cc2b66a122a954d9af1db6f559bd3bf9c334f4f6be4d953a756f1e6). Exact stderr bytes are preserved in verification/verify_failure.stderr.txt."
+    },
+    {
+      "step": "restore",
+      "command": "cp /tmp/oms_weights_original.bin model/weights.bin",
+      "note": "The original weights.bin was copied to /tmp/oms_weights_original.bin before tampering; the restored file's sha256 matches the signed digest bb7e2079326de24044e19a808bb05b5a02338f14a70893c52f5e89f5bdc4c641."
+    },
+    {
+      "step": "verify_restored",
+      "command": "model_signing verify key --public_key keys/fixture_public_key.pem --signature bundle/model.sig model",
+      "exit_code": 0,
+      "stdout": "verification/verify_restored.stdout.txt",
+      "stderr": "verification/verify_restored.stderr.txt",
+      "stdout_text": "Verification succeeded"
+    }
+  ],
+  "verification_outcomes": {
+    "original": "success",
+    "one_weight_byte_changed": "failure (exit 1, hash mismatch for weights.bin)",
+    "restored": "success"
+  },
+  "scope_statement": "OMS authenticates the signer (via the public key paired with the signing key) and the integrity of the signed file manifest only. The subject root digest is a digest of the manifest serialization, and the resources manifest lists per-file digests. A valid OMS bundle does not prove model lineage or ancestry, licence, vulnerability status, or the truth of any assessment, provenance claim, or AI BOM field. There are no transparency log entries in this key-based bundle, and key-based OMS provides no signer identity beyond possession of the paired key."
+}

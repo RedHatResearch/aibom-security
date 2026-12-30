@@ -1,0 +1,833 @@
+{
+  "$defs": {
+    "Claim": {
+      "additionalProperties": false,
+      "description": "The assertion under test, not a detector's label.",
+      "properties": {
+        "asserter": {
+          "description": "Optional URI of the party that made the claim.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        },
+        "id": {
+          "description": "Optional local identifier; MUST NOT carry the claim mode.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "parameters": {
+          "description": "Claim parameters; shape fixed by the assessment contract.",
+          "type": "object"
+        },
+        "predicate": {
+          "description": "URI naming the proposition under test.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/EvidenceRef",
+          "description": "Optional artifact the claim was read from."
+        }
+      },
+      "required": [
+        "predicate"
+      ],
+      "type": "object"
+    },
+    "ContractRef": {
+      "additionalProperties": false,
+      "description": "A digest-pinned machine-readable assessment contract reference.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the exact contract artifact bytes."
+        },
+        "id": {
+          "description": "URI identifying the assessment contract.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        },
+        "mediaType": {
+          "description": "Media type of the contract artifact.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "version": {
+          "description": "Contract version as MAJOR.MINOR.",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "digest",
+        "mediaType"
+      ],
+      "type": "object"
+    },
+    "Coverage": {
+      "additionalProperties": false,
+      "description": "How much of the declared population the method examined.",
+      "properties": {
+        "examined": {
+          "description": "Number of population units the method examined.",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "total": {
+          "anyOf": [
+            {
+              "description": "Value when present.",
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "description": "Explicit null when the value is absent.",
+              "type": "null"
+            }
+          ],
+          "description": "Population size; null only when genuinely unknown."
+        },
+        "unit": {
+          "description": "Population unit token, such as tensors.",
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "examined",
+        "total",
+        "unit"
+      ],
+      "type": "object"
+    },
+    "Decision": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "description": "An inconclusive outcome must carry at least one reason token.",
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "inconclusive"
+              }
+            },
+            "required": [
+              "outcome"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reasons": {
+                "minItems": 1
+              }
+            },
+            "required": [
+              "reasons"
+            ]
+          }
+        }
+      ],
+      "description": "The policy outcome and its reasons.",
+      "properties": {
+        "coverage": {
+          "$ref": "#/$defs/Coverage",
+          "description": "Optional coverage readback copied from the cited run."
+        },
+        "outcome": {
+          "description": "The core policy judgment about the claim.",
+          "enum": [
+            "satisfied",
+            "contradicted",
+            "inconclusive"
+          ],
+          "type": "string"
+        },
+        "reasons": {
+          "description": "Reasons; required non-empty for an inconclusive outcome.",
+          "items": {
+            "description": "Open lowercase snake-case reason token.",
+            "pattern": "^[a-z][a-z0-9_.-]*$",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "outcome"
+      ],
+      "type": "object"
+    },
+    "DerivationStatus": {
+      "additionalProperties": false,
+      "description": "Derivation status between the base and candidate artifacts.",
+      "properties": {
+        "basis": {
+          "description": "What the derivation status rests on.",
+          "enum": [
+            "lineage-decision",
+            "derivation-attestation",
+            "none"
+          ],
+          "type": "string"
+        },
+        "evidence": {
+          "description": "Digests of the derivation evidence.",
+          "items": {
+            "$ref": "#/$defs/Digest",
+            "description": "Digest of one derivation evidence artifact."
+          },
+          "type": "array"
+        },
+        "status": {
+          "description": "Whether derivation between base and candidate is established.",
+          "enum": [
+            "not_required",
+            "established",
+            "not_established"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "basis",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "Digest": {
+      "additionalProperties": false,
+      "description": "Core Digest over exact bytes or RFC 8785 canonical bytes.",
+      "properties": {
+        "alg": {
+          "const": "sha256",
+          "description": "Digest algorithm; v1 allows sha256 only.",
+          "type": "string"
+        },
+        "value": {
+          "description": "64 lowercase hexadecimal digest octets.",
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "alg",
+        "value"
+      ],
+      "type": "object"
+    },
+    "EffectiveLicences": {
+      "additionalProperties": false,
+      "description": "The effective licence expressions per side.",
+      "properties": {
+        "base": {
+          "description": "Effective base licence expression.",
+          "type": "string"
+        },
+        "candidate": {
+          "description": "Effective candidate licence expression.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "base",
+        "candidate"
+      ],
+      "type": "object"
+    },
+    "EvidenceRef": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "description": "A record-typed evidence reference must carry recordId; other evidence must not.",
+          "else": {
+            "not": {
+              "required": [
+                "recordId"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "mediaType": {
+                "const": "application/vnd.aibom.assessment-record+json"
+              }
+            },
+            "required": [
+              "mediaType"
+            ]
+          },
+          "then": {
+            "required": [
+              "recordId"
+            ]
+          }
+        }
+      ],
+      "description": "A digest-pinned artifact or record relied on as evidence.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the evidence artifact bytes."
+        },
+        "mediaType": {
+          "description": "IANA media type of the evidence bytes.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "recordId": {
+          "description": "Required id of the record carried as evidence.",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "role": {
+          "description": "Evidence role fixed by the contract, such as null or fit.",
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "type": "string"
+        },
+        "uri": {
+          "description": "Retrieval hint; the digest is the identity.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "digest",
+        "mediaType"
+      ],
+      "type": "object"
+    },
+    "Extensions": {
+      "additionalProperties": {
+        "additionalProperties": false,
+        "description": "One extension: a criticality flag and a free-form value.",
+        "properties": {
+          "critical": {
+            "description": "True when a consumer that does not understand the extension MUST treat the record as unsupported.",
+            "type": "boolean"
+          },
+          "value": true
+        },
+        "required": [
+          "critical",
+          "value"
+        ],
+        "type": "object"
+      },
+      "description": "Contract-defined extensions; unknown critical members make the record unsupported for a must-understand consumer.",
+      "propertyNames": {
+        "description": "Extension name as a URI.",
+        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:"
+      },
+      "type": "object"
+    },
+    "LicenceDecisionValue": {
+      "additionalProperties": false,
+      "description": "Licence decision: violation count, failed rules, derivation.",
+      "properties": {
+        "derivation": {
+          "$ref": "#/$defs/DerivationStatus",
+          "description": "Derivation status and evidence."
+        },
+        "effectiveLicences": {
+          "$ref": "#/$defs/EffectiveLicences",
+          "description": "Effective licence expressions per side."
+        },
+        "notes": {
+          "description": "Free-form producer notes.",
+          "type": "string"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "description": "Violation count and unit.",
+              "properties": {
+                "unit": {
+                  "const": "violations",
+                  "description": "Unit fixed to violations.",
+                  "type": "string"
+                },
+                "value": {
+                  "description": "Number of policy violations; null when inconclusive.",
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "value",
+                "unit"
+              ],
+              "type": "object"
+            },
+            {
+              "description": "Explicit null when the value is absent.",
+              "type": "null"
+            }
+          ],
+          "description": "Violation-count score; null when no decisive count exists."
+        },
+        "violations": {
+          "description": "Exactly the failed policy rules.",
+          "items": {
+            "$ref": "#/$defs/Violation",
+            "description": "One failed policy rule."
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "score",
+        "violations",
+        "derivation"
+      ],
+      "type": "object"
+    },
+    "Lifecycle": {
+      "additionalProperties": false,
+      "description": "Lifecycle state and supersession links for this record.",
+      "properties": {
+        "expiresAt": {
+          "description": "Optional RFC 3339 expiry timestamp.",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$",
+          "type": "string"
+        },
+        "state": {
+          "description": "active records are current; withdrawn records retract themselves.",
+          "enum": [
+            "active",
+            "withdrawn"
+          ],
+          "type": "string"
+        },
+        "supersedes": {
+          "description": "Record ids this record replaces under the same scope.",
+          "items": {
+            "description": "Id of the superseded record.",
+            "pattern": "^sha256:[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "state"
+      ],
+      "type": "object"
+    },
+    "Method": {
+      "additionalProperties": false,
+      "description": "The digest-pinned code or procedure that produced the run.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the method implementation bytes."
+        },
+        "id": {
+          "description": "URI identifying the method implementation.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        },
+        "mediaType": {
+          "description": "Optional media type of the method artifact.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "uri": {
+          "description": "Optional retrieval hint for the method implementation.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        },
+        "version": {
+          "description": "Publisher-defined method version.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "digest"
+      ],
+      "type": "object"
+    },
+    "Policy": {
+      "additionalProperties": false,
+      "description": "The criteria and effective parameters used to reach the outcome.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the exact policy artifact bytes."
+        },
+        "id": {
+          "description": "URI identifying the assessment policy artifact.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        },
+        "mediaType": {
+          "description": "Media type of the policy artifact bytes.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "parameters": {
+          "description": "Effective policy parameters; shape fixed by the contract.",
+          "type": "object"
+        },
+        "uri": {
+          "description": "Retrieval hint for the policy artifact.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        },
+        "version": {
+          "description": "Publisher-defined policy version.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "digest",
+        "parameters"
+      ],
+      "type": "object"
+    },
+    "RecordRef": {
+      "additionalProperties": false,
+      "description": "A digest-pinned reference to another assessment record.",
+      "properties": {
+        "id": {
+          "description": "Content-addressed id of the cited record.",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "mediaType": {
+          "const": "application/vnd.aibom.assessment-record+json",
+          "description": "Media type of an assessment record.",
+          "type": "string"
+        },
+        "uri": {
+          "description": "Optional retrieval hint for the cited record.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "mediaType"
+      ],
+      "type": "object"
+    },
+    "ResourceRef": {
+      "additionalProperties": false,
+      "description": "A digest-pinned input artifact consumed by the run.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the input artifact bytes."
+        },
+        "mediaType": {
+          "description": "Optional IANA media type of the input bytes.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "role": {
+          "description": "Input role fixed by the contract, such as candidate.",
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "type": "string"
+        },
+        "type": {
+          "description": "Representation type of the input artifact.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "uri": {
+          "description": "Optional retrieval hint; the digest is the identity.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "digest"
+      ],
+      "type": "object"
+    },
+    "Result": {
+      "additionalProperties": false,
+      "description": "The typed result: semantics id, version, schema, and payload.",
+      "properties": {
+        "schema": {
+          "$ref": "#/$defs/SchemaRef",
+          "description": "Optional digest-pinned schema that validates the value."
+        },
+        "type": {
+          "description": "Result type URI identifying the payload semantics.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        },
+        "typeVersion": {
+          "description": "Major.minor version of the result type.",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+          "type": "string"
+        },
+        "value": {
+          "description": "Typed payload validated by the result schema.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "typeVersion",
+        "value"
+      ],
+      "type": "object"
+    },
+    "Run": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "description": "A refusing run must carry at least one reason token.",
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "cannot_analyse",
+                  "out_of_scope"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reasons": {
+                "minItems": 1
+              }
+            },
+            "required": [
+              "reasons"
+            ]
+          }
+        }
+      ],
+      "description": "The execution record: method, inputs, status, coverage, reasons.",
+      "properties": {
+        "coverage": {
+          "$ref": "#/$defs/Coverage",
+          "description": "Population coverage of the execution."
+        },
+        "endedAt": {
+          "description": "RFC 3339 end of the execution.",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$",
+          "type": "string"
+        },
+        "inputs": {
+          "description": "Digest-pinned artifacts the method consumed.",
+          "items": {
+            "$ref": "#/$defs/ResourceRef",
+            "description": "One digest-pinned input artifact."
+          },
+          "type": "array"
+        },
+        "method": {
+          "$ref": "#/$defs/Method",
+          "description": "The method that produced this run."
+        },
+        "reasons": {
+          "description": "Reasons; required non-empty for cannot_analyse and out_of_scope.",
+          "items": {
+            "description": "Open lowercase snake-case reason token.",
+            "pattern": "^[a-z][a-z0-9_.-]*$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "startedAt": {
+          "description": "RFC 3339 start of the execution.",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$",
+          "type": "string"
+        },
+        "status": {
+          "description": "completed means the method ran; the other tokens record refusals.",
+          "enum": [
+            "completed",
+            "cannot_analyse",
+            "out_of_scope"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "method"
+      ],
+      "type": "object"
+    },
+    "SchemaRef": {
+      "additionalProperties": false,
+      "description": "A digest-pinned JSON Schema artifact reference.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the exact schema artifact bytes."
+        },
+        "uri": {
+          "description": "$id of the JSON Schema that validates the value.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        },
+        "version": {
+          "description": "Schema version, independent of the result type.",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "version",
+        "digest"
+      ],
+      "type": "object"
+    },
+    "Subject": {
+      "additionalProperties": false,
+      "description": "A digest-bound artifact the record is about; binding compares (role, type, digest).",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest",
+          "description": "Digest over the subject's representation bytes."
+        },
+        "locator": {
+          "description": "Optional retrieval hint; never a substitute for the digest.",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "type": "string"
+        },
+        "mediaType": {
+          "description": "Optional IANA media type of the bytes.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "role": {
+          "description": "The subject's function in the assessment, such as tested.",
+          "pattern": "^[a-z][a-z0-9_.-]*$",
+          "type": "string"
+        },
+        "type": {
+          "description": "Representation type: what the digest covers, e.g. rep:manifest.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "type",
+        "digest"
+      ],
+      "type": "object"
+    },
+    "Violation": {
+      "additionalProperties": false,
+      "description": "One licence-policy rule violation.",
+      "properties": {
+        "base": {
+          "description": "Effective base licence expression.",
+          "type": "string"
+        },
+        "candidate": {
+          "description": "Effective candidate licence expression.",
+          "type": "string"
+        },
+        "rule": {
+          "description": "Policy rule that failed.",
+          "enum": [
+            "candidate_denied",
+            "candidate_not_allowed",
+            "pair_not_compatible",
+            "restrictive_to_permissive"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule",
+        "base",
+        "candidate"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://example.org/schemas/aibom/licence-decision/v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Licence decision: violation count, failed rules, derivation.",
+  "properties": {
+    "derivation": {
+      "$ref": "#/$defs/DerivationStatus",
+      "description": "Derivation status and evidence."
+    },
+    "effectiveLicences": {
+      "$ref": "#/$defs/EffectiveLicences",
+      "description": "Effective licence expressions per side."
+    },
+    "notes": {
+      "description": "Free-form producer notes.",
+      "type": "string"
+    },
+    "score": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "description": "Violation count and unit.",
+          "properties": {
+            "unit": {
+              "const": "violations",
+              "description": "Unit fixed to violations.",
+              "type": "string"
+            },
+            "value": {
+              "description": "Number of policy violations; null when inconclusive.",
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "value",
+            "unit"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Explicit null when the value is absent.",
+          "type": "null"
+        }
+      ],
+      "description": "Violation-count score; null when no decisive count exists."
+    },
+    "violations": {
+      "description": "Exactly the failed policy rules.",
+      "items": {
+        "$ref": "#/$defs/Violation",
+        "description": "One failed policy rule."
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "score",
+    "violations",
+    "derivation"
+  ],
+  "title": "Licence decision result.value",
+  "type": "object"
+}

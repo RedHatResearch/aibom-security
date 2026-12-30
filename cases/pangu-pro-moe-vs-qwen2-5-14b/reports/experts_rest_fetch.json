@@ -1,0 +1,190 @@
+{
+ "schema": "pangu-experts-rest-merge-1",
+ "node": "wave5-expert-full-coverage",
+ "generated_utc": "2026-12-29T17:40:35Z",
+ "plan": "wave5/plan_subject_experts_rest.json",
+ "plan_bytes": 110981283840,
+ "layers": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45
+ ],
+ "merged_bytes": 110981283840,
+ "n_shards": 26,
+ "per_shard": [
+  {
+   "shard": "model-00002-of-00029.safetensors",
+   "new_bytes": 2422210560,
+   "n_new_windows": 1
+  },
+  {
+   "shard": "model-00003-of-00029.safetensors",
+   "new_bytes": 4404019200,
+   "n_new_windows": 3
+  },
+  {
+   "shard": "model-00004-of-00029.safetensors",
+   "new_bytes": 4404019200,
+   "n_new_windows": 3
+  },
+  {
+   "shard": "model-00005-of-00029.safetensors",
+   "new_bytes": 4624220160,
+   "n_new_windows": 2
+  },
+  {
+   "shard": "model-00006-of-00029.safetensors",
+   "new_bytes": 4459069440,
+   "n_new_windows": 2
+  },
+  {
+   "shard": "model-00007-of-00029.safetensors",
+   "new_bytes": 4404019200,
+   "n_new_windows": 3
+  },
+  {
+   "shard": "model-00008-of-00029.safetensors",
+   "new_bytes": 4404019200,
+   "n_new_windows": 3
+  },
+  {
+   "shard": "model-00009-of-00029.safetensors",
+   "new_bytes": 4706795520,
+   "n_new_windows": 2
+  },
+  {
+   "shard": "model-00010-of-00029.safetensors",
+   "new_bytes": 4404019200,
+   "n_new_windows": 3
+  },
+  {
+   "shard": "model-00011-of-00029.safetensors",
+   "new_bytes": 4404019200,
+   "n_new_windows": 3
+  },
+  {
+   "shard": "model-00012-of-00029.safetensors",
+   "new_bytes": 4706795520,
+   "n_new_windows": 2
+  },
+  {
+   "shard": "model-00013-of-00029.safetensors",
+   "new_bytes": 4404019200,
+   "n_new_windows": 3
+  },
+  {
+   "shard": "model-00014-of-00029.safetensors",
+   "new_bytes": 3743416320,
+   "n_new_windows": 2
+  },
+  {
+   "shard": "model-00016-of-00029.safetensors",
+   "new_bytes": 4459069440,
+   "n_new_windows": 2
+  },
+  {
+   "shard": "model-00017-of-00029.safetensors",
+   "new_bytes": 4404019200,
+   "n_new_windows": 3
+  },
+  {
+   "shard": "model-00018-of-00029.safetensors",
+   "new_bytes": 4404019200,
+   "n_new_windows": 3
+  },
+  {
+   "shard": "model-00019-of-00029.safetensors",
+   "new_bytes": 4706795520,
+   "n_new_windows": 2
+  },
+  {
+   "shard": "model-00020-of-00029.safetensors",
+   "new_bytes": 4404019200,
+   "n_new_windows": 3
+  },
+  {
+   "shard": "model-00021-of-00029.safetensors",
+   "new_bytes": 4404019200,
+   "n_new_windows": 3
+  },
+  {
+   "shard": "model-00022-of-00029.safetensors",
+   "new_bytes": 4706795520,
+   "n_new_windows": 2
+  },
+  {
+   "shard": "model-00023-of-00029.safetensors",
+   "new_bytes": 4404019200,
+   "n_new_windows": 3
+  },
+  {
+   "shard": "model-00024-of-00029.safetensors",
+   "new_bytes": 4404019200,
+   "n_new_windows": 3
+  },
+  {
+   "shard": "model-00025-of-00029.safetensors",
+   "new_bytes": 4624220160,
+   "n_new_windows": 2
+  },
+  {
+   "shard": "model-00026-of-00029.safetensors",
+   "new_bytes": 4459069440,
+   "n_new_windows": 2
+  },
+  {
+   "shard": "model-00027-of-00029.safetensors",
+   "new_bytes": 4404019200,
+   "n_new_windows": 3
+  },
+  {
+   "shard": "model-00028-of-00029.safetensors",
+   "new_bytes": 1706557440,
+   "n_new_windows": 1
+  }
+ ],
+ "verification": "staged per-window sha256 re-verified at merge; coverage: every rest-layer expert tensor span inside one recorded window",
+ "coverage_check": {
+  "n_tensors_checked": 8064,
+  "problems": []
+ }
+}

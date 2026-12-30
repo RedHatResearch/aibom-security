@@ -1,0 +1,181 @@
+{
+  "claim": {
+    "asserter": "https://example.org/publisher",
+    "id": "licence-claim-1",
+    "parameters": {
+      "acceptedBases": [
+        "declared",
+        "normalized"
+      ],
+      "acceptedSourceKinds": [
+        "hub-metadata",
+        "licence-file",
+        "spdx-document",
+        "bom"
+      ],
+      "baseRole": "base",
+      "candidateRole": "candidate",
+      "derivation": {
+        "relation": "descent",
+        "required": true
+      }
+    },
+    "predicate": "urn:aibom:claim:licence-permits-derivative:1",
+    "source": {
+      "digest": {
+        "alg": "sha256",
+        "value": "0fff682aa3ce8bb13a9957739a2ec4e70bfd0f495f9114bc89be3697d65e0443"
+      },
+      "mediaType": "text/markdown",
+      "role": "claim-source",
+      "uri": "https://example.org/models/candidate/README.md"
+    }
+  },
+  "contract": {
+    "digest": {
+      "alg": "sha256",
+      "value": "1ea1d94a335ee90091a23835d281117cfa09af5841ab078b405b20dfa9e24110"
+    },
+    "id": "urn:aibom:contract:licence:1",
+    "mediaType": "application/json",
+    "version": "1.0"
+  },
+  "decision": {
+    "coverage": {
+      "examined": 2,
+      "total": 2,
+      "unit": "sources"
+    },
+    "outcome": "contradicted",
+    "reasons": [
+      "restrictive_to_permissive"
+    ]
+  },
+  "envelope": "urn:aibom:assessment-record:1",
+  "envelopeVersion": "1.0",
+  "evidence": [
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "0fff682aa3ce8bb13a9957739a2ec4e70bfd0f495f9114bc89be3697d65e0443"
+      },
+      "mediaType": "text/markdown",
+      "role": "claim-source",
+      "uri": "https://example.org/models/candidate/README.md"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "bf7777e818b4a3e37bed97c3f62b151bb3eee5f1485bd842e54101af658c3bd5"
+      },
+      "mediaType": "application/vnd.aibom.derivation-attestation+json",
+      "role": "derivation-attestation",
+      "uri": "https://example.org/attestations/derivation.json"
+    }
+  ],
+  "id": "sha256:252d0d89259e9924cf8b0dd4620f53baf5236732a326fff6537b80ea3276f98d",
+  "issuedAt": "2026-12-20T10:00:00Z",
+  "issuer": "https://example.org/policy-service",
+  "kind": "decision",
+  "lifecycle": {
+    "expiresAt": "2027-12-20T10:00:00Z",
+    "state": "active"
+  },
+  "observations": [
+    {
+      "id": "sha256:7a51e0bfa365878bcb9670c6a5f01e5510f8f182ac454022eb84ba83d90d87b5",
+      "mediaType": "application/vnd.aibom.assessment-record+json",
+      "uri": "urn:aibom:record:sha256:7a51e0bfa365878bcb9670c6a5f01e5510f8f182ac454022eb84ba83d90d87b5"
+    }
+  ],
+  "policy": {
+    "digest": {
+      "alg": "sha256",
+      "value": "2844d66c68c47900cbe804edb9201055de2e59ffd40936320539fb5c9f8b1b91"
+    },
+    "id": "urn:example:policy:licence-gate:1",
+    "parameters": {
+      "allowed": [
+        "Apache-2.0",
+        "MIT"
+      ],
+      "compatiblePairs": [],
+      "denied": [
+        "GPL-3.0-only",
+        "AGPL-3.0-only"
+      ],
+      "permissive": [
+        "MIT",
+        "Apache-2.0",
+        "BSD-2-Clause",
+        "BSD-3-Clause"
+      ],
+      "restrictive": [
+        "CC-BY-NC-4.0",
+        "CC-BY-NC-SA-4.0",
+        "CC-BY-SA-4.0",
+        "GPL-3.0-only",
+        "AGPL-3.0-only"
+      ]
+    },
+    "uri": "https://example.org/aibom/policies/licence-policy-1.0.json",
+    "version": "1.0"
+  },
+  "result": {
+    "schema": {
+      "digest": {
+        "alg": "sha256",
+        "value": "c7989adbe9b1e12cd87a22b345981e3c27afe911d2d2b0a69ca1c1b961eebf9b"
+      },
+      "uri": "https://example.org/schemas/aibom/licence-decision/v1",
+      "version": "1.0"
+    },
+    "type": "urn:aibom:result:licence-decision:1",
+    "typeVersion": "1.0",
+    "value": {
+      "derivation": {
+        "basis": "derivation-attestation",
+        "evidence": [
+          {
+            "alg": "sha256",
+            "value": "bf7777e818b4a3e37bed97c3f62b151bb3eee5f1485bd842e54101af658c3bd5"
+          }
+        ],
+        "status": "established"
+      },
+      "effectiveLicences": {
+        "base": "CC-BY-NC-4.0",
+        "candidate": "Apache-2.0"
+      },
+      "score": {
+        "unit": "violations",
+        "value": 1
+      },
+      "violations": [
+        {
+          "base": "CC-BY-NC-4.0",
+          "candidate": "Apache-2.0",
+          "rule": "restrictive_to_permissive"
+        }
+      ]
+    }
+  },
+  "subjects": [
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "f86ea5133a0ea90678e29a7cbaed12b451fbbd211725b984ee03a6c6c52f4244"
+      },
+      "role": "base",
+      "type": "rep:manifest"
+    },
+    {
+      "digest": {
+        "alg": "sha256",
+        "value": "2ae203b0ef86ceb95fe50587cd76ab75fc4528359df1283948c29cf98f4ea264"
+      },
+      "role": "candidate",
+      "type": "rep:manifest"
+    }
+  ]
+}

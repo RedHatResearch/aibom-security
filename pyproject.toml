@@ -49,6 +49,7 @@ addopts = "--import-mode=importlib"
 markers = ["network: tests that require Hugging Face Hub network access"]
 
 [tool.ruff]
+extend-exclude = ["cases"]
 line-length = 100
 target-version = "py312"
 src = ["verifier/src", "cli/src", "server/src", "provenancebench/src", "brain/src"]

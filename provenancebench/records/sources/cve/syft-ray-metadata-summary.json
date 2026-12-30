@@ -1,0 +1,10 @@
+{
+  "name": "ray",
+  "version": "2.49.1",
+  "requiresPython": ">=3.9",
+  "requiresDist_count": 252,
+  "topLevelPackages": [
+    "ray"
+  ],
+  "sitePackagesRootPath": "/usr/local/lib/python3.12/dist-packages"
+}

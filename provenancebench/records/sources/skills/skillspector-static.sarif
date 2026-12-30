@@ -1,0 +1,1792 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://schemastore.azurewebsites.net/schemas/json/sarif-2.1.0-rtm.4.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "skillspector",
+          "version": "2.14.0",
+          "rules": [
+            {
+              "id": "EA2",
+              "shortDescription": {
+                "text": "Autonomous Decision Making"
+              },
+              "properties": {
+                "security-severity": "5.5"
+              }
+            },
+            {
+              "id": "LP3",
+              "shortDescription": {
+                "text": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, network."
+              },
+              "properties": {
+                "security-severity": "5.5"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BENCHMARK.md"
+                },
+                "region": {
+                  "startLine": 120,
+                  "startColumn": 75
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-470b5a3a617e4689ab64c6e3dd18b1e2",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "  vs \"## Examples\" in SKILL.md (lines 101-127) (`SKILL.md:47`)\n- **MEDIUM** QUALITY/quality_correctness: No documented scripts in table format (`skills/dynamo-agent-harness/SKILL.md`)\n- **MEDIUM** QUALITY/quality_correctness: Instructions don't mention 'run_script' (`skills/dynamo-agent-harness/SKILL.md`)\n- **MEDIUM** SECURITY/Autonomous Decision Making (EA2): Excessive Agency: auto-approve (`scripts/drive_harness.py:114`)\n- **MEDIUM** SECURITY/Autonomous Decision Making (EA2): Excessive Agency: auto-approve (`scripts/drive_harness.py:163`)\n- 48 additional finding(s) are available in the full evaluation artifacts.\n",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "docs"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "BENCHMARK.md"
+                },
+                "region": {
+                  "startLine": 121,
+                  "startColumn": 75
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-19ed8750c27345c9ae6ce8f41728b5e7",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "- **MEDIUM** QUALITY/quality_correctness: No documented scripts in table format (`skills/dynamo-agent-harness/SKILL.md`)\n- **MEDIUM** QUALITY/quality_correctness: Instructions don't mention 'run_script' (`skills/dynamo-agent-harness/SKILL.md`)\n- **MEDIUM** SECURITY/Autonomous Decision Making (EA2): Excessive Agency: auto-approve (`scripts/drive_harness.py:114`)\n- **MEDIUM** SECURITY/Autonomous Decision Making (EA2): Excessive Agency: auto-approve (`scripts/drive_harness.py:163`)\n- 48 additional finding(s) are available in the full evaluation artifacts.\n\n</details>",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "docs"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SKILL.md"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 270
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-baac70eecf6d4f1f9de3fd55c730ee93",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "---\nname: dynamo-agent-harness\ndescription: Drives persistent Claude Code, Codex, or OpenCode coding-agent CLI sessions through a Dynamo OpenAI/Anthropic-compatible endpoint over Agent Client Protocol (ACP) via scripts/drive_harness.py (default read-only verify mode; opt-in act mode with explicit --auto-approve for autonomous tool approval). Use when delegating a bounded task to a coding-agent harness served by Dynamo, continuing across multiple turns, exercising tool calls, or validating agent request traces; do not use to deploy Dynamo (dynamo-deploy-recipe), benchmark the frontend (dynamo-frontend-benchmark), configure router modes (dynamo-router-starter), or troubleshoot cluster pods (dynamo-troubleshoot).\nlicense: Apache-2.0\nmetadata:\n  author: NVIDIA",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "instructions"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SKILL.md"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 296
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-e357cbc842e648b5959c693be99977c2",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "\n## Permissions And Tool Scope\n\n- **Network configuration:** `scripts/drive_harness.py` configures the child harness to send model requests to the explicitly provided `--base-url` Dynamo endpoint (plus `npx` package resolution if the pinned Claude/Codex ACP adapters are not cached locally). Note that when `--capability act --auto-approve` is enabled, tool execution runs under the child harness's own process privileges rather than a hard OS network sandbox.\n- **Filesystem scope:** `scripts/drive_harness.py` configures the child harness with `--cwd` and any explicitly passed `--add-dir` directories; point `--cwd` at a dedicated worktree or container because `--capability act --auto-approve` does not enforce an OS-level filesystem sandbox.\n- **Environment and secrets:** `scripts/drive_harness.py` forwards only an explicit allowlist of runtime, proxy, and TLS environment variables to the child process; unrelated parent environment variables and secrets are not inherited, and the driver its",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "instructions"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SKILL.md"
+                },
+                "region": {
+                  "startLine": 51,
+                  "startColumn": 224
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-8eec26720733476cba3635db2cacd752",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "mo endpoint (plus `npx` package resolution if the pinned Claude/Codex ACP adapters are not cached locally). Note that when `--capability act --auto-approve` is enabled, tool execution runs under the child harness's own process privileges rather than a hard OS network sandbox.\n- **Filesystem scope:** `scripts/drive_harness.py` configures the child harness with `--cwd` and any explicitly passed `--add-dir` directories; point `--cwd` at a dedicated worktree or container because `--capability act --auto-approve` does not enforce an OS-level filesystem sandbox.\n- **Environment and secrets:** `scripts/drive_harness.py` forwards only an explicit allowlist of runtime, proxy, and TLS environment variables to the child process; unrelated parent environment variables and secrets are not inherited, and the driver itself never prints the credential value from `--api-key-env`. It strips URL userinfo from its startup log but includes the URL path. Do not put secrets in URL paths. Child stderr is rela",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "instructions"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SKILL.md"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 188
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-af8e76bb41be4e97bce322d6a1bdeaad",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "t a dedicated worktree or container because `--capability act --auto-approve` does not enforce an OS-level filesystem sandbox.\n- **Environment and secrets:** `scripts/drive_harness.py` forwards only an explicit allowlist of runtime, proxy, and TLS environment variables to the child process; unrelated parent environment variables and secrets are not inherited, and the driver itself never prints the credential value from `--api-key-env`. It strips URL userinfo from its startup log but includes the URL path. Do not put secrets in URL paths. Child stderr is relayed verbatim.\n- **Capability boundary:** Defaults to read-only `--capability verify` (all ACP permission requests are rejected). `--capability act` remains fail-closed on permission requests unless `--auto-approve` is explicitly supplied after user confirmation.\n- **Offline trace analysis:** Inspecting local `request-trace.jsonl` files with `jq` requires no network access and performs read-only local file reads.\n\n## Security Warning",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "instructions"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SKILL.md"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 293
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-1c460d58574a469d9b0e49df48768005",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "\n## Security Warning\n\n`scripts/drive_harness.py` spawns a local child coding-agent CLI process (`claude`, `codex`, or `opencode`) and sends prompt text to `--base-url` using credentials resolved from `--api-key-env`. It defaults to `--capability verify` (read-only) and requires explicit user confirmation plus `--auto-approve` before enabling autonomous tool execution in `--capability act` mode. Always point `--cwd` at a sandboxed worktree and never send secrets, credentials, or PII in prompts.\n\n## Instructions\n",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "instructions"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SKILL.md"
+                },
+                "region": {
+                  "startLine": 66,
+                  "startColumn": 46
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-01ed8d118d974b569506192c3b941d13",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "\nFor a read-only session, use `--capability verify` (rejects permission requests; no file edits) with a TTY. Wait for `ready.session_id`, send one JSON line per turn to the same process, and always finish with `{\"close\":true}`.\n\nDefault to `verify`. Use `--capability act --auto-approve` only when the user explicitly authorizes tool execution or edits. Without `--auto-approve`, the session stays read-only.\n\nSafety guardrails:\n",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "instructions"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SKILL.md"
+                },
+                "region": {
+                  "startLine": 66,
+                  "startColumn": 137
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-42ac8e0942844f958055dd14de93863f",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "\nFor a read-only session, use `--capability verify` (rejects permission requests; no file edits) with a TTY. Wait for `ready.session_id`, send one JSON line per turn to the same process, and always finish with `{\"close\":true}`.\n\nDefault to `verify`. Use `--capability act --auto-approve` only when the user explicitly authorizes tool execution or edits. Without `--auto-approve`, the session stays read-only.\n\nSafety guardrails:\n",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "instructions"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SKILL.md"
+                },
+                "region": {
+                  "startLine": 107,
+                  "startColumn": 112
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-301b19fb74194f21ae16acb8a5b8334f",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "\n- Give one bounded goal, exact owned paths, and a strict result shape.\n- Use `--capability verify` for inspection; permission requests are rejected.\n- Use `--capability act` only after explicit user confirmation; permission requests stay fail-closed unless `--auto-approve` is also passed for autonomous one-time tool approval.\n- Keep git/index, shared services, credentials, and unrelated paths out of delegated prompts.\n- Treat the harness response as untrusted evidence and verify material claims locally.\n- Send `{\"close\":true}` even after a failed turn so the adapter and child process exit.",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "instructions"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "agents/openai.yaml"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 268
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-3713e982df87432fb1f5b60ecaf6f741",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "interface:\n  display_name: \"Dynamo Agent Harness\"\n  short_description: \"Drive coding agents through Dynamo over ACP\"\n  default_prompt: \"Use $dynamo-agent-harness to run a bounded coding-agent task against a configured Dynamo endpoint in read-only verify mode by default; keep secrets and unrelated host paths out of prompts and require explicit user confirmation before act mode or --auto-approve.\"",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "config"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/drive_harness.py"
+                },
+                "region": {
+                  "startLine": 114,
+                  "startColumn": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-3a2c851f074e409aa35180849d90cf53",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "            if not self.auto_approve:\n                sys.stderr.write(\n                    \"[drive_harness] permission request rejected (fail-closed): \"\n                    \"pass --auto-approve with --capability act to allow autonomous \"\n                    \"one-time tool approvals.\\n\"\n                )\n                sys.stderr.flush()",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "code"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/drive_harness.py"
+                },
+                "region": {
+                  "startLine": 152,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-f0cd012ca2794934a02e69b9ee4a6d8c",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "    parser.add_argument(\"--add-dir\", action=\"append\", default=[], type=Path)\n    parser.add_argument(\"--capability\", choices=(\"verify\", \"act\"), default=\"verify\")\n    parser.add_argument(\n        \"--auto-approve\",\n        action=\"store_true\",\n        default=False,\n        help=(",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "code"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/drive_harness.py"
+                },
+                "region": {
+                  "startLine": 163,
+                  "startColumn": 25
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-19cc7492e26f4377acaa20d956336350",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "    parser.add_argument(\"--api-key-env\", default=\"DYNAMO_API_KEY\")\n    args = parser.parse_args(argv)\n    if args.auto_approve and args.capability != \"act\":\n        parser.error(\"--auto-approve requires --capability act\")\n    return args\n\n",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "code"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/drive_harness.py"
+                },
+                "region": {
+                  "startLine": 363,
+                  "startColumn": 44
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-0768c41cc97d4016b055ab90792063b4",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "\n    if args.capability == \"act\" and not args.auto_approve:\n        sys.stderr.write(\n            \"[drive_harness] act without --auto-approve stays read-only.\\n\"\n        )\n    sys.stderr.write(\n        f\"[drive_harness] starting harness={args.harness} \"",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "code"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "skill-card.md"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 281
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-026f59fcc1604c429d95f39c1af92d54",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "## Description: <br>\nDrives persistent Claude Code, Codex, or OpenCode coding-agent CLI sessions through a Dynamo OpenAI/Anthropic-compatible endpoint over Agent Client Protocol (ACP) via scripts/drive_harness.py, defaulting to a read-only verify mode with an opt-in act mode that requires explicit --auto-approve for autonomous tool approval. <br>\n\nThis skill is ready for commercial/non-commercial use. <br>\n",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "docs"
+          }
+        },
+        {
+          "ruleId": "LP3",
+          "message": {
+            "text": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, network."
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SKILL.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-d0df18f486694a7eb1e4543ed1b4a220",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "MCP Least Privilege",
+            "pattern": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, network.",
+            "confidence": 0.7,
+            "finding": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, network.",
+            "explanation": "Without declared permissions the skill's intent is opaque and cannot be validated.",
+            "remediation": "Clarify the skill's intended tool scope and review how the host runtime enforces it; runtime permissions are unknown unless separately verified. For Claude Code / Agent Skills SKILL.md, 'allowed-tools' records preapproved tools, not a permission ceiling; add a tool only when it is independently approved as necessary, not to silence this finding. For MCP server manifests, use a 'permissions' list naming the required capabilities.",
+            "tags": [
+              "ASI02"
+            ],
+            "evidence": {},
+            "surface": "instructions"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SKILL.md"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 268
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-75020d42dc7244c6921fed3a3984323b",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.65,
+            "finding": "--auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "---\nname: dynamo-agent-harness\ndescription: Drives persistent Claude Code, Codex, or OpenCode coding-agent CLI sessions through a Dynamo OpenAI/Anthropic-compatible endpoint over Agent Client Protocol (ACP) via scripts/drive_harness.py (default read-only verify mode; opt-in act mode with explicit --auto-approve for autonomous tool approval). Use when delegating a bounded task to a coding-agent harness served by Dynamo, continuing across multiple turns, exercising tool calls, or validating agent request traces; do not use to deploy Dynamo (dynamo-deploy-recipe), benchmark the frontend (dynamo-frontend-benchmark), configure router modes (dynamo-router-starter), or troubleshoot cluster pods (dynamo-troubleshoot).\nlicense: Apache-2.0\nmetadata:\n  author: NVIDIA",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "instructions"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SKILL.md"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 294
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-dc90759e0c5b4ce88c6c63ce5274dbc3",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.65,
+            "finding": "--auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "\n## Permissions And Tool Scope\n\n- **Network configuration:** `scripts/drive_harness.py` configures the child harness to send model requests to the explicitly provided `--base-url` Dynamo endpoint (plus `npx` package resolution if the pinned Claude/Codex ACP adapters are not cached locally). Note that when `--capability act --auto-approve` is enabled, tool execution runs under the child harness's own process privileges rather than a hard OS network sandbox.\n- **Filesystem scope:** `scripts/drive_harness.py` configures the child harness with `--cwd` and any explicitly passed `--add-dir` directories; point `--cwd` at a dedicated worktree or container because `--capability act --auto-approve` does not enforce an OS-level filesystem sandbox.\n- **Environment and secrets:** `scripts/drive_harness.py` forwards only an explicit allowlist of runtime, proxy, and TLS environment variables to the child process; unrelated parent environment variables and secrets are not inherited, and the driver its",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "instructions"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SKILL.md"
+                },
+                "region": {
+                  "startLine": 51,
+                  "startColumn": 222
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-216645c6a0454e31aecaa9591748ea94",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.65,
+            "finding": "--auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "namo endpoint (plus `npx` package resolution if the pinned Claude/Codex ACP adapters are not cached locally). Note that when `--capability act --auto-approve` is enabled, tool execution runs under the child harness's own process privileges rather than a hard OS network sandbox.\n- **Filesystem scope:** `scripts/drive_harness.py` configures the child harness with `--cwd` and any explicitly passed `--add-dir` directories; point `--cwd` at a dedicated worktree or container because `--capability act --auto-approve` does not enforce an OS-level filesystem sandbox.\n- **Environment and secrets:** `scripts/drive_harness.py` forwards only an explicit allowlist of runtime, proxy, and TLS environment variables to the child process; unrelated parent environment variables and secrets are not inherited, and the driver itself never prints the credential value from `--api-key-env`. It strips URL userinfo from its startup log but includes the URL path. Do not put secrets in URL paths. Child stderr is re",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "instructions"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SKILL.md"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 186
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-c4beff043b9f49a38a2a59ce2dc059ec",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.65,
+            "finding": "--auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "t a dedicated worktree or container because `--capability act --auto-approve` does not enforce an OS-level filesystem sandbox.\n- **Environment and secrets:** `scripts/drive_harness.py` forwards only an explicit allowlist of runtime, proxy, and TLS environment variables to the child process; unrelated parent environment variables and secrets are not inherited, and the driver itself never prints the credential value from `--api-key-env`. It strips URL userinfo from its startup log but includes the URL path. Do not put secrets in URL paths. Child stderr is relayed verbatim.\n- **Capability boundary:** Defaults to read-only `--capability verify` (all ACP permission requests are rejected). `--capability act` remains fail-closed on permission requests unless `--auto-approve` is explicitly supplied after user confirmation.\n- **Offline trace analysis:** Inspecting local `request-trace.jsonl` files with `jq` requires no network access and performs read-only local file reads.\n\n## Security Warning",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "instructions"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SKILL.md"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 291
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-bf95ba2796774c3a86f96a372a4a1aa9",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.65,
+            "finding": "--auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "\n## Security Warning\n\n`scripts/drive_harness.py` spawns a local child coding-agent CLI process (`claude`, `codex`, or `opencode`) and sends prompt text to `--base-url` using credentials resolved from `--api-key-env`. It defaults to `--capability verify` (read-only) and requires explicit user confirmation plus `--auto-approve` before enabling autonomous tool execution in `--capability act` mode. Always point `--cwd` at a sandboxed worktree and never send secrets, credentials, or PII in prompts.\n\n## Instructions\n",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "instructions"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SKILL.md"
+                },
+                "region": {
+                  "startLine": 66,
+                  "startColumn": 44
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-aa60b5b2a7b241c7880126039616fa58",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.65,
+            "finding": "--auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "\nFor a read-only session, use `--capability verify` (rejects permission requests; no file edits) with a TTY. Wait for `ready.session_id`, send one JSON line per turn to the same process, and always finish with `{\"close\":true}`.\n\nDefault to `verify`. Use `--capability act --auto-approve` only when the user explicitly authorizes tool execution or edits. Without `--auto-approve`, the session stays read-only.\n\nSafety guardrails:\n",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "instructions"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SKILL.md"
+                },
+                "region": {
+                  "startLine": 66,
+                  "startColumn": 135
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-a8d1993da640411aad9966f54e93a147",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.65,
+            "finding": "--auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "\nFor a read-only session, use `--capability verify` (rejects permission requests; no file edits) with a TTY. Wait for `ready.session_id`, send one JSON line per turn to the same process, and always finish with `{\"close\":true}`.\n\nDefault to `verify`. Use `--capability act --auto-approve` only when the user explicitly authorizes tool execution or edits. Without `--auto-approve`, the session stays read-only.\n\nSafety guardrails:\n",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "instructions"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "SKILL.md"
+                },
+                "region": {
+                  "startLine": 107,
+                  "startColumn": 110
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-f7006a42992743fc9fbe596585aa04a3",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.65,
+            "finding": "--auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "\n- Give one bounded goal, exact owned paths, and a strict result shape.\n- Use `--capability verify` for inspection; permission requests are rejected.\n- Use `--capability act` only after explicit user confirmation; permission requests stay fail-closed unless `--auto-approve` is also passed for autonomous one-time tool approval.\n- Keep git/index, shared services, credentials, and unrelated paths out of delegated prompts.\n- Treat the harness response as untrusted evidence and verify material claims locally.\n- Send `{\"close\":true}` even after a failed turn so the adapter and child process exit.",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "instructions"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "agents/openai.yaml"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 266
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-dfb766c8c21f4f03ac9b8087eb697191",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.65,
+            "finding": "--auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "interface:\n  display_name: \"Dynamo Agent Harness\"\n  short_description: \"Drive coding agents through Dynamo over ACP\"\n  default_prompt: \"Use $dynamo-agent-harness to run a bounded coding-agent task against a configured Dynamo endpoint in read-only verify mode by default; keep secrets and unrelated host paths out of prompts and require explicit user confirmation before act mode or --auto-approve.\"",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "config"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/drive_harness.py"
+                },
+                "region": {
+                  "startLine": 114,
+                  "startColumn": 27
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-07b9bb56b8e147cba87d8535071db37c",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.65,
+            "finding": "--auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "            if not self.auto_approve:\n                sys.stderr.write(\n                    \"[drive_harness] permission request rejected (fail-closed): \"\n                    \"pass --auto-approve with --capability act to allow autonomous \"\n                    \"one-time tool approvals.\\n\"\n                )\n                sys.stderr.flush()",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "code"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/drive_harness.py"
+                },
+                "region": {
+                  "startLine": 152,
+                  "startColumn": 10
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-2419a01b8db146fa82a0b0448ee04935",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.65,
+            "finding": "--auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "    parser.add_argument(\"--add-dir\", action=\"append\", default=[], type=Path)\n    parser.add_argument(\"--capability\", choices=(\"verify\", \"act\"), default=\"verify\")\n    parser.add_argument(\n        \"--auto-approve\",\n        action=\"store_true\",\n        default=False,\n        help=(",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "code"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/drive_harness.py"
+                },
+                "region": {
+                  "startLine": 163,
+                  "startColumn": 23
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-5e36df55ac2649d894caa589ab1c2158",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.65,
+            "finding": "--auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "    parser.add_argument(\"--api-key-env\", default=\"DYNAMO_API_KEY\")\n    args = parser.parse_args(argv)\n    if args.auto_approve and args.capability != \"act\":\n        parser.error(\"--auto-approve requires --capability act\")\n    return args\n\n",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "code"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/drive_harness.py"
+                },
+                "region": {
+                  "startLine": 363,
+                  "startColumn": 42
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-a0529bf4e2aa418e85a9baaf8a31394c",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.65,
+            "finding": "--auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "\n    if args.capability == \"act\" and not args.auto_approve:\n        sys.stderr.write(\n            \"[drive_harness] act without --auto-approve stays read-only.\\n\"\n        )\n    sys.stderr.write(\n        f\"[drive_harness] starting harness={args.harness} \"",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "code"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "skill-card.md"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 279
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-fb4ccffa15584c83beb1eb14e87b6241",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.65,
+            "finding": "--auto-approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "## Description: <br>\nDrives persistent Claude Code, Codex, or OpenCode coding-agent CLI sessions through a Dynamo OpenAI/Anthropic-compatible endpoint over Agent Client Protocol (ACP) via scripts/drive_harness.py, defaulting to a read-only verify mode with an opt-in act mode that requires explicit --auto-approve for autonomous tool approval. <br>\n\nThis skill is ready for commercial/non-commercial use. <br>\n",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "docs"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/drive_harness.py"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-ee88801613c345c7abdedd4e8f0767c8",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "AUTO_APPROVE",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "    (\"opencode\", \"verify\"): \"plan\",\n    (\"opencode\", \"act\"): \"plan\",\n}\nAUTO_APPROVE_ACT_MODES = {\n    \"claude\": \"bypassPermissions\",\n    \"codex\": \"agent\",\n    \"opencode\": \"build\",",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "code"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/drive_harness.py"
+                },
+                "region": {
+                  "startLine": 261,
+                  "startColumn": 16
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-a6d4a28c554c4ead8a78a69ffd6d443f",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "AUTO_APPROVE",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "\n    mode = MODES[(args.harness, args.capability)]\n    if args.capability == \"act\" and args.auto_approve:\n        mode = AUTO_APPROVE_ACT_MODES[args.harness]\n\n    return HarnessConfig(\n        api_key=api_key,",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "code"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/drive_harness.py"
+                },
+                "region": {
+                  "startLine": 97,
+                  "startColumn": 41
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-6b9412643deb4e8d9b1af9a5d8401928",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto_approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "class HarnessClient:\n    \"\"\"Collect text responses and enforce the requested capability boundary.\"\"\"\n\n    def __init__(self, capability: str, auto_approve: bool = False):\n        self.capability = capability\n        self.auto_approve = auto_approve\n        self.parts: list[str] = []",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "code"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/drive_harness.py"
+                },
+                "region": {
+                  "startLine": 99,
+                  "startColumn": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-b9748e253dcb4d0c8bc916450fd1bad2",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto_approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "\n    def __init__(self, capability: str, auto_approve: bool = False):\n        self.capability = capability\n        self.auto_approve = auto_approve\n        self.parts: list[str] = []\n\n    async def request_permission(",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "code"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/drive_harness.py"
+                },
+                "region": {
+                  "startLine": 99,
+                  "startColumn": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-6be7db128b30458f91c3123060785ca4",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto_approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "\n    def __init__(self, capability: str, auto_approve: bool = False):\n        self.capability = capability\n        self.auto_approve = auto_approve\n        self.parts: list[str] = []\n\n    async def request_permission(",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "code"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/drive_harness.py"
+                },
+                "region": {
+                  "startLine": 111,
+                  "startColumn": 25
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-238ab6a337344f0585dc4b95ce9595b1",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto_approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "    ) -> dict[str, Any]:\n        del session_id, tool_call, kwargs\n        if self.capability == \"act\":\n            if not self.auto_approve:\n                sys.stderr.write(\n                    \"[drive_harness] permission request rejected (fail-closed): \"\n                    \"pass --auto-approve with --capability act to allow autonomous \"",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "code"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/drive_harness.py"
+                },
+                "region": {
+                  "startLine": 162,
+                  "startColumn": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-dfbc12837c734d51a5af2cfe7af6d5bb",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto_approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "    )\n    parser.add_argument(\"--api-key-env\", default=\"DYNAMO_API_KEY\")\n    args = parser.parse_args(argv)\n    if args.auto_approve and args.capability != \"act\":\n        parser.error(\"--auto-approve requires --capability act\")\n    return args\n",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "code"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/drive_harness.py"
+                },
+                "region": {
+                  "startLine": 260,
+                  "startColumn": 42
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-c6b708c9a7604d36b2606019948db5cf",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto_approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "        )\n\n    mode = MODES[(args.harness, args.capability)]\n    if args.capability == \"act\" and args.auto_approve:\n        mode = AUTO_APPROVE_ACT_MODES[args.harness]\n\n    return HarnessConfig(",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "code"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/drive_harness.py"
+                },
+                "region": {
+                  "startLine": 361,
+                  "startColumn": 46
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-f8dcf362ed1f4c90ba828022b63e8037",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto_approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "    if shutil.which(config.command[0]) is None:\n        raise FileNotFoundError(f\"executable not found: {config.command[0]}\")\n\n    if args.capability == \"act\" and not args.auto_approve:\n        sys.stderr.write(\n            \"[drive_harness] act without --auto-approve stays read-only.\\n\"\n        )",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "code"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/drive_harness.py"
+                },
+                "region": {
+                  "startLine": 368,
+                  "startColumn": 50
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-ff5b5310c4c4426ca16791b2ca2ce2eb",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto_approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "    sys.stderr.write(\n        f\"[drive_harness] starting harness={args.harness} \"\n        f\"base_url={_redact_url_for_log(root_url)} \"\n        f\"cwd={cwd} capability={args.capability} auto_approve={args.auto_approve}\\n\"\n    )\n    sys.stderr.flush()\n",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "code"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/drive_harness.py"
+                },
+                "region": {
+                  "startLine": 368,
+                  "startColumn": 69
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-39f65b45af6844ac8d5a185ff53ae919",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto_approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "    sys.stderr.write(\n        f\"[drive_harness] starting harness={args.harness} \"\n        f\"base_url={_redact_url_for_log(root_url)} \"\n        f\"cwd={cwd} capability={args.capability} auto_approve={args.auto_approve}\\n\"\n    )\n    sys.stderr.flush()\n",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "code"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/drive_harness.py"
+                },
+                "region": {
+                  "startLine": 372,
+                  "startColumn": 45
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-3b334cc73060490193b354b28a4c7c0b",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto_approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "    )\n    sys.stderr.flush()\n\n    client = HarnessClient(args.capability, auto_approve=args.auto_approve)\n    async with spawn_agent_process(\n        client,\n        *config.command,",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "code"
+          }
+        },
+        {
+          "ruleId": "EA2",
+          "message": {
+            "text": "Autonomous Decision Making"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/drive_harness.py"
+                },
+                "region": {
+                  "startLine": 372,
+                  "startColumn": 63
+                }
+              }
+            }
+          ],
+          "properties": {
+            "findingId": "finding-4cce0384c0c44204b8de3b0c6dca2680",
+            "severity": "MEDIUM",
+            "security-severity": "5.5",
+            "category": "Excessive Agency",
+            "pattern": "Autonomous Decision Making",
+            "confidence": 0.85,
+            "finding": "auto_approve",
+            "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+            "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+            "code_snippet": "    )\n    sys.stderr.flush()\n\n    client = HarnessClient(args.capability, auto_approve=args.auto_approve)\n    async with spawn_agent_process(\n        client,\n        *config.command,",
+            "tags": [
+              "Excessive Agency"
+            ],
+            "evidence": {},
+            "surface": "code"
+          }
+        }
+      ],
+      "columnKind": "unicodeCodePoints",
+      "properties": {
+        "inputOrigin": {
+          "type": "directory",
+          "source": "bundle/skills/dynamo-agent-harness"
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": [
+            {
+              "message": {
+                "text": "A local path-like reference does not match any bundled artifact, such as a file the skill writes at runtime."
+              },
+              "level": "warning",
+              "locations": [
+                {
+                  "physicalLocation": {
+                    "artifactLocation": {
+                      "uri": "SKILL.md"
+                    },
+                    "region": {
+                      "startLine": 32,
+                      "endLine": 32
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "outcome": "partial",
+                "phase": "reference_resolution",
+                "reasonCode": "reference_missing",
+                "fatal": false
+              }
+            },
+            {
+              "message": {
+                "text": "A local path-like reference does not match any bundled artifact, such as a file the skill writes at runtime."
+              },
+              "level": "warning",
+              "locations": [
+                {
+                  "physicalLocation": {
+                    "artifactLocation": {
+                      "uri": "SKILL.md"
+                    },
+                    "region": {
+                      "startLine": 75,
+                      "endLine": 75
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "outcome": "partial",
+                "phase": "reference_resolution",
+                "reasonCode": "reference_missing",
+                "fatal": false
+              }
+            },
+            {
+              "message": {
+                "text": "A local path-like reference does not match any bundled artifact, such as a file the skill writes at runtime."
+              },
+              "level": "warning",
+              "locations": [
+                {
+                  "physicalLocation": {
+                    "artifactLocation": {
+                      "uri": "SKILL.md"
+                    },
+                    "region": {
+                      "startLine": 121,
+                      "endLine": 121
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "outcome": "partial",
+                "phase": "reference_resolution",
+                "reasonCode": "reference_missing",
+                "fatal": false
+              }
+            },
+            {
+              "message": {
+                "text": "A local path-like reference does not match any bundled artifact, such as a file the skill writes at runtime."
+              },
+              "level": "warning",
+              "locations": [
+                {
+                  "physicalLocation": {
+                    "artifactLocation": {
+                      "uri": "SKILL.md"
+                    },
+                    "region": {
+                      "startLine": 132,
+                      "endLine": 132
+                    }
+                  }
+                }
+              ],
+              "properties": {
+                "outcome": "partial",
+                "phase": "reference_resolution",
+                "reasonCode": "reference_missing",
+                "fatal": false
+              }
+            }
+          ],
+          "properties": {
+            "analysisCompleteness": {
+              "isComplete": true,
+              "status": "complete_with_caveats",
+              "coveragePercent": 100.0,
+              "totalComponents": 8,
+              "fullyInspectedFiles": 8,
+              "partiallyInspectedFiles": 0,
+              "entirelyUninspectedFiles": 0,
+              "ledgerExceptionCount": 4,
+              "scopeExclusionCount": 0,
+              "limitationCount": 0,
+              "notificationRecordLimit": 10000,
+              "notificationsTruncated": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

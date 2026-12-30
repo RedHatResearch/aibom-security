@@ -1,0 +1,2 @@
+           ERROR    Failed to list prompts                     mcp_client.py:256
+                    https://api.snyk.io/hidden/mcp-scan/analys                  

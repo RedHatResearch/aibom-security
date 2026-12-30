@@ -1,0 +1,1 @@
+{"id":"urn:example:policy:mmlu-accuracy-floor","parameters":{"direction":"higher_is_better","minimumCoverage":"0.995","minimumSampleCount":10000,"threshold":"0.70","unit":"fraction"},"uri":"https://example.org/aibom/policies/benchmark-policy-1.0.json","version":"1.0"}

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aibom - MCP fixtures</title>
+<link rel="stylesheet" href="../rhds/rhds-skin.css">
+</head>
+<body id="root">
+<header class="rh-masthead"><img src="../rhds/rh-logo.svg" alt="Red Hat" width="34" height="34"><span class="rh-title">AI-BOM assessment record</span><span class="rh-sub">Fixture gallery</span><span class="rh-spacer"></span><span class="rh-links"><a href="index.html">Index</a></span></header>
+<div class="rh-layout">
+<nav class="rh-sidebar">
+<h3>Fixture domains</h3>
+<ul>
+<li><a href="index.html">Index</a></li>
+<li><a href="core.html">Core envelope</a></li>
+<li><a href="lineage.html">Lineage</a></li>
+<li><a href="licence.html">Licence</a></li>
+<li><a href="cve.html">CVE</a></li>
+<li><a class="rh-current" href="mcp.html">MCP</a></li>
+<li><a href="skills.html">Skills</a></li>
+<li><a href="benchmark.html">Benchmark</a></li>
+</ul>
+</nav>
+<main class="rh-main">
+<h1>MCP fixtures</h1><p class="intro">2 valid fixtures and 1 invalid fixture. Hover a key for the JSON Schema description of that property path; keys with no matching schema have no tooltip.</p><section class="fixture valid" id="f-mcp-decision"><h2>mcp-decision <span class="tag valid">valid</span></h2><p class="meta">kind: <code>decision</code> · result: <a href="../reference/mcp-decision.schema.html"><code>urn:aibom:result:mcp-decision:1</code></a> · id: <code>sha256:e76eed9cd416eee0e7dffe935b71c45c29bd9740bee378d9ab279f2419c6f30b</code></p><details open class="root"><summary title="Closed envelope for the two record kinds; subject entries carry role, representation type, and digest.">mcp-decision (decision)</summary><ul class="tree"><li><details><summary title="The assertion under test; decisions only.">claim</summary><ul class="tree"><li><span class="k" title="Optional local identifier; MUST NOT carry the claim mode.">id</span>: <span class="v t-str">&quot;mcp-claim-1&quot;</span></li><li><details><summary title="Claim parameters; shape fixed by the assessment contract.">parameters</summary><ul class="tree"><li><span class="k">severity</span>: <span class="v t-str">&quot;high&quot;</span></li></ul></details></li><li><span class="k" title="URI naming the proposition under test.">predicate</span>: <span class="v t-str">&quot;urn:aibom:claim:mcp:no-high-severity-findings:1&quot;</span></li></ul></details></li><li><details><summary title="The machine contract that governs this record.">contract</summary><ul class="tree"><li><details><summary title="Digest over the exact contract artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;1c4adf68afd26433ef5f3cc3e1ee845ca89aac316e12a41f04143c86793dab9d&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the assessment contract.">id</span>: <span class="v t-str">&quot;urn:aibom:contract:mcp:1&quot;</span></li><li><span class="k" title="Media type of the contract artifact.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Contract version as MAJOR.MINOR.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><details><summary title="The outcome; decisions only.">decision</summary><ul class="tree"><li><details><summary title="Optional coverage readback copied from the cited run.">coverage</summary><ul class="tree"><li><span class="k" title="Number of population units the method examined.">examined</span>: <span class="v t-num">2</span></li><li><span class="k" title="Population size; null only when genuinely unknown.">total</span>: <span class="v t-num">2</span></li><li><span class="k" title="Population unit token, such as tensors.">unit</span>: <span class="v t-str">&quot;tools&quot;</span></li></ul></details></li><li><span class="k" title="The core policy judgment about the claim.">outcome</span>: <span class="v t-str">&quot;contradicted&quot;</span></li><li><details><summary title="Reasons; required non-empty for an inconclusive outcome.">reasons</summary><ul class="tree"><li><span class="k" title="Open lowercase snake-case reason token.">[0]</span>: <span class="v t-str">&quot;finding_at_or_above_fail_on&quot;</span></li></ul></details></li></ul></details></li><li><span class="k" title="Envelope identifier for this version.">envelope</span>: <span class="v t-str">&quot;urn:aibom:assessment-record:1&quot;</span></li><li><span class="k" title="Envelope version as MAJOR.MINOR.">envelopeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><span class="k" title="sha256 over the RFC 8785 canonical body with id removed.">id</span>: <span class="v t-str">&quot;sha256:e76eed9cd416eee0e7dffe935b71c45c29bd9740bee378d9ab279f2419c6f30b&quot;</span></li><li><span class="k" title="RFC 3339 issuance timestamp.">issuedAt</span>: <span class="v t-str">&quot;2026-12-20T10:00:00Z&quot;</span></li><li><span class="k" title="URI claiming the record&#x27;s issuer identity.">issuer</span>: <span class="v t-str">&quot;https://example.org/policy-service&quot;</span></li><li><span class="k" title="run records an execution; decision records a policy outcome.">kind</span>: <span class="v t-str">&quot;decision&quot;</span></li><li><details><summary title="Lifecycle state and supersession links.">lifecycle</summary><ul class="tree"><li><span class="k" title="Optional RFC 3339 expiry timestamp.">expiresAt</span>: <span class="v t-str">&quot;2027-12-20T10:00:00Z&quot;</span></li><li><span class="k" title="active records are current; withdrawn records retract themselves.">state</span>: <span class="v t-str">&quot;active&quot;</span></li></ul></details></li><li><details><summary title="The runs this decision interprets.">observations</summary><ul class="tree"><li><details><summary title="One cited run reference.">[0]</summary><ul class="tree"><li><span class="k" title="Content-addressed id of the cited record.">id</span>: <span class="v t-str">&quot;sha256:680285da64a7e5b0adeb996291e7481187b40af2c95cf6bbaa8c53cea79e16e8&quot;</span></li><li><span class="k" title="Media type of an assessment record.">mediaType</span>: <span class="v t-str">&quot;application/vnd.aibom.assessment-record+json&quot;</span></li><li><span class="k" title="Optional retrieval hint for the cited record.">uri</span>: <span class="v t-str">&quot;urn:aibom:record:sha256:680285da64a7e5b0adeb996291e7481187b40af2c95cf6bbaa8c53cea79e16e8&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="The assessment policy; decisions only.">policy</summary><ul class="tree"><li><details><summary title="Digest over the exact policy artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;5b51227e32103da70387165b4d66be59d7095303819755ce5e97a343a9dd4a5d&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the assessment policy artifact.">id</span>: <span class="v t-str">&quot;urn:aibom:policy:mcp-review:1&quot;</span></li><li><details><summary title="Effective policy parameters; shape fixed by the contract.">parameters</summary><ul class="tree"><li><span class="k">allowPartialInventory</span>: <span class="v t-bool">false</span></li><li><details><summary>allowedProtocolVersions</summary><ul class="tree"><li><span class="k">[0]</span>: <span class="v t-str">&quot;2025-06-18&quot;</span></li></ul></details></li><li><span class="k">allowedRules</span>: <span class="v t-str">[]</span></li><li><span class="k">allowedTools</span>: <span class="v t-str">[]</span></li><li><span class="k">failOn</span>: <span class="v t-str">&quot;high&quot;</span></li><li><span class="k">maxObservationAgeSeconds</span>: <span class="v t-num">86400</span></li><li><span class="k">minAssessedCoverage</span>: <span class="v t-str">&quot;1&quot;</span></li><li><span class="k">requireCurrentRun</span>: <span class="v t-bool">true</span></li><li><span class="k">requireExternalReport</span>: <span class="v t-bool">false</span></li><li><span class="k">requireNonEmptyInventory</span>: <span class="v t-bool">false</span></li><li><details><summary>ruleset</summary><ul class="tree"><li><details><summary>digest</summary><ul class="tree"><li><span class="k">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k">value</span>: <span class="v t-str">&quot;b77aff5fbc79d0276b0343a452b4d53d08c3a12bc74279e52b3cf22f40df8cd4&quot;</span></li></ul></details></li><li><span class="k">id</span>: <span class="v t-str">&quot;urn:example:ruleset:mcp-baseline&quot;</span></li><li><span class="k">version</span>: <span class="v t-str">&quot;2026-12-01&quot;</span></li></ul></details></li></ul></details></li><li><span class="k" title="Retrieval hint for the policy artifact.">uri</span>: <span class="v t-str">&quot;https://example.org/aibom/policies/mcp-policy-1.0.json&quot;</span></li><li><span class="k" title="Publisher-defined policy version.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><details><summary title="The typed result payload.">result</summary><ul class="tree"><li><details><summary title="Optional digest-pinned schema that validates the value.">schema</summary><ul class="tree"><li><details><summary title="Digest over the exact schema artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;6700d76398ac093939e51b6cc4422bf4608f0179b0e49ad1830baa62fa16ee07&quot;</span></li></ul></details></li><li><span class="k" title="$id of the JSON Schema that validates the value.">uri</span>: <span class="v t-str">&quot;urn:aibom:schema:mcp-server-decision:1&quot;</span></li><li><span class="k" title="Schema version, independent of the result type.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><span class="k" title="Result type URI identifying the payload semantics.">type</span>: <span class="v t-str">&quot;urn:aibom:result:mcp-decision:1&quot;</span></li><li><span class="k" title="Major.minor version of the result type.">typeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><details><summary title="Typed payload validated by the result schema.">value</summary><ul class="tree"><li><details><summary title="Coverage readback from the run.">coverage</summary><ul class="tree"><li><span class="k" title="Number of population units the method examined.">examined</span>: <span class="v t-num">2</span></li><li><span class="k" title="Population size; null only when genuinely unknown.">total</span>: <span class="v t-num">2</span></li><li><span class="k" title="Population unit token, such as tensors.">unit</span>: <span class="v t-str">&quot;tools&quot;</span></li></ul></details></li><li><span class="k" title="Number of evaluated tools.">evaluatedTools</span>: <span class="v t-num">2</span></li><li><span class="k" title="Number of policy-exempt tools.">exemptTools</span>: <span class="v t-num">0</span></li><li><span class="k" title="Enumerated tools that were not assessed.">notAssessedTools</span>: <span class="v t-str">[]</span></li><li><span class="k" title="Semantic token of the claim predicate.">predicate</span>: <span class="v t-str">&quot;no_high_severity_findings&quot;</span></li><li><details><summary title="Digest of the applied ruleset.">rulesetDigest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;b77aff5fbc79d0276b0343a452b4d53d08c3a12bc74279e52b3cf22f40df8cd4&quot;</span></li></ul></details></li><li><details><summary title="Decision score.">score</summary><ul class="tree"><li><span class="k" title="Unit selected by the claim predicate.">unit</span>: <span class="v t-str">&quot;findings_at_or_above&quot;</span></li><li><span class="k" title="Score value; null when uncountable.">value</span>: <span class="v t-str">&quot;1&quot;</span></li></ul></details></li><li><span class="k" title="Findings suppressed by exemptions.">suppressedFindings</span>: <span class="v t-num">0</span></li><li><details><summary title="Findings that violate the predicate.">violatingFindings</summary><ul class="tree"><li><details><summary title="One violating finding.">[0]</summary><ul class="tree"><li><span class="k" title="Whether the finding restricts the tool or is informational.">effect</span>: <span class="v t-str">&quot;restrict&quot;</span></li><li><span class="k" title="Human-readable finding message.">message</span>: <span class="v t-str">&quot;Filesystem write accepts caller-selected paths.&quot;</span></li><li><span class="k" title="Ruleset rule id that fired.">rule</span>: <span class="v t-str">&quot;mcp-tool-002&quot;</span></li><li><span class="k" title="Severity of the finding.">severity</span>: <span class="v t-str">&quot;high&quot;</span></li><li><span class="k" title="Tool name the finding is about.">tool</span>: <span class="v t-str">&quot;fs_write&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="Tools that violate the predicate.">violatingTools</summary><ul class="tree"><li><span class="k" title="One tool name.">[0]</span>: <span class="v t-str">&quot;fs_write&quot;</span></li></ul></details></li></ul></details></li></ul></details></li><li><details><summary title="The artifacts this record is about.">subjects</summary><ul class="tree"><li><details><summary title="One digest-bound subject entry.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the subject&#x27;s representation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;6cbdc8bedb34e1e5c19a7be59f0255c56dd33deb93495825706b864a205de4c6&quot;</span></li></ul></details></li><li><span class="k" title="Optional retrieval hint; never a substitute for the digest.">locator</span>: <span class="v t-str">&quot;pkg:npm/@example/files@1.4.0&quot;</span></li><li><span class="k" title="Optional IANA media type of the bytes.">mediaType</span>: <span class="v t-str">&quot;application/gzip&quot;</span></li><li><span class="k" title="The subject&#x27;s function in the assessment, such as tested.">role</span>: <span class="v t-str">&quot;tested&quot;</span></li><li><span class="k" title="Representation type: what the digest covers, e.g. rep:manifest.">type</span>: <span class="v t-str">&quot;rep:mcp-package&quot;</span></li></ul></details></li></ul></details></li></ul></details><details class="raw"><summary>raw JSON</summary><pre>{
+  &quot;claim&quot;: {
+    &quot;id&quot;: &quot;mcp-claim-1&quot;,
+    &quot;parameters&quot;: {
+      &quot;severity&quot;: &quot;high&quot;
+    },
+    &quot;predicate&quot;: &quot;urn:aibom:claim:mcp:no-high-severity-findings:1&quot;
+  },
+  &quot;contract&quot;: {
+    &quot;digest&quot;: {
+      &quot;alg&quot;: &quot;sha256&quot;,
+      &quot;value&quot;: &quot;1c4adf68afd26433ef5f3cc3e1ee845ca89aac316e12a41f04143c86793dab9d&quot;
+    },
+    &quot;id&quot;: &quot;urn:aibom:contract:mcp:1&quot;,
+    &quot;mediaType&quot;: &quot;application/json&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  &quot;decision&quot;: {
+    &quot;coverage&quot;: {
+      &quot;examined&quot;: 2,
+      &quot;total&quot;: 2,
+      &quot;unit&quot;: &quot;tools&quot;
+    },
+    &quot;outcome&quot;: &quot;contradicted&quot;,
+    &quot;reasons&quot;: [
+      &quot;finding_at_or_above_fail_on&quot;
+    ]
+  },
+  &quot;envelope&quot;: &quot;urn:aibom:assessment-record:1&quot;,
+  &quot;envelopeVersion&quot;: &quot;1.0&quot;,
+  &quot;id&quot;: &quot;sha256:e76eed9cd416eee0e7dffe935b71c45c29bd9740bee378d9ab279f2419c6f30b&quot;,
+  &quot;issuedAt&quot;: &quot;2026-12-20T10:00:00Z&quot;,
+  &quot;issuer&quot;: &quot;https://example.org/policy-service&quot;,
+  &quot;kind&quot;: &quot;decision&quot;,
+  &quot;lifecycle&quot;: {
+    &quot;expiresAt&quot;: &quot;2027-12-20T10:00:00Z&quot;,
+    &quot;state&quot;: &quot;active&quot;
+  },
+  &quot;observations&quot;: [
+    {
+      &quot;id&quot;: &quot;sha256:680285da64a7e5b0adeb996291e7481187b40af2c95cf6bbaa8c53cea79e16e8&quot;,
+      &quot;mediaType&quot;: &quot;application/vnd.aibom.assessment-record+json&quot;,
+      &quot;uri&quot;: &quot;urn:aibom:record:sha256:680285da64a7e5b0adeb996291e7481187b40af2c95cf6bbaa8c53cea79e16e8&quot;
+    }
+  ],
+  &quot;policy&quot;: {
+    &quot;digest&quot;: {
+      &quot;alg&quot;: &quot;sha256&quot;,
+      &quot;value&quot;: &quot;5b51227e32103da70387165b4d66be59d7095303819755ce5e97a343a9dd4a5d&quot;
+    },
+    &quot;id&quot;: &quot;urn:aibom:policy:mcp-review:1&quot;,
+    &quot;parameters&quot;: {
+      &quot;allowPartialInventory&quot;: false,
+      &quot;allowedProtocolVersions&quot;: [
+        &quot;2025-06-18&quot;
+      ],
+      &quot;allowedRules&quot;: [],
+      &quot;allowedTools&quot;: [],
+      &quot;failOn&quot;: &quot;high&quot;,
+      &quot;maxObservationAgeSeconds&quot;: 86400,
+      &quot;minAssessedCoverage&quot;: &quot;1&quot;,
+      &quot;requireCurrentRun&quot;: true,
+      &quot;requireExternalReport&quot;: false,
+      &quot;requireNonEmptyInventory&quot;: false,
+      &quot;ruleset&quot;: {
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;b77aff5fbc79d0276b0343a452b4d53d08c3a12bc74279e52b3cf22f40df8cd4&quot;
+        },
+        &quot;id&quot;: &quot;urn:example:ruleset:mcp-baseline&quot;,
+        &quot;version&quot;: &quot;2026-12-01&quot;
+      }
+    },
+    &quot;uri&quot;: &quot;https://example.org/aibom/policies/mcp-policy-1.0.json&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  &quot;result&quot;: {
+    &quot;schema&quot;: {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;6700d76398ac093939e51b6cc4422bf4608f0179b0e49ad1830baa62fa16ee07&quot;
+      },
+      &quot;uri&quot;: &quot;urn:aibom:schema:mcp-server-decision:1&quot;,
+      &quot;version&quot;: &quot;1.0&quot;
+    },
+    &quot;type&quot;: &quot;urn:aibom:result:mcp-decision:1&quot;,
+    &quot;typeVersion&quot;: &quot;1.0&quot;,
+    &quot;value&quot;: {
+      &quot;coverage&quot;: {
+        &quot;examined&quot;: 2,
+        &quot;total&quot;: 2,
+        &quot;unit&quot;: &quot;tools&quot;
+      },
+      &quot;evaluatedTools&quot;: 2,
+      &quot;exemptTools&quot;: 0,
+      &quot;notAssessedTools&quot;: [],
+      &quot;predicate&quot;: &quot;no_high_severity_findings&quot;,
+      &quot;rulesetDigest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;b77aff5fbc79d0276b0343a452b4d53d08c3a12bc74279e52b3cf22f40df8cd4&quot;
+      },
+      &quot;score&quot;: {
+        &quot;unit&quot;: &quot;findings_at_or_above&quot;,
+        &quot;value&quot;: &quot;1&quot;
+      },
+      &quot;suppressedFindings&quot;: 0,
+      &quot;violatingFindings&quot;: [
+        {
+          &quot;effect&quot;: &quot;restrict&quot;,
+          &quot;message&quot;: &quot;Filesystem write accepts caller-selected paths.&quot;,
+          &quot;rule&quot;: &quot;mcp-tool-002&quot;,
+          &quot;severity&quot;: &quot;high&quot;,
+          &quot;tool&quot;: &quot;fs_write&quot;
+        }
+      ],
+      &quot;violatingTools&quot;: [
+        &quot;fs_write&quot;
+      ]
+    }
+  },
+  &quot;subjects&quot;: [
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;6cbdc8bedb34e1e5c19a7be59f0255c56dd33deb93495825706b864a205de4c6&quot;
+      },
+      &quot;locator&quot;: &quot;pkg:npm/@example/files@1.4.0&quot;,
+      &quot;mediaType&quot;: &quot;application/gzip&quot;,
+      &quot;role&quot;: &quot;tested&quot;,
+      &quot;type&quot;: &quot;rep:mcp-package&quot;
+    }
+  ]
+}
+</pre></details></section><section class="fixture valid" id="f-mcp-run"><h2>mcp-run <span class="tag valid">valid</span></h2><p class="meta">kind: <code>run</code> · result: <a href="../reference/mcp-run.schema.html"><code>urn:aibom:result:mcp-run:1</code></a> · id: <code>sha256:680285da64a7e5b0adeb996291e7481187b40af2c95cf6bbaa8c53cea79e16e8</code></p><details open class="root"><summary title="Closed envelope for the two record kinds; subject entries carry role, representation type, and digest.">mcp-run (run)</summary><ul class="tree"><li><details><summary title="The machine contract that governs this record.">contract</summary><ul class="tree"><li><details><summary title="Digest over the exact contract artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;1c4adf68afd26433ef5f3cc3e1ee845ca89aac316e12a41f04143c86793dab9d&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the assessment contract.">id</span>: <span class="v t-str">&quot;urn:aibom:contract:mcp:1&quot;</span></li><li><span class="k" title="Media type of the contract artifact.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Contract version as MAJOR.MINOR.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><span class="k" title="Envelope identifier for this version.">envelope</span>: <span class="v t-str">&quot;urn:aibom:assessment-record:1&quot;</span></li><li><span class="k" title="Envelope version as MAJOR.MINOR.">envelopeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><details><summary title="Evidence artifacts and records this record relies on.">evidence</summary><ul class="tree"><li><details><summary title="One digest-pinned evidence artifact.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the evidence artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;56073daf6b337d1e882383c5acfc45ce7609f273eb5a48aedfc4b34779b1bbf6&quot;</span></li></ul></details></li><li><span class="k" title="IANA media type of the evidence bytes.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Evidence role fixed by the contract, such as null or fit.">role</span>: <span class="v t-str">&quot;inventory&quot;</span></li><li><span class="k" title="Retrieval hint; the digest is the identity.">uri</span>: <span class="v t-str">&quot;urn:aibom:blob:sha256:56073daf6b337d1e882383c5acfc45ce7609f273eb5a48aedfc4b34779b1bbf6&quot;</span></li></ul></details></li></ul></details></li><li><span class="k" title="sha256 over the RFC 8785 canonical body with id removed.">id</span>: <span class="v t-str">&quot;sha256:680285da64a7e5b0adeb996291e7481187b40af2c95cf6bbaa8c53cea79e16e8&quot;</span></li><li><span class="k" title="RFC 3339 issuance timestamp.">issuedAt</span>: <span class="v t-str">&quot;2026-12-20T09:00:00Z&quot;</span></li><li><span class="k" title="URI claiming the record&#x27;s issuer identity.">issuer</span>: <span class="v t-str">&quot;https://example.org/verifier&quot;</span></li><li><span class="k" title="run records an execution; decision records a policy outcome.">kind</span>: <span class="v t-str">&quot;run&quot;</span></li><li><details><summary title="Lifecycle state and supersession links.">lifecycle</summary><ul class="tree"><li><span class="k" title="active records are current; withdrawn records retract themselves.">state</span>: <span class="v t-str">&quot;active&quot;</span></li></ul></details></li><li><details><summary title="The typed result payload.">result</summary><ul class="tree"><li><details><summary title="Optional digest-pinned schema that validates the value.">schema</summary><ul class="tree"><li><details><summary title="Digest over the exact schema artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;b3b2f4490fcc72581e76aba3e7d49ce7534e9753d708d914628020a7cda37f80&quot;</span></li></ul></details></li><li><span class="k" title="$id of the JSON Schema that validates the value.">uri</span>: <span class="v t-str">&quot;urn:aibom:schema:mcp-server-observation:1&quot;</span></li><li><span class="k" title="Schema version, independent of the result type.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><span class="k" title="Result type URI identifying the payload semantics.">type</span>: <span class="v t-str">&quot;urn:aibom:result:mcp-run:1&quot;</span></li><li><span class="k" title="Major.minor version of the result type.">typeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><details><summary title="Typed payload validated by the result schema.">value</summary><ul class="tree"><li><details><summary title="Enumeration completeness.">enumeration</summary><ul class="tree"><li><span class="k" title="True when the tool inventory is known to be complete.">complete</span>: <span class="v t-bool">true</span></li></ul></details></li><li><details><summary title="Findings sorted by (tool, rule).">findings</summary><ul class="tree"><li><details><summary title="One finding.">[0]</summary><ul class="tree"><li><span class="k" title="Whether the finding restricts the tool or is informational.">effect</span>: <span class="v t-str">&quot;restrict&quot;</span></li><li><span class="k" title="Human-readable finding message.">message</span>: <span class="v t-str">&quot;Filesystem read is scoped to a configured root.&quot;</span></li><li><span class="k" title="Ruleset rule id that fired.">rule</span>: <span class="v t-str">&quot;mcp-tool-001&quot;</span></li><li><span class="k" title="Severity of the finding.">severity</span>: <span class="v t-str">&quot;low&quot;</span></li><li><span class="k" title="Tool name the finding is about.">tool</span>: <span class="v t-str">&quot;fs_read&quot;</span></li></ul></details></li><li><details><summary title="One finding.">[1]</summary><ul class="tree"><li><span class="k" title="Whether the finding restricts the tool or is informational.">effect</span>: <span class="v t-str">&quot;restrict&quot;</span></li><li><span class="k" title="Human-readable finding message.">message</span>: <span class="v t-str">&quot;Filesystem write accepts caller-selected paths.&quot;</span></li><li><span class="k" title="Ruleset rule id that fired.">rule</span>: <span class="v t-str">&quot;mcp-tool-002&quot;</span></li><li><span class="k" title="Severity of the finding.">severity</span>: <span class="v t-str">&quot;high&quot;</span></li><li><span class="k" title="Tool name the finding is about.">tool</span>: <span class="v t-str">&quot;fs_write&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="Digest over the inventory artifact.">inventoryDigest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;56073daf6b337d1e882383c5acfc45ce7609f273eb5a48aedfc4b34779b1bbf6&quot;</span></li></ul></details></li><li><span class="k" title="How the server was observed.">observationMode</span>: <span class="v t-str">&quot;static_package&quot;</span></li><li><details><summary title="The applied ruleset.">ruleset</summary><ul class="tree"><li><details><summary title="Digest over the ruleset bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;b77aff5fbc79d0276b0343a452b4d53d08c3a12bc74279e52b3cf22f40df8cd4&quot;</span></li></ul></details></li><li><span class="k" title="Ruleset URI.">id</span>: <span class="v t-str">&quot;urn:example:ruleset:mcp-baseline&quot;</span></li><li><span class="k" title="Media type fixed to JSON.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Retrieval hint for the ruleset.">uri</span>: <span class="v t-str">&quot;https://example.org/rulesets/mcp-baseline-2026-12-01.json&quot;</span></li><li><span class="k" title="Ruleset version.">version</span>: <span class="v t-str">&quot;2026-12-01&quot;</span></li></ul></details></li><li><details><summary title="A score and its unit.">score</summary><ul class="tree"><li><span class="k" title="Score unit token fixed to findings.">unit</span>: <span class="v t-str">&quot;findings&quot;</span></li><li><span class="k" title="Decimal score value; null when no usable score exists.">value</span>: <span class="v t-str">&quot;2&quot;</span></li></ul></details></li><li><details><summary title="The observed server.">server</summary><ul class="tree"><li><details><summary title="Open capability object reported by the server.">capabilities</summary><ul class="tree"><li><details><summary>tools</summary><ul class="tree"><li><span class="k">listChanged</span>: <span class="v t-bool">false</span></li></ul></details></li></ul></details></li><li><details><summary title="Implementation identity; null when unknown.">implementation</summary><ul class="tree"><li><span class="k">name</span>: <span class="v t-str">&quot;example-files&quot;</span></li><li><span class="k">version</span>: <span class="v t-str">&quot;1.4.0&quot;</span></li></ul></details></li><li><span class="k" title="Negotiated MCP protocol version; null when unknown.">protocolVersion</span>: <span class="v t-str">&quot;2025-06-18&quot;</span></li><li><span class="k" title="Transport token, e.g. package or http.">transport</span>: <span class="v t-str">&quot;package&quot;</span></li><li><span class="k" title="Server URI or package locator.">uri</span>: <span class="v t-str">&quot;pkg:npm/@example/files@1.4.0&quot;</span></li></ul></details></li><li><details><summary title="Audit summary counts.">summary</summary><ul class="tree"><li><details><summary title="Finding counts per severity.">findingsBySeverity</summary><ul class="tree"><li><span class="k" title="Number of critical findings.">critical</span>: <span class="v t-num">0</span></li><li><span class="k" title="Number of high findings.">high</span>: <span class="v t-num">1</span></li><li><span class="k" title="Number of info findings.">info</span>: <span class="v t-num">0</span></li><li><span class="k" title="Number of low findings.">low</span>: <span class="v t-num">1</span></li><li><span class="k" title="Number of medium findings.">medium</span>: <span class="v t-num">0</span></li></ul></details></li><li><span class="k" title="Total number of findings.">findingsTotal</span>: <span class="v t-num">2</span></li><li><span class="k" title="Number of assessed tools.">toolsAssessed</span>: <span class="v t-num">2</span></li><li><span class="k" title="Number of enumerated tools.">toolsEnumerated</span>: <span class="v t-num">2</span></li><li><span class="k" title="Number of assessed tools with no restrict finding.">unrestrictedTools</span>: <span class="v t-num">0</span></li></ul></details></li><li><details><summary title="Enumerated tools sorted by name.">tools</summary><ul class="tree"><li><details><summary title="One enumerated tool.">[0]</summary><ul class="tree"><li><span class="k" title="Whether the ruleset was applied to this tool.">assessment</span>: <span class="v t-str">&quot;assessed&quot;</span></li><li><details><summary title="Digest over the tool descriptor bytes.">descriptorDigest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;dd49322379d211a5a5ed2f4960813a9bb2db37741de9c360a4331123023b0d1d&quot;</span></li></ul></details></li><li><span class="k" title="Tool name as enumerated.">name</span>: <span class="v t-str">&quot;fs_read&quot;</span></li></ul></details></li><li><details><summary title="One enumerated tool.">[1]</summary><ul class="tree"><li><span class="k" title="Whether the ruleset was applied to this tool.">assessment</span>: <span class="v t-str">&quot;assessed&quot;</span></li><li><details><summary title="Digest over the tool descriptor bytes.">descriptorDigest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;de25d9828f3a2c8dfa0f1b5ef459f7897cea31bb36230be852f7c9c6fcb47995&quot;</span></li></ul></details></li><li><span class="k" title="Tool name as enumerated.">name</span>: <span class="v t-str">&quot;fs_write&quot;</span></li></ul></details></li></ul></details></li></ul></details></li></ul></details></li><li><details><summary title="Execution member; present on runs only.">run</summary><ul class="tree"><li><details><summary title="Population coverage of the execution.">coverage</summary><ul class="tree"><li><span class="k" title="Number of population units the method examined.">examined</span>: <span class="v t-num">2</span></li><li><span class="k" title="Population size; null only when genuinely unknown.">total</span>: <span class="v t-num">2</span></li><li><span class="k" title="Population unit token, such as tensors.">unit</span>: <span class="v t-str">&quot;tools&quot;</span></li></ul></details></li><li><span class="k" title="RFC 3339 end of the execution.">endedAt</span>: <span class="v t-str">&quot;2026-12-20T08:59:30Z&quot;</span></li><li><details><summary title="Digest-pinned artifacts the method consumed.">inputs</summary><ul class="tree"><li><details><summary title="One digest-pinned input artifact.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the input artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;6cbdc8bedb34e1e5c19a7be59f0255c56dd33deb93495825706b864a205de4c6&quot;</span></li></ul></details></li><li><span class="k" title="Optional IANA media type of the input bytes.">mediaType</span>: <span class="v t-str">&quot;application/gzip&quot;</span></li><li><span class="k" title="Input role fixed by the contract, such as candidate.">role</span>: <span class="v t-str">&quot;package&quot;</span></li><li><span class="k" title="Representation type of the input artifact.">type</span>: <span class="v t-str">&quot;rep:mcp-package&quot;</span></li><li><span class="k" title="Optional retrieval hint; the digest is the identity.">uri</span>: <span class="v t-str">&quot;https://registry.example.org/@example/files/-/files-1.4.0.tgz&quot;</span></li></ul></details></li><li><details><summary title="One digest-pinned input artifact.">[1]</summary><ul class="tree"><li><details><summary title="Digest over the input artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;b77aff5fbc79d0276b0343a452b4d53d08c3a12bc74279e52b3cf22f40df8cd4&quot;</span></li></ul></details></li><li><span class="k" title="Optional IANA media type of the input bytes.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Input role fixed by the contract, such as candidate.">role</span>: <span class="v t-str">&quot;ruleset&quot;</span></li><li><span class="k" title="Representation type of the input artifact.">type</span>: <span class="v t-str">&quot;rep:mcp-ruleset&quot;</span></li><li><span class="k" title="Optional retrieval hint; the digest is the identity.">uri</span>: <span class="v t-str">&quot;https://example.org/rulesets/mcp-baseline-2026-12-01.json&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="The method that produced this run.">method</summary><ul class="tree"><li><details><summary title="Digest over the method implementation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;e1238541aed02b340f4e865048b876b8fe2b369a882678716189348fdf587208&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the method implementation.">id</span>: <span class="v t-str">&quot;urn:aibom:method:mcp-audit&quot;</span></li><li><span class="k" title="Publisher-defined method version.">version</span>: <span class="v t-str">&quot;1.2.0&quot;</span></li></ul></details></li><li><span class="k" title="RFC 3339 start of the execution.">startedAt</span>: <span class="v t-str">&quot;2026-12-20T08:59:00Z&quot;</span></li><li><span class="k" title="completed means the method ran; the other tokens record refusals.">status</span>: <span class="v t-str">&quot;completed&quot;</span></li></ul></details></li><li><details><summary title="The artifacts this record is about.">subjects</summary><ul class="tree"><li><details><summary title="One digest-bound subject entry.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the subject&#x27;s representation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;6cbdc8bedb34e1e5c19a7be59f0255c56dd33deb93495825706b864a205de4c6&quot;</span></li></ul></details></li><li><span class="k" title="Optional retrieval hint; never a substitute for the digest.">locator</span>: <span class="v t-str">&quot;pkg:npm/@example/files@1.4.0&quot;</span></li><li><span class="k" title="Optional IANA media type of the bytes.">mediaType</span>: <span class="v t-str">&quot;application/gzip&quot;</span></li><li><span class="k" title="The subject&#x27;s function in the assessment, such as tested.">role</span>: <span class="v t-str">&quot;tested&quot;</span></li><li><span class="k" title="Representation type: what the digest covers, e.g. rep:manifest.">type</span>: <span class="v t-str">&quot;rep:mcp-package&quot;</span></li></ul></details></li></ul></details></li></ul></details><details class="raw"><summary>raw JSON</summary><pre>{
+  &quot;contract&quot;: {
+    &quot;digest&quot;: {
+      &quot;alg&quot;: &quot;sha256&quot;,
+      &quot;value&quot;: &quot;1c4adf68afd26433ef5f3cc3e1ee845ca89aac316e12a41f04143c86793dab9d&quot;
+    },
+    &quot;id&quot;: &quot;urn:aibom:contract:mcp:1&quot;,
+    &quot;mediaType&quot;: &quot;application/json&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  &quot;envelope&quot;: &quot;urn:aibom:assessment-record:1&quot;,
+  &quot;envelopeVersion&quot;: &quot;1.0&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;56073daf6b337d1e882383c5acfc45ce7609f273eb5a48aedfc4b34779b1bbf6&quot;
+      },
+      &quot;mediaType&quot;: &quot;application/json&quot;,
+      &quot;role&quot;: &quot;inventory&quot;,
+      &quot;uri&quot;: &quot;urn:aibom:blob:sha256:56073daf6b337d1e882383c5acfc45ce7609f273eb5a48aedfc4b34779b1bbf6&quot;
+    }
+  ],
+  &quot;id&quot;: &quot;sha256:680285da64a7e5b0adeb996291e7481187b40af2c95cf6bbaa8c53cea79e16e8&quot;,
+  &quot;issuedAt&quot;: &quot;2026-12-20T09:00:00Z&quot;,
+  &quot;issuer&quot;: &quot;https://example.org/verifier&quot;,
+  &quot;kind&quot;: &quot;run&quot;,
+  &quot;lifecycle&quot;: {
+    &quot;state&quot;: &quot;active&quot;
+  },
+  &quot;result&quot;: {
+    &quot;schema&quot;: {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;b3b2f4490fcc72581e76aba3e7d49ce7534e9753d708d914628020a7cda37f80&quot;
+      },
+      &quot;uri&quot;: &quot;urn:aibom:schema:mcp-server-observation:1&quot;,
+      &quot;version&quot;: &quot;1.0&quot;
+    },
+    &quot;type&quot;: &quot;urn:aibom:result:mcp-run:1&quot;,
+    &quot;typeVersion&quot;: &quot;1.0&quot;,
+    &quot;value&quot;: {
+      &quot;enumeration&quot;: {
+        &quot;complete&quot;: true
+      },
+      &quot;findings&quot;: [
+        {
+          &quot;effect&quot;: &quot;restrict&quot;,
+          &quot;message&quot;: &quot;Filesystem read is scoped to a configured root.&quot;,
+          &quot;rule&quot;: &quot;mcp-tool-001&quot;,
+          &quot;severity&quot;: &quot;low&quot;,
+          &quot;tool&quot;: &quot;fs_read&quot;
+        },
+        {
+          &quot;effect&quot;: &quot;restrict&quot;,
+          &quot;message&quot;: &quot;Filesystem write accepts caller-selected paths.&quot;,
+          &quot;rule&quot;: &quot;mcp-tool-002&quot;,
+          &quot;severity&quot;: &quot;high&quot;,
+          &quot;tool&quot;: &quot;fs_write&quot;
+        }
+      ],
+      &quot;inventoryDigest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;56073daf6b337d1e882383c5acfc45ce7609f273eb5a48aedfc4b34779b1bbf6&quot;
+      },
+      &quot;observationMode&quot;: &quot;static_package&quot;,
+      &quot;ruleset&quot;: {
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;b77aff5fbc79d0276b0343a452b4d53d08c3a12bc74279e52b3cf22f40df8cd4&quot;
+        },
+        &quot;id&quot;: &quot;urn:example:ruleset:mcp-baseline&quot;,
+        &quot;mediaType&quot;: &quot;application/json&quot;,
+        &quot;uri&quot;: &quot;https://example.org/rulesets/mcp-baseline-2026-12-01.json&quot;,
+        &quot;version&quot;: &quot;2026-12-01&quot;
+      },
+      &quot;score&quot;: {
+        &quot;unit&quot;: &quot;findings&quot;,
+        &quot;value&quot;: &quot;2&quot;
+      },
+      &quot;server&quot;: {
+        &quot;capabilities&quot;: {
+          &quot;tools&quot;: {
+            &quot;listChanged&quot;: false
+          }
+        },
+        &quot;implementation&quot;: {
+          &quot;name&quot;: &quot;example-files&quot;,
+          &quot;version&quot;: &quot;1.4.0&quot;
+        },
+        &quot;protocolVersion&quot;: &quot;2025-06-18&quot;,
+        &quot;transport&quot;: &quot;package&quot;,
+        &quot;uri&quot;: &quot;pkg:npm/@example/files@1.4.0&quot;
+      },
+      &quot;summary&quot;: {
+        &quot;findingsBySeverity&quot;: {
+          &quot;critical&quot;: 0,
+          &quot;high&quot;: 1,
+          &quot;info&quot;: 0,
+          &quot;low&quot;: 1,
+          &quot;medium&quot;: 0
+        },
+        &quot;findingsTotal&quot;: 2,
+        &quot;toolsAssessed&quot;: 2,
+        &quot;toolsEnumerated&quot;: 2,
+        &quot;unrestrictedTools&quot;: 0
+      },
+      &quot;tools&quot;: [
+        {
+          &quot;assessment&quot;: &quot;assessed&quot;,
+          &quot;descriptorDigest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;dd49322379d211a5a5ed2f4960813a9bb2db37741de9c360a4331123023b0d1d&quot;
+          },
+          &quot;name&quot;: &quot;fs_read&quot;
+        },
+        {
+          &quot;assessment&quot;: &quot;assessed&quot;,
+          &quot;descriptorDigest&quot;: {
+            &quot;alg&quot;: &quot;sha256&quot;,
+            &quot;value&quot;: &quot;de25d9828f3a2c8dfa0f1b5ef459f7897cea31bb36230be852f7c9c6fcb47995&quot;
+          },
+          &quot;name&quot;: &quot;fs_write&quot;
+        }
+      ]
+    }
+  },
+  &quot;run&quot;: {
+    &quot;coverage&quot;: {
+      &quot;examined&quot;: 2,
+      &quot;total&quot;: 2,
+      &quot;unit&quot;: &quot;tools&quot;
+    },
+    &quot;endedAt&quot;: &quot;2026-12-20T08:59:30Z&quot;,
+    &quot;inputs&quot;: [
+      {
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;6cbdc8bedb34e1e5c19a7be59f0255c56dd33deb93495825706b864a205de4c6&quot;
+        },
+        &quot;mediaType&quot;: &quot;application/gzip&quot;,
+        &quot;role&quot;: &quot;package&quot;,
+        &quot;type&quot;: &quot;rep:mcp-package&quot;,
+        &quot;uri&quot;: &quot;https://registry.example.org/@example/files/-/files-1.4.0.tgz&quot;
+      },
+      {
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;b77aff5fbc79d0276b0343a452b4d53d08c3a12bc74279e52b3cf22f40df8cd4&quot;
+        },
+        &quot;mediaType&quot;: &quot;application/json&quot;,
+        &quot;role&quot;: &quot;ruleset&quot;,
+        &quot;type&quot;: &quot;rep:mcp-ruleset&quot;,
+        &quot;uri&quot;: &quot;https://example.org/rulesets/mcp-baseline-2026-12-01.json&quot;
+      }
+    ],
+    &quot;method&quot;: {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;e1238541aed02b340f4e865048b876b8fe2b369a882678716189348fdf587208&quot;
+      },
+      &quot;id&quot;: &quot;urn:aibom:method:mcp-audit&quot;,
+      &quot;version&quot;: &quot;1.2.0&quot;
+    },
+    &quot;startedAt&quot;: &quot;2026-12-20T08:59:00Z&quot;,
+    &quot;status&quot;: &quot;completed&quot;
+  },
+  &quot;subjects&quot;: [
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;6cbdc8bedb34e1e5c19a7be59f0255c56dd33deb93495825706b864a205de4c6&quot;
+      },
+      &quot;locator&quot;: &quot;pkg:npm/@example/files@1.4.0&quot;,
+      &quot;mediaType&quot;: &quot;application/gzip&quot;,
+      &quot;role&quot;: &quot;tested&quot;,
+      &quot;type&quot;: &quot;rep:mcp-package&quot;
+    }
+  ]
+}
+</pre></details></section><section class="fixture invalid" id="f-mcp-readback-mismatch"><h2>mcp-readback-mismatch <span class="tag invalid">invalid</span></h2><p class="meta">kind: <code>decision</code> · result: <a href="../reference/mcp-decision.schema.html"><code>urn:aibom:result:mcp-decision:1</code></a> · id: <code>sha256:cab7293f87bb85123750cffd881976e1c35b862b4971ec42d755badb11f6e7f4</code></p><div class="banner"><strong>Invalid fixture — must fail verification.</strong> Layer: <code>contract</code> · reason: <code>readback_mismatch</code>. Mutation: changes evaluatedTools away from the value derived from the run.</div><details open class="root"><summary title="Closed envelope for the two record kinds; subject entries carry role, representation type, and digest.">mcp-readback-mismatch (decision)</summary><ul class="tree"><li><details><summary title="The assertion under test; decisions only.">claim</summary><ul class="tree"><li><span class="k" title="Optional local identifier; MUST NOT carry the claim mode.">id</span>: <span class="v t-str">&quot;mcp-claim-1&quot;</span></li><li><details><summary title="Claim parameters; shape fixed by the assessment contract.">parameters</summary><ul class="tree"><li><span class="k">severity</span>: <span class="v t-str">&quot;high&quot;</span></li></ul></details></li><li><span class="k" title="URI naming the proposition under test.">predicate</span>: <span class="v t-str">&quot;urn:aibom:claim:mcp:no-high-severity-findings:1&quot;</span></li></ul></details></li><li><details><summary title="The machine contract that governs this record.">contract</summary><ul class="tree"><li><details><summary title="Digest over the exact contract artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;1c4adf68afd26433ef5f3cc3e1ee845ca89aac316e12a41f04143c86793dab9d&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the assessment contract.">id</span>: <span class="v t-str">&quot;urn:aibom:contract:mcp:1&quot;</span></li><li><span class="k" title="Media type of the contract artifact.">mediaType</span>: <span class="v t-str">&quot;application/json&quot;</span></li><li><span class="k" title="Contract version as MAJOR.MINOR.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><details><summary title="The outcome; decisions only.">decision</summary><ul class="tree"><li><details><summary title="Optional coverage readback copied from the cited run.">coverage</summary><ul class="tree"><li><span class="k" title="Number of population units the method examined.">examined</span>: <span class="v t-num">2</span></li><li><span class="k" title="Population size; null only when genuinely unknown.">total</span>: <span class="v t-num">2</span></li><li><span class="k" title="Population unit token, such as tensors.">unit</span>: <span class="v t-str">&quot;tools&quot;</span></li></ul></details></li><li><span class="k" title="The core policy judgment about the claim.">outcome</span>: <span class="v t-str">&quot;contradicted&quot;</span></li><li><details><summary title="Reasons; required non-empty for an inconclusive outcome.">reasons</summary><ul class="tree"><li><span class="k" title="Open lowercase snake-case reason token.">[0]</span>: <span class="v t-str">&quot;finding_at_or_above_fail_on&quot;</span></li></ul></details></li></ul></details></li><li><span class="k" title="Envelope identifier for this version.">envelope</span>: <span class="v t-str">&quot;urn:aibom:assessment-record:1&quot;</span></li><li><span class="k" title="Envelope version as MAJOR.MINOR.">envelopeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><span class="k" title="sha256 over the RFC 8785 canonical body with id removed.">id</span>: <span class="v t-str">&quot;sha256:cab7293f87bb85123750cffd881976e1c35b862b4971ec42d755badb11f6e7f4&quot;</span></li><li><span class="k" title="RFC 3339 issuance timestamp.">issuedAt</span>: <span class="v t-str">&quot;2026-12-20T10:00:00Z&quot;</span></li><li><span class="k" title="URI claiming the record&#x27;s issuer identity.">issuer</span>: <span class="v t-str">&quot;https://example.org/policy-service&quot;</span></li><li><span class="k" title="run records an execution; decision records a policy outcome.">kind</span>: <span class="v t-str">&quot;decision&quot;</span></li><li><details><summary title="Lifecycle state and supersession links.">lifecycle</summary><ul class="tree"><li><span class="k" title="Optional RFC 3339 expiry timestamp.">expiresAt</span>: <span class="v t-str">&quot;2027-12-20T10:00:00Z&quot;</span></li><li><span class="k" title="active records are current; withdrawn records retract themselves.">state</span>: <span class="v t-str">&quot;active&quot;</span></li></ul></details></li><li><details><summary title="The runs this decision interprets.">observations</summary><ul class="tree"><li><details><summary title="One cited run reference.">[0]</summary><ul class="tree"><li><span class="k" title="Content-addressed id of the cited record.">id</span>: <span class="v t-str">&quot;sha256:680285da64a7e5b0adeb996291e7481187b40af2c95cf6bbaa8c53cea79e16e8&quot;</span></li><li><span class="k" title="Media type of an assessment record.">mediaType</span>: <span class="v t-str">&quot;application/vnd.aibom.assessment-record+json&quot;</span></li><li><span class="k" title="Optional retrieval hint for the cited record.">uri</span>: <span class="v t-str">&quot;urn:aibom:record:sha256:680285da64a7e5b0adeb996291e7481187b40af2c95cf6bbaa8c53cea79e16e8&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="The assessment policy; decisions only.">policy</summary><ul class="tree"><li><details><summary title="Digest over the exact policy artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;5b51227e32103da70387165b4d66be59d7095303819755ce5e97a343a9dd4a5d&quot;</span></li></ul></details></li><li><span class="k" title="URI identifying the assessment policy artifact.">id</span>: <span class="v t-str">&quot;urn:aibom:policy:mcp-review:1&quot;</span></li><li><details><summary title="Effective policy parameters; shape fixed by the contract.">parameters</summary><ul class="tree"><li><span class="k">allowPartialInventory</span>: <span class="v t-bool">false</span></li><li><details><summary>allowedProtocolVersions</summary><ul class="tree"><li><span class="k">[0]</span>: <span class="v t-str">&quot;2025-06-18&quot;</span></li></ul></details></li><li><span class="k">allowedRules</span>: <span class="v t-str">[]</span></li><li><span class="k">allowedTools</span>: <span class="v t-str">[]</span></li><li><span class="k">failOn</span>: <span class="v t-str">&quot;high&quot;</span></li><li><span class="k">maxObservationAgeSeconds</span>: <span class="v t-num">86400</span></li><li><span class="k">minAssessedCoverage</span>: <span class="v t-str">&quot;1&quot;</span></li><li><span class="k">requireCurrentRun</span>: <span class="v t-bool">true</span></li><li><span class="k">requireExternalReport</span>: <span class="v t-bool">false</span></li><li><span class="k">requireNonEmptyInventory</span>: <span class="v t-bool">false</span></li><li><details><summary>ruleset</summary><ul class="tree"><li><details><summary>digest</summary><ul class="tree"><li><span class="k">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k">value</span>: <span class="v t-str">&quot;b77aff5fbc79d0276b0343a452b4d53d08c3a12bc74279e52b3cf22f40df8cd4&quot;</span></li></ul></details></li><li><span class="k">id</span>: <span class="v t-str">&quot;urn:example:ruleset:mcp-baseline&quot;</span></li><li><span class="k">version</span>: <span class="v t-str">&quot;2026-12-01&quot;</span></li></ul></details></li></ul></details></li><li><span class="k" title="Retrieval hint for the policy artifact.">uri</span>: <span class="v t-str">&quot;https://example.org/aibom/policies/mcp-policy-1.0.json&quot;</span></li><li><span class="k" title="Publisher-defined policy version.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><details><summary title="The typed result payload.">result</summary><ul class="tree"><li><details><summary title="Optional digest-pinned schema that validates the value.">schema</summary><ul class="tree"><li><details><summary title="Digest over the exact schema artifact bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;6700d76398ac093939e51b6cc4422bf4608f0179b0e49ad1830baa62fa16ee07&quot;</span></li></ul></details></li><li><span class="k" title="$id of the JSON Schema that validates the value.">uri</span>: <span class="v t-str">&quot;urn:aibom:schema:mcp-server-decision:1&quot;</span></li><li><span class="k" title="Schema version, independent of the result type.">version</span>: <span class="v t-str">&quot;1.0&quot;</span></li></ul></details></li><li><span class="k" title="Result type URI identifying the payload semantics.">type</span>: <span class="v t-str">&quot;urn:aibom:result:mcp-decision:1&quot;</span></li><li><span class="k" title="Major.minor version of the result type.">typeVersion</span>: <span class="v t-str">&quot;1.0&quot;</span></li><li><details><summary title="Typed payload validated by the result schema.">value</summary><ul class="tree"><li><details><summary title="Coverage readback from the run.">coverage</summary><ul class="tree"><li><span class="k" title="Number of population units the method examined.">examined</span>: <span class="v t-num">2</span></li><li><span class="k" title="Population size; null only when genuinely unknown.">total</span>: <span class="v t-num">2</span></li><li><span class="k" title="Population unit token, such as tensors.">unit</span>: <span class="v t-str">&quot;tools&quot;</span></li></ul></details></li><li><span class="k" title="Number of evaluated tools.">evaluatedTools</span>: <span class="v t-num">1</span></li><li><span class="k" title="Number of policy-exempt tools.">exemptTools</span>: <span class="v t-num">0</span></li><li><span class="k" title="Enumerated tools that were not assessed.">notAssessedTools</span>: <span class="v t-str">[]</span></li><li><span class="k" title="Semantic token of the claim predicate.">predicate</span>: <span class="v t-str">&quot;no_high_severity_findings&quot;</span></li><li><details><summary title="Digest of the applied ruleset.">rulesetDigest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;b77aff5fbc79d0276b0343a452b4d53d08c3a12bc74279e52b3cf22f40df8cd4&quot;</span></li></ul></details></li><li><details><summary title="Decision score.">score</summary><ul class="tree"><li><span class="k" title="Unit selected by the claim predicate.">unit</span>: <span class="v t-str">&quot;findings_at_or_above&quot;</span></li><li><span class="k" title="Score value; null when uncountable.">value</span>: <span class="v t-str">&quot;1&quot;</span></li></ul></details></li><li><span class="k" title="Findings suppressed by exemptions.">suppressedFindings</span>: <span class="v t-num">0</span></li><li><details><summary title="Findings that violate the predicate.">violatingFindings</summary><ul class="tree"><li><details><summary title="One violating finding.">[0]</summary><ul class="tree"><li><span class="k" title="Whether the finding restricts the tool or is informational.">effect</span>: <span class="v t-str">&quot;restrict&quot;</span></li><li><span class="k" title="Human-readable finding message.">message</span>: <span class="v t-str">&quot;Filesystem write accepts caller-selected paths.&quot;</span></li><li><span class="k" title="Ruleset rule id that fired.">rule</span>: <span class="v t-str">&quot;mcp-tool-002&quot;</span></li><li><span class="k" title="Severity of the finding.">severity</span>: <span class="v t-str">&quot;high&quot;</span></li><li><span class="k" title="Tool name the finding is about.">tool</span>: <span class="v t-str">&quot;fs_write&quot;</span></li></ul></details></li></ul></details></li><li><details><summary title="Tools that violate the predicate.">violatingTools</summary><ul class="tree"><li><span class="k" title="One tool name.">[0]</span>: <span class="v t-str">&quot;fs_write&quot;</span></li></ul></details></li></ul></details></li></ul></details></li><li><details><summary title="The artifacts this record is about.">subjects</summary><ul class="tree"><li><details><summary title="One digest-bound subject entry.">[0]</summary><ul class="tree"><li><details><summary title="Digest over the subject&#x27;s representation bytes.">digest</summary><ul class="tree"><li><span class="k" title="Digest algorithm; v1 allows sha256 only.">alg</span>: <span class="v t-str">&quot;sha256&quot;</span></li><li><span class="k" title="64 lowercase hexadecimal digest octets.">value</span>: <span class="v t-str">&quot;6cbdc8bedb34e1e5c19a7be59f0255c56dd33deb93495825706b864a205de4c6&quot;</span></li></ul></details></li><li><span class="k" title="Optional retrieval hint; never a substitute for the digest.">locator</span>: <span class="v t-str">&quot;pkg:npm/@example/files@1.4.0&quot;</span></li><li><span class="k" title="Optional IANA media type of the bytes.">mediaType</span>: <span class="v t-str">&quot;application/gzip&quot;</span></li><li><span class="k" title="The subject&#x27;s function in the assessment, such as tested.">role</span>: <span class="v t-str">&quot;tested&quot;</span></li><li><span class="k" title="Representation type: what the digest covers, e.g. rep:manifest.">type</span>: <span class="v t-str">&quot;rep:mcp-package&quot;</span></li></ul></details></li></ul></details></li></ul></details><details class="raw"><summary>raw JSON</summary><pre>{
+  &quot;claim&quot;: {
+    &quot;id&quot;: &quot;mcp-claim-1&quot;,
+    &quot;parameters&quot;: {
+      &quot;severity&quot;: &quot;high&quot;
+    },
+    &quot;predicate&quot;: &quot;urn:aibom:claim:mcp:no-high-severity-findings:1&quot;
+  },
+  &quot;contract&quot;: {
+    &quot;digest&quot;: {
+      &quot;alg&quot;: &quot;sha256&quot;,
+      &quot;value&quot;: &quot;1c4adf68afd26433ef5f3cc3e1ee845ca89aac316e12a41f04143c86793dab9d&quot;
+    },
+    &quot;id&quot;: &quot;urn:aibom:contract:mcp:1&quot;,
+    &quot;mediaType&quot;: &quot;application/json&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  &quot;decision&quot;: {
+    &quot;coverage&quot;: {
+      &quot;examined&quot;: 2,
+      &quot;total&quot;: 2,
+      &quot;unit&quot;: &quot;tools&quot;
+    },
+    &quot;outcome&quot;: &quot;contradicted&quot;,
+    &quot;reasons&quot;: [
+      &quot;finding_at_or_above_fail_on&quot;
+    ]
+  },
+  &quot;envelope&quot;: &quot;urn:aibom:assessment-record:1&quot;,
+  &quot;envelopeVersion&quot;: &quot;1.0&quot;,
+  &quot;id&quot;: &quot;sha256:cab7293f87bb85123750cffd881976e1c35b862b4971ec42d755badb11f6e7f4&quot;,
+  &quot;issuedAt&quot;: &quot;2026-12-20T10:00:00Z&quot;,
+  &quot;issuer&quot;: &quot;https://example.org/policy-service&quot;,
+  &quot;kind&quot;: &quot;decision&quot;,
+  &quot;lifecycle&quot;: {
+    &quot;expiresAt&quot;: &quot;2027-12-20T10:00:00Z&quot;,
+    &quot;state&quot;: &quot;active&quot;
+  },
+  &quot;observations&quot;: [
+    {
+      &quot;id&quot;: &quot;sha256:680285da64a7e5b0adeb996291e7481187b40af2c95cf6bbaa8c53cea79e16e8&quot;,
+      &quot;mediaType&quot;: &quot;application/vnd.aibom.assessment-record+json&quot;,
+      &quot;uri&quot;: &quot;urn:aibom:record:sha256:680285da64a7e5b0adeb996291e7481187b40af2c95cf6bbaa8c53cea79e16e8&quot;
+    }
+  ],
+  &quot;policy&quot;: {
+    &quot;digest&quot;: {
+      &quot;alg&quot;: &quot;sha256&quot;,
+      &quot;value&quot;: &quot;5b51227e32103da70387165b4d66be59d7095303819755ce5e97a343a9dd4a5d&quot;
+    },
+    &quot;id&quot;: &quot;urn:aibom:policy:mcp-review:1&quot;,
+    &quot;parameters&quot;: {
+      &quot;allowPartialInventory&quot;: false,
+      &quot;allowedProtocolVersions&quot;: [
+        &quot;2025-06-18&quot;
+      ],
+      &quot;allowedRules&quot;: [],
+      &quot;allowedTools&quot;: [],
+      &quot;failOn&quot;: &quot;high&quot;,
+      &quot;maxObservationAgeSeconds&quot;: 86400,
+      &quot;minAssessedCoverage&quot;: &quot;1&quot;,
+      &quot;requireCurrentRun&quot;: true,
+      &quot;requireExternalReport&quot;: false,
+      &quot;requireNonEmptyInventory&quot;: false,
+      &quot;ruleset&quot;: {
+        &quot;digest&quot;: {
+          &quot;alg&quot;: &quot;sha256&quot;,
+          &quot;value&quot;: &quot;b77aff5fbc79d0276b0343a452b4d53d08c3a12bc74279e52b3cf22f40df8cd4&quot;
+        },
+        &quot;id&quot;: &quot;urn:example:ruleset:mcp-baseline&quot;,
+        &quot;version&quot;: &quot;2026-12-01&quot;
+      }
+    },
+    &quot;uri&quot;: &quot;https://example.org/aibom/policies/mcp-policy-1.0.json&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  &quot;result&quot;: {
+    &quot;schema&quot;: {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;6700d76398ac093939e51b6cc4422bf4608f0179b0e49ad1830baa62fa16ee07&quot;
+      },
+      &quot;uri&quot;: &quot;urn:aibom:schema:mcp-server-decision:1&quot;,
+      &quot;version&quot;: &quot;1.0&quot;
+    },
+    &quot;type&quot;: &quot;urn:aibom:result:mcp-decision:1&quot;,
+    &quot;typeVersion&quot;: &quot;1.0&quot;,
+    &quot;value&quot;: {
+      &quot;coverage&quot;: {
+        &quot;examined&quot;: 2,
+        &quot;total&quot;: 2,
+        &quot;unit&quot;: &quot;tools&quot;
+      },
+      &quot;evaluatedTools&quot;: 1,
+      &quot;exemptTools&quot;: 0,
+      &quot;notAssessedTools&quot;: [],
+      &quot;predicate&quot;: &quot;no_high_severity_findings&quot;,
+      &quot;rulesetDigest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;b77aff5fbc79d0276b0343a452b4d53d08c3a12bc74279e52b3cf22f40df8cd4&quot;
+      },
+      &quot;score&quot;: {
+        &quot;unit&quot;: &quot;findings_at_or_above&quot;,
+        &quot;value&quot;: &quot;1&quot;
+      },
+      &quot;suppressedFindings&quot;: 0,
+      &quot;violatingFindings&quot;: [
+        {
+          &quot;effect&quot;: &quot;restrict&quot;,
+          &quot;message&quot;: &quot;Filesystem write accepts caller-selected paths.&quot;,
+          &quot;rule&quot;: &quot;mcp-tool-002&quot;,
+          &quot;severity&quot;: &quot;high&quot;,
+          &quot;tool&quot;: &quot;fs_write&quot;
+        }
+      ],
+      &quot;violatingTools&quot;: [
+        &quot;fs_write&quot;
+      ]
+    }
+  },
+  &quot;subjects&quot;: [
+    {
+      &quot;digest&quot;: {
+        &quot;alg&quot;: &quot;sha256&quot;,
+        &quot;value&quot;: &quot;6cbdc8bedb34e1e5c19a7be59f0255c56dd33deb93495825706b864a205de4c6&quot;
+      },
+      &quot;locator&quot;: &quot;pkg:npm/@example/files@1.4.0&quot;,
+      &quot;mediaType&quot;: &quot;application/gzip&quot;,
+      &quot;role&quot;: &quot;tested&quot;,
+      &quot;type&quot;: &quot;rep:mcp-package&quot;
+    }
+  ]
+}
+</pre></details></section>
+</main>
+</div>
+</body>
+</html>

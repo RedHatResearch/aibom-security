@@ -227,10 +227,12 @@ entries:
     access: "white"
     status: "new"
     source: "https://huggingface.co/Qwen/Qwen2.5-32B"
+    findings:
+      - "../../cases/pangu-pro-moe-vs-qwen2-5-14b/README.md"
     confidence: "verified"
     priority: "none"
     first_seen: "2026-10-30"
-    last_verified: "2026-10-30"
+    last_verified: "2026-12-29"
     notes: "Field case; accuser repo deleted ~4h after posting. Verified matrix numbers in the #26 comment."
   - id: neural-phylogeny
     name: "Neural Phylogeny"

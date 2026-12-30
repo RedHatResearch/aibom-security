@@ -1,0 +1,309 @@
+{
+  "entries": [
+    {
+      "contracts": [
+        {
+          "digest": {
+            "alg": "sha256",
+            "value": "cca06c46eb3269cf7098ef812ecb9d84f9357283c704e212b33b61677a0fe45d"
+          },
+          "id": "urn:aibom:contract:benchmark:1",
+          "mediaType": "application/json",
+          "version": "1.0"
+        }
+      ],
+      "kind": "decision",
+      "schema": {
+        "digest": {
+          "alg": "sha256",
+          "value": "cb356ec5ee366394b3d75aa233416563e8dbe0c5f228e83a1ab2b2f35c066b20"
+        },
+        "uri": "urn:aibom:schema:benchmark-decision:1",
+        "version": "1.0"
+      },
+      "status": "active",
+      "type": "urn:aibom:result:benchmark-decision:1",
+      "version": "1.0"
+    },
+    {
+      "contracts": [
+        {
+          "digest": {
+            "alg": "sha256",
+            "value": "cca06c46eb3269cf7098ef812ecb9d84f9357283c704e212b33b61677a0fe45d"
+          },
+          "id": "urn:aibom:contract:benchmark:1",
+          "mediaType": "application/json",
+          "version": "1.0"
+        }
+      ],
+      "kind": "run",
+      "schema": {
+        "digest": {
+          "alg": "sha256",
+          "value": "e6ecb76167d838e47ac804bced4b2d858757fb4cb58db72ac7f513b0804db897"
+        },
+        "uri": "urn:aibom:schema:benchmark-run:1",
+        "version": "1.0"
+      },
+      "status": "active",
+      "type": "urn:aibom:result:benchmark-run:1",
+      "version": "1.0"
+    },
+    {
+      "contracts": [
+        {
+          "digest": {
+            "alg": "sha256",
+            "value": "3969eae00afc95a2712433a23f55b231b6055479bfecde66f5af480f305018ad"
+          },
+          "id": "urn:aibom:contract:cve:1",
+          "mediaType": "application/json",
+          "version": "1.0"
+        }
+      ],
+      "kind": "decision",
+      "schema": {
+        "digest": {
+          "alg": "sha256",
+          "value": "7bdc2e44145c51362f3d65c9a45012a7fdade48eb2969b27b091e1f7a391a991"
+        },
+        "uri": "urn:aibom:schema:cve-decision:1",
+        "version": "1.0"
+      },
+      "status": "active",
+      "type": "urn:aibom:result:cve-decision:1",
+      "version": "1.0"
+    },
+    {
+      "contracts": [
+        {
+          "digest": {
+            "alg": "sha256",
+            "value": "3969eae00afc95a2712433a23f55b231b6055479bfecde66f5af480f305018ad"
+          },
+          "id": "urn:aibom:contract:cve:1",
+          "mediaType": "application/json",
+          "version": "1.0"
+        }
+      ],
+      "kind": "run",
+      "schema": {
+        "digest": {
+          "alg": "sha256",
+          "value": "2aedab9681ddf0cbcccec2778dde206225f7d167471aa57e9c4e393d4e6d127d"
+        },
+        "uri": "urn:aibom:schema:cve-run:1",
+        "version": "1.0"
+      },
+      "status": "active",
+      "type": "urn:aibom:result:cve-run:1",
+      "version": "1.0"
+    },
+    {
+      "contracts": [
+        {
+          "digest": {
+            "alg": "sha256",
+            "value": "1ea1d94a335ee90091a23835d281117cfa09af5841ab078b405b20dfa9e24110"
+          },
+          "id": "urn:aibom:contract:licence:1",
+          "mediaType": "application/json",
+          "version": "1.0"
+        }
+      ],
+      "kind": "decision",
+      "schema": {
+        "digest": {
+          "alg": "sha256",
+          "value": "c7989adbe9b1e12cd87a22b345981e3c27afe911d2d2b0a69ca1c1b961eebf9b"
+        },
+        "uri": "https://example.org/schemas/aibom/licence-decision/v1",
+        "version": "1.0"
+      },
+      "status": "active",
+      "type": "urn:aibom:result:licence-decision:1",
+      "version": "1.0"
+    },
+    {
+      "contracts": [
+        {
+          "digest": {
+            "alg": "sha256",
+            "value": "1ea1d94a335ee90091a23835d281117cfa09af5841ab078b405b20dfa9e24110"
+          },
+          "id": "urn:aibom:contract:licence:1",
+          "mediaType": "application/json",
+          "version": "1.0"
+        }
+      ],
+      "kind": "run",
+      "schema": {
+        "digest": {
+          "alg": "sha256",
+          "value": "a9b88e24fcdd43148b5f951c9b3f22730a3cb95076b2285ba077b1427a0926c2"
+        },
+        "uri": "https://example.org/schemas/aibom/licence-evidence/v1",
+        "version": "1.0"
+      },
+      "status": "active",
+      "type": "urn:aibom:result:licence-run:1",
+      "version": "1.0"
+    },
+    {
+      "contracts": [
+        {
+          "digest": {
+            "alg": "sha256",
+            "value": "fb4b83d5491fe49d33b6cefec8b6da77a98fc36ee26ff9cbe87133a50c4a6f84"
+          },
+          "id": "urn:aibom:contract:lineage:1",
+          "mediaType": "application/json",
+          "version": "1.0"
+        }
+      ],
+      "kind": "decision",
+      "schema": {
+        "digest": {
+          "alg": "sha256",
+          "value": "1c1e629c1a36f70235da6cc034d6f1f63152e9a6b8bf73bac3fd334c5ad6d626"
+        },
+        "uri": "urn:aibom:schema:lineage-decision:1",
+        "version": "1.0"
+      },
+      "status": "active",
+      "type": "urn:aibom:result:lineage-decision:1",
+      "version": "1.0"
+    },
+    {
+      "contracts": [
+        {
+          "digest": {
+            "alg": "sha256",
+            "value": "fb4b83d5491fe49d33b6cefec8b6da77a98fc36ee26ff9cbe87133a50c4a6f84"
+          },
+          "id": "urn:aibom:contract:lineage:1",
+          "mediaType": "application/json",
+          "version": "1.0"
+        }
+      ],
+      "kind": "run",
+      "schema": {
+        "digest": {
+          "alg": "sha256",
+          "value": "d83ebfb96a4c7dde6ab2821d8613a8e25075eb98f8edaa0dc481b4784971b750"
+        },
+        "uri": "urn:aibom:schema:lineage-run:1",
+        "version": "1.0"
+      },
+      "status": "active",
+      "type": "urn:aibom:result:lineage-run:1",
+      "version": "1.0"
+    },
+    {
+      "contracts": [
+        {
+          "digest": {
+            "alg": "sha256",
+            "value": "1c4adf68afd26433ef5f3cc3e1ee845ca89aac316e12a41f04143c86793dab9d"
+          },
+          "id": "urn:aibom:contract:mcp:1",
+          "mediaType": "application/json",
+          "version": "1.0"
+        }
+      ],
+      "kind": "decision",
+      "schema": {
+        "digest": {
+          "alg": "sha256",
+          "value": "6700d76398ac093939e51b6cc4422bf4608f0179b0e49ad1830baa62fa16ee07"
+        },
+        "uri": "urn:aibom:schema:mcp-server-decision:1",
+        "version": "1.0"
+      },
+      "status": "active",
+      "type": "urn:aibom:result:mcp-decision:1",
+      "version": "1.0"
+    },
+    {
+      "contracts": [
+        {
+          "digest": {
+            "alg": "sha256",
+            "value": "1c4adf68afd26433ef5f3cc3e1ee845ca89aac316e12a41f04143c86793dab9d"
+          },
+          "id": "urn:aibom:contract:mcp:1",
+          "mediaType": "application/json",
+          "version": "1.0"
+        }
+      ],
+      "kind": "run",
+      "schema": {
+        "digest": {
+          "alg": "sha256",
+          "value": "b3b2f4490fcc72581e76aba3e7d49ce7534e9753d708d914628020a7cda37f80"
+        },
+        "uri": "urn:aibom:schema:mcp-server-observation:1",
+        "version": "1.0"
+      },
+      "status": "active",
+      "type": "urn:aibom:result:mcp-run:1",
+      "version": "1.0"
+    },
+    {
+      "contracts": [
+        {
+          "digest": {
+            "alg": "sha256",
+            "value": "8177185725e306f74db7377359cc3c7b76a17528971321f4c2a24386e30c5d66"
+          },
+          "id": "urn:aibom:contract:skills:1",
+          "mediaType": "application/json",
+          "version": "1.0"
+        }
+      ],
+      "kind": "decision",
+      "schema": {
+        "digest": {
+          "alg": "sha256",
+          "value": "35662033a4f73ce3100d07e1ebaab942170543d7e3d64128d74bef5e44b3bf63"
+        },
+        "uri": "urn:aibom:schema:skills-decision:1",
+        "version": "1.0"
+      },
+      "status": "active",
+      "type": "urn:aibom:result:skills-decision:1",
+      "version": "1.0"
+    },
+    {
+      "contracts": [
+        {
+          "digest": {
+            "alg": "sha256",
+            "value": "8177185725e306f74db7377359cc3c7b76a17528971321f4c2a24386e30c5d66"
+          },
+          "id": "urn:aibom:contract:skills:1",
+          "mediaType": "application/json",
+          "version": "1.0"
+        }
+      ],
+      "kind": "run",
+      "schema": {
+        "digest": {
+          "alg": "sha256",
+          "value": "88355854d0325525bd2914d40be5f69dfb55b2083888763be884b3e30eaa1aa3"
+        },
+        "uri": "urn:aibom:schema:skills-run:1",
+        "version": "1.0"
+      },
+      "status": "active",
+      "type": "urn:aibom:result:skills-run:1",
+      "version": "1.0"
+    }
+  ],
+  "format": "urn:aibom:result-type-registry:1",
+  "id": "sha256:e3a4cb1863ecb04705f7cbfa6e938253fe50833e6985351de951a05ab4c99ca1",
+  "issuedAt": "2026-12-20T00:00:00Z",
+  "revision": 1,
+  "version": "1.0"
+}

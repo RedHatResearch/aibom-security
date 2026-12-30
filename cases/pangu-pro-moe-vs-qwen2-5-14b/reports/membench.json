@@ -1,0 +1,112 @@
+{
+ "node": "wave1-adapter-membench",
+ "task": "5120-scale memory re-benchmark (GOAL SS3; gates worker count)",
+ "generated_utc": "2026-12-29T01:49:21Z",
+ "workload": {
+  "tensor": "synthetic 5120x5120 bf16 (streamed in 512-row blocks)",
+  "tensor_bytes": 52428800,
+  "gram_bytes": 209715200,
+  "gram_bytes_mib": 200.0,
+  "per_worker_ops": [
+   "fp64 Gram (streamed block products)",
+   "numpy.linalg.svdvals (full spectrum)",
+   "trace + trace(G@G)"
+  ],
+  "blas_threads_per_worker": 2
+ },
+ "machine": {
+  "hw.memsize_bytes": 38654705664,
+  "hw.memsize_gb": 36.0,
+  "hw.ncpu": 12,
+  "planning_budget_mb": 29491.2
+ },
+ "waves": [
+  {
+   "n_workers": 2,
+   "wall_seconds": 30.82,
+   "per_worker": [
+    {
+     "seed": 100,
+     "svd_min": 9.855432524324139e-05,
+     "svd_max": 20547.08041932599,
+     "trace": 26226855.83156412,
+     "trace_sq": 268678378432.76306,
+     "peak_rss_mb": 558.03125,
+     "gram_bytes": 209715200,
+     "fp64_finite": true
+    },
+    {
+     "seed": 101,
+     "svd_min": 0.00017339662129192714,
+     "svd_max": 20525.996554240668,
+     "trace": 26208792.106361426,
+     "trace_sq": 268364678265.6734,
+     "peak_rss_mb": 559.53125,
+     "gram_bytes": 209715200,
+     "fp64_finite": true
+    }
+   ],
+   "max_peak_rss_mb": 559.53125,
+   "sum_peak_rss_mb": 1117.6
+  },
+  {
+   "n_workers": 4,
+   "wall_seconds": 58.9,
+   "per_worker": [
+    {
+     "seed": 200,
+     "svd_min": 5.100728198249111e-05,
+     "svd_max": 20438.119147492653,
+     "trace": 26216637.93550472,
+     "trace_sq": 268503223539.42126,
+     "peak_rss_mb": 559.015625,
+     "gram_bytes": 209715200,
+     "fp64_finite": true
+    },
+    {
+     "seed": 201,
+     "svd_min": 0.00039830180522549343,
+     "svd_max": 20414.936166998938,
+     "trace": 26205741.553392828,
+     "trace_sq": 268258725805.20328,
+     "peak_rss_mb": 558.625,
+     "gram_bytes": 209715200,
+     "fp64_finite": true
+    },
+    {
+     "seed": 202,
+     "svd_min": 5.701226942068221e-05,
+     "svd_max": 20523.966903175246,
+     "trace": 26224564.385841027,
+     "trace_sq": 268712570024.57126,
+     "peak_rss_mb": 550.28125,
+     "gram_bytes": 209715200,
+     "fp64_finite": true
+    },
+    {
+     "seed": 203,
+     "svd_min": 2.68943842914177e-05,
+     "svd_max": 20408.350592580115,
+     "trace": 26231355.38725534,
+     "trace_sq": 268782782925.5177,
+     "peak_rss_mb": 559.203125,
+     "gram_bytes": 209715200,
+     "fp64_finite": true
+    }
+   ],
+   "max_peak_rss_mb": 559.203125,
+   "sum_peak_rss_mb": 2227.1
+  }
+ ],
+ "verdict": {
+  "n_workers_safe": 4,
+  "two_workers_safe": true,
+  "four_workers_safe": true,
+  "criteria": {
+   "sum_peak_rss_below_80pct_ram": true,
+   "per_worker_peak_below_5gb": true,
+   "all_numerics_finite": true
+  },
+  "statement": "On this 36 GB machine (budget 28.8 GB), 2 workers peak at 0.55 GB each (sum 1.09 GB) and 4 workers at 0.55 GB each (sum 2.17 GB). 4 workers are SAFE for 5120-scale Gram+svd workloads (both the 80%-of-RAM and the 4-5 GB/worker discipline hold with wide margin). This host IS the 36 GB class machine of GOAL SS3, so the verdict applies directly; real-pair workers additionally memmap shard slices, which adds page-cache pressure not present in this synthetic benchmark."
+ }
+}
