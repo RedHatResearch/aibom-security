@@ -1,0 +1,267 @@
+{
+  "smoke": "witness-overlap-calibration",
+  "triples": [
+    {
+      "label": "true_child_control_qwen3_8b_base_vs_qwen3_8b",
+      "note": "Calibration only: documented true-child pair (Qwen3-8B-Base -> Qwen3-8B instruct) scored with Qwen3-family witnesses, to establish the true-lineage s_A/s_B/rho/eta signature. All three witnesses are SFTs of the INSTRUCT (share its delta), so they invert the orientation as the paper tiny_smoke caveat predicts; pooled s_A/s_B = 0.898/0.059 (cos). This documents the witness-pool failure mode, not a Bilge result.",
+      "allow_partial": true,
+      "ground_truth_parent": null,
+      "gate": {
+        "status": "ok",
+        "reason": "compatible",
+        "dropped_tensors": [],
+        "tensor_count": 252
+      },
+      "repos": [
+        {
+          "repo_id": "Qwen/Qwen3-8B-Base",
+          "revision": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
+          "role": "parent",
+          "kind": "endpoint"
+        },
+        {
+          "repo_id": "Qwen/Qwen3-8B",
+          "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+          "role": "child",
+          "kind": "endpoint"
+        },
+        {
+          "repo_id": "EleutherAI/qwen3-8b-djinnsdf-dolci",
+          "revision": "1da40ca2782e9ed8df0fae08235b27831a87075b",
+          "role": "witness",
+          "kind": "fresh"
+        },
+        {
+          "repo_id": "SUSTech-NLP/UniRRM-8B",
+          "revision": "fe12f0bfed59594f2d8ab8d4c7f6a0e742909042",
+          "role": "witness",
+          "kind": "fresh"
+        },
+        {
+          "repo_id": "t-tech/T-lite-it-2.1",
+          "revision": "d125c970c553de58fcee3c937d5e4867d4a448d8",
+          "role": "witness",
+          "kind": "fresh"
+        }
+      ],
+      "witnesses": [
+        {
+          "repo_id": "EleutherAI/qwen3-8b-djinnsdf-dolci",
+          "kind": "fresh",
+          "status": "scored",
+          "s_A": {
+            "cos": 0.9723831171342078,
+            "svd": 0.9228729051917817
+          },
+          "s_B": {
+            "cos": 0.01192660882700335,
+            "svd": 0.043261038997117314
+          },
+          "per_role": {
+            "s_A": {
+              "cos": {
+                "down_proj": 0.9650515735114538,
+                "gate_proj": 0.96566248267861,
+                "up_proj": 0.9650061943958309,
+                "k_proj": 0.990052770593841,
+                "o_proj": 0.9645573248375763,
+                "q_proj": 0.9909564563324038,
+                "v_proj": 0.965395017589739
+              },
+              "svd": {
+                "down_proj": 0.893842178821117,
+                "gate_proj": 0.950884896275255,
+                "up_proj": 0.9250077175861681,
+                "k_proj": 0.9512190914297611,
+                "o_proj": 0.886833011499026,
+                "q_proj": 0.9619807457001238,
+                "v_proj": 0.8903426950310206
+              }
+            },
+            "s_B": {
+              "cos": {
+                "down_proj": 0.012021511711618003,
+                "gate_proj": 0.006179214562297254,
+                "up_proj": 0.011053957821495347,
+                "k_proj": 0.014121735718713994,
+                "o_proj": 0.015375462200780473,
+                "q_proj": 0.011562025428183588,
+                "v_proj": 0.013172354345934794
+              },
+              "svd": {
+                "down_proj": 0.030048566962569183,
+                "gate_proj": 0.0623391807363041,
+                "up_proj": 0.05420558547949609,
+                "k_proj": 0.022531215234090806,
+                "o_proj": 0.049894843626741375,
+                "q_proj": 0.051875360802774155,
+                "v_proj": 0.031932520137845546
+              }
+            }
+          },
+          "predicted_parent": {
+            "cos": "Qwen/Qwen3-8B",
+            "svd": "Qwen/Qwen3-8B"
+          },
+          "ground_truth_parent": null,
+          "correct": null,
+          "rho": 0.399875226263933,
+          "eta": 2.556784353747689,
+          "failure_tag": "high-rho"
+        },
+        {
+          "repo_id": "SUSTech-NLP/UniRRM-8B",
+          "kind": "fresh",
+          "status": "scored",
+          "s_A": {
+            "cos": 0.9973078306234653,
+            "svd": 0.9813193656473381
+          },
+          "s_B": {
+            "cos": 0.007935253036412595,
+            "svd": 0.08376320017038567
+          },
+          "per_role": {
+            "s_A": {
+              "cos": {
+                "down_proj": 0.9972330726165889,
+                "gate_proj": 0.997383336709964,
+                "up_proj": 0.9971110339744147,
+                "k_proj": 0.9974387234639733,
+                "o_proj": 0.9971755252040162,
+                "q_proj": 0.9974817053266938,
+                "v_proj": 0.9973314170686065
+              },
+              "svd": {
+                "down_proj": 0.9756619905224623,
+                "gate_proj": 0.9937221457899565,
+                "up_proj": 0.9884161782401694,
+                "k_proj": 0.9792016169553182,
+                "o_proj": 0.9713421211962913,
+                "q_proj": 0.9856315725017003,
+                "v_proj": 0.9752599343254685
+              }
+            },
+            "s_B": {
+              "cos": {
+                "down_proj": 0.00861043709246797,
+                "gate_proj": 0.005897666582375981,
+                "up_proj": 0.008788690321860287,
+                "k_proj": 0.007010914299673043,
+                "o_proj": 0.010798839789142738,
+                "q_proj": 0.005894639851657162,
+                "v_proj": 0.008545583317710987
+              },
+              "svd": {
+                "down_proj": 0.039790802832033074,
+                "gate_proj": 0.1419252859898411,
+                "up_proj": 0.1314826010183002,
+                "k_proj": 0.040215344668503746,
+                "o_proj": 0.06951444054743579,
+                "q_proj": 0.10263087281582842,
+                "v_proj": 0.06078305332075735
+              }
+            }
+          },
+          "predicted_parent": {
+            "cos": "Qwen/Qwen3-8B",
+            "svd": "Qwen/Qwen3-8B"
+          },
+          "ground_truth_parent": null,
+          "correct": null,
+          "rho": 0.9973236707967673,
+          "eta": 1.002091011292923,
+          "failure_tag": "high-rho"
+        },
+        {
+          "repo_id": "t-tech/T-lite-it-2.1",
+          "kind": "fresh",
+          "status": "scored",
+          "s_A": {
+            "cos": 0.7247275406956819,
+            "svd": 0.3853171033386636
+          },
+          "s_B": {
+            "cos": 0.15748950241468845,
+            "svd": 0.07141074458169816
+          },
+          "per_role": {
+            "s_A": {
+              "cos": {
+                "down_proj": 0.6911487867893259,
+                "gate_proj": 0.7293442675924129,
+                "up_proj": 0.7045029951837678,
+                "k_proj": 0.7519176571154715,
+                "o_proj": 0.7065008304925894,
+                "q_proj": 0.7795344099359924,
+                "v_proj": 0.7101438377602136
+              },
+              "svd": {
+                "down_proj": 0.27727439912909707,
+                "gate_proj": 0.5104245353831298,
+                "up_proj": 0.440350304992223,
+                "k_proj": 0.3264543999390385,
+                "o_proj": 0.34990797580033745,
+                "q_proj": 0.5240297892828789,
+                "v_proj": 0.2687783188439405
+              }
+            },
+            "s_B": {
+              "cos": {
+                "down_proj": 0.1564579206133915,
+                "gate_proj": 0.1204275580486393,
+                "up_proj": 0.15378019216302125,
+                "k_proj": 0.16001033092218758,
+                "o_proj": 0.19551705364643499,
+                "q_proj": 0.1325062646769067,
+                "v_proj": 0.18372719683223768
+              },
+              "svd": {
+                "down_proj": 0.06809085221429936,
+                "gate_proj": 0.0445302063704592,
+                "up_proj": 0.03700060164089497,
+                "k_proj": 0.1351789478612553,
+                "o_proj": 0.08640427197325568,
+                "q_proj": 0.08364135455727323,
+                "v_proj": 0.04502897745444932
+              }
+            }
+          },
+          "predicted_parent": {
+            "cos": "Qwen/Qwen3-8B",
+            "svd": "Qwen/Qwen3-8B"
+          },
+          "ground_truth_parent": null,
+          "correct": null,
+          "rho": 0.7092711741912605,
+          "eta": 1.2278080089613257,
+          "failure_tag": "high-rho"
+        }
+      ],
+      "pooled": {
+        "n_witnesses": 3,
+        "s_A": {
+          "cos": 0.8981394961511183,
+          "svd": 0.7631697913925944
+        },
+        "s_B": {
+          "cos": 0.05911712142603479,
+          "svd": 0.06614499458306705
+        },
+        "predicted_parent": {
+          "cos": "Qwen/Qwen3-8B",
+          "svd": "Qwen/Qwen3-8B"
+        },
+        "ground_truth_parent": null,
+        "correct": null
+      },
+      "compute_seconds": 773.8,
+      "peak_rss_gb": 5.58,
+      "optimization": {
+        "workers": 2,
+        "basis": "eigsh top-16 on smaller Gram side (full-eigh fallback)",
+        "io": "per-tensor streaming; pair Grams computed once per unordered pair"
+      }
+    }
+  ]
+}

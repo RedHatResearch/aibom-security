@@ -1,0 +1,20 @@
+# Off-Git inventory
+
+Paths under `.scratch/bilge/` refer to the original analysis checkout. Hub links are revision-specific. The [case README](README.md#the-pair) distinguishes the packaging-time pins from historical run provenance.
+
+| What | Where | Why excluded / disposition | Recover from |
+|---|---|---|---|
+| Qwen embedding cache (~1.2 GB) | `.scratch/bilge/qwen_embed.bin` | Large derived binary; eligible for teardown after preservation | Re-extract embeddings from [Qwen3-8B-Base](https://huggingface.co/Qwen/Qwen3-8B-Base/commit/49e3418fbbbca6ecbdf9608b4d22e5a407081db4) |
+| Bilge embedding cache (~1.1 GB) | `.scratch/bilge/bilge_embed.bin` | Large derived binary; eligible for teardown after preservation | Re-extract embeddings from [Bilge-9B-base](https://huggingface.co/BILGEM-AI/Bilge-9B-base/commit/e7579703dd60b6ad3b97630560cc4840f7ba755b) (gated) |
+| Post-trained Qwen tokenizer snapshot | `.scratch/bilge/Qwen3-8B/` | Re-fetchable Hub files; eligible for teardown | [Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B/commit/b968826d9c46dd6066d109eabc6255188de91218) |
+| Qwen base tokenizer and configs | `.scratch/bilge/Qwen3-8B-Base/` | Re-fetchable Hub files; eligible for teardown | [Qwen3-8B-Base](https://huggingface.co/Qwen/Qwen3-8B-Base/commit/49e3418fbbbca6ecbdf9608b4d22e5a407081db4) |
+| Bilge tokenizer, configs and repo text | `.scratch/bilge/bilge_repo/` | Re-fetchable Hub files; eligible for teardown (all three snapshot directories total about 29 MiB) | [Bilge-9B-base](https://huggingface.co/BILGEM-AI/Bilge-9B-base/commit/e7579703dd60b6ad3b97630560cc4840f7ba755b) (gated) |
+| Hub weight cache | Hugging Face Hub cache used by the runners | Model weights and cache internals are not versioned here | [Pair, anchor and witness pins](README.md#the-pair); controls [Molmo3-8B](https://huggingface.co/allenai/Molmo3-8B/commit/41612eb8cacef77d4e635c7c4b934c659fd9e41b) and [Llama-3.1-8B](https://huggingface.co/meta-llama/Llama-3.1-8B/commit/d04e592bb4f6aa9cfee91e2e20afa771667e1d4b) (gated) |
+| Hub config cache | `.scratch/bilge/cache/` | Raw cached Hub responses; preserve the [aggregate configs](reports/configs_all.json) instead | Fetch configs for the pinned models above; the [architecture sweep](reports/arch_sweep.md) documents the broader sweep, whose other revisions were not recorded |
+| Anchor download log | `.scratch/bilge/results/eleuther_dl.log` | Download progress, not scoring evidence | Original scratch file for exact bytes; refetch the [anchor revision](https://huggingface.co/EleutherAI/qwen3-8b-djinnsdf-dolci/commit/1da40ca2782e9ed8df0fae08235b27831a87075b) for replay |
+| Witness download log | `.scratch/bilge/results/unirrm_tlite_dl.log` | Download progress, not scoring evidence | Original scratch file for exact bytes; refetch [UniRRM-8B](https://huggingface.co/SUSTech-NLP/UniRRM-8B/commit/fe12f0bfed59594f2d8ab8d4c7f6a0e742909042) and [T-lite-it-2.1](https://huggingface.co/t-tech/T-lite-it-2.1/commit/d125c970c553de58fcee3c937d5e4867d4a448d8) for replay |
+| Raw Hub discovery lists | `.scratch/bilge/searches.txt`, `.scratch/bilge/bilgem_models.txt` | Raw search output, not probe results | Original scratch files for exact bytes; live Hub searches can change and are not revision-pinned |
+| Molmo shard index | `.scratch/bilge/molmo3_index.json` | Raw Hub metadata; re-fetchable | [Molmo3-8B shard index](https://huggingface.co/allenai/Molmo3-8B/blob/41612eb8cacef77d4e635c7c4b934c659fd9e41b/model.safetensors.index.json) |
+| Python bytecode | `.scratch/bilge/__pycache__/` | Interpreter cache | Regenerated from the [frozen scripts](code/) |
+
+The [aggregate configs](reports/configs_all.json) and both cosine arrays ([same-ID](reports/cos_same_id.npy), [shifted](reports/cos_shifted.npy)) are each under 1 MB and are included as evidence. There is no content-addressed feature store, `features.txt`, or fetch/extract ledger for this case. No files were deleted during packaging. The approved teardown of the embedding binaries and local snapshot copies is conditional on durable preservation and verification of the case reports; record any later deletion and its date.

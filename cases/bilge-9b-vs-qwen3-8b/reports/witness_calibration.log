@@ -1,0 +1,21 @@
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1385.33it/s]
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 2019.40it/s]
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:00<00:00, 545.85it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1257.81it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1001.79it/s]
+[witness] kept=252 dropped=0 mismatch=None
+[witness] EleutherAI/qwen3-8b-djinnsdf-dolci: cos s_A=0.972383 s_B=0.011927 svd s_A=0.922873 s_B=0.043261 predicted={'cos': 'Qwen/Qwen3-8B', 'svd': 'Qwen/Qwen3-8B'} rho=0.399875226263933 eta=2.556784353747689 (211s)
+[witness] SUSTech-NLP/UniRRM-8B: cos s_A=0.997308 s_B=0.007935 svd s_A=0.981319 s_B=0.083763 predicted={'cos': 'Qwen/Qwen3-8B', 'svd': 'Qwen/Qwen3-8B'} rho=0.9973236707967673 eta=1.002091011292923 (220s)
+[witness] t-tech/T-lite-it-2.1: cos s_A=0.724728 s_B=0.157490 svd s_A=0.385317 s_B=0.071411 predicted={'cos': 'Qwen/Qwen3-8B', 'svd': 'Qwen/Qwen3-8B'} rho=0.7092711741912605 eta=1.2278080089613257 (227s)
+[witness] pooled: {"s_A": {"cos": 0.8981394961511183, "svd": 0.7631697913925944}, "s_B": {"cos": 0.05911712142603479, "svd": 0.06614499458306705}} predicted={'cos': 'Qwen/Qwen3-8B', 'svd': 'Qwen/Qwen3-8B'} (773.8s, peak 5.58GB)
+Traceback (most recent call last):
+  File "/Users/aalsoreh/aibom-security/.scratch/bilge/run_witness_calibration.py", line 37, in <module>
+    data = json.loads(src.read_text())
+                      ^^^^^^^^^^^^^^^
+  File "/Users/aalsoreh/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/aalsoreh/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/aalsoreh/aibom-security/.scratch/results/witness.json'

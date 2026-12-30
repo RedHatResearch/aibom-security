@@ -1,0 +1,6 @@
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 2176.22it/s]
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:00<00:00, 451.63it/s]
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:00<00:00, 374.69it/s]
+[intrinsic] bilge_vs_qwen3_8b_base: overall=0.5146
+[intrinsic] eleuther_ft_vs_qwen3_8b_base: overall=0.9902
+[intrinsic] done (3.9s, peak 0.67GB)
