@@ -1,0 +1,6035 @@
+{
+  "{\"search\": \"Hunyuan-A13B\"}": [
+    {
+      "id": "tencent/Hunyuan-A13B-Instruct",
+      "downloads": 88257,
+      "tags": [
+        "hunyuan_v1_moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "tencent/Hunyuan-A13B-Instruct-GPTQ-Int4",
+      "downloads": 221,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "tencent/Hunyuan-A13B-Instruct-FP8",
+      "downloads": 390,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "bullerwins/Hunyuan-A13B-Instruct-hf",
+      "downloads": 22,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "tencent/Hunyuan-A13B-Pretrain",
+      "downloads": 367,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "chutro/Hunyuan-A13B-Instruct-safetensors",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "IntervitensInc/Hunyuan-A13B-Instruct",
+      "downloads": 24,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "bullerwins/Hunyuan-A13B-Instruct-GGUF",
+      "downloads": 1472,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "qwp4w3hyb/Hunyuan-A13B-Instruct-hf-WIP-GGUF",
+      "downloads": 2380,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "ubergarm/Hunyuan-A13B-Instruct-GGUF",
+      "downloads": 221,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "DevQuasar/tencent.Hunyuan-A13B-Instruct-GGUF",
+      "downloads": 2065,
+      "tags": []
+    },
+    {
+      "id": "mlx-community/Hunyuan-A13B-Instruct-4bit",
+      "downloads": 98,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "mlx-community/Hunyuan-A13B-Instruct-5bit",
+      "downloads": 47,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "redponike/Hunyuan-A13B-Instruct-GGUF",
+      "downloads": 387,
+      "tags": []
+    },
+    {
+      "id": "unsloth/Hunyuan-A13B-Instruct",
+      "downloads": 67,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "gabriellarson/Hunyuan-A13B-Instruct-GGUF",
+      "downloads": 1776,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "mradermacher/Hunyuan-A13B-Pretrain-GGUF",
+      "downloads": 165,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "mradermacher/Hunyuan-A13B-Instruct-GGUF",
+      "downloads": 703,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "mradermacher/Hunyuan-A13B-Pretrain-i1-GGUF",
+      "downloads": 634,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "unsloth/Hunyuan-A13B-Instruct-GGUF",
+      "downloads": 8485,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "bartowski/tencent_Hunyuan-A13B-Instruct-GGUF",
+      "downloads": 4140,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "lmstudio-community/Hunyuan-A13B-Instruct-GGUF",
+      "downloads": 530,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "mradermacher/Hunyuan-A13B-Instruct-i1-GGUF",
+      "downloads": 1157,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "tencent/Hunyuan-A13B-Instruct-GGUF",
+      "downloads": 4873,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "FriendliAI/Hunyuan-A13B-Instruct",
+      "downloads": 15,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "mlx-community/Hunyuan-A13B-Instruct-mixed-6-8bit",
+      "downloads": 106,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "mlx-community/Hunyuan-A13B-Instruct-8bit",
+      "downloads": 106,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "mlx-community/Hunyuan-A13B-Instruct-bf16",
+      "downloads": 30,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "mlx-community/Hunyuan-A13B-Instruct-4bit-DWQ",
+      "downloads": 18,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "codys12/Hunyuan-A13B-Instruct",
+      "downloads": 27,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "Face314/Hunyuan-A13B-Instruct-MXFP4_MOE",
+      "downloads": 88,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "FlagRelease/Hunyuan-A13B-Instruct-FlagOS",
+      "downloads": 9,
+      "tags": []
+    },
+    {
+      "id": "francescortu/DistillDetect-ctrl-hunyuan-a13b-from-gptoss-lora",
+      "downloads": 8,
+      "tags": []
+    },
+    {
+      "id": "francescortu/DistillDetect-ctrl-hunyuan-a13b-from-gemma-lora",
+      "downloads": 8,
+      "tags": []
+    },
+    {
+      "id": "francescortu/DistillDetect-ctrl-hunyuan-a13b-from-qwen35-lora",
+      "downloads": 8,
+      "tags": []
+    }
+  ],
+  "{\"search\": \"Hunyuan-Large\"}": [
+    {
+      "id": "tencent/Tencent-Hunyuan-Large",
+      "downloads": 1577,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "jobs-git/Tencent-Hunyuan-Large",
+      "downloads": 17,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "indigoskyai/Tencent-Hunyuan-Large",
+      "downloads": 13,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "zimengxiong/hunyuan3d-mlx-shape-large",
+      "downloads": 521,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "zimengxiong/hunyuan3d-mlx-paint-large",
+      "downloads": 0,
+      "tags": [
+        "license:other"
+      ]
+    }
+  ],
+  "{\"search\": \"ERNIE-4.5\"}": [
+    {
+      "id": "baidu/ERNIE-4.5-21B-A3B-Thinking",
+      "downloads": 102380,
+      "tags": [
+        "ernie4_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "baidu/ERNIE-4.5-300B-A47B-Paddle",
+      "downloads": 639,
+      "tags": [
+        "ernie4_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "baidu/ERNIE-4.5-VL-28B-A3B-Paddle",
+      "downloads": 224,
+      "tags": [
+        "ernie4_5_moe_vl",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "baidu/ERNIE-4.5-VL-28B-A3B-Base-Paddle",
+      "downloads": 1243,
+      "tags": [
+        "ernie4_5_moe_vl",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "baidu/ERNIE-4.5-300B-A47B-Base-PT",
+      "downloads": 464,
+      "tags": [
+        "ernie4_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "baidu/ERNIE-4.5-300B-A47B-PT",
+      "downloads": 3472,
+      "tags": [
+        "ernie4_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "baidu/ERNIE-4.5-VL-424B-A47B-Base-PT",
+      "downloads": 385,
+      "tags": [
+        "ernie4_5_moe_vl",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "baidu/ERNIE-4.5-VL-424B-A47B-PT",
+      "downloads": 723,
+      "tags": [
+        "ernie4_5_moe_vl",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "baidu/ERNIE-4.5-VL-28B-A3B-PT",
+      "downloads": 16529,
+      "tags": [
+        "ernie4_5_moe_vl",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "baidu/ERNIE-4.5-0.3B-Base-PT",
+      "downloads": 1491,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "baidu/ERNIE-4.5-0.3B-PT",
+      "downloads": 9483,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "baidu/ERNIE-4.5-21B-A3B-Base-PT",
+      "downloads": 1012,
+      "tags": [
+        "ernie4_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "baidu/ERNIE-4.5-21B-A3B-PT",
+      "downloads": 24358,
+      "tags": [
+        "ernie4_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "baidu/ERNIE-4.5-21B-A3B-Paddle",
+      "downloads": 307,
+      "tags": [
+        "ernie4_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "baidu/ERNIE-4.5-300B-A47B-Base-Paddle",
+      "downloads": 267,
+      "tags": [
+        "ernie4_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "baidu/ERNIE-4.5-21B-A3B-Base-Paddle",
+      "downloads": 1345,
+      "tags": [
+        "ernie4_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "baidu/ERNIE-4.5-VL-28B-A3B-Base-PT",
+      "downloads": 2275,
+      "tags": [
+        "ernie4_5_moe_vl",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "baidu/ERNIE-4.5-300B-A47B-W4A8C8-TP4-Paddle",
+      "downloads": 250,
+      "tags": [
+        "ernie4_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "baidu/ERNIE-4.5-300B-A47B-FP8-Paddle",
+      "downloads": 207,
+      "tags": [
+        "ernie4_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "baidu/ERNIE-4.5-300B-A47B-2Bits-Paddle",
+      "downloads": 228,
+      "tags": [
+        "ernie4_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "baidu/ERNIE-4.5-VL-424B-A47B-Paddle",
+      "downloads": 196,
+      "tags": [
+        "ernie4_5_moe_vl",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "baidu/ERNIE-4.5-VL-424B-A47B-Base-Paddle",
+      "downloads": 218,
+      "tags": [
+        "ernie4_5_moe_vl",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "baidu/ERNIE-4.5-0.3B-Base-Paddle",
+      "downloads": 1292,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "baidu/ERNIE-4.5-0.3B-Paddle",
+      "downloads": 427,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "wqerrewetw/ERNIE-4.5-0.3B-PT-GGUF",
+      "downloads": 85,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "lmstudio-community/ERNIE-4.5-0.3B-GGUF",
+      "downloads": 800,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "bartowski/baidu_ERNIE-4.5-0.3B-PT-GGUF",
+      "downloads": 3025,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "lmstudio-community/ERNIE-4.5-21B-A3B-PT-GGUF",
+      "downloads": 5879,
+      "tags": []
+    },
+    {
+      "id": "bartowski/baidu_ERNIE-4.5-21B-A3B-PT-GGUF",
+      "downloads": 4767,
+      "tags": []
+    },
+    {
+      "id": "unsloth/ERNIE-4.5-0.3B-PT-GGUF",
+      "downloads": 5749,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "dengcao/ERNIE-4.5-0.3B-Base-Paddle",
+      "downloads": 17,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "dengcao/ERNIE-4.5-0.3B-Paddle",
+      "downloads": 18,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "MarzLars/ERNIE-4.5-0.3B-PT-Q4_K_M-GGUF",
+      "downloads": 53,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "MarzLars/ERNIE-4.5-0.3B-PT-Q3_K_M-GGUF",
+      "downloads": 81,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "NikolayKozloff/ERNIE-4.5-0.3B-PT-Q8_0-GGUF",
+      "downloads": 103,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "enacimie/ERNIE-4.5-0.3B-PT-Q4_K_M-GGUF",
+      "downloads": 81,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "enacimie/ERNIE-4.5-0.3B-Base-PT-Q4_K_M-GGUF",
+      "downloads": 80,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "dengcao/ERNIE-4.5-0.3B-PT-GGUF",
+      "downloads": 310,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "DevQuasar/baidu.ERNIE-4.5-0.3B-PT-GGUF",
+      "downloads": 1640,
+      "tags": []
+    },
+    {
+      "id": "DevQuasar/baidu.ERNIE-4.5-0.3B-Base-PT-GGUF",
+      "downloads": 1250,
+      "tags": []
+    },
+    {
+      "id": "dengcao/ERNIE-4.5-21B-A3B-PT-GGUF",
+      "downloads": 123,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "dengcao/ERNIE-4.5-21B-A3B-Base-PT-GGUF",
+      "downloads": 123,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "justinjja/ERNIE-4.5-VL-424B-A47B-PT-INT4-W4A16",
+      "downloads": 12,
+      "tags": [
+        "ernie4_5_moe_vl",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "dengcao/ERNIE-4.5-0.3B-Base-PT-GGUF",
+      "downloads": 546,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "LukeSTR/ERNIE-4.5-0.3B-PT-Q8_0-GGUF",
+      "downloads": 74,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "justinjja/ERNIE-4.5-300B-A47B-PT-INT4-W4A16",
+      "downloads": 24,
+      "tags": [
+        "ernie4_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mlx-community/ERNIE-4.5-0.3B-PT-4bit",
+      "downloads": 71,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mlx-community/ERNIE-4.5-0.3B-PT-bf16",
+      "downloads": 39,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "enacimie/ERNIE-4.5-0.3B-PT-Q2_K-GGUF",
+      "downloads": 89,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mradermacher/ERNIE-4.5-0.3B-Base-PT-GGUF",
+      "downloads": 1096,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mradermacher/ERNIE-4.5-0.3B-PT-GGUF",
+      "downloads": 1252,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mradermacher/ERNIE-4.5-0.3B-Base-PT-i1-GGUF",
+      "downloads": 571,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mradermacher/ERNIE-4.5-0.3B-PT-i1-GGUF",
+      "downloads": 602,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "taobao-mnn/ERNIE-4.5-0.3B-PT-MNN",
+      "downloads": 59,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "smdesai/ERNIE-4.5-0.3B-PT-bf16",
+      "downloads": 9,
+      "tags": []
+    },
+    {
+      "id": "onnx-community/ERNIE-4.5-0.3B-ONNX",
+      "downloads": 56,
+      "tags": []
+    },
+    {
+      "id": "mlx-community/ERNIE-4.5-21B-A3B-PT-4bit",
+      "downloads": 93,
+      "tags": [
+        "ernie4_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mlx-community/ERNIE-4.5-21B-A3B-PT-5bit",
+      "downloads": 68,
+      "tags": [
+        "ernie4_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mlx-community/ERNIE-4.5-300B-A47B-PT-4bit",
+      "downloads": 138,
+      "tags": [
+        "ernie4_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mlx-community/ERNIE-4.5-21B-A3B-PT-6bit",
+      "downloads": 58,
+      "tags": [
+        "ernie4_5_moe",
+        "license:apache-2.0"
+      ]
+    }
+  ],
+  "{\"search\": \"PowerMoE\"}": [
+    {
+      "id": "ibm-research/PowerMoE-3b",
+      "downloads": 91680,
+      "tags": [
+        "granitemoe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "TobDeBer/PowerMoe-3b-GGUF",
+      "downloads": 341,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mradermacher/PowerMoE-3b-GGUF",
+      "downloads": 1095,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mradermacher/PowerMoE-3b-i1-GGUF",
+      "downloads": 169,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "RichardErkhov/ibm_-_PowerMoE-3b-gguf",
+      "downloads": 1882,
+      "tags": []
+    },
+    {
+      "id": "tensorblock/PowerMoE-3b-GGUF",
+      "downloads": 278,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "RichardErkhov/ibm_-_PowerMoE-3b-4bits",
+      "downloads": 11,
+      "tags": [
+        "granitemoe"
+      ]
+    },
+    {
+      "id": "RichardErkhov/ibm_-_PowerMoE-3b-8bits",
+      "downloads": 9,
+      "tags": [
+        "granitemoe"
+      ]
+    },
+    {
+      "id": "RichardErkhov/ibm-research_-_PowerMoE-3b-8bits",
+      "downloads": 9,
+      "tags": [
+        "granitemoe"
+      ]
+    },
+    {
+      "id": "tensorblock/ibm-research_PowerMoE-3b-GGUF",
+      "downloads": 204,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "fernandoruiz/PowerMoE-3b-Q4_0-GGUF",
+      "downloads": 85,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "psychopenguin/PowerMoE-3b-Q4_K_M-GGUF",
+      "downloads": 98,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Hippo616/PowerMoE-3b-Q4_K_M-GGUF",
+      "downloads": 81,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "liodon-ai/PowerMoE-3b-FP8",
+      "downloads": 27,
+      "tags": [
+        "granitemoe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "ITLL/PowerMoE-3b",
+      "downloads": 71,
+      "tags": [
+        "granitemoe",
+        "license:apache-2.0"
+      ]
+    }
+  ],
+  "{\"search\": \"Tele-FLM\"}": [
+    {
+      "id": "CofeAI/Tele-FLM",
+      "downloads": 16957,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "CofeAI/Tele-FLM-1T",
+      "downloads": 132,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    }
+  ],
+  "{\"search\": \"Nemotron-70B-Instruct-Hybrid\"}": [],
+  "{\"search\": \"Moonlight-16B\"}": [
+    {
+      "id": "moonshotai/Moonlight-16B-A3B-Instruct",
+      "downloads": 17108,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "moonshotai/Moonlight-16B-A3B",
+      "downloads": 7260,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mmnga/Moonlight-16B-A3B-Instruct-gguf",
+      "downloads": 12568,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "nm-testing/Moonlight-16B-A3B.w4a16",
+      "downloads": 22,
+      "tags": []
+    },
+    {
+      "id": "mlx-community/Moonlight-16B-A3B-Instruct-4-bit",
+      "downloads": 248,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "estrogen/Moonlight-16B-A3B-less-cursed",
+      "downloads": 14,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "slowfastai/Moonlight-16B-A3B-bnb-4bit",
+      "downloads": 15,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "slowfastai/Moonlight-16B-A3B-Instruct-bnb-4bit",
+      "downloads": 24,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "zhuzilin/Moonlight-16B-A3B-Instruct",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "kovwang/moonlight_16B_modified",
+      "downloads": 11,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "gabriellarson/Moonlight-16B-A3B-Instruct-GGUF",
+      "downloads": 4084,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "Jackmin108/Moonlight-16B-A3B-Instruct-Fast",
+      "downloads": 19,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "noctrex/Moonlight-16B-A3B-Instruct-MXFP4_MOE-GGUF",
+      "downloads": 185,
+      "tags": []
+    },
+    {
+      "id": "Caell/Moonlight16b_bf16_ckpt",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "tgiftgiffq/Moonlight-16B-A3B-INT4",
+      "downloads": 9,
+      "tags": []
+    },
+    {
+      "id": "tgiftgiffq/Moonlight-16B-A3B-Instruct-INT4",
+      "downloads": 10,
+      "tags": []
+    },
+    {
+      "id": "sasa2000/Moonlight-16B-A3B-Instruct-int4-AutoRound",
+      "downloads": 12,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "sxklawliet/Moonlight-16B-A3B",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "sasa2000/Moonlight-16B-A3B-Instruct-FP8-Dynamic",
+      "downloads": 22,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "rawcell/Moonlight-16B-A3B-Instruct-abliterated",
+      "downloads": 62,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "rawcell/Moonlight-16B-A3B-Instruct-bruno",
+      "downloads": 178,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mradermacher/Moonlight-16B-A3B-Instruct-bruno-GGUF",
+      "downloads": 622,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mradermacher/Moonlight-16B-A3B-Instruct-bruno-i1-GGUF",
+      "downloads": 2257,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "sasa2000/Moonlight-16B-A3B-Instruct-bruno-FP8-Dynamic",
+      "downloads": 12,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "shoonthitsa/Moonlight-16B-A3B-Instruct-GGUF",
+      "downloads": 36,
+      "tags": []
+    },
+    {
+      "id": "DevQuasar/moonshotai.Moonlight-16B-A3B-GGUF",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "Chungus817/moonlight-16b-sft-muon-e1",
+      "downloads": 3,
+      "tags": []
+    },
+    {
+      "id": "Chungus817/moonlight-16b-sft-muon-e2",
+      "downloads": 3,
+      "tags": []
+    },
+    {
+      "id": "delock/Moonlight-16B-A3B-finetune-fixed",
+      "downloads": 0,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "CCCCCyx/Moonlight-16B-A3B-cpt-yarn-32k",
+      "downloads": 19,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "starpit/moonlight-16b-a3b-instruct-fp8-block",
+      "downloads": 18,
+      "tags": []
+    },
+    {
+      "id": "arboskiller/moonlight-16b-kimi-student",
+      "downloads": 4,
+      "tags": []
+    },
+    {
+      "id": "AbteeXAILab/lumynax-moe-moonlight-16b-a3b-gguf",
+      "downloads": 240,
+      "tags": [
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "erenyeager-1/Moonlight-16B-A3B-Instruct",
+      "downloads": 13,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "blockblockblock/Moonlight-16B-A3B-exl3-4.0bpw",
+      "downloads": 17,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "FlagRelease/Moonlight-16B-A3B-hygon-FlagOS",
+      "downloads": 12,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "FlagRelease/Moonlight-16B-A3B-nvidia-FlagOS",
+      "downloads": 12,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "FlagRelease/Moonlight-16B-A3B-metax-FlagOS",
+      "downloads": 23,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "FlagRelease/Moonlight-16B-A3B-mthreads-FlagOS",
+      "downloads": 34,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "FlagRelease/Moonlight-16B-A3B-ascend-FlagOS",
+      "downloads": 22,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "FlagRelease/Moonlight-16B-A3B-iluvatar-FlagOS",
+      "downloads": 17,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "zmi/Moonlight-16B-A3B_60",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "zmi/Moonlight-16B-A3B-cali_b64new-tile60_freq_0.5",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "zmi/Moonlight-16B-A3B-cali_b64new-tile60_freq_0.7",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "melhoushi/Moonlight-16B-A3B-Instruct-transformers-5.13.0",
+      "downloads": 22,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "Myric/Moonlight-16B-A3B-Instruct-APEX-GGUF",
+      "downloads": 1083,
+      "tags": [
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "akoumpa/Moonlight-V4-16B-A3B",
+      "downloads": 20,
+      "tags": [
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "twilson63/Moonlight-16B-A3B-int4-ov",
+      "downloads": 0,
+      "tags": [
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "bdwalker/Moonlight-16B-A3B-Instruct-8bit",
+      "downloads": 39,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "ColdTensor/Moonlight-16B-FLOE-01-GGUF",
+      "downloads": 878,
+      "tags": [
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "technicallyAnnoyed/Moonlight-16B-A3B-Instruct",
+      "downloads": 26,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "technicallyAnnoyed/Moonlight-16B-A3B",
+      "downloads": 27,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "McGill-NLP/Moonlight-16B-A3B-SFT-EchoMoE-teacher",
+      "downloads": 168,
+      "tags": [
+        "echomoe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "McGill-NLP/EchoMoE-Moonlight-16B-A3B-s4-r512-c1024",
+      "downloads": 86,
+      "tags": [
+        "echomoe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "Jattt6789/Moonlight-16B-A3B-DeFiltered",
+      "downloads": 93,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "OBLITERATUS/Moonlight-16B-A3B-Instruct-OBLITERATED-BF16-v1",
+      "downloads": 902,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "OBLITERATUS/Moonlight-16B-OBLITERATED-Full-BF16-v1",
+      "downloads": 842,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mradermacher/Moonlight-16B-A3B-Instruct-OBLITERATED-BF16-v1-GGUF",
+      "downloads": 4841,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mradermacher/Moonlight-16B-OBLITERATED-Full-BF16-v1-GGUF",
+      "downloads": 5595,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mradermacher/Moonlight-16B-A3B-Instruct-OBLITERATED-BF16-v1-i1-GGUF",
+      "downloads": 12297,
+      "tags": [
+        "license:mit"
+      ]
+    }
+  ],
+  "{\"search\": \"Apriel\"}": [
+    {
+      "id": "batiai/Apriel-Voice-27B-GGUF",
+      "downloads": 4823,
+      "tags": [
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "ServiceNow-AI/Apriel-5B-Base",
+      "downloads": 288,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "ServiceNow-AI/Apriel-5B-Instruct",
+      "downloads": 1234,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "lunahr/apriel-5b-instruct-abliterated",
+      "downloads": 28,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mrfakename/Apriel-5B-Base",
+      "downloads": 28,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mrfakename/Apriel-5B-Instruct",
+      "downloads": 19,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mrfakename/Apriel-5B-Base-llamafied",
+      "downloads": 28,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mrfakename/Apriel-5B-Instruct-llamafied",
+      "downloads": 31,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "KnutJaegersberg/Apriel-5B-Instruct-llamafied-Q8_0-GGUF",
+      "downloads": 87,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "Felladrin/gguf-sharded-Q4_K_S-Apriel-5B-Instruct-llamafied",
+      "downloads": 140,
+      "tags": []
+    },
+    {
+      "id": "mradermacher/Apriel-5B-Base-llamafied-GGUF",
+      "downloads": 224,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mradermacher/Apriel-5B-Base-llamafied-i1-GGUF",
+      "downloads": 437,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mradermacher/Apriel-5B-Instruct-llamafied-GGUF",
+      "downloads": 770,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mradermacher/Apriel-5B-Instruct-llamafied-i1-GGUF",
+      "downloads": 625,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "ServiceNow-AI/Apriel-Nemotron-15b-Thinker",
+      "downloads": 13879,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "miike-ai/apriel-nemotron-15b-thinker-fp8",
+      "downloads": 17,
+      "tags": []
+    },
+    {
+      "id": "bartowski/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-GGUF",
+      "downloads": 6194,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "lmstudio-community/Apriel-Nemotron-15b-Thinker-GGUF",
+      "downloads": 661,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "redponike/Apriel-Nemotron-15b-Thinker-GGUF",
+      "downloads": 1897,
+      "tags": []
+    },
+    {
+      "id": "ilintar/Apriel-Nemotron-15b-Thinker-iGGUF",
+      "downloads": 577,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "SillyTilly/ServiceNow-AI-Apriel-Nemotron-15b-Thinker-Chatml",
+      "downloads": 54,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "ConicCat/Apriel-R1P-Q4_K_M-GGUF",
+      "downloads": 117,
+      "tags": []
+    },
+    {
+      "id": "dyngnosis/Apriel-15B-GGUF",
+      "downloads": 98,
+      "tags": []
+    },
+    {
+      "id": "ConicCat/Apriel-R1P",
+      "downloads": 18,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "DevQuasar-15/ServiceNow-AI.Apriel-Nemotron-15b-Thinker-GGUF",
+      "downloads": 3102,
+      "tags": []
+    },
+    {
+      "id": "ConicCat/Apriel-R1PV.2-Thinking",
+      "downloads": 18,
+      "tags": []
+    },
+    {
+      "id": "cgus/Apriel-Nemotron-15b-Thinker-exl2",
+      "downloads": 6,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "ConicCat/Apriel-R1PV.2-Thinking-Q4_K_M-GGUF",
+      "downloads": 121,
+      "tags": []
+    },
+    {
+      "id": "tofumagnate/Apriel-R1PV.2-Q6_K-GGUF",
+      "downloads": 131,
+      "tags": []
+    },
+    {
+      "id": "ConicCat/Apriel-R1PV.2-NoThink",
+      "downloads": 14,
+      "tags": []
+    },
+    {
+      "id": "ConicCat/Apriel-R1PV.2-NoThink-Q4_K_M",
+      "downloads": 120,
+      "tags": []
+    },
+    {
+      "id": "GrimsenClory/Apriel-Nemotron-15b-Thinker-Q6_K-GGUF",
+      "downloads": 136,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "MetaphoricalCode/Apriel-Nemotron-15b-Thinker-exl3-8bpw-hb8",
+      "downloads": 10,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "noneUsername/Apriel-Nemotron-15b-Thinker-W8A8",
+      "downloads": 9,
+      "tags": []
+    },
+    {
+      "id": "tensorblock/ServiceNow-AI_Apriel-Nemotron-15b-Thinker-GGUF",
+      "downloads": 366,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mradermacher/Apriel-Nemotron-15b-Thinker-GGUF",
+      "downloads": 8229,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mradermacher/Apriel-Nemotron-15b-Thinker-i1-GGUF",
+      "downloads": 3191,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mradermacher/Apriel-R1PV.2-Thinking-GGUF",
+      "downloads": 646,
+      "tags": []
+    },
+    {
+      "id": "mradermacher/Apriel-R1P-GGUF",
+      "downloads": 332,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mradermacher/Apriel-R1PV.2-Thinking-i1-GGUF",
+      "downloads": 2538,
+      "tags": []
+    },
+    {
+      "id": "mradermacher/Apriel-R1P-i1-GGUF",
+      "downloads": 1185,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mradermacher/Apriel-R1PV.2-NoThink-GGUF",
+      "downloads": 375,
+      "tags": []
+    },
+    {
+      "id": "mradermacher/Apriel-R1PV.2-NoThink-i1-GGUF",
+      "downloads": 4414,
+      "tags": []
+    },
+    {
+      "id": "mradermacher/ServiceNow-AI-Apriel-Nemotron-15b-Thinker-Chatml-GGUF",
+      "downloads": 945,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mradermacher/ServiceNow-AI-Apriel-Nemotron-15b-Thinker-Chatml-i1-GGUF",
+      "downloads": 3854,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "ServiceNow-AI/Apriel-1.5-15b-Thinker",
+      "downloads": 1686,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "Disya/Apriel-1.5-15b-Thinker-Q4_K_M-GGUF",
+      "downloads": 274,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "DeProgrammer/Apriel-1.5-15b-Thinker-Q6_K-GGUF",
+      "downloads": 131,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "gopi87/Apriel-1.5-15b-Thinker-Q8_0-GGUF",
+      "downloads": 127,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "jobist/Apriel-1.5-15b-Thinker-Q5_K_M-GGUF",
+      "downloads": 309,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mlx-community/Apriel-1.5-15b-Thinker-4bit",
+      "downloads": 42,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mlx-community/Apriel-1.5-15b-Thinker-5bit",
+      "downloads": 24,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mlx-community/Apriel-1.5-15b-Thinker-8bit",
+      "downloads": 23,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mradermacher/Apriel-1.5-15b-Thinker-GGUF",
+      "downloads": 2540,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mradermacher/Apriel-1.5-15b-Thinker-i1-GGUF",
+      "downloads": 4388,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "bartowski/ServiceNow-AI_Apriel-1.5-15b-Thinker-GGUF",
+      "downloads": 7296,
+      "tags": []
+    },
+    {
+      "id": "unsloth/Apriel-1.5-15b-Thinker",
+      "downloads": 83,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "unsloth/Apriel-1.5-15b-Thinker-GGUF",
+      "downloads": 11246,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "KnutJaegersberg/Apriel-1.5-15b-Thinker-Q8_0-GGUF",
+      "downloads": 139,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mlx-community/Apriel-1.5-15b-Thinker-6bit-MLX",
+      "downloads": 19,
+      "tags": [
+        "license:mit"
+      ]
+    }
+  ],
+  "{\"search\": \"Helix\"}": [
+    {
+      "id": "NoizAI/HelixWorld-preview",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Helixon/OmegaFold",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Helical/Helixal1",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "Ozzy-Helix/Bocchi_The_Rock-Hitori_Gotoh",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "Ozzy-Helix/Neko_Arc_Neko_Aruku.RVCv2",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "HelixPark/Monkey-13B",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "Unhelix/Music-Helix",
+      "downloads": 0,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "migtissera/HelixNet",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "LoneStriker/HelixNet-actor-6.0bpw-h6-exl2",
+      "downloads": 17,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "LoneStriker/HelixNet-critic-6.0bpw-h6-exl2",
+      "downloads": 18,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "LoneStriker/HelixNet-actor-8.0bpw-h8-exl2",
+      "downloads": 17,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "LoneStriker/HelixNet-critic-8.0bpw-h8-exl2",
+      "downloads": 15,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "LoneStriker/HelixNet-critic-5.0bpw-h6-exl2",
+      "downloads": 17,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "LoneStriker/HelixNet-regenerator-6.0bpw-h6-exl2",
+      "downloads": 16,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "LoneStriker/HelixNet-actor-5.0bpw-h6-exl2",
+      "downloads": 16,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "LoneStriker/HelixNet-regenerator-8.0bpw-h8-exl2",
+      "downloads": 16,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "LoneStriker/HelixNet-regenerator-5.0bpw-h6-exl2",
+      "downloads": 18,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "LoneStriker/HelixNet-actor-3.0bpw-h6-exl2",
+      "downloads": 17,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "LoneStriker/HelixNet-regenerator-3.0bpw-h6-exl2",
+      "downloads": 18,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "LoneStriker/HelixNet-critic-3.0bpw-h6-exl2",
+      "downloads": 18,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "LoneStriker/HelixNet-actor-4.0bpw-h6-exl2",
+      "downloads": 19,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "LoneStriker/HelixNet-regenerator-4.0bpw-h6-exl2",
+      "downloads": 15,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "LoneStriker/HelixNet-critic-4.0bpw-h6-exl2",
+      "downloads": 15,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "rhysjones/HelixNet-LMoE-Actor",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "rhysjones/HelixNet-LMoE-Critic",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "rhysjones/HelixNet-LMoE-Regenerator",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "rhysjones/HelixNet-LMoE-6.0bpw-h6-exl2",
+      "downloads": 20,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "HelixAI/codellama-8bit-json-prompt-new-prompt-1129-1500-no_chat_history_epoch_7",
+      "downloads": 26,
+      "tags": []
+    },
+    {
+      "id": "HelixAI/codellama-8bit-json-prompt-new-prompt-1129-1500-no_chat_history_epoch_3",
+      "downloads": 28,
+      "tags": []
+    },
+    {
+      "id": "HelixAI/codellama-8bit-json-prompt-new-prompt-1129-1500-no_chat_history_v2_epoch_3",
+      "downloads": 29,
+      "tags": []
+    },
+    {
+      "id": "HelixAI/codellama-8bit-json-prompt-new-prompt-1202-1500-no_chat_history_epoch_3",
+      "downloads": 32,
+      "tags": []
+    },
+    {
+      "id": "HelixAI/embed_bge_base_edu",
+      "downloads": 13,
+      "tags": []
+    },
+    {
+      "id": "HelixAI/codellama-8bit-json-24-02-07-mkt-research-v3_epoch_7",
+      "downloads": 24,
+      "tags": []
+    },
+    {
+      "id": "HelixAI/hl-text-standard-json-single-turn-2024-04-23",
+      "downloads": 9,
+      "tags": []
+    },
+    {
+      "id": "AliSaadatV/esm2_t12_35M_UR50D-finetuned-HELIX_earlystop_70_15_15",
+      "downloads": 14,
+      "tags": []
+    },
+    {
+      "id": "helixx999/llama-3_1_8b__absa_Unsloth",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "helixx999/llama-3-1-instruct-absa",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "helixx999/llama-3-1-instruct-absa-merged",
+      "downloads": 16,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "helixx999/llama-3-1-instruct-absa-merged-4bit",
+      "downloads": 9,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "helixx999/llama-3-1-instruct-absa-lora-new-format",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "helixx999/llama-3-1-instruct-absa-new-data",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "helixx999/Mistral-Nemo-Base-2407-bnb-4bit-absa",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "helixx999/gemma-2-9b-bnb-absa",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "helixx999/gemma-2-9b-bnb-aspectterms-absa",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "helixx999/mistral-7b-bnb-absa",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "helixx999/gemma-2-9b-bnb-absa_v2",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "helixx999/Mistral-Nemo-Base-2407-bnb-4bit-v2",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "helixx999/Meta-Llama-3.1-8B-bnb-4bit-v2",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "helixx999/Mistral-7b-v0_3-bnb-4bit-absa-v2",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "helixx999/Phi-3.5-mini-instruct-absa-v2",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "helixx999/gemma-2-9b-bnb-absa_v3",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "helixx999/gemma-2-9b-bnb-absa_r1",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "AliSaadatV/esm2_t6_8M_UR50D-finetunedv2-HELIX_earlystop_70_15_15",
+      "downloads": 4,
+      "tags": []
+    },
+    {
+      "id": "AliSaadatV/esm2_t12_35M_UR50D-finetunedv2-HELIX_earlystop_70_15_15",
+      "downloads": 15,
+      "tags": []
+    },
+    {
+      "id": "AliSaadatV/esm2_t30_150M_UR50D-finetunedv2-HELIX_earlystop_70_15_15",
+      "downloads": 6,
+      "tags": []
+    },
+    {
+      "id": "AliSaadatV/esm2_t33_650M_UR50D-finetunedv2-HELIX_earlystop_70_15_15",
+      "downloads": 2,
+      "tags": []
+    },
+    {
+      "id": "AliSaadatV/LoRA_esm2_t6_8M_UR50D-finetunedv2-HELIX",
+      "downloads": 3,
+      "tags": []
+    },
+    {
+      "id": "AliSaadatV/LoRA_esm2_t12_35M_UR50D-finetunedv2-HELIX",
+      "downloads": 4,
+      "tags": []
+    },
+    {
+      "id": "AliSaadatV/LoRA_esm2_t30_150M_UR50D-finetunedv2-HELIX",
+      "downloads": 3,
+      "tags": []
+    },
+    {
+      "id": "AliSaadatV/LoRA_esm2_t33_650M_UR50D-finetunedv2-HELIX",
+      "downloads": 3,
+      "tags": []
+    }
+  ],
+  "{\"search\": \"Skywork-MoE\"}": [
+    {
+      "id": "Skywork/Skywork-MoE-Base",
+      "downloads": 156,
+      "tags": [
+        "skywork_moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "Skywork/Skywork-MoE-Base-FP8",
+      "downloads": 83,
+      "tags": [
+        "skywork_moe"
+      ]
+    },
+    {
+      "id": "caspar/MiniMind-MoE-198M-A64M-GSM8K-GRPO-Skywork-v1.0",
+      "downloads": 26,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    }
+  ],
+  "{\"search\": \"Infini-MoE\"}": [
+    {
+      "id": "DavidAU/L3-4X8B-MOE-Dark-Planet-Infinite-25B-GGUF",
+      "downloads": 2390,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mradermacher/L3-4X8B-MOE-Dark-Planet-Infinite-25B-GGUF",
+      "downloads": 353,
+      "tags": []
+    },
+    {
+      "id": "mradermacher/L3-4X8B-MOE-Dark-Planet-Infinite-25B-i1-GGUF",
+      "downloads": 793,
+      "tags": []
+    }
+  ],
+  "{\"search\": \"Neo MoE\"}": [
+    {
+      "id": "DavidAU/Llama-3.2-8X3B-GATED-MOE-NEO-Reasoning-Dark-Champion-uncensored-18.4B-IMAT-GGUF",
+      "downloads": 11019,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Kiy-K/moe-gpt-neox-125m-v1.5",
+      "downloads": 55,
+      "tags": [
+        "moe",
+        "base_model:Kiy-K/moe-gpt-neox-125m-v1.1",
+        "base_model:finetune:Kiy-K/moe-gpt-neox-125m-v1.1",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Moemajor3/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-NEO-MAX-MTP-GGUF",
+      "downloads": 3591,
+      "tags": [
+        "qwen3.6",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Lord-H4D3ZS/mellum21-neon-moe-lora",
+      "downloads": 11,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Lord-H4D3ZS/mellum21-neon-moe",
+      "downloads": 2127,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Lord-H4D3ZS/qwen4-neon-moe-lora",
+      "downloads": 20,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Lord-H4D3ZS/inkling2-mini-neon-moe-lora",
+      "downloads": 102,
+      "tags": []
+    },
+    {
+      "id": "Lord-H4D3ZS/inkling2-mini-neon-moe",
+      "downloads": 1943,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    }
+  ],
+  "{\"search\": \"Mtonga\"}": [],
+  "{\"search\": \"Phi-4-multimodal\"}": [
+    {
+      "id": "sayanbanerjee32/multimodal-phi3-4k-instruct-llava",
+      "downloads": 12,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "microsoft/Phi-4-multimodal-instruct",
+      "downloads": 66565,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "microsoft/Phi-4-multimodal-instruct-onnx",
+      "downloads": 186,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mrfakename/microsoft-Phi-4-multimodal-instruct",
+      "downloads": 32,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mjtechguy/phi-4-multimodal-instruct",
+      "downloads": 13,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "BobV33/Phi-4-multimodal-instruct",
+      "downloads": 16,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "tiny-random/phi-4-multimodal",
+      "downloads": 32,
+      "tags": []
+    },
+    {
+      "id": "yujiepan/phi-4-multimodal-tiny-random",
+      "downloads": 44,
+      "tags": []
+    },
+    {
+      "id": "lokinfey/Phi-4-Multimodal-ONNX-INT4-CPU",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "lokinfey/Phi-4-Multimodal-OV-INT4-CPU",
+      "downloads": 11,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "huihui-ai/Phi-4-multimodal-instruct-abliterated",
+      "downloads": 120,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "junnei/Phi-4-multimodal-instruct-ko-asr",
+      "downloads": 14,
+      "tags": []
+    },
+    {
+      "id": "daekeun-ml/Phi-4-multimodal-finetune-ko-speech",
+      "downloads": 53,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "Maximum2000/Phi-4-multimodal-instruct-onnx",
+      "downloads": 0,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "junnei/Phi-4-multimodal-instruct-ko-speech",
+      "downloads": 7,
+      "tags": []
+    },
+    {
+      "id": "Steveeeeeeen/Phi-4-multimodal-Emilia-French",
+      "downloads": 20,
+      "tags": []
+    },
+    {
+      "id": "JacobLinCool/Phi-4-multimodal-instruct-commonvoice-zh-tw",
+      "downloads": 26,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "JacobLinCool/Phi-4-multimodal-instruct-asr-extended",
+      "downloads": 25,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "JacobLinCool/Phi-4-multimodal-instruct-edacc",
+      "downloads": 36,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "minhtien2405/Phi-4-multimodal-instruct-scorecard",
+      "downloads": 17,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "minhtien2405/Phi-4-multimodal-instruct-golf-scorecard",
+      "downloads": 18,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "A-transformer/ft-phi4-multimodal-model",
+      "downloads": 4,
+      "tags": []
+    },
+    {
+      "id": "Buffett666/Phi-4-multimodal-instruct_0323",
+      "downloads": 15,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "ntnu-smil/phi-4-multimodal-instruct-lttc",
+      "downloads": 15,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "ntnu-smil/phi-4-multimodal-instruct-lttc-NoQA-NoImage",
+      "downloads": 15,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "ntnu-smil/phi-4-multimodal-instruct-lttc-NoQA-NoImage-0323",
+      "downloads": 30,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "ntnu-smil/Phi-4-multimodal-instruct_QA_NoImage_0325",
+      "downloads": 18,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "ntnu-smil/Phi-4-multimodal-instruct_QA_NoImage_0325_1964",
+      "downloads": 106,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "drivelm-project/phi-4-multimodal-finetuned",
+      "downloads": 9,
+      "tags": []
+    },
+    {
+      "id": "ntnu-smil/Phi-4-multimodal-instruct_0331",
+      "downloads": 18,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "katuni4ka/tiny-random-phi-4-multimodal",
+      "downloads": 308,
+      "tags": []
+    },
+    {
+      "id": "avinash31d/Phi-4-multimodal-instruct-GGUF",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "TakalaWang/Phi-4-multimodal-instruct-discussion",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "TakalaWang/Discussion-Phi-4-multimodal-instruct",
+      "downloads": 48,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "TakalaWang/Discussion-Phi-4-multimodal-instruct-audio",
+      "downloads": 22,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "TakalaWang/Discussion-Phi-4-multimodal-instruct-text",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "katuni4ka/phi-4-multimodal-ov",
+      "downloads": 30,
+      "tags": []
+    },
+    {
+      "id": "saurabhy27-outcomes/Phi-4-multimodal-medical-finetuned",
+      "downloads": 15,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "haohoo/Phi-4-multimodal-instruct-int4-onnx",
+      "downloads": 0,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "TakalaWang/Discussion-Phi-4-multimodal-instruct-audio-level",
+      "downloads": 17,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "TakalaWang/Discussion-Phi-4-multimodal-instruct-audio-dimp",
+      "downloads": 18,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "TakalaWang/Discussion-Phi-4-multimodal-instruct-audio-level-test",
+      "downloads": 18,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "TakalaWang/Discussion-Phi-4-multimodal-instruct-audio-dimp-alpha",
+      "downloads": 16,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "TakalaWang/Discussion-Phi-4-multimodal-instruct-audio-dimp-reasoning",
+      "downloads": 25,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "TakalaWang/Discussion-Phi-4-multimodal-instruct-audio-dimp-tag-beta2",
+      "downloads": 30,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "TakalaWang/Discussion-Phi-4-multimodal-instruct-audio-dimp-only",
+      "downloads": 19,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "TakalaWang/Discussion-Phi-4-multimodal-instruct-audio-dimp-tag",
+      "downloads": 17,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "Lexius/Phi-4-multimodal-instruct",
+      "downloads": 1053,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "Wovchena/tiny-random-phi-4-multimodal",
+      "downloads": 6,
+      "tags": []
+    },
+    {
+      "id": "ChaymaJhabli/phi4_Multimodal_Instruct_Contextualisation",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "lakshmi97/Phi-4-multimodal-instruct",
+      "downloads": 16,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "amd/Phi4-multimodal-instruct",
+      "downloads": 18,
+      "tags": []
+    },
+    {
+      "id": "nvidia/Phi-4-multimodal-instruct-NVFP4",
+      "downloads": 581,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "nvidia/Phi-4-multimodal-instruct-FP8",
+      "downloads": 425,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "echarlaix/tiny-random-phi-4-multimodal",
+      "downloads": 36,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "optimum-intel-internal-testing/tiny-random-phi-4-multimodal",
+      "downloads": 9977,
+      "tags": []
+    },
+    {
+      "id": "kumapo/Phi-4-multimodal-instruct",
+      "downloads": 23,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "FriendliAI/Phi-4-multimodal-instruct",
+      "downloads": 19,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "microsoft/paza-Phi-4-multimodal-instruct",
+      "downloads": 1724,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "Fede2782/Phi-4-multimodal-instruct-int4-cw-ov",
+      "downloads": 8,
+      "tags": [
+        "license:mit"
+      ]
+    }
+  ],
+  "{\"search\": \"LFM2.5\"}": [
+    {
+      "id": "LiquidAI/LFM2.5-24B-A2B-GGUF",
+      "downloads": 117588,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-24B-A2B",
+      "downloads": 16907,
+      "tags": [
+        "lfm2_moe",
+        "moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "DavidAU/LFM2.5-24B-A2B-Turbo-Brilliance-50X-NEO-MAX-Imatrix-GGUF",
+      "downloads": 1339979,
+      "tags": [
+        "moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-8B-A1B-GGUF",
+      "downloads": 174955,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "mlx-community/LFM2.5-24B-A2B-OptiQ-4bit",
+      "downloads": 362,
+      "tags": [
+        "lfm2_moe",
+        "moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "SC117/LFM2.5-2.6B-Uncensored-GGUF",
+      "downloads": 5456,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-350M-GGUF",
+      "downloads": 247806,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-350M",
+      "downloads": 42245,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-8B-A1B",
+      "downloads": 31328,
+      "tags": [
+        "lfm2_moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-230M",
+      "downloads": 16024,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "litert-community/LFM2.5-VL-450M",
+      "downloads": 4386,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "saidutta69/lfm2.5-2.6b-fable5-coding-agent-heretic",
+      "downloads": 12651,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "FastFlowLM/LFM2.5-1.2B-Thinking-NPU2",
+      "downloads": 370,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-350M-MLX-8bit",
+      "downloads": 761,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-VL-450M-GGUF",
+      "downloads": 282266,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-Audio-1.5B-JP",
+      "downloads": 518,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "unsloth/LFM2.5-230M",
+      "downloads": 16707,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-2.6B",
+      "downloads": 14968,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-2.6B-Base",
+      "downloads": 3997,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "bartowski/LiquidAI_LFM2.5-2.6B-GGUF",
+      "downloads": 7596,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "DavidAU/LFM2.5-2.6B-Qwen3.8-Turbo-Brilliance-Power-X12-NEO-MAX-GGUF",
+      "downloads": 13496,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "DavidAU/LFM2.5-8B-A1B-Qwen3.8-Turbo-Brilliance-Power-X12-NEO-MAX-GGUF",
+      "downloads": 25212,
+      "tags": [
+        "sparse moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-24B-A2B-Base",
+      "downloads": 1826,
+      "tags": [
+        "lfm2_moe",
+        "moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "ggml-org/LFM2.5-24B-A2B-GGUF",
+      "downloads": 8544,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "harness-hub/LFM2.5-24B-A2B-claude-code-GGUF",
+      "downloads": 228,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "nekomimi-llc/LFM2.5-24B-A2B-smallthink-lora",
+      "downloads": 17,
+      "tags": [
+        "moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "Litote/LFM2.5-350M-motis-ONNX",
+      "downloads": 148,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "anmxlr/wisprbroke_lfm2.5-230m-new",
+      "downloads": 202,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Ikaleio/claudnt-lfm2.5-230m-q4f16-onnx",
+      "downloads": 243,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "yanpeng051821/siglip-lfm2.5-color-projector",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "Cyronius/LFM2.5-8B-A1B-STE-rewriter",
+      "downloads": 437,
+      "tags": [
+        "lfm2_moe",
+        "moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "ggufvault/LFM2.5-350M-GGUF",
+      "downloads": 0,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "mradermacher/LFM2.5-2.6B-UNCENSORED-ABLITERATED-PHILADELPHIA-CLASS-i1-GGUF",
+      "downloads": 3198,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "Null-Guard/LFM2.5-350M-Uncensored-GGUF",
+      "downloads": 2533,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mradermacher/LFM2.5-8B-A1B-Hermes-Agentic-Coder-Abliterated-v3-i1-GGUF",
+      "downloads": 65067,
+      "tags": [
+        "moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
+      "downloads": 2011101,
+      "tags": [
+        "lfm2moe",
+        "moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "AzariazIZI/lfm2.5-2.6b-fable5-coding-agent-heretic",
+      "downloads": 4413,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "OS-Software/LFM2.5-24B-A2B-Uncensored-Heretic-GGUF",
+      "downloads": 13096,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-Audio-1.5B",
+      "downloads": 1732,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "VAGOsolutions/SauerkrautLM-Translator-LFM2.5-1.2B",
+      "downloads": 45,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-1.2B-Instruct-GGUF",
+      "downloads": 291250,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "NexaAI/LFM2.5-1.2B-npu",
+      "downloads": 23,
+      "tags": []
+    },
+    {
+      "id": "NexaAI/LFM2.5-1.2B-mobile",
+      "downloads": 7,
+      "tags": []
+    },
+    {
+      "id": "LiquidAI/LFM2.5-1.2B-Instruct-ONNX",
+      "downloads": 4292,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-VL-1.6B-GGUF",
+      "downloads": 367174,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-VL-1.6B-ONNX",
+      "downloads": 298,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-1.2B-Base-GGUF",
+      "downloads": 2286,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-1.2B-Base-ONNX",
+      "downloads": 117,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-1.2B-JP",
+      "downloads": 2633,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-1.2B-JP-GGUF",
+      "downloads": 6369,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-1.2B-JP-ONNX",
+      "downloads": 146,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-1.2B-Base",
+      "downloads": 10380,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-Audio-1.5B-GGUF-LEAP",
+      "downloads": 6464,
+      "tags": []
+    },
+    {
+      "id": "LiquidAI/LFM2.5-VL-1.6B",
+      "downloads": 17883,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-1.2B-Instruct",
+      "downloads": 47995,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-Audio-1.5B-GGUF",
+      "downloads": 465528,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-1.2B-Instruct-MLX-4bit",
+      "downloads": 1492,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-1.2B-Instruct-MLX-5bit",
+      "downloads": 147,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-1.2B-Instruct-MLX-6bit",
+      "downloads": 147,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-1.2B-Instruct-MLX-8bit",
+      "downloads": 588,
+      "tags": [
+        "license:other"
+      ]
+    }
+  ],
+  "{\"search\": \"Ling-Flash\"}": [
+    {
+      "id": "inclusionAI/Ling-3.3-flash",
+      "downloads": 5308,
+      "tags": [
+        "bailing_moe_v3_vl",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-3.3-flash-dspark",
+      "downloads": 1298,
+      "tags": [
+        "bailing_moe_v3_vl",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "Blackfrost-Research/Ling-3.3-flash-DERISKED",
+      "downloads": 168,
+      "tags": [
+        "bailing_moe_v3_vl",
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-3.2-flash",
+      "downloads": 10771,
+      "tags": [
+        "bailing_moe_v3_vl",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "AtomicChat/Ling-3.3-flash-Uncensored-GGUF",
+      "downloads": 0,
+      "tags": [
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "aimlapi/Ling-3.3-flash-Uncensored-Abliterated-GGUF",
+      "downloads": 0,
+      "tags": [
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "OBLITERATUS/Ling-3.3-flash-OBLITERATED",
+      "downloads": 186,
+      "tags": [
+        "bailing_moe_v3_vl",
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/LingSante-3.1-flash",
+      "downloads": 4488,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "Xylolabs/Ling-3.3-flash-GGUF",
+      "downloads": 41119,
+      "tags": [
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "Xylolabs/Ling-3.3-flash-Basalt",
+      "downloads": 1142,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "AtomicChat/Ling-3.3-flash-GGUF",
+      "downloads": 0,
+      "tags": [
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "dealignai/Ling-3.3-flash-UNCENSORED-JANGHT3.0",
+      "downloads": 374,
+      "tags": [
+        "bailing_moe_v3_vl",
+        "bailing-moe-v3",
+        "moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-3.1-flash",
+      "downloads": 5514,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "Xylolabs/Ling-3.0-flash-Sante-GGUF",
+      "downloads": 4593,
+      "tags": [
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "OpenUncensored/Ling-3.2-flash-Uncensored",
+      "downloads": 584,
+      "tags": [
+        "bailing_moe_v3_vl",
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "dealignai/Ling-3.3-flash-UNCENSORED-JANGT1.5",
+      "downloads": 301,
+      "tags": [
+        "bailing_moe_v3_vl",
+        "bailing-moe-v3",
+        "moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "AtomicChat/Ling-3.0-flash-GGUF",
+      "downloads": 347417,
+      "tags": [
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-3.0-flash-VL",
+      "downloads": 11196,
+      "tags": [
+        "bailing_moe_v3_vl",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-3.0-flash-VL-fp4",
+      "downloads": 1541,
+      "tags": [
+        "bailing_moe_v3_vl",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-3.1-flash-1019",
+      "downloads": 3178,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "Xylolabs/LingSante-3.1-flash-GGUF",
+      "downloads": 6885,
+      "tags": [
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "Baekpica/Ling-3.2-flash-VQ-GGUF",
+      "downloads": 11507,
+      "tags": [
+        "bailing_moe_v3_vl",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "V3sr/Ling-3.3-flash-chonk-GGUF",
+      "downloads": 3373,
+      "tags": [
+        "bailingmoe3",
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "infosave/Ling-3.3-flash-cmf",
+      "downloads": 5259,
+      "tags": [
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "V3sr/Ling-3.3-flash-dspark-chonk-GGUF",
+      "downloads": 1641,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "aimlapi/Ling-3.3-flash-GGUF",
+      "downloads": 0,
+      "tags": [
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "Baekpica/Ling-3.3-flash-VQ-GGUF",
+      "downloads": 5667,
+      "tags": [
+        "bailing_moe_v3_vl",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "midagedev/Ling-3.3-flash-GGUF",
+      "downloads": 443,
+      "tags": [
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "j-llm/Ling-3.3-flash-hVQ-564B-one-dgx",
+      "downloads": 0,
+      "tags": [
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "dubu-stack/Ling-3.3-flash-DUBU",
+      "downloads": 0,
+      "tags": [
+        "bailing_moe_v3_vl",
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "Xylolabs/Ling-3.3-flash-Strata",
+      "downloads": 0,
+      "tags": [
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "wrldsuksgo2mars/Ling-3.3-flash-FITQ2-4bpw",
+      "downloads": 47,
+      "tags": [
+        "bailing_moe_v3_vl",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "vcruz305/Ling-3.3-Flash-SAGE-REXL3-1.60bpw",
+      "downloads": 3,
+      "tags": [
+        "bailing_moe_v3_vl",
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "wrldsuksgo2mars/Ling-3.3-flash-FITQ2-2bpw",
+      "downloads": 46,
+      "tags": [
+        "bailing_moe_v3_vl",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "kataguru/Ling-3.3-Flash-QuantWise-v4.1-GGUF",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "Hygaard/Ling-3.3-Flash-Unshackled-oQ3h-v1-3.23bpw-MLX-256GB",
+      "downloads": 185,
+      "tags": [
+        "bailing_moe_v3_vl",
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mrfakename/Ling-3.3-flash-abliterated",
+      "downloads": 461,
+      "tags": [
+        "bailing_moe_v3_vl",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "Ishowbackup/LING-3.0-FLASH-ABLITERATED",
+      "downloads": 34,
+      "tags": [
+        "bailing-moe-v3",
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "lingadevaruhp/thoshan_Flash",
+      "downloads": 6,
+      "tags": []
+    },
+    {
+      "id": "inclusionAI/Ling-flash-2.0",
+      "downloads": 5777,
+      "tags": [
+        "bailing_moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-flash-base-2.0",
+      "downloads": 455,
+      "tags": [
+        "bailing_moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "allura-quants/Ling-flash-2.0-FP8-Dynamic",
+      "downloads": 13,
+      "tags": []
+    },
+    {
+      "id": "IntervitensInc/Ling-flash-2.0-scattermoe",
+      "downloads": 13,
+      "tags": []
+    },
+    {
+      "id": "IntervitensInc/Ling-flash-base-2.0-scattermoe",
+      "downloads": 10,
+      "tags": []
+    },
+    {
+      "id": "allura-forge/ling-flash-base-2.0-scattermoe-cce",
+      "downloads": 4,
+      "tags": []
+    },
+    {
+      "id": "bartowski/inclusionAI_Ling-flash-2.0-GGUF",
+      "downloads": 3810,
+      "tags": []
+    },
+    {
+      "id": "mradermacher/Ling-flash-2.0-GGUF",
+      "downloads": 7963,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mradermacher/Ling-flash-2.0-i1-GGUF",
+      "downloads": 1373,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mradermacher/Ling-flash-base-2.0-GGUF",
+      "downloads": 404,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mradermacher/Ling-flash-base-2.0-i1-GGUF",
+      "downloads": 463,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "INC4AI/Ling-flash-2.0-gguf-q2ks-mixed-AutoRound",
+      "downloads": 82,
+      "tags": []
+    },
+    {
+      "id": "AQ-MedAI/Ling-Flash-2.0-eagle3",
+      "downloads": 36,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-2.6-flash",
+      "downloads": 2509,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-2.6-flash-fp8",
+      "downloads": 206,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-2.6-flash-int4",
+      "downloads": 127,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "MuVeraAI/Ling-2.6-flash",
+      "downloads": 11,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mlx-community/Ling-2.6-flash-mlx-4bit",
+      "downloads": 66,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mlx-community/Ling-2.6-flash-mlx-8bit",
+      "downloads": 33,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mlx-community/Ling-2.6-flash-mlx-6bit",
+      "downloads": 39,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mlx-community/Ling-2.6-flash-mlx-5bit",
+      "downloads": 31,
+      "tags": [
+        "license:mit"
+      ]
+    }
+  ],
+  "{\"search\": \"Ling-1T\"}": [
+    {
+      "id": "inclusionAI/Ling-1T",
+      "downloads": 4462,
+      "tags": [
+        "bailing_moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "ubergarm/Ling-1T-GGUF",
+      "downloads": 20204,
+      "tags": [
+        "bailing_moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "unsloth/Ling-1T-GGUF",
+      "downloads": 3924,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mradermacher/Ling-1T-GGUF",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "bartowski/inclusionAI_Ling-1T-GGUF",
+      "downloads": 2527,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "csabakecskemeti/inclusionAI.Ling-1T-GGUF",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "DevQuasar/inclusionAI.Ling-1T-GGUF",
+      "downloads": 4262,
+      "tags": []
+    },
+    {
+      "id": "mradermacher/Ling-1T-i1-GGUF",
+      "downloads": 76,
+      "tags": []
+    },
+    {
+      "id": "ling1000T/Ring-1T-alibaba-gguf",
+      "downloads": 74,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-2.5-1T",
+      "downloads": 676,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-2.6-1T",
+      "downloads": 2397,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "Dasmandexto/Ling-2.5-1T",
+      "downloads": 17,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "Piponehjz/Ling-2.6-1T",
+      "downloads": 27,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "amkyawdev/Ling-2.6-1T",
+      "downloads": 20,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-2.6-1T-base",
+      "downloads": 1399,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "Horusseven/Ling-2.6-1T",
+      "downloads": 31,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "honda6666/Ling-1T-GGUF",
+      "downloads": 247,
+      "tags": [
+        "bailing_moe",
+        "license:mit"
+      ]
+    }
+  ],
+  "{\"search\": \"InternLM3\"}": [
+    {
+      "id": "internlm/internlm3-8b-instruct",
+      "downloads": 25525,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "internlm/internlm3-8b-instruct-awq",
+      "downloads": 147,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "internlm/internlm3-8b-instruct-gptq-int4",
+      "downloads": 119,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "internlm/internlm3-8b-instruct-smoothquant-int8",
+      "downloads": 111,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "internlm/internlm3-8b-instruct-gguf",
+      "downloads": 5925,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "silence09/InternLM3-8B-Instruct-Converted-LlaMA",
+      "downloads": 17,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "silence09/InternLM3-8B-Instruct-Converted-Qwen2",
+      "downloads": 13,
+      "tags": [
+        "qwen2",
+        "qwen",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mlx-community/internlm3-8b-instruct-4bit",
+      "downloads": 70,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "ctranslate2-4you/InternLM3-8b-Instruct-ct2-int8",
+      "downloads": 8,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "ctranslate2-4you/InternLM3-8b-Instruct-ct2-AWQ",
+      "downloads": 10,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "PowerServe/InternLM-3-8B-PowerServe-QNN29-8G3",
+      "downloads": 65,
+      "tags": []
+    },
+    {
+      "id": "PowerServe/InternLM-3-8B-PowerServe-QNN29-8G4",
+      "downloads": 69,
+      "tags": []
+    },
+    {
+      "id": "DevQuasar-8/internlm.internlm3-8b-instruct-GGUF",
+      "downloads": 2559,
+      "tags": []
+    },
+    {
+      "id": "jakiAJK/internlm3-8b-instruct_AWQ",
+      "downloads": 24,
+      "tags": []
+    },
+    {
+      "id": "jakiAJK/internlm3-8b-instruct_GPTQ-int4",
+      "downloads": 22,
+      "tags": []
+    },
+    {
+      "id": "lmstudio-community/internlm3-8b-instruct-GGUF",
+      "downloads": 1351,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "bartowski/internlm3-8b-instruct-GGUF",
+      "downloads": 5692,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "second-state/internlm3-8b-instruct-GGUF",
+      "downloads": 1631,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "gaianet/internlm3-8b-instruct-GGUF",
+      "downloads": 1397,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "internlm/internlm3-8b-instruct-smoothquant-fp8",
+      "downloads": 159,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Cran-May/InternLM3-8B-Instruct-Converted-LlaMA-Q5_K_S-GGUF",
+      "downloads": 143,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Cran-May/InternLM3-8B-Instruct-Converted-Qwen2-Q5_K_S-GGUF",
+      "downloads": 649,
+      "tags": [
+        "qwen",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "ZeroWw/internlm3-8b-instruct-GGUF",
+      "downloads": 120,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "roleplaiapp/internlm3-8b-instruct-Q2_K-GGUF",
+      "downloads": 140,
+      "tags": []
+    },
+    {
+      "id": "roleplaiapp/internlm3-8b-instruct-Q3_K_S-GGUF",
+      "downloads": 136,
+      "tags": []
+    },
+    {
+      "id": "roleplaiapp/internlm3-8b-instruct-Q3_K_M-GGUF",
+      "downloads": 136,
+      "tags": []
+    },
+    {
+      "id": "roleplaiapp/internlm3-8b-instruct-Q3_K_L-GGUF",
+      "downloads": 25,
+      "tags": []
+    },
+    {
+      "id": "roleplaiapp/internlm3-8b-instruct-Q4_0-GGUF",
+      "downloads": 140,
+      "tags": []
+    },
+    {
+      "id": "roleplaiapp/internlm3-8b-instruct-Q4_K_S-GGUF",
+      "downloads": 22,
+      "tags": []
+    },
+    {
+      "id": "roleplaiapp/internlm3-8b-instruct-Q4_K_M-GGUF",
+      "downloads": 28,
+      "tags": []
+    },
+    {
+      "id": "roleplaiapp/internlm3-8b-instruct-Q5_0-GGUF",
+      "downloads": 137,
+      "tags": []
+    },
+    {
+      "id": "roleplaiapp/internlm3-8b-instruct-Q5_K_S-GGUF",
+      "downloads": 153,
+      "tags": []
+    },
+    {
+      "id": "roleplaiapp/internlm3-8b-instruct-Q5_K_M-GGUF",
+      "downloads": 31,
+      "tags": []
+    },
+    {
+      "id": "roleplaiapp/internlm3-8b-instruct-Q6_K-GGUF",
+      "downloads": 28,
+      "tags": []
+    },
+    {
+      "id": "roleplaiapp/internlm3-8b-instruct-Q8_0-GGUF",
+      "downloads": 24,
+      "tags": []
+    },
+    {
+      "id": "cortexso/internlm3-8b-it",
+      "downloads": 319,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mradermacher/internlm3-8b-instruct-abliterated-GGUF",
+      "downloads": 2497,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mradermacher/internlm3-8b-instruct-abliterated-i1-GGUF",
+      "downloads": 954,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mradermacher/internlm3-8b-instruct-GGUF",
+      "downloads": 873,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mradermacher/internlm3-8b-instruct-i1-GGUF",
+      "downloads": 8185,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "MrDevolver/InternLM3-8B-Instruct-Converted-Qwen2-Q6_K-GGUF",
+      "downloads": 707,
+      "tags": [
+        "qwen",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "FriendliAI/internlm3-8b-instruct",
+      "downloads": 18,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "LutherXD/InternLM3-8B-LongSafety",
+      "downloads": 16,
+      "tags": []
+    },
+    {
+      "id": "fbaldassarri/internlm_internlm3-8b-instruct-autoround-int4-gs128-asym",
+      "downloads": 19,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "fbaldassarri/internlm_internlm3-8b-instruct-autoround-int4-gs128-sym",
+      "downloads": 22,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "fbaldassarri/internlm_internlm3-8b-instruct-autogptq-int4-gs128-asym",
+      "downloads": 32,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "fbaldassarri/internlm_internlm3-8b-instruct-autogptq-int4-gs128-sym",
+      "downloads": 19,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "fbaldassarri/internlm_internlm3-8b-instruct-autoawq-int4-gs128-asym",
+      "downloads": 17,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "fbaldassarri/internlm_internlm3-8b-instruct-autoawq-int4-gs128-sym",
+      "downloads": 16,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "fbaldassarri/internlm_internlm3-8b-instruct-autoround-int4-gs64-asym",
+      "downloads": 19,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "fbaldassarri/internlm_internlm3-8b-instruct-autoround-int4-gs64-sym",
+      "downloads": 18,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "fbaldassarri/internlm_internlm3-8b-instruct-autogptq-int4-gs64-asym",
+      "downloads": 17,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "fbaldassarri/internlm_internlm3-8b-instruct-autogptq-int4-gs64-sym",
+      "downloads": 18,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "fbaldassarri/internlm_internlm3-8b-instruct-autoawq-int4-gs64-asym",
+      "downloads": 20,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "fbaldassarri/internlm_internlm3-8b-instruct-autoawq-int4-gs64-sym",
+      "downloads": 17,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "fbaldassarri/internlm_internlm3-8b-instruct-autoround-int8-gs128-asym",
+      "downloads": 21,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "fbaldassarri/internlm_internlm3-8b-instruct-autoround-int8-gs128-sym",
+      "downloads": 86,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "fbaldassarri/internlm_internlm3-8b-instruct-autogptq-int8-gs128-asym",
+      "downloads": 19,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "fbaldassarri/internlm_internlm3-8b-instruct-autogptq-int8-gs128-sym",
+      "downloads": 17,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "fbaldassarri/internlm_internlm3-8b-instruct-autoround-int8-gs64-asym",
+      "downloads": 20,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    }
+  ],
+  "{\"search\": \"Qwen3-Next-80B\"}": [
+    {
+      "id": "unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF",
+      "downloads": 203869,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mradermacher/Huihui-Qwen3-Next-80B-A3B-Instruct-abliterated-i1-GGUF",
+      "downloads": 22234,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mradermacher/Qwen3-Next-80B-A3B-Thinking-GRPO-Uncensored-i1-GGUF",
+      "downloads": 3008,
+      "tags": [
+        "license:cc-by-nc-sa-4.0"
+      ]
+    },
+    {
+      "id": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "downloads": 111602,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Qwen/Qwen3-Next-80B-A3B-Thinking",
+      "downloads": 36444,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "bartowski/Qwen_Qwen3-Next-80B-A3B-Instruct-GGUF",
+      "downloads": 39526,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "bartowski/Qwen_Qwen3-Next-80B-A3B-Thinking-GGUF",
+      "downloads": 18968,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "unsloth/Qwen3-Next-80B-A3B-Instruct",
+      "downloads": 222,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "MartinTechnologies/MK_MoE_80b_qwen3-next",
+      "downloads": 0,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "llllwxxx/Qwen3-Next-80B-A3B-Thinking-FP8-Dynamic",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "cyankiwi/Qwen3-Next-80B-A3B-Instruct-AWQ-4bit",
+      "downloads": 56502,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "cyankiwi/Qwen3-Next-80B-A3B-Thinking-AWQ-4bit",
+      "downloads": 266,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Intel/Qwen3-Next-80B-A3B-Instruct-int4-mixed-AutoRound",
+      "downloads": 116,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "INC4AI/Qwen3-Next-80B-A3B-Thinking-int4-mixed-AutoRound",
+      "downloads": 120,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "TheClusterDev/Qwen3-Next-80B-A3B-Instruct-FP8",
+      "downloads": 79,
+      "tags": [
+        "qwen3_next"
+      ]
+    },
+    {
+      "id": "Bright8192/Qwen3-Next-80B-A3B-Thinking-Q4_K_M",
+      "downloads": 0,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "nightmedia/Qwen3-Next-80B-A3B-Instruct-qx86-hi-mlx",
+      "downloads": 23,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mlx-community/Qwen3-Next-80B-A3B-Instruct-4bit",
+      "downloads": 1538,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "DevQuasar/Qwen.Qwen3-Next-80B-A3B-Instruct-FP8",
+      "downloads": 32,
+      "tags": [
+        "qwen3_next"
+      ]
+    },
+    {
+      "id": "DevQuasar/Qwen.Qwen3-Next-80B-A3B-Instruct-FP8-Dynamic",
+      "downloads": 65,
+      "tags": [
+        "qwen3_next"
+      ]
+    },
+    {
+      "id": "DevQuasar/Qwen.Qwen3-Next-80B-A3B-Thinking-FP8-Dynamic",
+      "downloads": 41,
+      "tags": [
+        "qwen3_next"
+      ]
+    },
+    {
+      "id": "mlx-community/Qwen3-Next-80B-A3B-Instruct-5bit",
+      "downloads": 99,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mlx-community/Qwen3-Next-80B-A3B-Instruct-6bit",
+      "downloads": 105,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mlx-community/Qwen3-Next-80B-A3B-Instruct-8bit",
+      "downloads": 657,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mlx-community/Qwen3-Next-80B-A3B-Thinking-8bit",
+      "downloads": 388,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mlx-community/Qwen3-Next-80B-A3B-Thinking-6bit",
+      "downloads": 37,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mlx-community/Qwen3-Next-80B-A3B-Thinking-5bit",
+      "downloads": 30,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mlx-community/Qwen3-Next-80B-A3B-Thinking-4bit",
+      "downloads": 639,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "skymizer/Qwen3-Next-80B-A3B-Instruct-GGUF",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "skymizer/Qwen3-Next-80B-A3B-Thinking-GGUF",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "unsloth/Qwen3-Next-80B-A3B-Instruct-bnb-4bit",
+      "downloads": 198,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "TheClusterDev/Qwen3-Next-80B-A3B-Instruct-FP8-Dynamic",
+      "downloads": 20,
+      "tags": [
+        "qwen3_next"
+      ]
+    },
+    {
+      "id": "kikekewl/Qwen3-Next-80B-A3B-mlx-bf16",
+      "downloads": 20,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "kikekewl/Qwen3-Next-80B-A3B-Thinking-mlx-bf16",
+      "downloads": 15,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Jxmin0412/Qwen3-Next-80B-A3B-Instruct",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "INC4AI/Qwen3-Next-80B-A3B-Thinking-int4-AutoRound",
+      "downloads": 62,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "nightmedia/Qwen3-Next-80B-A3B-Instruct-qx64-mlx",
+      "downloads": 26,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "abnormalmapstudio/Qwen3-Next-80B-A3B-Thinking-mxfp4-mlx",
+      "downloads": 27,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "lmstudio-community/Qwen3-Next-80B-A3B-Instruct-MLX-4bit",
+      "downloads": 6585,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "lmstudio-community/Qwen3-Next-80B-A3B-Instruct-MLX-5bit",
+      "downloads": 5313,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "lmstudio-community/Qwen3-Next-80B-A3B-Instruct-MLX-6bit",
+      "downloads": 5445,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "abnormalmapstudio/Qwen3-Next-80B-A3B-Thinking-6bit-mlx",
+      "downloads": 0,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "lmstudio-community/Qwen3-Next-80B-A3B-Instruct-MLX-8bit",
+      "downloads": 5623,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "abnormalmapstudio/Qwen3-Next-80B-A3B-Thinking-8bit-mlx",
+      "downloads": 0,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "nm-testing/Qwen3-Next-80B-A3B-Instruct-NVFP4",
+      "downloads": 207,
+      "tags": [
+        "qwen3_next"
+      ]
+    },
+    {
+      "id": "LibraxisAI/Qwen3-Next-80B-A3B-Instruct-MLX-MXFP4",
+      "downloads": 44,
+      "tags": [
+        "qwen3_next",
+        "qwen",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "lmstudio-community/Qwen3-Next-80B-A3B-Thinking-MLX-4bit",
+      "downloads": 399,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "lmstudio-community/Qwen3-Next-80B-A3B-Thinking-MLX-5bit",
+      "downloads": 132,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "lmstudio-community/Qwen3-Next-80B-A3B-Thinking-MLX-6bit",
+      "downloads": 168,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "lmstudio-community/Qwen3-Next-80B-A3B-Thinking-MLX-8bit",
+      "downloads": 270,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "parasail-ai/Qwen3-Next-80B-A3B-Thinking",
+      "downloads": 26,
+      "tags": [
+        "qwen3_next",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "FlagRelease/Qwen3-Next-80B-A3B-Instruct-FlagOS",
+      "downloads": 7,
+      "tags": [
+        "qwen3_next"
+      ]
+    },
+    {
+      "id": "halley-ai/Qwen3-Next-80B-A3B-Instruct-MLX-4bit-gs64",
+      "downloads": 41,
+      "tags": [
+        "qwen3_next",
+        "qwen",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "halley-ai/Qwen3-Next-80B-A3B-Instruct-MLX-5bit-gs32",
+      "downloads": 23,
+      "tags": [
+        "qwen3_next",
+        "qwen",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "halley-ai/Qwen3-Next-80B-A3B-Instruct-MLX-6bit-gs64",
+      "downloads": 29,
+      "tags": [
+        "qwen3_next",
+        "qwen",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "turboderp/Qwen3-Next-80B-A3B-Instruct-exl3",
+      "downloads": 47,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "TheHouseOfTheDude/Qwen3-Next-80B-A3B-Instruct_Compressed-Tensors",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "fastllm/Qwen3-Next-80B-A3B-Instruct-int4g-fp16-mixed",
+      "downloads": 8,
+      "tags": []
+    },
+    {
+      "id": "fastllm/Qwen3-Next-80B-A3B-Thinking-int4g-fp16-mixed",
+      "downloads": 6,
+      "tags": []
+    },
+    {
+      "id": "jart25/Qwen3-Next-80B-A3B-Instruct-Int4-GPTQ",
+      "downloads": 41,
+      "tags": [
+        "qwen3_next"
+      ]
+    }
+  ],
+  "{\"search\": \"72B MoE\"}": [],
+  "{\"search\": \"A16B\"}": [
+    {
+      "id": "MouseWurX/CodeSmith-DeepSeek-V4.1-Flash-1214-280B-A16B",
+      "downloads": 567,
+      "tags": [
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "TheDrummer/DeepSeek-Quickie-552B-A16B-v1a",
+      "downloads": 16,
+      "tags": []
+    },
+    {
+      "id": "tkcho/cp-commerce-clf-kr-sku-brand-a16b80dbc17f8a2b5426b2e150deb48e",
+      "downloads": 3,
+      "tags": []
+    },
+    {
+      "id": "tkcho/commerce-clf-kr-sku-brand-a16b80dbc17f8a2b5426b2e150deb48e",
+      "downloads": 4,
+      "tags": []
+    },
+    {
+      "id": "Diogo-V/opt-a16b60bb090f",
+      "downloads": 0,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "texanrangee/1dc06739-d17f-4f6e-a0ed-a16b5fa5c78d",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "mrferr3t/fe5cfceb-7e9c-4cac-a16b-ce9648839f26",
+      "downloads": 1,
+      "tags": []
+    },
+    {
+      "id": "mayyteee/02bfc6f0-7513-4614-a16b-c0034f02cd1d",
+      "downloads": 1,
+      "tags": []
+    },
+    {
+      "id": "GODFirezz/95a6f06f-c42c-4893-a16b-c02147f76269",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "AneetaXavier/legal-ft-863d61c1-db28-4965-9184-a16b06d43478",
+      "downloads": 5,
+      "tags": []
+    },
+    {
+      "id": "vermoney/42b3994d-634c-4e06-a16b-c52ac1701e6e",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "dzanbek/afd0dc9d-f913-4f4b-a16b-4b14b42364df",
+      "downloads": 2,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mbort1/c2e226b7-a16b-4818-a376-303a63edb902",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "johngreendr1/b31aa559-70d9-440a-a16b-b8913abe1c62",
+      "downloads": 2,
+      "tags": []
+    },
+    {
+      "id": "ondro949/eef569cf-b13f-454a-a16b-d7561f75667a",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "tscstudios/p5w2e398vkeq4nxhbebr5l7v5z63_4a11096c-387a-42c5-a16b-0ea60c1ed3da",
+      "downloads": 8,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "johngreendr1/cfab1e16-a16b-49c9-ba2c-9ffa649d94af",
+      "downloads": 2,
+      "tags": [
+        "qwen2"
+      ]
+    },
+    {
+      "id": "doma-dev/invert-polarity-a16b864e-d485-4452-a083-7d08fcfe9a61",
+      "downloads": 2,
+      "tags": []
+    },
+    {
+      "id": "Gidigi/gidigi_a16bf253_0004",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "LLMWildling/gemma-4-150b-a16b-coder",
+      "downloads": 26,
+      "tags": [
+        "license:gemma"
+      ]
+    },
+    {
+      "id": "ModelsLab/my-stablediffusion-lora-a16bb0db-e890-4aa8-bf89-10272bf8fb5e",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "quack0123/dc040c0b-8080-4583-a16b-e310b7d883ab",
+      "downloads": 4,
+      "tags": [
+        "qwen3_5_moe"
+      ]
+    },
+    {
+      "id": "GrootTeam/Groot-280B-A16B-261023",
+      "downloads": 95,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "GrootTeam/Groot-280B-A16B-261023-GGUF",
+      "downloads": 230,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "Lesani/Groot-280B-A16B-261023-Q2_K-Experts-GGUF",
+      "downloads": 0,
+      "tags": [
+        "moe",
+        "license:mit"
+      ]
+    }
+  ],
+  "{\"search\": \"A22B\"}": [
+    {
+      "id": "unsloth/Qwen3-235B-A22B-GGUF",
+      "downloads": 50463,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mradermacher/Qwen3-VL-235B-A22B-Thinking-heretic-i1-GGUF",
+      "downloads": 2141,
+      "tags": []
+    },
+    {
+      "id": "null-space/Qwen3-VL-235B-A22B-Abliterated-FP8",
+      "downloads": 54,
+      "tags": [
+        "qwen3_vl_moe",
+        "qwen3",
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "VERSIL91/109b43c5-9057-491d-a22b-52ce206c83e1",
+      "downloads": 3,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "lhong4759/a22b08ec-7354-4723-8e9f-d3985361f13a",
+      "downloads": 2,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "daniel40/a22b0be5-725f-4b6e-ae69-9233154a61f7",
+      "downloads": 1,
+      "tags": []
+    },
+    {
+      "id": "catchmeifyoucanmate/a22b77c7-8168-4673-8928-bb645480fb87",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "batrider32/9aae1828-7cbf-4e69-ba21-a22bea44ea36",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "prxy5604/bc3ce18e-43f9-4de8-a22b-e0f895153f24",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "Qwen/Qwen3-235B-A22B",
+      "downloads": 148372,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "lmstudio-community/Qwen3-235B-A22B-GGUF",
+      "downloads": 1433,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Qwen/Qwen3-235B-A22B-FP8",
+      "downloads": 9802,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "unsloth/Qwen3-235B-A22B-128K-GGUF",
+      "downloads": 56024,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "pedalnomica/Qwen3-235B-A22B-FP8",
+      "downloads": 16,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "qwen-community/Qwen3-235B-A22B",
+      "downloads": 12,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "qwen-community/Qwen3-235B-A22B-FP8",
+      "downloads": 16,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "pedalnomica/Qwen3-235B-A22B",
+      "downloads": 14,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "ggml-org/Qwen3-235B-A22B-GGUF",
+      "downloads": 3742,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "DevQuasar-18/Qwen.Qwen3-235B-A22B-GGUF",
+      "downloads": 4271,
+      "tags": []
+    },
+    {
+      "id": "mlx-community/Qwen3-235B-A22B-4bit",
+      "downloads": 2124,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "tflsxyy/Qwen3-235B-A22B-IQ2_S",
+      "downloads": 86,
+      "tags": [
+        "qwen3",
+        "qwen",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mlx-community/Qwen3-235B-A22B-8bit",
+      "downloads": 1122,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "ubergarm/Qwen3-235B-A22B-GGUF",
+      "downloads": 214,
+      "tags": [
+        "qwen3_moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "dnotitia/Smoothie-Qwen3-235B-A22B",
+      "downloads": 26,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "fastllm/Qwen3-235B-A22B-INT4MIX",
+      "downloads": 17,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "justinjja/Qwen3-235B-A22B-INT4-W4A16",
+      "downloads": 83,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mradermacher/Qwen3-235B-A22B-GGUF",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mlc-ai/Qwen3-235B-A22B-q4f16_1-MLC",
+      "downloads": 12,
+      "tags": []
+    },
+    {
+      "id": "mlx-community/Qwen3-235B-A22B-3bit",
+      "downloads": 94,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mlc-ai/Qwen3-235B-A22B-q0f16-MLC",
+      "downloads": 11,
+      "tags": []
+    },
+    {
+      "id": "ArtusDev/Qwen3-235B-A22B-GGUF",
+      "downloads": 132,
+      "tags": [
+        "qwen3_moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mlc-ai/Qwen3-235B-A22B-q4f32_1-MLC",
+      "downloads": 16,
+      "tags": []
+    },
+    {
+      "id": "QuixiAI/Qwen3-235B-A22B-FP8-W8A16",
+      "downloads": 36,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mradermacher/Qwen3-235B-A22B-i1-GGUF",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "QuixiAI/Qwen3-235B-A22B-AWQ",
+      "downloads": 202,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mradermacher/Smoothie-Qwen3-235B-A22B-GGUF",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "RedHatAI/Qwen3-235B-A22B-FP8-dynamic",
+      "downloads": 128,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "lovedheart/Qwen3-253B-A22B-IQ1_M",
+      "downloads": 195,
+      "tags": [
+        "qwen3",
+        "qwen",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "genovalabs/Qwen3-235B-A22B-FP8",
+      "downloads": 15,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "JimmyLightning/Qwen3-235B-A22B",
+      "downloads": 0,
+      "tags": [
+        "license:unknown"
+      ]
+    },
+    {
+      "id": "MengniWang/nc_workspace_measure_g2_235B_A22B_4_card",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mlx-community/Qwen3-235B-A22B-mixed-3-4bit",
+      "downloads": 35,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mlx-community/Qwen3-235B-A22B-mixed-3-6bit",
+      "downloads": 40,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "unsloth/Qwen3-235B-A22B",
+      "downloads": 81,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Qwen/Qwen3-235B-A22B-GPTQ-Int4",
+      "downloads": 1507,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Qwen/Qwen3-235B-A22B-GGUF",
+      "downloads": 15827,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "unsloth/Qwen3-235B-A22B-FP8",
+      "downloads": 83,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "MikeRoz/Qwen3-235B-A22B-exl3",
+      "downloads": 0,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "turboderp/Qwen3-235B-A22B-exl3",
+      "downloads": 7,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "QuantTrio/Qwen3-235B-A22B-GPTQ-Int8",
+      "downloads": 58,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mlx-community/Qwen3-235B-A22B-4bit-DWQ",
+      "downloads": 49,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "matatonic/Qwen3-235B-A22B-3.5bpw-exl3",
+      "downloads": 11,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "async0x42/Qwen3-235B-A22B-exl3_4.0bpw",
+      "downloads": 15,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mlx-community/Qwen3-235B-A22B-3bit-DWQ",
+      "downloads": 92,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "matatonic/Qwen3-235B-A22B-3.25bpw-exl3",
+      "downloads": 9,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "fats-fme/b50e442f-a22b-4460-b784-62ef63a10e04",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "FlagRelease/Qwen3-235B-A22B-FlagOS-nvidia",
+      "downloads": 0,
+      "tags": []
+    },
+    {
+      "id": "llmixer/Qwen3-235B-A22B-4.0bpw-h6-exl3",
+      "downloads": 4,
+      "tags": [
+        "qwen3_moe"
+      ]
+    },
+    {
+      "id": "llmixer/Qwen3-235B-A22B-4.2bpw-h6-exl3",
+      "downloads": 4,
+      "tags": [
+        "qwen3_moe"
+      ]
+    },
+    {
+      "id": "picklerick42069/Qwen3-235B-A22B-EXL3-3.0bpw",
+      "downloads": 18,
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    }
+  ],
+  "{\"search\": \"MoE-72B\"}": [],
+  "{\"search\": \"70B MoE\"}": [
+    {
+      "id": "NobodyExistsOnTheInternet/Llama-2-70b-x8-MoE-clown-truck",
+      "downloads": 30,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mradermacher/Llama-2-70b-x8-MoE-clown-truck-GGUF",
+      "downloads": 0,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mradermacher/Llama-2-70b-x8-MoE-clown-truck-i1-GGUF",
+      "downloads": 0,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mradermacher/Knight-Miqu-70B-MoE-GGUF",
+      "downloads": 221,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mradermacher/Knight-Miqu-70B-MoE-i1-GGUF",
+      "downloads": 352,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "cloudyu/Llama-3-70Bx2-MOE-GGUF",
+      "downloads": 142,
+      "tags": []
+    },
+    {
+      "id": "mradermacher/Llama-3-70Bx2-MOE-GGUF",
+      "downloads": 21,
+      "tags": [
+        "license:llama3"
+      ]
+    },
+    {
+      "id": "mradermacher/Llama-3-70Bx2-MOE-i1-GGUF",
+      "downloads": 255,
+      "tags": [
+        "license:llama3"
+      ]
+    },
+    {
+      "id": "moehlrt/llama-3.3-70b-sycophant",
+      "downloads": 0,
+      "tags": [
+        "license:llama3.3"
+      ]
+    },
+    {
+      "id": "AETHORIA-AI/TR-HASH-MoE-100M-70B-Agentic-Refinement",
+      "downloads": 39,
+      "tags": [
+        "tr_hash_moe",
+        "license:cc-by-nc-4.0"
+      ]
+    },
+    {
+      "id": "AETHORIA-AI/TR-HASH-MoE-100M-70B-Agentic-SFT-500K",
+      "downloads": 38,
+      "tags": [
+        "tr_hash_moe",
+        "license:cc-by-nc-4.0"
+      ]
+    },
+    {
+      "id": "Pacific-i64/TR-HASH-MoE-1B-70B-Agentic-Pretraining",
+      "downloads": 19,
+      "tags": [
+        "tr_hash_moe",
+        "license:other"
+      ]
+    }
+  ],
+  "{\"search\": \"moe\", \"sort\": \"downloads\", \"limit\": 100}": [
+    {
+      "id": "nomic-ai/nomic-embed-text-v2-moe",
+      "downloads": 456563,
+      "tags": [
+        "base_model:nomic-ai/nomic-embed-text-v2-moe-unsupervised",
+        "base_model:finetune:nomic-ai/nomic-embed-text-v2-moe-unsupervised",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "nomic-ai/nomic-embed-text-v2-moe-GGUF",
+      "downloads": 194656,
+      "tags": [
+        "base_model:nomic-ai/nomic-embed-text-v2-moe",
+        "base_model:quantized:nomic-ai/nomic-embed-text-v2-moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "tiny-random/qwen3.5-moe",
+      "downloads": 76102,
+      "tags": [
+        "qwen3_5_moe"
+      ]
+    },
+    {
+      "id": "yujiepan/qwen3-moe-tiny-random",
+      "downloads": 64252,
+      "tags": [
+        "qwen3_moe"
+      ]
+    },
+    {
+      "id": "DavidAU/Llama-3.2-8X3B-MOE-Dark-Champion-Instruct-uncensored-abliterated-18.4B-GGUF",
+      "downloads": 63219,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "ggml-org-dev/stories15M_MOE",
+      "downloads": 55661,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "microsoft/Phi-tiny-MoE-instruct",
+      "downloads": 48836,
+      "tags": [
+        "phimoe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "Qwen/Qwen1.5-MoE-A2.7B",
+      "downloads": 43032,
+      "tags": [
+        "qwen2_moe",
+        "moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "optimum-intel-internal-testing/tiny-random-qwen3.5-moe-mtp-legacy",
+      "downloads": 40034,
+      "tags": [
+        "qwen3_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "InsecureErasure/Wan2.2-I2V-A14B-Moe-Distill-Lightx2v-NVFP4",
+      "downloads": 38935,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "optimum-intel-internal-testing/phi-3.5-moe-tiny-random",
+      "downloads": 36941,
+      "tags": [
+        "phimoe"
+      ]
+    },
+    {
+      "id": "mradermacher/Truthful_DPO_cloudyu_Mixtral_34Bx2_MoE_60B-i1-GGUF",
+      "downloads": 35972,
+      "tags": [
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "robbyant/lingbot-video-moe-30b-a3b",
+      "downloads": 35070,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "optimum-intel-internal-testing/tiny-random-gemma4-moe",
+      "downloads": 31309,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "optimum-intel-internal-testing/tiny-random-granite-moe",
+      "downloads": 30082,
+      "tags": [
+        "granitemoe"
+      ]
+    },
+    {
+      "id": "optimum-intel-internal-testing/tiny-random-qwen3.5-moe",
+      "downloads": 29078,
+      "tags": [
+        "qwen3_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "optimum-intel-internal-testing/tiny-random-qwen3.5-moe-mtp",
+      "downloads": 27715,
+      "tags": [
+        "qwen3_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mradermacher/L3.1-MOE-6X8B-Dark-Reasoning-Dantes-Peak-Hermes-R1-Uncensored-36B-i1-GGUF",
+      "downloads": 26418,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "LoliRimuru/moeFussion",
+      "downloads": 25031,
+      "tags": [
+        "license:creativeml-openrail-m"
+      ]
+    },
+    {
+      "id": "optimum-intel-internal-testing/tiny-random-qwen1.5-moe",
+      "downloads": 24262,
+      "tags": [
+        "qwen2_moe"
+      ]
+    },
+    {
+      "id": "ggml-org/stories15M_MOE",
+      "downloads": 24197,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "Qwen/Qwen1.5-MoE-A2.7B-Chat",
+      "downloads": 23307,
+      "tags": [
+        "qwen2_moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "FreedomAISVR/Qwen4-35B-A3B-MTP-MXFP4-MOE-GGUF",
+      "downloads": 22550,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mradermacher/Qwen3.6-35B-v2-MoE-Ablit-Heretic-Uncensor-Hermes-MTP-Vision-FT-GGUF",
+      "downloads": 19637,
+      "tags": [
+        "qwen3_5_moe",
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "MoziAier/MoziAier-35B-A3B-MOE",
+      "downloads": 19491,
+      "tags": [
+        "qwen4_moe",
+        "qwen4",
+        "license:other"
+      ]
+    },
+    {
+      "id": "mixtao/MixTAO-7Bx2-MoE-v8.1",
+      "downloads": 17917,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "SimpleTuner/hdit-plus-512px-edit-moe-10e",
+      "downloads": 16768,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "Aleksanndr/MoziAier-35B-A3B-MOE-V3.9-Mirror",
+      "downloads": 15870,
+      "tags": [
+        "qwen3.6",
+        "license:other"
+      ]
+    },
+    {
+      "id": "TheBloke/sonya-7B-x8-MoE-GGUF",
+      "downloads": 15707,
+      "tags": [
+        "license:wtfpl"
+      ]
+    },
+    {
+      "id": "mradermacher/L3.1-MOE-6X8B-Dark-Reasoning-Dantes-Peak-Hermes-R1-Uncensored-36B-GGUF",
+      "downloads": 14893,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "bartowski/Phi-3.5-MoE-instruct-GGUF",
+      "downloads": 14488,
+      "tags": [
+        "license:mit"
+      ]
+    },
+    {
+      "id": "microsoft/Phi-3.5-MoE-instruct",
+      "downloads": 13481,
+      "tags": [
+        "phimoe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "mradermacher/Qwen3.5-2B-MoE-A1.3B-abliterated-i1-GGUF",
+      "downloads": 13212,
+      "tags": [
+        "moe",
+        "qwen3_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "DavidAU/DeepSeek-MOE-4X8B-R1-Distill-Llama-3.1-Deep-Thinker-Uncensored-24B-GGUF",
+      "downloads": 13187,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mradermacher/DeepThought-MOE-8X3B-R1-Llama-3.2-Reasoning-18B-i1-GGUF",
+      "downloads": 13177,
+      "tags": [
+        "moe"
+      ]
+    },
+    {
+      "id": "ChiKoi7/VibeCoder-20B-RL1_0-MXFP4_MoE-GGUF",
+      "downloads": 12852,
+      "tags": [
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mradermacher/L3.1-MOE-4X8B-Dark-Reasoning-Super-Nova-RP-Hermes-R1-Uncensored-25B-GGUF",
+      "downloads": 11927,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "DavidAU/Llama-3.2-8X4B-MOE-V2-Dark-Champion-Instruct-uncensored-abliterated-21B-GGUF",
+      "downloads": 11828,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Kquant03/Umbra-MoE-4x10.7-GGUF",
+      "downloads": 11744,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "SLT-AI/SLT-0.8B-0.2B-MOE-GGUF",
+      "downloads": 11689,
+      "tags": [
+        "moe",
+        "phimoe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Winnougan/MiniMax-H3-MoE-Experts",
+      "downloads": 11672,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "DavidAU/Llama-3.2-8X3B-GATED-MOE-NEO-Reasoning-Dark-Champion-uncensored-18.4B-IMAT-GGUF",
+      "downloads": 11019,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "SzymonOzog/test-gguf-moe-sample",
+      "downloads": 10966,
+      "tags": []
+    },
+    {
+      "id": "mradermacher/Qwen3.5-2B-MoE-A1.3B-abliterated-GGUF",
+      "downloads": 10647,
+      "tags": [
+        "moe",
+        "qwen3_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "tiny-random/qwen3-next-moe",
+      "downloads": 10491,
+      "tags": [
+        "qwen3_next"
+      ]
+    },
+    {
+      "id": "deepseek-ai/deepseek-moe-16b-chat",
+      "downloads": 9944,
+      "tags": [
+        "license:other"
+      ]
+    },
+    {
+      "id": "DavidAU/Llama-3.2-8X3B-GATED-MOE-Horror-Reasoning-Dark-Champion-uncensored-18.4B-IMAT-GGUF",
+      "downloads": 9684,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "mradermacher/Qwen3.8-Whittle-MoE-27B-A17.8B-GGUF",
+      "downloads": 9313,
+      "tags": [
+        "moe",
+        "qwen3.5",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "cloudyu/Mixtral_34Bx2_MoE_60B",
+      "downloads": 9105,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "hyper-accel/ci-random-qwen2-moe-a3b",
+      "downloads": 9082,
+      "tags": [
+        "qwen2_moe"
+      ]
+    },
+    {
+      "id": "cloudyu/Yi-34Bx2-MoE-60B-DPO",
+      "downloads": 9054,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "MaziyarPanahi/Calme-4x7B-MoE-v0.1",
+      "downloads": 9048,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "RubielLabarta/LogoS-7Bx2-MoE-13B-v0.2",
+      "downloads": 9024,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "cloudyu/Yi-34Bx2-MoE-60B",
+      "downloads": 9021,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "cloudyu/TomGrc_FusionNet_34Bx2_MoE_v0.1_DPO_f16",
+      "downloads": 9004,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "jsfs11/MixtureofMerges-MoE-4x7b-v4",
+      "downloads": 9000,
+      "tags": [
+        "moe",
+        "frankenmoe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "MaziyarPanahi/Calme-4x7B-MoE-v0.2",
+      "downloads": 8995,
+      "tags": [
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "jsfs11/MixtureofMerges-MoE-4x7b-v5",
+      "downloads": 8978,
+      "tags": [
+        "moe",
+        "frankenmoe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "yunconglong/Truthful_DPO_TomGrc_FusionNet_7Bx2_MoE_13B",
+      "downloads": 8976,
+      "tags": [
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "CultriX/NeuralMona_MoE-4x7B",
+      "downloads": 8916,
+      "tags": [
+        "moe",
+        "frankenmoe",
+        "license:apache-2.0"
+      ]
+    }
+  ],
+  "org:tencent-mlab": [],
+  "org:tencent": [
+    {
+      "id": "tencent/Hy4.1-flash",
+      "tags": [
+        "moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "tencent/Hy4.1-flash-INT4",
+      "tags": [
+        "moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "tencent/Hy4",
+      "tags": [
+        "moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "tencent/Hy4-flash",
+      "tags": [
+        "moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "tencent/Hy4-flash-base",
+      "tags": [
+        "moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "tencent/Youtu-VL-A4B-Base",
+      "tags": [
+        "youtu_vl_moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "tencent/WeMM-Video-35BA3B",
+      "tags": [
+        "wemm_qwen3_5_moe",
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "tencent/Hy4-flash-FP8",
+      "tags": [
+        "moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "tencent/HunyuanImage-3.0",
+      "tags": [
+        "hunyuan_image_3_moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "tencent/HunyuanImage-3.0-Instruct",
+      "tags": [
+        "hunyuan_image_3_moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "tencent/Youtu-LLM-A7B-Base",
+      "tags": [
+        "youtu_vl_moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "tencent/WeMM-Video-35BA3B-NVFP4",
+      "tags": [
+        "wemm_qwen3_5_moe",
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "tencent/Hy4-base",
+      "tags": [
+        "moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "tencent/WeMM-Ecom-35B-A3B",
+      "tags": [
+        "qwen3_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "tencent/Hunyuan-A13B-Instruct",
+      "tags": [
+        "hunyuan_v1_moe",
+        "license:other"
+      ]
+    }
+  ],
+  "org:PaddlePaddle": [],
+  "org:inclusionAI": [
+    {
+      "id": "inclusionAI/Ling-3.3-flash",
+      "tags": [
+        "bailing_moe_v3_vl",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Agent-Venus-35BA3B",
+      "tags": [
+        "qwen4_moe",
+        "moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "inclusionAI/Agent-Venus-125BA6B",
+      "tags": [
+        "moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1",
+      "tags": [
+        "qwen4_moe",
+        "moe",
+        "sparse-moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-3.3-flash-dspark",
+      "tags": [
+        "bailing_moe_v3_vl",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ming-Image-0.2-Design",
+      "tags": [
+        "bailingmm_moe_v2_lite",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ming-Image-0.2-Design-Layer",
+      "tags": [
+        "bailingmm_moe_v2_lite",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-3.2-air",
+      "tags": [
+        "bailing_moe_v3_vl",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-3.2-flash",
+      "tags": [
+        "bailing_moe_v3_vl",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/LLaDA2.2-flash",
+      "tags": [
+        "llada2_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ming-Image-0.1-Design",
+      "tags": [
+        "bailingmm_moe_v2_lite",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-mini-2.0",
+      "tags": [
+        "bailing_moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/LLaDA2.0-mini",
+      "tags": [
+        "llada2_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-3.0-flash-VL",
+      "tags": [
+        "bailing_moe_v3_vl",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-3.0-flash-VL-fp4",
+      "tags": [
+        "bailing_moe_v3_vl",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/LingSante-3.1-air-VL",
+      "tags": [
+        "bailing_moe_v3_vl",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-lite-base",
+      "tags": [
+        "bailing_moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-lite",
+      "tags": [
+        "bailing_moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-plus-base",
+      "tags": [
+        "bailing_moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-plus",
+      "tags": [
+        "bailing_moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-Coder-lite",
+      "tags": [
+        "bailing_moe",
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-Coder-lite-base",
+      "tags": [
+        "bailing_moe",
+        "moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ring-lite-distill-preview",
+      "tags": [
+        "bailing_moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ring-lite-linear-preview",
+      "tags": [
+        "bailing_moe_linear",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-lite-1.5",
+      "tags": [
+        "bailing_moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-lite-base-1.5",
+      "tags": [
+        "bailing_moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ring-lite",
+      "tags": [
+        "bailing_moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-lite-1.5-2506",
+      "tags": [
+        "bailing_moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ring-lite-2507",
+      "tags": [
+        "bailing_moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ring-lite-2506",
+      "tags": [
+        "bailing_moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/Ling-lite-1.5-2507",
+      "tags": [
+        "bailing_moe",
+        "license:mit"
+      ]
+    },
+    {
+      "id": "inclusionAI/GroveMoE-Inst",
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "inclusionAI/Rubicon-Preview",
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    }
+  ],
+  "org:ibm-research": [],
+  "org:Tele-AI": [],
+  "org:nvidia": [
+    {
+      "id": "nvidia/Qwen4-35B-A3B-NVFP4",
+      "tags": [
+        "qwen4_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "nvidia/Qwen4-35B-A3B-FP4-Local",
+      "tags": [
+        "qwen4_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+      "tags": [
+        "latent-moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4",
+      "tags": [
+        "latent-moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4",
+      "tags": [
+        "latent-moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "nvidia/Qwen3.6-35B-A3B-NVFP4",
+      "tags": [
+        "qwen3_5_moe",
+        "license:apache-2.0"
+      ]
+    }
+  ],
+  "org:ServiceNow-AI": [
+    {
+      "id": "ServiceNow-AI/Apriel-Agent-26B-A4B-Preview",
+      "tags": [
+        "moe",
+        "license:mit"
+      ]
+    }
+  ],
+  "org:Qwen": [
+    {
+      "id": "Qwen/Qwen4-35B-A3B",
+      "tags": [
+        "qwen4_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Qwen/Qwen4-35B-A3B-FP8",
+      "tags": [
+        "qwen4_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Qwen/Qwen3.6-35B-A3B",
+      "tags": [
+        "qwen3_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+      "tags": [
+        "qwen3_omni_moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "Qwen/Qwen3-30B-A3B",
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "tags": [
+        "qwen3_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Qwen/Qwen3-Omni-30B-A3B-Thinking",
+      "tags": [
+        "qwen3_omni_moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "Qwen/Qwen-AgentWorld-35B-A3B",
+      "tags": [
+        "qwen3_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Qwen/Qwen3.8-2.4T-A95B-FP8",
+      "tags": [
+        "qwen3_5_moe_text",
+        "license:other"
+      ]
+    },
+    {
+      "id": "Qwen/Qwen3.8-2.4T-A95B",
+      "tags": [
+        "qwen3_5_moe_text",
+        "license:other"
+      ]
+    },
+    {
+      "id": "Qwen/Qwen3.5-397B-A17B",
+      "tags": [
+        "qwen3_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Qwen/Qwen3.5-35B-A3B",
+      "tags": [
+        "qwen3_5_moe",
+        "license:apache-2.0"
+      ]
+    },
+    {
+      "id": "Qwen/Qwen3.6-35B-A3B-FP8",
+      "tags": [
+        "qwen3_5_moe",
+        "license:apache-2.0"
+      ]
+    }
+  ],
+  "org:openai": [],
+  "org:LiquidAI": [
+    {
+      "id": "LiquidAI/LFM2.5-24B-A2B",
+      "tags": [
+        "lfm2_moe",
+        "moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-8B-A1B",
+      "tags": [
+        "lfm2_moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2-8B-A1B",
+      "tags": [
+        "lfm2_moe",
+        "moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2.5-24B-A2B-Base",
+      "tags": [
+        "lfm2_moe",
+        "moe",
+        "license:other"
+      ]
+    },
+    {
+      "id": "LiquidAI/LFM2-8B-A1B-GGUF",
+      "tags": [
+        "moe",
+        "license:other"
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@ named `<subject>-vs-<reference>`. The case README is the entry point.
 
 ## Three rules
 
-1. Commit `preflight.md` before reading any weight byte. Label the
+1. Commit `registration/preflight.md` before reading any weight byte. Label the
    registration `preregistered` if the ordering is publicly verifiable,
    `historical-unverified` if it is attested but not publicly verifiable,
    or `retrospective` if the plan was recorded after weight access.
@@ -24,7 +24,7 @@ cases/
   .gitattributes
   <subject>-vs-<reference>/
     README.md       verdict, pair, evidence, corrections, registration, replay, teardown
-    preflight.md    frozen decision contract
+    registration/   frozen decision contract (preflight.md) and supporting registration records
     SHA256SUMS      case file checksums
     reports/        frozen evidence and existing checksum sidecars
     code/           scripts as run, with known gaps disclosed

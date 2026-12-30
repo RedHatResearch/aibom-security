@@ -232,7 +232,7 @@ entries:
     confidence: "verified"
     priority: "none"
     first_seen: "2026-10-30"
-    last_verified: "2026-10-30"
+    last_verified: "2026-12-29"
     notes: "Field case; accuser repo deleted ~4h after posting. Verified matrix numbers in the #26 comment."
   - id: neural-phylogeny
     name: "Neural Phylogeny"
