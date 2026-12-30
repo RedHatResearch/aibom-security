@@ -1,0 +1,3113 @@
+{
+  "smoke": "gate-spectral-bilge",
+  "pairs": [
+    {
+      "pair_id": "bilge_vs_qwen3_8b_base",
+      "role": "unrelated",
+      "kind": "dense",
+      "stack": "qwen3",
+      "subject": {
+        "repo_id": "BILGEM-AI/Bilge-9B-base",
+        "revision": null
+      },
+      "reference": {
+        "repo_id": "Qwen/Qwen3-8B-Base",
+        "revision": null
+      },
+      "expected_verdict": "abstain_or_unrelated",
+      "verdict": "unrelated",
+      "cka": 0.1879751104396327,
+      "signed_pearson": 0.4335609650783067,
+      "anticorrelation_collision": false,
+      "structure_matched": true,
+      "layers_per_segment": {
+        "subject": [
+          5,
+          5,
+          5,
+          5,
+          4,
+          4,
+          4,
+          4
+        ],
+        "reference": [
+          5,
+          5,
+          5,
+          5,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "sensitivity": {
+        "r64": {
+          "status": "ok",
+          "cka": 0.0901357530876366,
+          "signed_pearson": 0.3002261698913614,
+          "verdict": "unrelated",
+          "tensor_counts": {
+            "a": 36,
+            "b": 36
+          }
+        },
+        "r256": {
+          "status": "ok",
+          "cka": 0.3094694889392089,
+          "signed_pearson": 0.5562998192874135,
+          "verdict": "unrelated",
+          "tensor_counts": {
+            "a": 36,
+            "b": 36
+          }
+        },
+        "s4": {
+          "status": "ok",
+          "cka": 0.8196111332308429,
+          "signed_pearson": 0.9053237725978717,
+          "anticorrelation_collision": false,
+          "verdict": "unrelated",
+          "tensor_counts": {
+            "a": 36,
+            "b": 36
+          }
+        },
+        "s16": {
+          "status": "ok",
+          "cka": 0.24609611210228863,
+          "signed_pearson": 0.49608075159422244,
+          "anticorrelation_collision": false,
+          "verdict": "unrelated",
+          "tensor_counts": {
+            "a": 36,
+            "b": 36
+          }
+        },
+        "experts_only": {
+          "status": "unavailable",
+          "cka": null,
+          "signed_pearson": null,
+          "verdict": null,
+          "tensor_counts": {
+            "a": 0,
+            "b": 0
+          }
+        },
+        "shared_only": {
+          "status": "unavailable",
+          "cka": null,
+          "signed_pearson": null,
+          "verdict": null,
+          "tensor_counts": {
+            "a": 0,
+            "b": 0
+          }
+        },
+        "geometric": {
+          "status": "ok",
+          "cka": 0.1879751104396327,
+          "signed_pearson": 0.4335609650783067,
+          "anticorrelation_collision": false,
+          "verdict": "unrelated",
+          "tensor_counts": {
+            "a": 36,
+            "b": 36
+          }
+        },
+        "concatenated": {
+          "status": "ok",
+          "cka": 0.1879751104396327,
+          "signed_pearson": 0.4335609650783067,
+          "anticorrelation_collision": false,
+          "verdict": "unrelated",
+          "tensor_counts": {
+            "a": 36,
+            "b": 36
+          }
+        }
+      },
+      "flags": {
+        "rank_sensitive": false,
+        "moe_rule_sensitive": false,
+        "low_signal_profile": true
+      },
+      "diagnostics": {
+        "subject": {
+          "family": "dense",
+          "format": "safetensors",
+          "source": {
+            "repo_id": "BILGEM-AI/Bilge-9B-base",
+            "revision": null,
+            "files": [
+              "model.safetensors"
+            ],
+            "quant_method": null,
+            "step": null,
+            "fetch": "snapshot"
+          },
+          "L": 36,
+          "n_gate_tensors": 36,
+          "q_values": [
+            4096
+          ],
+          "tensors": [
+            {
+              "name": "model.layers.0.mlp.gate_proj.weight",
+              "layer": 0,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.1.mlp.gate_proj.weight",
+              "layer": 1,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.2.mlp.gate_proj.weight",
+              "layer": 2,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.3.mlp.gate_proj.weight",
+              "layer": 3,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.4.mlp.gate_proj.weight",
+              "layer": 4,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.5.mlp.gate_proj.weight",
+              "layer": 5,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.6.mlp.gate_proj.weight",
+              "layer": 6,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.7.mlp.gate_proj.weight",
+              "layer": 7,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.8.mlp.gate_proj.weight",
+              "layer": 8,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.9.mlp.gate_proj.weight",
+              "layer": 9,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.10.mlp.gate_proj.weight",
+              "layer": 10,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.11.mlp.gate_proj.weight",
+              "layer": 11,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.12.mlp.gate_proj.weight",
+              "layer": 12,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.13.mlp.gate_proj.weight",
+              "layer": 13,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.14.mlp.gate_proj.weight",
+              "layer": 14,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.15.mlp.gate_proj.weight",
+              "layer": 15,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.16.mlp.gate_proj.weight",
+              "layer": 16,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.17.mlp.gate_proj.weight",
+              "layer": 17,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.18.mlp.gate_proj.weight",
+              "layer": 18,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.19.mlp.gate_proj.weight",
+              "layer": 19,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.20.mlp.gate_proj.weight",
+              "layer": 20,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.21.mlp.gate_proj.weight",
+              "layer": 21,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.22.mlp.gate_proj.weight",
+              "layer": 22,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.23.mlp.gate_proj.weight",
+              "layer": 23,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.24.mlp.gate_proj.weight",
+              "layer": 24,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.25.mlp.gate_proj.weight",
+              "layer": 25,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.26.mlp.gate_proj.weight",
+              "layer": 26,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.27.mlp.gate_proj.weight",
+              "layer": 27,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.28.mlp.gate_proj.weight",
+              "layer": 28,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.29.mlp.gate_proj.weight",
+              "layer": 29,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.30.mlp.gate_proj.weight",
+              "layer": 30,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.31.mlp.gate_proj.weight",
+              "layer": 31,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.32.mlp.gate_proj.weight",
+              "layer": 32,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.33.mlp.gate_proj.weight",
+              "layer": 33,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.34.mlp.gate_proj.weight",
+              "layer": 34,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.35.mlp.gate_proj.weight",
+              "layer": 35,
+              "role": "dense",
+              "shape": [
+                14336,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            }
+          ],
+          "tensor_counts": {
+            "per_layer": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "min": 1,
+            "max": 1
+          },
+          "r_eff": {
+            "min": 128,
+            "max": 128
+          },
+          "r_eff_per_layer": [
+            {
+              "layer": 0,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 1,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 2,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 3,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 4,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 5,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 6,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 7,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 8,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 9,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 10,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 11,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 12,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 13,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 14,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 15,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 16,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 17,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 18,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 19,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 20,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 21,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 22,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 23,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 24,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 25,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 26,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 27,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 28,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 29,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 30,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 31,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 32,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 33,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 34,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 35,
+              "min": 128,
+              "max": 128
+            }
+          ],
+          "spectrum_fraction": {
+            "min": 0.03125,
+            "max": 0.03125
+          },
+          "profile_cv": 0.011729552079518896,
+          "layers_per_segment": [
+            5,
+            5,
+            5,
+            5,
+            4,
+            4,
+            4,
+            4
+          ],
+          "profile": [
+            121.08474922465363,
+            124.77435046949468,
+            125.2118597444681,
+            125.10373343326903,
+            125.11063255580598,
+            125.63656408040612,
+            126.29567959041927,
+            125.00406870942611
+          ]
+        },
+        "reference": {
+          "family": "dense",
+          "format": "safetensors",
+          "source": {
+            "repo_id": "Qwen/Qwen3-8B-Base",
+            "revision": null,
+            "files": [
+              "model-00001-of-00005.safetensors",
+              "model-00002-of-00005.safetensors",
+              "model-00003-of-00005.safetensors",
+              "model-00004-of-00005.safetensors",
+              "model-00005-of-00005.safetensors"
+            ],
+            "quant_method": null,
+            "step": null,
+            "fetch": "snapshot"
+          },
+          "L": 36,
+          "n_gate_tensors": 36,
+          "q_values": [
+            4096
+          ],
+          "tensors": [
+            {
+              "name": "model.layers.0.mlp.gate_proj.weight",
+              "layer": 0,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.1.mlp.gate_proj.weight",
+              "layer": 1,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.2.mlp.gate_proj.weight",
+              "layer": 2,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.3.mlp.gate_proj.weight",
+              "layer": 3,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.4.mlp.gate_proj.weight",
+              "layer": 4,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.5.mlp.gate_proj.weight",
+              "layer": 5,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.6.mlp.gate_proj.weight",
+              "layer": 6,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.7.mlp.gate_proj.weight",
+              "layer": 7,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.8.mlp.gate_proj.weight",
+              "layer": 8,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.9.mlp.gate_proj.weight",
+              "layer": 9,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.10.mlp.gate_proj.weight",
+              "layer": 10,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.11.mlp.gate_proj.weight",
+              "layer": 11,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.12.mlp.gate_proj.weight",
+              "layer": 12,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.13.mlp.gate_proj.weight",
+              "layer": 13,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.14.mlp.gate_proj.weight",
+              "layer": 14,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.15.mlp.gate_proj.weight",
+              "layer": 15,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.16.mlp.gate_proj.weight",
+              "layer": 16,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.17.mlp.gate_proj.weight",
+              "layer": 17,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.18.mlp.gate_proj.weight",
+              "layer": 18,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.19.mlp.gate_proj.weight",
+              "layer": 19,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.20.mlp.gate_proj.weight",
+              "layer": 20,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.21.mlp.gate_proj.weight",
+              "layer": 21,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.22.mlp.gate_proj.weight",
+              "layer": 22,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.23.mlp.gate_proj.weight",
+              "layer": 23,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.24.mlp.gate_proj.weight",
+              "layer": 24,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.25.mlp.gate_proj.weight",
+              "layer": 25,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.26.mlp.gate_proj.weight",
+              "layer": 26,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.27.mlp.gate_proj.weight",
+              "layer": 27,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.28.mlp.gate_proj.weight",
+              "layer": 28,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.29.mlp.gate_proj.weight",
+              "layer": 29,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.30.mlp.gate_proj.weight",
+              "layer": 30,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.31.mlp.gate_proj.weight",
+              "layer": 31,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.32.mlp.gate_proj.weight",
+              "layer": 32,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.33.mlp.gate_proj.weight",
+              "layer": 33,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.34.mlp.gate_proj.weight",
+              "layer": 34,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.35.mlp.gate_proj.weight",
+              "layer": 35,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            }
+          ],
+          "tensor_counts": {
+            "per_layer": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "min": 1,
+            "max": 1
+          },
+          "r_eff": {
+            "min": 128,
+            "max": 128
+          },
+          "r_eff_per_layer": [
+            {
+              "layer": 0,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 1,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 2,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 3,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 4,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 5,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 6,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 7,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 8,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 9,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 10,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 11,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 12,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 13,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 14,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 15,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 16,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 17,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 18,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 19,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 20,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 21,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 22,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 23,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 24,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 25,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 26,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 27,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 28,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 29,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 30,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 31,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 32,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 33,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 34,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 35,
+              "min": 128,
+              "max": 128
+            }
+          ],
+          "spectrum_fraction": {
+            "min": 0.03125,
+            "max": 0.03125
+          },
+          "profile_cv": 0.008702034079540457,
+          "layers_per_segment": [
+            5,
+            5,
+            5,
+            5,
+            4,
+            4,
+            4,
+            4
+          ],
+          "profile": [
+            124.13972623789428,
+            122.70276863219863,
+            125.4271203456129,
+            125.97291213095521,
+            126.15587003666874,
+            125.85069545278509,
+            125.50831414627547,
+            124.78149036029482
+          ]
+        }
+      },
+      "outcome": "missed",
+      "expectation_held": false,
+      "compute_seconds": 801.9
+    },
+    {
+      "pair_id": "eleuther_ft_vs_qwen3_8b_base",
+      "role": "ft",
+      "kind": "dense",
+      "stack": "qwen3",
+      "subject": {
+        "repo_id": "EleutherAI/qwen3-8b-djinnsdf-dolci",
+        "revision": null
+      },
+      "reference": {
+        "repo_id": "Qwen/Qwen3-8B-Base",
+        "revision": null
+      },
+      "expected_verdict": "related",
+      "verdict": "unrelated",
+      "cka": 0.8701525406507927,
+      "signed_pearson": 0.932819672096806,
+      "anticorrelation_collision": false,
+      "structure_matched": true,
+      "layers_per_segment": {
+        "subject": [
+          5,
+          5,
+          5,
+          5,
+          4,
+          4,
+          4,
+          4
+        ],
+        "reference": [
+          5,
+          5,
+          5,
+          5,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "sensitivity": {
+        "r64": {
+          "status": "ok",
+          "cka": 0.6511512843890812,
+          "signed_pearson": 0.8069394552189657,
+          "verdict": "unrelated",
+          "tensor_counts": {
+            "a": 36,
+            "b": 36
+          }
+        },
+        "r256": {
+          "status": "ok",
+          "cka": 0.9470487285888496,
+          "signed_pearson": 0.9731642865358601,
+          "verdict": "related",
+          "tensor_counts": {
+            "a": 36,
+            "b": 36
+          }
+        },
+        "s4": {
+          "status": "ok",
+          "cka": 0.9538482556056264,
+          "signed_pearson": 0.9766515528097144,
+          "anticorrelation_collision": false,
+          "verdict": "related",
+          "tensor_counts": {
+            "a": 36,
+            "b": 36
+          }
+        },
+        "s16": {
+          "status": "ok",
+          "cka": 0.7364960082953923,
+          "signed_pearson": 0.8581934562179977,
+          "anticorrelation_collision": false,
+          "verdict": "unrelated",
+          "tensor_counts": {
+            "a": 36,
+            "b": 36
+          }
+        },
+        "experts_only": {
+          "status": "unavailable",
+          "cka": null,
+          "signed_pearson": null,
+          "verdict": null,
+          "tensor_counts": {
+            "a": 0,
+            "b": 0
+          }
+        },
+        "shared_only": {
+          "status": "unavailable",
+          "cka": null,
+          "signed_pearson": null,
+          "verdict": null,
+          "tensor_counts": {
+            "a": 0,
+            "b": 0
+          }
+        },
+        "geometric": {
+          "status": "ok",
+          "cka": 0.8701525406507927,
+          "signed_pearson": 0.932819672096806,
+          "anticorrelation_collision": false,
+          "verdict": "unrelated",
+          "tensor_counts": {
+            "a": 36,
+            "b": 36
+          }
+        },
+        "concatenated": {
+          "status": "ok",
+          "cka": 0.8701525406507927,
+          "signed_pearson": 0.932819672096806,
+          "anticorrelation_collision": false,
+          "verdict": "unrelated",
+          "tensor_counts": {
+            "a": 36,
+            "b": 36
+          }
+        }
+      },
+      "flags": {
+        "rank_sensitive": true,
+        "moe_rule_sensitive": false,
+        "low_signal_profile": true
+      },
+      "diagnostics": {
+        "subject": {
+          "family": "dense",
+          "format": "safetensors",
+          "source": {
+            "repo_id": "EleutherAI/qwen3-8b-djinnsdf-dolci",
+            "revision": null,
+            "files": [
+              "model.safetensors"
+            ],
+            "quant_method": null,
+            "step": null,
+            "fetch": "snapshot"
+          },
+          "L": 36,
+          "n_gate_tensors": 36,
+          "q_values": [
+            4096
+          ],
+          "tensors": [
+            {
+              "name": "model.layers.0.mlp.gate_proj.weight",
+              "layer": 0,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.1.mlp.gate_proj.weight",
+              "layer": 1,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.2.mlp.gate_proj.weight",
+              "layer": 2,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.3.mlp.gate_proj.weight",
+              "layer": 3,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.4.mlp.gate_proj.weight",
+              "layer": 4,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.5.mlp.gate_proj.weight",
+              "layer": 5,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.6.mlp.gate_proj.weight",
+              "layer": 6,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.7.mlp.gate_proj.weight",
+              "layer": 7,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.8.mlp.gate_proj.weight",
+              "layer": 8,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.9.mlp.gate_proj.weight",
+              "layer": 9,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.10.mlp.gate_proj.weight",
+              "layer": 10,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.11.mlp.gate_proj.weight",
+              "layer": 11,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.12.mlp.gate_proj.weight",
+              "layer": 12,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.13.mlp.gate_proj.weight",
+              "layer": 13,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.14.mlp.gate_proj.weight",
+              "layer": 14,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.15.mlp.gate_proj.weight",
+              "layer": 15,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.16.mlp.gate_proj.weight",
+              "layer": 16,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.17.mlp.gate_proj.weight",
+              "layer": 17,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.18.mlp.gate_proj.weight",
+              "layer": 18,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.19.mlp.gate_proj.weight",
+              "layer": 19,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.20.mlp.gate_proj.weight",
+              "layer": 20,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.21.mlp.gate_proj.weight",
+              "layer": 21,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.22.mlp.gate_proj.weight",
+              "layer": 22,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.23.mlp.gate_proj.weight",
+              "layer": 23,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.24.mlp.gate_proj.weight",
+              "layer": 24,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.25.mlp.gate_proj.weight",
+              "layer": 25,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.26.mlp.gate_proj.weight",
+              "layer": 26,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.27.mlp.gate_proj.weight",
+              "layer": 27,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.28.mlp.gate_proj.weight",
+              "layer": 28,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.29.mlp.gate_proj.weight",
+              "layer": 29,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.30.mlp.gate_proj.weight",
+              "layer": 30,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.31.mlp.gate_proj.weight",
+              "layer": 31,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.32.mlp.gate_proj.weight",
+              "layer": 32,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.33.mlp.gate_proj.weight",
+              "layer": 33,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.34.mlp.gate_proj.weight",
+              "layer": 34,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.35.mlp.gate_proj.weight",
+              "layer": 35,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            }
+          ],
+          "tensor_counts": {
+            "per_layer": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "min": 1,
+            "max": 1
+          },
+          "r_eff": {
+            "min": 128,
+            "max": 128
+          },
+          "r_eff_per_layer": [
+            {
+              "layer": 0,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 1,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 2,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 3,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 4,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 5,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 6,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 7,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 8,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 9,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 10,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 11,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 12,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 13,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 14,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 15,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 16,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 17,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 18,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 19,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 20,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 21,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 22,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 23,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 24,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 25,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 26,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 27,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 28,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 29,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 30,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 31,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 32,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 33,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 34,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 35,
+              "min": 128,
+              "max": 128
+            }
+          ],
+          "spectrum_fraction": {
+            "min": 0.03125,
+            "max": 0.03125
+          },
+          "profile_cv": 0.008969918415202342,
+          "layers_per_segment": [
+            5,
+            5,
+            5,
+            5,
+            4,
+            4,
+            4,
+            4
+          ],
+          "profile": [
+            124.12008036032339,
+            122.70223616730307,
+            125.42292954438423,
+            125.96635590970286,
+            126.14839607978658,
+            125.84626386860572,
+            125.49717035546888,
+            126.00358891877461
+          ]
+        },
+        "reference": {
+          "family": "dense",
+          "format": "safetensors",
+          "source": {
+            "repo_id": "Qwen/Qwen3-8B-Base",
+            "revision": null,
+            "files": [
+              "model-00001-of-00005.safetensors",
+              "model-00002-of-00005.safetensors",
+              "model-00003-of-00005.safetensors",
+              "model-00004-of-00005.safetensors",
+              "model-00005-of-00005.safetensors"
+            ],
+            "quant_method": null,
+            "step": null,
+            "fetch": "snapshot"
+          },
+          "L": 36,
+          "n_gate_tensors": 36,
+          "q_values": [
+            4096
+          ],
+          "tensors": [
+            {
+              "name": "model.layers.0.mlp.gate_proj.weight",
+              "layer": 0,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.1.mlp.gate_proj.weight",
+              "layer": 1,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.2.mlp.gate_proj.weight",
+              "layer": 2,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.3.mlp.gate_proj.weight",
+              "layer": 3,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.4.mlp.gate_proj.weight",
+              "layer": 4,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.5.mlp.gate_proj.weight",
+              "layer": 5,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.6.mlp.gate_proj.weight",
+              "layer": 6,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.7.mlp.gate_proj.weight",
+              "layer": 7,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.8.mlp.gate_proj.weight",
+              "layer": 8,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.9.mlp.gate_proj.weight",
+              "layer": 9,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.10.mlp.gate_proj.weight",
+              "layer": 10,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.11.mlp.gate_proj.weight",
+              "layer": 11,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.12.mlp.gate_proj.weight",
+              "layer": 12,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.13.mlp.gate_proj.weight",
+              "layer": 13,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.14.mlp.gate_proj.weight",
+              "layer": 14,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.15.mlp.gate_proj.weight",
+              "layer": 15,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.16.mlp.gate_proj.weight",
+              "layer": 16,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.17.mlp.gate_proj.weight",
+              "layer": 17,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.18.mlp.gate_proj.weight",
+              "layer": 18,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.19.mlp.gate_proj.weight",
+              "layer": 19,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.20.mlp.gate_proj.weight",
+              "layer": 20,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.21.mlp.gate_proj.weight",
+              "layer": 21,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.22.mlp.gate_proj.weight",
+              "layer": 22,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.23.mlp.gate_proj.weight",
+              "layer": 23,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.24.mlp.gate_proj.weight",
+              "layer": 24,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.25.mlp.gate_proj.weight",
+              "layer": 25,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.26.mlp.gate_proj.weight",
+              "layer": 26,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.27.mlp.gate_proj.weight",
+              "layer": 27,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.28.mlp.gate_proj.weight",
+              "layer": 28,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.29.mlp.gate_proj.weight",
+              "layer": 29,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.30.mlp.gate_proj.weight",
+              "layer": 30,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.31.mlp.gate_proj.weight",
+              "layer": 31,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.32.mlp.gate_proj.weight",
+              "layer": 32,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.33.mlp.gate_proj.weight",
+              "layer": 33,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.34.mlp.gate_proj.weight",
+              "layer": 34,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            },
+            {
+              "name": "model.layers.35.mlp.gate_proj.weight",
+              "layer": 35,
+              "role": "dense",
+              "shape": [
+                12288,
+                4096
+              ],
+              "q": 4096,
+              "r_eff": 128,
+              "spectrum_fraction": 0.03125
+            }
+          ],
+          "tensor_counts": {
+            "per_layer": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "min": 1,
+            "max": 1
+          },
+          "r_eff": {
+            "min": 128,
+            "max": 128
+          },
+          "r_eff_per_layer": [
+            {
+              "layer": 0,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 1,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 2,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 3,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 4,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 5,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 6,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 7,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 8,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 9,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 10,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 11,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 12,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 13,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 14,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 15,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 16,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 17,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 18,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 19,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 20,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 21,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 22,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 23,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 24,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 25,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 26,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 27,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 28,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 29,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 30,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 31,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 32,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 33,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 34,
+              "min": 128,
+              "max": 128
+            },
+            {
+              "layer": 35,
+              "min": 128,
+              "max": 128
+            }
+          ],
+          "spectrum_fraction": {
+            "min": 0.03125,
+            "max": 0.03125
+          },
+          "profile_cv": 0.008702034079540457,
+          "layers_per_segment": [
+            5,
+            5,
+            5,
+            5,
+            4,
+            4,
+            4,
+            4
+          ],
+          "profile": [
+            124.13972623789428,
+            122.70276863219863,
+            125.4271203456129,
+            125.97291213095521,
+            126.15587003666874,
+            125.85069545278509,
+            125.50831414627547,
+            124.78149036029482
+          ]
+        }
+      },
+      "outcome": "missed",
+      "expectation_held": false,
+      "compute_seconds": 1294.0
+    }
+  ]
+}

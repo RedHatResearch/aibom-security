@@ -53,4 +53,5 @@ relabel evidence or replace the published record.
 
 ## Case index
 
+- [Bilge-9B-base vs Qwen3-8B-Base](bilge-9b-vs-qwen3-8b/README.md)
 - [Pangu Pro MoE vs Qwen2.5-14B](pangu-pro-moe-vs-qwen2-5-14b/README.md)

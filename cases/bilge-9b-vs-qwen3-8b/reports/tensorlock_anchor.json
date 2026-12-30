@@ -1,0 +1,55 @@
+{
+  "smoke": "tensorlock-bilge-ft-anchor",
+  "pairs": [
+    {
+      "label": "eleuther_ft_vs_qwen3_8b_base",
+      "parent": {
+        "repo_id": "Qwen/Qwen3-8B-Base",
+        "revision": null
+      },
+      "child": {
+        "repo_id": "EleutherAI/qwen3-8b-djinnsdf-dolci",
+        "revision": null
+      },
+      "relation": "ft",
+      "note": "same-lineage anchor: community SFT of Qwen3-8B-Base",
+      "s_msa": {
+        "score": 0.9807378807378809,
+        "per_role": {
+          "q": 0.9969969969969972,
+          "k": 0.997940797940798,
+          "v": 0.954783354783355,
+          "o": 0.9732303732303732
+        }
+      },
+      "gate": "pass",
+      "gate_threshold": 0.6,
+      "ft_direction": {
+        "S_parent_to_child": 0.0008608140914330576,
+        "parent_to_child_valid": true,
+        "S_child_to_parent": -0.0008608140914330576,
+        "sign_agrees_effective_rank_form": true,
+        "per_role": {
+          "q": 0.0012917100503393453,
+          "k": 0.0013740031650521572,
+          "v": -3.1227700387252234e-05,
+          "o": 0.0023448672943816953,
+          "gate": 0.0004138728157327718,
+          "up": 0.00030357733275574204,
+          "down": 0.00032889568215694394
+        }
+      },
+      "ft_distance": {
+        "a_dis": 28.491809640101636
+      },
+      "verdict": "correct",
+      "compute_seconds": 1481.7,
+      "peak_rss_gb": 3.7,
+      "optimization": {
+        "workers": 2,
+        "spectral_entropy": "scipy.linalg.svdvals (gesvd) replaces np.linalg.svd(compute_uv=False)",
+        "io": "per-tensor streaming from local HF cache"
+      }
+    }
+  ]
+}

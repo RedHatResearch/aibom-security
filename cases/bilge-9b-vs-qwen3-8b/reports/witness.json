@@ -1,0 +1,456 @@
+{
+  "smoke": "witness-overlap-bilge",
+  "triples": [
+    {
+      "label": "bilge_vs_qwen3_8b_base",
+      "note": "Same-arch independent-pretrain test. If Bilge descends from Qwen3-8B-Base, the Qwen3 witnesses orient the pair coherently (pooled rho high, root=Qwen3-8B-Base); if independent, pooled signal collapses toward the coin-flip and the Bilge-family witness disagrees with the Qwen3 witnesses.",
+      "allow_partial": true,
+      "ground_truth_parent": null,
+      "gate": {
+        "status": "degraded",
+        "reason": "108 of 252 block tensors dropped",
+        "dropped_tensors": [
+          "model.layers.0.mlp.down_proj.weight",
+          "model.layers.0.mlp.gate_proj.weight",
+          "model.layers.0.mlp.up_proj.weight",
+          "model.layers.1.mlp.down_proj.weight",
+          "model.layers.1.mlp.gate_proj.weight",
+          "model.layers.1.mlp.up_proj.weight",
+          "model.layers.10.mlp.down_proj.weight",
+          "model.layers.10.mlp.gate_proj.weight",
+          "model.layers.10.mlp.up_proj.weight",
+          "model.layers.11.mlp.down_proj.weight",
+          "model.layers.11.mlp.gate_proj.weight",
+          "model.layers.11.mlp.up_proj.weight",
+          "model.layers.12.mlp.down_proj.weight",
+          "model.layers.12.mlp.gate_proj.weight",
+          "model.layers.12.mlp.up_proj.weight",
+          "model.layers.13.mlp.down_proj.weight",
+          "model.layers.13.mlp.gate_proj.weight",
+          "model.layers.13.mlp.up_proj.weight",
+          "model.layers.14.mlp.down_proj.weight",
+          "model.layers.14.mlp.gate_proj.weight",
+          "model.layers.14.mlp.up_proj.weight",
+          "model.layers.15.mlp.down_proj.weight",
+          "model.layers.15.mlp.gate_proj.weight",
+          "model.layers.15.mlp.up_proj.weight",
+          "model.layers.16.mlp.down_proj.weight",
+          "model.layers.16.mlp.gate_proj.weight",
+          "model.layers.16.mlp.up_proj.weight",
+          "model.layers.17.mlp.down_proj.weight",
+          "model.layers.17.mlp.gate_proj.weight",
+          "model.layers.17.mlp.up_proj.weight",
+          "model.layers.18.mlp.down_proj.weight",
+          "model.layers.18.mlp.gate_proj.weight",
+          "model.layers.18.mlp.up_proj.weight",
+          "model.layers.19.mlp.down_proj.weight",
+          "model.layers.19.mlp.gate_proj.weight",
+          "model.layers.19.mlp.up_proj.weight",
+          "model.layers.2.mlp.down_proj.weight",
+          "model.layers.2.mlp.gate_proj.weight",
+          "model.layers.2.mlp.up_proj.weight",
+          "model.layers.20.mlp.down_proj.weight",
+          "model.layers.20.mlp.gate_proj.weight",
+          "model.layers.20.mlp.up_proj.weight",
+          "model.layers.21.mlp.down_proj.weight",
+          "model.layers.21.mlp.gate_proj.weight",
+          "model.layers.21.mlp.up_proj.weight",
+          "model.layers.22.mlp.down_proj.weight",
+          "model.layers.22.mlp.gate_proj.weight",
+          "model.layers.22.mlp.up_proj.weight",
+          "model.layers.23.mlp.down_proj.weight",
+          "model.layers.23.mlp.gate_proj.weight",
+          "model.layers.23.mlp.up_proj.weight",
+          "model.layers.24.mlp.down_proj.weight",
+          "model.layers.24.mlp.gate_proj.weight",
+          "model.layers.24.mlp.up_proj.weight",
+          "model.layers.25.mlp.down_proj.weight",
+          "model.layers.25.mlp.gate_proj.weight",
+          "model.layers.25.mlp.up_proj.weight",
+          "model.layers.26.mlp.down_proj.weight",
+          "model.layers.26.mlp.gate_proj.weight",
+          "model.layers.26.mlp.up_proj.weight",
+          "model.layers.27.mlp.down_proj.weight",
+          "model.layers.27.mlp.gate_proj.weight",
+          "model.layers.27.mlp.up_proj.weight",
+          "model.layers.28.mlp.down_proj.weight",
+          "model.layers.28.mlp.gate_proj.weight",
+          "model.layers.28.mlp.up_proj.weight",
+          "model.layers.29.mlp.down_proj.weight",
+          "model.layers.29.mlp.gate_proj.weight",
+          "model.layers.29.mlp.up_proj.weight",
+          "model.layers.3.mlp.down_proj.weight",
+          "model.layers.3.mlp.gate_proj.weight",
+          "model.layers.3.mlp.up_proj.weight",
+          "model.layers.30.mlp.down_proj.weight",
+          "model.layers.30.mlp.gate_proj.weight",
+          "model.layers.30.mlp.up_proj.weight",
+          "model.layers.31.mlp.down_proj.weight",
+          "model.layers.31.mlp.gate_proj.weight",
+          "model.layers.31.mlp.up_proj.weight",
+          "model.layers.32.mlp.down_proj.weight",
+          "model.layers.32.mlp.gate_proj.weight",
+          "model.layers.32.mlp.up_proj.weight",
+          "model.layers.33.mlp.down_proj.weight",
+          "model.layers.33.mlp.gate_proj.weight",
+          "model.layers.33.mlp.up_proj.weight",
+          "model.layers.34.mlp.down_proj.weight",
+          "model.layers.34.mlp.gate_proj.weight",
+          "model.layers.34.mlp.up_proj.weight",
+          "model.layers.35.mlp.down_proj.weight",
+          "model.layers.35.mlp.gate_proj.weight",
+          "model.layers.35.mlp.up_proj.weight",
+          "model.layers.4.mlp.down_proj.weight",
+          "model.layers.4.mlp.gate_proj.weight",
+          "model.layers.4.mlp.up_proj.weight",
+          "model.layers.5.mlp.down_proj.weight",
+          "model.layers.5.mlp.gate_proj.weight",
+          "model.layers.5.mlp.up_proj.weight",
+          "model.layers.6.mlp.down_proj.weight",
+          "model.layers.6.mlp.gate_proj.weight",
+          "model.layers.6.mlp.up_proj.weight",
+          "model.layers.7.mlp.down_proj.weight",
+          "model.layers.7.mlp.gate_proj.weight",
+          "model.layers.7.mlp.up_proj.weight",
+          "model.layers.8.mlp.down_proj.weight",
+          "model.layers.8.mlp.gate_proj.weight",
+          "model.layers.8.mlp.up_proj.weight",
+          "model.layers.9.mlp.down_proj.weight",
+          "model.layers.9.mlp.gate_proj.weight",
+          "model.layers.9.mlp.up_proj.weight"
+        ],
+        "tensor_count": 144
+      },
+      "repos": [
+        {
+          "repo_id": "Qwen/Qwen3-8B-Base",
+          "revision": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
+          "role": "parent",
+          "kind": "endpoint"
+        },
+        {
+          "repo_id": "BILGEM-AI/Bilge-9B-base",
+          "revision": "e7579703dd60b6ad3b97630560cc4840f7ba755b",
+          "role": "child",
+          "kind": "endpoint"
+        },
+        {
+          "repo_id": "Qwen/Qwen3-8B",
+          "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+          "role": "witness",
+          "kind": "fresh"
+        },
+        {
+          "repo_id": "EleutherAI/qwen3-8b-djinnsdf-dolci",
+          "revision": "1da40ca2782e9ed8df0fae08235b27831a87075b",
+          "role": "witness",
+          "kind": "fresh"
+        },
+        {
+          "repo_id": "SUSTech-NLP/UniRRM-8B",
+          "revision": "fe12f0bfed59594f2d8ab8d4c7f6a0e742909042",
+          "role": "witness",
+          "kind": "fresh"
+        },
+        {
+          "repo_id": "t-tech/T-lite-it-2.1",
+          "revision": "d125c970c553de58fcee3c937d5e4867d4a448d8",
+          "role": "witness",
+          "kind": "fresh"
+        },
+        {
+          "repo_id": "DenizDius/Bilge-9B-Talimat",
+          "revision": "1b7eb5e9229a62c6758f1710f05b48262f271a8c",
+          "role": "witness",
+          "kind": "fresh"
+        }
+      ],
+      "witnesses": [
+        {
+          "repo_id": "Qwen/Qwen3-8B",
+          "kind": "fresh",
+          "status": "scored",
+          "s_A": {
+            "cos": 0.12029044886027793,
+            "svd": 0.020105704024577335
+          },
+          "s_B": {
+            "cos": 0.9985162160075897,
+            "svd": 0.9947118271415566
+          },
+          "per_role": {
+            "s_A": {
+              "cos": {
+                "k_proj": 0.11152918726132116,
+                "o_proj": 0.12620920309972833,
+                "q_proj": 0.10687412419516258,
+                "v_proj": 0.13654928088489968
+              },
+              "svd": {
+                "k_proj": 0.01847742588138125,
+                "o_proj": 0.00934447482184663,
+                "q_proj": 0.039916431284284536,
+                "v_proj": 0.012684484110796927
+              }
+            },
+            "s_B": {
+              "cos": {
+                "k_proj": 0.9982760709041484,
+                "o_proj": 0.9986720201243957,
+                "q_proj": 0.9982729232673058,
+                "v_proj": 0.9988438497345088
+              },
+              "svd": {
+                "k_proj": 0.9973947077027364,
+                "o_proj": 0.9951196420440621,
+                "q_proj": 0.994761073661399,
+                "v_proj": 0.9915718851580286
+              }
+            }
+          },
+          "predicted_parent": {
+            "cos": "Qwen/Qwen3-8B-Base",
+            "svd": "Qwen/Qwen3-8B-Base"
+          },
+          "ground_truth_parent": null,
+          "correct": null,
+          "rho": 0.11503805725952894,
+          "eta": 0.054985908540887495,
+          "failure_tag": "high-rho"
+        },
+        {
+          "repo_id": "EleutherAI/qwen3-8b-djinnsdf-dolci",
+          "kind": "fresh",
+          "status": "scored",
+          "s_A": {
+            "cos": 0.1267827054064376,
+            "svd": 0.020843065657350415
+          },
+          "s_B": {
+            "cos": 0.9943596516917755,
+            "svd": 0.992270054507363
+          },
+          "per_role": {
+            "s_A": {
+              "cos": {
+                "k_proj": 0.11392724458148745,
+                "o_proj": 0.13921891138603668,
+                "q_proj": 0.10914620617164311,
+                "v_proj": 0.14483845948658325
+              },
+              "svd": {
+                "k_proj": 0.018649509487657305,
+                "o_proj": 0.01203797258880612,
+                "q_proj": 0.04040958592020782,
+                "v_proj": 0.01227519463273041
+              }
+            },
+            "s_B": {
+              "cos": {
+                "k_proj": 0.9982503823821565,
+                "o_proj": 0.9858823237512261,
+                "q_proj": 0.9982483579871754,
+                "v_proj": 0.9950575426465443
+              },
+              "svd": {
+                "k_proj": 0.9973146714603105,
+                "o_proj": 0.988698458295298,
+                "q_proj": 0.9946559640437632,
+                "v_proj": 0.9884111242300807
+              }
+            }
+          },
+          "predicted_parent": {
+            "cos": "Qwen/Qwen3-8B-Base",
+            "svd": "Qwen/Qwen3-8B-Base"
+          },
+          "ground_truth_parent": null,
+          "correct": null,
+          "rho": 0.10234804098225435,
+          "eta": 0.11222521640766087,
+          "failure_tag": "high-rho"
+        },
+        {
+          "repo_id": "SUSTech-NLP/UniRRM-8B",
+          "kind": "fresh",
+          "status": "scored",
+          "s_A": {
+            "cos": 0.12009346764751794,
+            "svd": 0.020168756842347976
+          },
+          "s_B": {
+            "cos": 0.9985101452487685,
+            "svd": 0.994667444123968
+          },
+          "per_role": {
+            "s_A": {
+              "cos": {
+                "k_proj": 0.11138428454799766,
+                "o_proj": 0.12598430890639895,
+                "q_proj": 0.10671845652007844,
+                "v_proj": 0.13628682061559672
+              },
+              "svd": {
+                "k_proj": 0.018499834935867918,
+                "o_proj": 0.009439356943618192,
+                "q_proj": 0.040087309631102935,
+                "v_proj": 0.012648525858802856
+              }
+            },
+            "s_B": {
+              "cos": {
+                "k_proj": 0.998269070839116,
+                "o_proj": 0.9986667276403397,
+                "q_proj": 0.9982656555975823,
+                "v_proj": 0.998839126918036
+              },
+              "svd": {
+                "k_proj": 0.9973884415001248,
+                "o_proj": 0.9951146838934825,
+                "q_proj": 0.9947471165091198,
+                "v_proj": 0.9914195345931448
+              }
+            }
+          },
+          "predicted_parent": {
+            "cos": "Qwen/Qwen3-8B-Base",
+            "svd": "Qwen/Qwen3-8B-Base"
+          },
+          "ground_truth_parent": null,
+          "correct": null,
+          "rho": 0.1148564485119332,
+          "eta": 0.05509714509481812,
+          "failure_tag": "high-rho"
+        },
+        {
+          "repo_id": "t-tech/T-lite-it-2.1",
+          "kind": "fresh",
+          "status": "scored",
+          "s_A": {
+            "cos": 0.2019998154624223,
+            "svd": 0.025836034207546373
+          },
+          "s_B": {
+            "cos": 0.9979654980230396,
+            "svd": 0.9897542419945865
+          },
+          "per_role": {
+            "s_A": {
+              "cos": {
+                "k_proj": 0.18992235439590088,
+                "o_proj": 0.2128332199637698,
+                "q_proj": 0.18045240289117098,
+                "v_proj": 0.2247912845988476
+              },
+              "svd": {
+                "k_proj": 0.028635911331261272,
+                "o_proj": 0.011725487172048684,
+                "q_proj": 0.05161017553740753,
+                "v_proj": 0.011372562789468008
+              }
+            },
+            "s_B": {
+              "cos": {
+                "k_proj": 0.9976925306521838,
+                "o_proj": 0.998096517811821,
+                "q_proj": 0.9977022765552687,
+                "v_proj": 0.9983706670728849
+              },
+              "svd": {
+                "k_proj": 0.9927101041893113,
+                "o_proj": 0.9907642241837245,
+                "q_proj": 0.9899525231761379,
+                "v_proj": 0.9855901164291728
+              }
+            }
+          },
+          "predicted_parent": {
+            "cos": "Qwen/Qwen3-8B-Base",
+            "svd": "Qwen/Qwen3-8B-Base"
+          },
+          "ground_truth_parent": null,
+          "correct": null,
+          "rho": 0.1926528981042565,
+          "eta": 0.06488454562905889,
+          "failure_tag": "high-rho"
+        },
+        {
+          "repo_id": "DenizDius/Bilge-9B-Talimat",
+          "kind": "fresh",
+          "status": "scored",
+          "s_A": {
+            "cos": 0.9998501353263202,
+            "svd": 0.9991377704355379
+          },
+          "s_B": {
+            "cos": 0.004491896962337311,
+            "svd": 0.04497832910338238
+          },
+          "per_role": {
+            "s_A": {
+              "cos": {
+                "k_proj": 0.9998283951378517,
+                "o_proj": 0.9998542027819861,
+                "q_proj": 0.9998440319957983,
+                "v_proj": 0.9998739113896448
+              },
+              "svd": {
+                "k_proj": 0.9996821537894203,
+                "o_proj": 0.9993461067792643,
+                "q_proj": 0.9997664326772713,
+                "v_proj": 0.9977563884961954
+              }
+            },
+            "s_B": {
+              "cos": {
+                "k_proj": 0.005212888216886038,
+                "o_proj": 0.004614309381867688,
+                "q_proj": 0.004196335153791054,
+                "v_proj": 0.003944055096804463
+              },
+              "svd": {
+                "k_proj": 0.045873527371058404,
+                "o_proj": 0.0390288981894636,
+                "q_proj": 0.08270271085812986,
+                "v_proj": 0.012308179994877695
+              }
+            }
+          },
+          "predicted_parent": {
+            "cos": "BILGEM-AI/Bilge-9B-base",
+            "svd": "BILGEM-AI/Bilge-9B-base"
+          },
+          "ground_truth_parent": null,
+          "correct": null,
+          "rho": 0.9998503082055203,
+          "eta": 1.0000764706947796,
+          "failure_tag": "high-rho"
+        }
+      ],
+      "pooled": {
+        "n_witnesses": 5,
+        "s_A": {
+          "cos": 0.3138033145405952,
+          "svd": 0.21721826623347198
+        },
+        "s_B": {
+          "cos": 0.798768681586702,
+          "svd": 0.8032763793741713
+        },
+        "predicted_parent": {
+          "cos": "Qwen/Qwen3-8B-Base",
+          "svd": "Qwen/Qwen3-8B-Base"
+        },
+        "ground_truth_parent": null,
+        "correct": null
+      },
+      "compute_seconds": 367.4,
+      "peak_rss_gb": 2.48,
+      "optimization": {
+        "workers": 2,
+        "basis": "eigsh top-16 on smaller Gram side (full-eigh fallback)",
+        "io": "per-tensor streaming; pair Grams computed once per unordered pair"
+      }
+    }
+  ]
+}

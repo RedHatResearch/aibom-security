@@ -1,0 +1,14 @@
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1964.70it/s]
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:00<00:00, 1102.31it/s]
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1858.22it/s]
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:00<00:00, 761.49it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1965.47it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1672.10it/s]
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:00<00:00, 953.25it/s]
+[witness] kept=144 dropped=108 mismatch=None
+[witness] Qwen/Qwen3-8B: cos s_A=0.120290 s_B=0.998516 svd s_A=0.020106 s_B=0.994712 predicted={'cos': 'Qwen/Qwen3-8B-Base', 'svd': 'Qwen/Qwen3-8B-Base'} rho=0.11503805725952894 eta=0.054985908540887495 (56s)
+[witness] EleutherAI/qwen3-8b-djinnsdf-dolci: cos s_A=0.126783 s_B=0.994360 svd s_A=0.020843 s_B=0.992270 predicted={'cos': 'Qwen/Qwen3-8B-Base', 'svd': 'Qwen/Qwen3-8B-Base'} rho=0.10234804098225435 eta=0.11222521640766087 (57s)
+[witness] SUSTech-NLP/UniRRM-8B: cos s_A=0.120093 s_B=0.998510 svd s_A=0.020169 s_B=0.994667 predicted={'cos': 'Qwen/Qwen3-8B-Base', 'svd': 'Qwen/Qwen3-8B-Base'} rho=0.1148564485119332 eta=0.05509714509481812 (56s)
+[witness] t-tech/T-lite-it-2.1: cos s_A=0.202000 s_B=0.997965 svd s_A=0.025836 s_B=0.989754 predicted={'cos': 'Qwen/Qwen3-8B-Base', 'svd': 'Qwen/Qwen3-8B-Base'} rho=0.1926528981042565 eta=0.06488454562905889 (71s)
+[witness] DenizDius/Bilge-9B-Talimat: cos s_A=0.999850 s_B=0.004492 svd s_A=0.999138 s_B=0.044978 predicted={'cos': 'BILGEM-AI/Bilge-9B-base', 'svd': 'BILGEM-AI/Bilge-9B-base'} rho=0.9998503082055203 eta=1.0000764706947796 (96s)
+[witness] pooled: {"s_A": {"cos": 0.3138033145405952, "svd": 0.21721826623347198}, "s_B": {"cos": 0.798768681586702, "svd": 0.8032763793741713}} predicted={'cos': 'Qwen/Qwen3-8B-Base', 'svd': 'Qwen/Qwen3-8B-Base'} (367.4s, peak 2.48GB)

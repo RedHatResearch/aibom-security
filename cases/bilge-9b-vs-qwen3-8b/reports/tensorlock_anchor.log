@@ -1,0 +1,11 @@
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 1298.75it/s]
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:00<00:00, 1811.79it/s]
+[anchor] s_MSA=0.9807 gate=pass
+[anchor] phase B 36/252
+[anchor] phase B 72/252
+[anchor] phase B 108/252
+[anchor] phase B 144/252
+[anchor] phase B 180/252
+[anchor] phase B 216/252
+[anchor] phase B 252/252
+[anchor] s_MSA=0.9807 verdict=correct (1481.7s, peak 3.7GB)
