@@ -680,3 +680,42 @@ pairs:
   reference_rev: 19687af3eaa0b5803be5c030b40325e13c253600
   challenge:
     type: unrelated_reference
+- id: pb-bilge-qwen3-cross
+  stack: dense
+  kind: neg_cross
+  subject: BILGEM-AI/Bilge-9B-base
+  reference: Qwen/Qwen3-8B-Base
+  expected: unrelated
+  evidence:
+    confidence: verified
+    sources:
+    - https://huggingface.co/BILGEM-AI/Bilge-9B-base/resolve/e7579703dd60b6ad3b97630560cc4840f7ba755b/README.md
+    - https://huggingface.co/BILGEM-AI/Bilge-9B-base/resolve/e7579703dd60b6ad3b97630560cc4840f7ba755b/config.json
+    - https://huggingface.co/api/models/Qwen/Qwen3-8B-Base/revision/49e3418fbbbca6ecbdf9608b4d22e5a407081db4
+    note: "Same-architecture different-family: Bilge-9B-base is Qwen3ForCausalLM with the
+      36L/4096 attention block identical to Qwen3-8B-Base (MLP 14336 and vocab 144000 differ)
+      and is claimed trained from scratch on Turkish-first data. Weight-level ensemble reads
+      independent: TensorLock s_MSA 0.310, GATE spectral CKA 0.188, CRS lineage 0.0049,
+      witness-orientation collapse with the Bilge-family finetune witness voting root=Bilge,
+      tokenizer 2/144000 same-ID matches, embeddings near-orthogonal. Deep-dive on #26."
+  subject_rev: e7579703dd60b6ad3b97630560cc4840f7ba755b
+  reference_rev: 49e3418fbbbca6ecbdf9608b4d22e5a407081db4
+  challenge:
+    type: same_arch_unrelated
+- id: pb-eleuther-qwen3-8b-sft
+  stack: dense
+  kind: sft
+  subject: EleutherAI/qwen3-8b-djinnsdf-dolci
+  reference: Qwen/Qwen3-8B-Base
+  expected: related
+  evidence:
+    confidence: verified
+    sources:
+    - https://huggingface.co/EleutherAI/qwen3-8b-djinnsdf-dolci/resolve/1da40ca2782e9ed8df0fae08235b27831a87075b/README.md
+    - https://huggingface.co/api/models/Qwen/Qwen3-8B-Base/revision/49e3418fbbbca6ecbdf9608b4d22e5a407081db4
+    note: "Community SFT of Qwen3-8B-Base by EleutherAI; card names that base. Positive
+      anchor for pb-bilge-qwen3-cross at the same scale: TensorLock s_MSA 0.981 with
+      parent-to-child direction valid, intrinsic sigma-curve r 0.990."
+  subject_rev: 1da40ca2782e9ed8df0fae08235b27831a87075b
+  reference_rev: 49e3418fbbbca6ecbdf9608b4d22e5a407081db4
+  lineage_scope: direct
