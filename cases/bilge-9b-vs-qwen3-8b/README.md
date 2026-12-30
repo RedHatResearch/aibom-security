@@ -25,7 +25,11 @@ These are Hub `main` revisions resolved at packaging, not a contemporaneous ledg
 - [Witness overlap](reports/witness.json) and [true-child calibration](reports/witness_calibration.json) preserve the per-witness results behind the family split and inversion.
 - [Field notes](reports/FINDINGS.md), the [architecture sweep](reports/arch_sweep.md), [aggregate configs](reports/configs_all.json), [tokenizer findings](reports/tokenizer_findings.md), and the [same-ID](reports/cos_same_id.npy) and [shifted](reports/cos_shifted.npy) cosine arrays preserve the supporting analyses. Run logs in [reports/](reports/) record timings and peak RSS where available.
 
-## Registration
+## Corrections
+
+None. No hashes were published with the original results; the #26 comments remain the public record.
+
+## Registration status
 
 `retrospective`. The analysis predates the field-case convention; no pre-registration or preflight exists. The [Bilge deep dive in #26](https://github.com/RedHatResearch/aibom-security/issues/26#issuecomment-8108125822) is the contemporaneous public record. The [Pangu follow-up in #26](https://github.com/RedHatResearch/aibom-security/issues/26#issuecomment-8168841076) records how the case informed the next study.
 
@@ -34,10 +38,6 @@ These are Hub `main` revisions resolved at packaging, not a contemporaneous ledg
 The twelve [scripts](code/) are preserved byte-for-byte as run. Copy them to `.scratch/bilge/` in a replay checkout with the repository's `smokes/` cores and create `.scratch/bilge/results/` for outputs. The scripts assume the original layout and may resolve model names through the Hub cache; populate an isolated cache from the pinned revisions above and check revision resolution before running them. There are no fetch or extract ledgers: the runs read from the HF cache, and the packaging-time pins do not establish byte-exact historical replay. [SHA256SUMS](SHA256SUMS) verifies the preserved case files (`shasum -a 256 -c SHA256SUMS` from this directory). There is no external content-addressed feature store or `features.txt`.
 
 The critical-pair witness run dropped 108 MLP tensors by shape (Bilge intermediate width 14336 vs Qwen 12288), leaving 144 attention tensors and a degraded gate. The runs used a MacBook M3 Pro with 36 GB RAM; streaming and scoring optimizations were verified against the smoke cores on synthetic fixtures, with maximum deviation `1e-16` and subspace overlap `1.0`.
-
-## Corrections
-
-None. No hashes were published with the original results; the #26 comments remain the public record.
 
 ## Teardown status
 
