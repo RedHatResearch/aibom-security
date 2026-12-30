@@ -52,4 +52,6 @@ Start with the [wave scripts](code/), [run ledgers](ledger/), and [external inve
 
 ## Teardown status
 
+Deleted 2026-12-30 with owner approval, superseding the schedule below. Before deletion both case packages were re-verified against SHA256SUMS on merged main. The blob store (~336 GB) and the feature store (3,382 JSONs, 21.8 GB) were deleted outright rather than archived, on the owner's explicit instruction; the owner accepted that any future challenge re-derives from the pinned revisions (re-fetch and re-extract) instead of reading preserved features. This disposition amends the verdict's retention promise (§6): the preserved record is the committed reports, ledgers, manifests, and feature inventory (features.txt), not the feature bytes themselves.
+
 Blobs are on hold under [verdict §6](reports/final_verdict.md#6-deletion-schedule-for-the-blob-store-227-gib-on-disk), with an estimated earliest deletion date of 2027-01-12. The feature store remains in `.scratch` pending verified archival. See [EXTERNAL.md](EXTERNAL.md) for all archive-before-delete conditions.
